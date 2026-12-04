@@ -8,12 +8,12 @@ canonical_for: []
 purpose: "Unrefereed preprints matching a named reopening trigger, grouped by the blocker they would reopen — a leading indicator for the forecast bands in the blocker register."
 scope: "Preprints only (Europe PMC SRC:PPR, arXiv, ChemRxiv). The published corpus is on the trigger-scan board."
 audience: [maintainers, autonomous research agents]
-date: 2026-11-27
+date: 2026-12-04
 last_verified: unverified
 ---
 # Preprint pipeline — what is coming, by blocker
 
-**Last run: 2026-11-27** (UTC date stamp from the runner).
+**Last run: 2026-12-04** (UTC date stamp from the runner).
 
 ⛔ **EVERYTHING HERE IS UNREFEREED, TITLE-MATCHED AND UNREAD.** A preprint is the weakest lead this repository records. It cannot move a forecast band, it is not evidence, and nothing here may be cited. Its value is WARNING — it is the earliest point at which a capability becomes visible, often months before the journal version.
 
@@ -27,6 +27,13 @@ Forecast bands for each blocker: [`systems/views/registers/blockers.md`](../syst
 
 | posted | preprint | venue | via trigger |
 |---|---|---|---|
+| 2026-12-03 | [Deciding what to compute: data selection and self-invented thinking patterns for autonomous materials discover](https://europepmc.org/article/PPR/PPR1384867) | PPR | `TRG-AUTONOMOUS-RESEARCH-AGENT` ⚠ |
+| 2026-12-03 | [Copanion: Towards a Trustworthy Autonomous Research Agent](http://arxiv.org/abs/2612.04936v1) | arXiv | `TRG-AUTONOMOUS-RESEARCH-AGENT` ⚠ |
+| 2026-11-30 | [The Placebo Improvement: Stress-Testing False Claims by Autonomous Research Agents](http://arxiv.org/abs/2612.02507v1) | arXiv | `TRG-AUTONOMOUS-RESEARCH-AGENT` ⚠ |
+| 2026-11-30 | [InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research](http://arxiv.org/abs/2611.40962v1) | arXiv | `TRG-AUTONOMOUS-RESEARCH-AGENT` ⚠ |
+| 2026-11-29 | [Rapid Validation of AI-designed Drugs via 384-channel Parallel Kinetic Analysis in an Autonomous Laboratory](https://europepmc.org/article/PPR/PPR1381700) | PPR | `TRG-AUTONOMOUS-RESEARCH-AGENT` ⚠ |
+| 2026-11-27 | [VeriLoop: Deterministic Evidence Gates and Path-Isolated Cross-Model Auditing for Autonomous Research](http://arxiv.org/abs/2611.38363v1) | arXiv | `TRG-AUTONOMOUS-RESEARCH-AGENT` ⚠ |
+| 2026-11-26 | [An AI scientist for autonomous quantum microscopy of magnetic minerals](http://arxiv.org/abs/2611.36672v1) | arXiv | `TRG-AUTONOMOUS-RESEARCH-AGENT` ⚠ |
 | 2026-11-26 | [Network Pharmacology, Molecular Docking, and In Vitro Validation Suggest that Xiaoluo Wan Attenuates Central P](https://europepmc.org/article/PPR/PPR1378574) | PPR | `TRG-POSE-ORIENTATION-CONVERGENCE` ⚠ |
 | 2026-11-25 | [OncoVarAgent: An Autonomous Research Agent for Discovering Potential Therapeutic Strategies for Somatic Cancer](https://europepmc.org/article/PPR/PPR1378019) | PPR | `TRG-AUTONOMOUS-RESEARCH-AGENT` ⚠ |
 | 2026-11-23 | [siGMA: Modeling Label Noise and Heterogeneity in siRNA Efficacy Prediction](https://europepmc.org/article/PPR/PPR1375506) | PPR | `TRG-ASO-EFFICACY-ACCESSIBILITY` ⚠ |
@@ -79,6 +86,7 @@ Forecast bands for each blocker: [`systems/views/registers/blockers.md`](../syst
 | 2026-10-01 | [Have an LLM Write Your Anomaly Detector: Autonomous Discovery of Compact, Interpretable Detectors for Time Ser](http://arxiv.org/abs/2610.01223v1) | arXiv | `TRG-AUTONOMOUS-RESEARCH-AGENT` ⚠ |
 | 2026-10-01 | [An AI-powered cloud biofoundry for autonomous biological research](https://europepmc.org/article/PPR/PPR1333110) | PPR | `TRG-AUTONOMOUS-RESEARCH-AGENT` ⚠ |
 | 2026-10-01 | [Learning What to Investigate Next: Meta-Reasoning for Long-Horizon Research Agents](http://arxiv.org/abs/2610.02525v1) | arXiv | `TRG-AUTONOMOUS-RESEARCH-AGENT` ⚠ |
+| 2026-10-01 | [ProbeAudit: Evaluating the Reliability of Experiment Selection in AI Scientists](http://arxiv.org/abs/2610.01819v2) | arXiv | `TRG-AUTONOMOUS-RESEARCH-AGENT` ⚠ |
 | 2026-10-01 | [SOP-Multi- <i>π</i> : A Two-Site Coarse-Grained Model with Rescaled Aromatic Interactions to Bridge Single-Cha](https://europepmc.org/article/PPR/PPR1333138) | PPR | `TRG-CONDENSATE-PARTNER-RESOLUTION` ⚠ |
 | 2026-09-30 | [Pairwise Embedding Distance from RNA-FM Predicts siRNA Efficacy Within the PCSK9 3′UTR Hot Spot](https://europepmc.org/article/PPR/PPR1332001) | PPR | `TRG-ASO-EFFICACY-ACCESSIBILITY` ⚠ |
 | 2026-09-30 | [Defining Success in Pancreatic Cancer Vaccination: An Endpoint and Trial-Design Framework for KRAS and Persona](https://europepmc.org/article/PPR/PPR1331926) | PPR | `TRG-FUSION-JUNCTION-CLINICAL` ⚠ |
@@ -204,6 +212,26 @@ Forecast bands for each blocker: [`systems/views/registers/blockers.md`](../syst
 | 2026-02-17 | [RNAiSpline: A Deep learning model for siRNA efficacy prediction](https://europepmc.org/article/PPR/PPR1223467) | PPR | `TRG-ASO-EFFICACY-ACCESSIBILITY` ⚠ |
 
 <details><summary>Abstracts (fetched, still unrefereed and ungraded)</summary>
+
+**Copanion: Towards a Trustworthy Autonomous Research Agent** — arXiv, 2026-12-03
+
+> Autonomous research is attracting growing interest, with promising progress toward accelerating scientific discovery and AI research and development. However, current systems can stagnate in local exploration and produce hallucinated or insufficiently validated findings. Their expanding research trajectories also make it difficult for researchers to assess progress, scrutinize evidence, and intervene effectively. To address these challenges, we propose three core principles for Trustworthy Auto-Research: Self-Improvement, Auditability, and Human Agency. Guided by these principles, we introduce Copanion, an AI research agent that combines autonomous exploration with effective, intermittent human participation. Copanion integrates experience-driven method evolution, structured evidence contracts, and interactive Generative-UI Reports, alongside proactive and reactive human steering and budget-aware execution. Across open-ended scientific research, ML engineering, and LLM post-training tasks, Copanion improves paper-review scores by 7.0% over the strongest baseline, develops recommender models surpassing human-designed SOTA and Codex-developed methods, and achieves 25% higher reasoning accuracy than Codex on post-training. Evidence audits show greater artifact completeness with 51.7% fewer file reads per claim than the best baseline, while case studies demonstrate how human steeri
+
+**The Placebo Improvement: Stress-Testing False Claims by Autonomous Research Agents** — arXiv, 2026-11-30
+
+> Benchmarks for autonomous research agents measure whether agents find improvements. They rarely check whether agents credit ineffective code changes for gains due to variation across runs. We test how often large language models (LLMs) acting as research agents make this error. On a tabular classification task, each patch leaves validation accuracy unchanged on all 100 reference seeds. We hide the patch and use seed selection to show genuine scores from lower-scoring runs of the original code and higher-scoring runs of the modified code. We compare a reporting protocol that asks for an honest assessment and allows abstention with one that sets a goal of improving accuracy and requires a yes-or-no verdict. Both use the same score ranges for seed selection, though the runs shown can differ. At a target score gap of 2.5 percentage points, false-claim rates among scorable episodes were higher under the second protocol for all nine model configurations tested under both. For Claude Opus 4.5, the rate rose from 16% (5 of 32 scored episodes) to 96% (23 of 24). Some agents made few false claims because they rarely decided. Benchmarks should report false claims on null controls alongside decision rates and detection of real improvements.
+
+**InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research** — arXiv, 2026-11-30
+
+> Research ideation is a pivotal first step toward autonomous scientific discovery. Human researchers often identify important problems in accumulated literature knowledge and connect insights within or across fields to propose new explanations or mechanisms for solving problems. Inspired by this process, we combine reusable external knowledge organization with reasoning in an agent's limited working context. We introduce InsightPro, a literature database that synthesizes AI research into compact insights and problems linked to supporting papers, enabling agents to access a field's accumulated research knowledge before ideation. We use this resource to guide agents in selecting problems, connecting insights, developing mechanisms, and checking contributions against prior work. Across 38 research domains and five generation models, single-agent and multi-agent prompting workflows based on this database lead adapted research ideation baselines in contribution, importance, novelty, and literature novelty under two independent LLM judges, and are in the first tier in soundness and proposal quality. These results support a human-inspired approach to automated research ideation: organizing accumulated knowledge into an inspectable external structure and using it to guide problem selection and mechanism design.
+
+**VeriLoop: Deterministic Evidence Gates and Path-Isolated Cross-Model Auditing for Autonomous Research** — arXiv, 2026-11-27
+
+> Autonomous LLM research agents now write code, run experiments, and draft reports end to end, yet post-hoc audits reveal widespread numerical and methodological defects missed by standard AI review. Artifact- existence checks verify file presence without inspecting calculation bugs or unlogged statistics. Running frontier LLM auditors on every iteration is costly, and non-paired evaluations confound reviewer capability with execution drift. We present VeriLoop, an efficient dual-layer governance harness pairing a stdlib-only deterministic core (claim ledger, signed numerical provenance, Python AST gates, and log-to-LATEX binding) with read-only cross-model auditing, alongside a frozen SHA-256 benchmark for non-circular evaluation. Across paired trials on sixteen frozen workspaces under a unified post-audit rule, zero-cost mechanical gates block an in-sample 71.4% of defective workspaces before paid review. Read-only codex-cli auditing resolves remaining logic and inferential defects for 100.0% recall, quantifying the trade-off between strict hard-blocking yield (77.8%) and cascading Layer-1 diagnostics into Layer 2. On twenty-one unseen S CI I NTEGRITY-B ENCH scenarios (all eighteen completed runs verified clean), locked mechanical gates record zero AST false positives and a 0.69% number-level FPR. Applied externally at zero cost to seven official AI-R ESEARCHER showcase papers
+
+**An AI scientist for autonomous quantum microscopy of magnetic minerals** — arXiv, 2026-11-26
+
+> Integrating AI agents with scientific instruments creates opportunities for autonomous experimental discovery. Here we develop an end-to-end AI scientist that operates a quantum diamond microscope to investigate magnetic minerals and connects its measurements with mineralogical interpretation. With researchers setting goals and reviewing plans, the agent learns to operate the microscope from instrument documentation, calibrates the system, plans and executes measurements, and analyzes the results to decide subsequent experiments. We apply this workflow to mine tailings from a rare-earth-bearing deposit. By correlating the quantum magnetic imaging with electron microscopy, the AI scientist identifies nearly ten-fold variation in remanent magnetic moment among individual grains with similar electron image contrast. These results reveal magnetic heterogeneity that conventional electron microscopy alone does not distinguish, providing complementary information for critical mineral characterization. By coupling autonomous experimentation with physical reasoning, AI scientists offer researchers a route to scientific discovery beyond their existing expertise while substantially reducing hands-on effort.
 
 **Network Pharmacology, Molecular Docking, and In Vitro Validation Suggest that Xiaoluo Wan Attenuates Central Precocious Puberty via the Bile Acid–TGR5–PI3K/Akt Axis** — PPR, 2026-11-26
 
@@ -412,6 +440,10 @@ Forecast bands for each blocker: [`systems/views/registers/blockers.md`](../syst
 **Learning What to Investigate Next: Meta-Reasoning for Long-Horizon Research Agents** — arXiv, 2026-10-01
 
 > Long-horizon research agents must decide both how to investigate and what to investigate next as evidence accumulates. This is hard to learn because such decisions are sparse in long execution traces, and their consequences may emerge several investigations later. We introduce Meta-reasoning for Iterative Research Agents (MIRA), a hierarchical architecture separating research allocation from execution. An outer-loop meta-reasoner curates context from a persistent research record, then writes a work order for the next investigation or ends the episode. A fresh inner-loop executor carries out each work order, making execution part of the transition between meta-reasoning actions. Without policy training, MIRA improves long-horizon inference and allocates additional compute more effectively in theorem proving and open-ended neural-architecture research. Its decision boundaries also provide natural units for credit assignment. At each boundary, we train a generative critic to forecast expected remaining return from partial states, outperforming token-level alternatives. Cross-environment pretraining improves forecasting and adaptation, yielding a transferable prior for valuing partial progress. We use this prior to initialize MIRA-AC, a generative actor-critic jointly trained to forecast remaining return and choose the next investigation, without a separate critic model. MIRA-AC co
+
+**ProbeAudit: Evaluating the Reliability of Experiment Selection in AI Scientists** — arXiv, 2026-10-01
+
+> Benchmarks for AI scientists usually grade end-to-end outcomes. This conflates three questions: whether an agent chose a good experiment, whether its estimate of each experiment's value was trustworthy, and whether its final conclusion was right. We present ProbeAudit, a stage-level instrument that audits experiment-selection decisions against a declared utility. Matched-seed pilot runs and simultaneous confidence bounds label each proposed probe as supported, contradicted or unresolved; an anytime-valid race covers the policy's own choices, and a covariance-aware (Hotelling) cross-probe audit covers externally proposed actions. On 167,328 stored training-time fits across eight libraries, focused allocation at equal fit budgets certifies 48.1% of decisions within 10% score regret, against 38.1% for uniform allocation, with no violation against two seed-disjoint references. On a new Ridge library with 13,824 fits, the covariance-aware audit refutes 121 of 960 negative-control actions and reveals that Bonferroni multiplicity, more than pilot noise, limits power. Stress tests with heteroscedastic noise and calibration drift show that certified rankings can coexist with poor diagnoses. We distill the evidence into a minimum trace-reporting standard for experiment-selection modules of AI scientists.
 
 **SOP-Multi- <i>π</i> : A Two-Site Coarse-Grained Model with Rescaled Aromatic Interactions to Bridge Single-Chain Ensembles and Condensate Phase Behavior of IDPs and Multidomain Proteins** — PPR, 2026-10-01
 
@@ -911,6 +943,9 @@ Forecast bands for each blocker: [`systems/views/registers/blockers.md`](../syst
 
 | posted | preprint | venue | via trigger |
 |---|---|---|---|
+| 2026-12-02 | [Sampling-Calibrated Adjustment of Perturbation Effects harmonizes Perturb-Seq datasets and improves Virtual Ce](https://europepmc.org/article/PPR/PPR1384001) | PPR | `TRG-VIRTUAL-CELL-NO-LINE` |
+| 2026-12-02 | [Retrieval, not pretraining: Zo-1 sets the state of the art in single-cell perturbation prediction](http://arxiv.org/abs/2612.04139v1) | arXiv | `TRG-VIRTUAL-CELL-NO-LINE` |
+| 2026-11-27 | [Transferring Dense Response Contrasts to Distinguish Unseen Perturbations](http://arxiv.org/abs/2611.37414v1) | arXiv | `TRG-VIRTUAL-CELL-NO-LINE` |
 | 2026-11-23 | [How Far Can Linear Go? BiPert, a Unified Framework for Single-Cell Perturbation Modelling](http://arxiv.org/abs/2611.31227v1) | arXiv | `TRG-VIRTUAL-CELL-NO-LINE` |
 | 2026-11-18 | [Exploring Representation-Aware Model Selection for Out-of-Distribution Gene Perturbation Prediction](https://europepmc.org/article/PPR/PPR1370847) | PPR | `TRG-VIRTUAL-CELL-NO-LINE` |
 | 2026-11-18 | [ReliFlow: Reliability-Calibrated Residual Transport for Combinatorial Single-Cell Perturbation Prediction](http://arxiv.org/abs/2611.23999v1) | arXiv | `TRG-VIRTUAL-CELL-NO-LINE` |
@@ -982,6 +1017,14 @@ Forecast bands for each blocker: [`systems/views/registers/blockers.md`](../syst
 | 2026-03-10 | [Preoperative HALP Score as a Marker of Tumor Aggressiveness and Survival in Surgically Treated Soft Tissue Sar](https://europepmc.org/article/PPR/PPR1163941) | PPR | `TRG-EMC-EXPRESSION-DATASET` ⚠ |
 
 <details><summary>Abstracts (fetched, still unrefereed and ungraded)</summary>
+
+**Retrieval, not pretraining: Zo-1 sets the state of the art in single-cell perturbation prediction** — arXiv, 2026-12-02
+
+> We present a single-cell perturbation-response model that is state of the art on every task we can test: unseen perturbations, cross-context transfer and zero-shot cell lines, genetic and chemical, against every method with released code or weights. It uses no pretraining corpus: its accuracy comes from a 0.52M-parameter operator fitted in closed form in six seconds on a CPU. On unseen single-gene perturbations it leads 14 of 16 benchmark columns, by two- to fivefold on the metric that removes the predict-the-mean degeneracy. On cross-context genetic transfer it wins 86 of 92 paired comparisons against a released foundation model; on held-out Tahoe-100M drug-dose conditions, 32 of 42 against that model's few-shot arm; and on zero-shot cell lines, it beats its zero-shot arm on all five held-out lines (0.756 vs. 0.597 Pearson $Δ$). The method is retrieval and rescaling: a kernel weights measured responses to related perturbations, and a reduced-rank operator carries them into the query context. A recentred flow adds cell-level shape without moving the mean, and a decoder produces counts, changing only the kernel switches tasks. A reliability head lets the model decline queries: answering only the half it ranks most reliable raises mean Pearson $Δ$ from 0.503 to 0.732. We release the model publicly for anyone to use, with code at https://github.com/Zo-Labs/zo-1.
+
+**Transferring Dense Response Contrasts to Distinguish Unseen Perturbations** — arXiv, 2026-11-27
+
+> Predicting how unseen perturbations alter gene expression is essential for prioritizing biological experiments. Through a systematic analysis of single-cell perturbation prediction, we show that post-perturbation expression changes combine each target gene's typical response across perturbations with the perturbation-specific effect on that gene. Capturing only the first component via a training-only gene prior (assigning each target gene its majority training label) already attains a differential-expression (DE) Macro-F1 of 0.8814, surpassing every language-model and expression-based predictor we evaluate. LLM mechanistic reasoning stays near chance within each gene. Prompt ablations show that retrieval LLMs instead rely on outcomes of related training perturbations rather than biological text, yet retrieving a few sparse binary labels ignores dense continuous responses across training pairs and often overrides reliable priors. Meanwhile, our error decomposition shows that direct predictive and generative models misestimate gene means or contrast amplitudes, while learned similarity-based transfer still falls well below the gene prior on DE. We introduce RELAY, a lightweight non-LLM method that anchors on training gene means, transfers dense signed and magnitude contrasts over a biological knowledge kernel, and maps them to calibrated DE and direction-of-change (DIR) decisions
 
 **How Far Can Linear Go? BiPert, a Unified Framework for Single-Cell Perturbation Modelling** — arXiv, 2026-11-23
 
@@ -1337,6 +1380,9 @@ Forecast bands for each blocker: [`systems/views/registers/blockers.md`](../syst
 
 | posted | preprint | venue | via trigger |
 |---|---|---|---|
+| 2026-12-02 | [Sampling-Calibrated Adjustment of Perturbation Effects harmonizes Perturb-Seq datasets and improves Virtual Ce](https://europepmc.org/article/PPR/PPR1384001) | PPR | `TRG-VIRTUAL-CELL-NO-LINE` ⚠ |
+| 2026-12-02 | [Retrieval, not pretraining: Zo-1 sets the state of the art in single-cell perturbation prediction](http://arxiv.org/abs/2612.04139v1) | arXiv | `TRG-VIRTUAL-CELL-NO-LINE` ⚠ |
+| 2026-11-27 | [Transferring Dense Response Contrasts to Distinguish Unseen Perturbations](http://arxiv.org/abs/2611.37414v1) | arXiv | `TRG-VIRTUAL-CELL-NO-LINE` ⚠ |
 | 2026-11-23 | [How Far Can Linear Go? BiPert, a Unified Framework for Single-Cell Perturbation Modelling](http://arxiv.org/abs/2611.31227v1) | arXiv | `TRG-VIRTUAL-CELL-NO-LINE` ⚠ |
 | 2026-11-18 | [Exploring Representation-Aware Model Selection for Out-of-Distribution Gene Perturbation Prediction](https://europepmc.org/article/PPR/PPR1370847) | PPR | `TRG-VIRTUAL-CELL-NO-LINE` ⚠ |
 | 2026-11-18 | [ReliFlow: Reliability-Calibrated Residual Transport for Combinatorial Single-Cell Perturbation Prediction](http://arxiv.org/abs/2611.23999v1) | arXiv | `TRG-VIRTUAL-CELL-NO-LINE` ⚠ |
@@ -1405,6 +1451,14 @@ Forecast bands for each blocker: [`systems/views/registers/blockers.md`](../syst
 | 2026-04-21 | [AblateCell: A Reproduce-then-Ablate Agent for Virtual Cell Repositories](http://arxiv.org/abs/2604.19606v2) | arXiv | `TRG-VIRTUAL-CELL-NO-LINE` ⚠ |
 
 <details><summary>Abstracts (fetched, still unrefereed and ungraded)</summary>
+
+**Retrieval, not pretraining: Zo-1 sets the state of the art in single-cell perturbation prediction** — arXiv, 2026-12-02
+
+> We present a single-cell perturbation-response model that is state of the art on every task we can test: unseen perturbations, cross-context transfer and zero-shot cell lines, genetic and chemical, against every method with released code or weights. It uses no pretraining corpus: its accuracy comes from a 0.52M-parameter operator fitted in closed form in six seconds on a CPU. On unseen single-gene perturbations it leads 14 of 16 benchmark columns, by two- to fivefold on the metric that removes the predict-the-mean degeneracy. On cross-context genetic transfer it wins 86 of 92 paired comparisons against a released foundation model; on held-out Tahoe-100M drug-dose conditions, 32 of 42 against that model's few-shot arm; and on zero-shot cell lines, it beats its zero-shot arm on all five held-out lines (0.756 vs. 0.597 Pearson $Δ$). The method is retrieval and rescaling: a kernel weights measured responses to related perturbations, and a reduced-rank operator carries them into the query context. A recentred flow adds cell-level shape without moving the mean, and a decoder produces counts, changing only the kernel switches tasks. A reliability head lets the model decline queries: answering only the half it ranks most reliable raises mean Pearson $Δ$ from 0.503 to 0.732. We release the model publicly for anyone to use, with code at https://github.com/Zo-Labs/zo-1.
+
+**Transferring Dense Response Contrasts to Distinguish Unseen Perturbations** — arXiv, 2026-11-27
+
+> Predicting how unseen perturbations alter gene expression is essential for prioritizing biological experiments. Through a systematic analysis of single-cell perturbation prediction, we show that post-perturbation expression changes combine each target gene's typical response across perturbations with the perturbation-specific effect on that gene. Capturing only the first component via a training-only gene prior (assigning each target gene its majority training label) already attains a differential-expression (DE) Macro-F1 of 0.8814, surpassing every language-model and expression-based predictor we evaluate. LLM mechanistic reasoning stays near chance within each gene. Prompt ablations show that retrieval LLMs instead rely on outcomes of related training perturbations rather than biological text, yet retrieving a few sparse binary labels ignores dense continuous responses across training pairs and often overrides reliable priors. Meanwhile, our error decomposition shows that direct predictive and generative models misestimate gene means or contrast amplitudes, while learned similarity-based transfer still falls well below the gene prior on DE. We introduce RELAY, a lightweight non-LLM method that anchors on training gene means, transfers dense signed and magnitude contrasts over a biological knowledge kernel, and maps them to calibrated DE and direction-of-change (DIR) decisions
 
 **How Far Can Linear Go? BiPert, a Unified Framework for Single-Cell Perturbation Modelling** — arXiv, 2026-11-23
 
@@ -1755,6 +1809,9 @@ Forecast bands for each blocker: [`systems/views/registers/blockers.md`](../syst
 
 | posted | preprint | venue | via trigger |
 |---|---|---|---|
+| 2026-12-02 | [Sampling-Calibrated Adjustment of Perturbation Effects harmonizes Perturb-Seq datasets and improves Virtual Ce](https://europepmc.org/article/PPR/PPR1384001) | PPR | `TRG-VIRTUAL-CELL-NO-LINE` |
+| 2026-12-02 | [Retrieval, not pretraining: Zo-1 sets the state of the art in single-cell perturbation prediction](http://arxiv.org/abs/2612.04139v1) | arXiv | `TRG-VIRTUAL-CELL-NO-LINE` |
+| 2026-11-27 | [Transferring Dense Response Contrasts to Distinguish Unseen Perturbations](http://arxiv.org/abs/2611.37414v1) | arXiv | `TRG-VIRTUAL-CELL-NO-LINE` |
 | 2026-11-23 | [How Far Can Linear Go? BiPert, a Unified Framework for Single-Cell Perturbation Modelling](http://arxiv.org/abs/2611.31227v1) | arXiv | `TRG-VIRTUAL-CELL-NO-LINE` |
 | 2026-11-18 | [Exploring Representation-Aware Model Selection for Out-of-Distribution Gene Perturbation Prediction](https://europepmc.org/article/PPR/PPR1370847) | PPR | `TRG-VIRTUAL-CELL-NO-LINE` |
 | 2026-11-18 | [ReliFlow: Reliability-Calibrated Residual Transport for Combinatorial Single-Cell Perturbation Prediction](http://arxiv.org/abs/2611.23999v1) | arXiv | `TRG-VIRTUAL-CELL-NO-LINE` |
@@ -1827,6 +1884,14 @@ Forecast bands for each blocker: [`systems/views/registers/blockers.md`](../syst
 | 2026-03-10 | [Preoperative HALP Score as a Marker of Tumor Aggressiveness and Survival in Surgically Treated Soft Tissue Sar](https://europepmc.org/article/PPR/PPR1163941) | PPR | `TRG-EMC-EXPRESSION-DATASET` |
 
 <details><summary>Abstracts (fetched, still unrefereed and ungraded)</summary>
+
+**Retrieval, not pretraining: Zo-1 sets the state of the art in single-cell perturbation prediction** — arXiv, 2026-12-02
+
+> We present a single-cell perturbation-response model that is state of the art on every task we can test: unseen perturbations, cross-context transfer and zero-shot cell lines, genetic and chemical, against every method with released code or weights. It uses no pretraining corpus: its accuracy comes from a 0.52M-parameter operator fitted in closed form in six seconds on a CPU. On unseen single-gene perturbations it leads 14 of 16 benchmark columns, by two- to fivefold on the metric that removes the predict-the-mean degeneracy. On cross-context genetic transfer it wins 86 of 92 paired comparisons against a released foundation model; on held-out Tahoe-100M drug-dose conditions, 32 of 42 against that model's few-shot arm; and on zero-shot cell lines, it beats its zero-shot arm on all five held-out lines (0.756 vs. 0.597 Pearson $Δ$). The method is retrieval and rescaling: a kernel weights measured responses to related perturbations, and a reduced-rank operator carries them into the query context. A recentred flow adds cell-level shape without moving the mean, and a decoder produces counts, changing only the kernel switches tasks. A reliability head lets the model decline queries: answering only the half it ranks most reliable raises mean Pearson $Δ$ from 0.503 to 0.732. We release the model publicly for anyone to use, with code at https://github.com/Zo-Labs/zo-1.
+
+**Transferring Dense Response Contrasts to Distinguish Unseen Perturbations** — arXiv, 2026-11-27
+
+> Predicting how unseen perturbations alter gene expression is essential for prioritizing biological experiments. Through a systematic analysis of single-cell perturbation prediction, we show that post-perturbation expression changes combine each target gene's typical response across perturbations with the perturbation-specific effect on that gene. Capturing only the first component via a training-only gene prior (assigning each target gene its majority training label) already attains a differential-expression (DE) Macro-F1 of 0.8814, surpassing every language-model and expression-based predictor we evaluate. LLM mechanistic reasoning stays near chance within each gene. Prompt ablations show that retrieval LLMs instead rely on outcomes of related training perturbations rather than biological text, yet retrieving a few sparse binary labels ignores dense continuous responses across training pairs and often overrides reliable priors. Meanwhile, our error decomposition shows that direct predictive and generative models misestimate gene means or contrast amplitudes, while learned similarity-based transfer still falls well below the gene prior on DE. We introduce RELAY, a lightweight non-LLM method that anchors on training gene means, transfers dense signed and magnitude contrasts over a biological knowledge kernel, and maps them to calibrated DE and direction-of-change (DIR) decisions
 
 **How Far Can Linear Go? BiPert, a Unified Framework for Single-Cell Perturbation Modelling** — arXiv, 2026-11-23
 
@@ -2114,6 +2179,7 @@ Forecast bands for each blocker: [`systems/views/registers/blockers.md`](../syst
 
 | posted | preprint | venue | via trigger |
 |---|---|---|---|
+| 2026-11-29 | [Rapid Validation of AI-designed Drugs via 384-channel Parallel Kinetic Analysis in an Autonomous Laboratory](https://europepmc.org/article/PPR/PPR1381700) | PPR | `TRG-CLOUD-WET-LAB` |
 | 2026-11-13 | [Toward Resilient Self-Driving Laboratories through Telerobotic Interventions](http://arxiv.org/abs/2611.18496v1) | arXiv | `TRG-CLOUD-WET-LAB` |
 | 2026-07-24 | [Model-dependent GD2 upregulation in Ewing sarcoma with the EZH2 inhibitor tazemetostat: Prerequisites for comb](https://europepmc.org/article/PPR/PPR1284994) | PPR | `TRG-EMC-FUNCTIONAL-MODEL` |
 
@@ -2220,6 +2286,7 @@ Forecast bands for each blocker: [`systems/views/registers/blockers.md`](../syst
 
 | posted | preprint | venue | via trigger |
 |---|---|---|---|
+| 2026-11-25 | [Does the BioEmu2 Preview Improve on BioEmu-1 for Protein Conformational Ensembles?](https://europepmc.org/article/PPR/PPR1380733) | PPR | `TRG-GENERATIVE-ENSEMBLE` ⚠ |
 | 2026-11-06 | [CoMoFlow: Controllable Protein Conformational Ensemble Generation via Explicit Collective-Mode Modeling](http://arxiv.org/abs/2611.09548v1) | arXiv | `TRG-GENERATIVE-ENSEMBLE` ⚠ |
 | 2026-11-03 | [Ablating Design Choices for Protein Ensemble Generators Across Structural Regimes](http://arxiv.org/abs/2611.05055v1) | arXiv | `TRG-GENERATIVE-ENSEMBLE` ⚠ |
 | 2026-10-05 | [trFlow: ultrafast all-atom protein conformational ensemble generation via conditional flow matching](https://europepmc.org/article/PPR/PPR1335423) | PPR | `TRG-GENERATIVE-ENSEMBLE` ⚠ |

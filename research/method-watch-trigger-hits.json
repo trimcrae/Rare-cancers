@@ -450,6 +450,23 @@
    ],
    "signals_recorded": 20,
    "abstracts_fetched": 4
+  },
+  {
+   "date": "2026-12-04",
+   "mode": "scan",
+   "triggers": 32,
+   "queries": 135,
+   "new_hits": 33,
+   "appended": 24,
+   "errors": [
+    "TRG-COFOLD-TERNARY-ASSEMBLY chemrxiv: GET failed after 1 tries: https://chemrxiv.org/engage/chemrxiv/public-api/v1/items?term=ternary&limit=15&sort=PUBLISHED_DATE_DESC :: HTTP Error 403: Forbidden",
+    "TRG-COFOLD-TERNARY-ASSEMBLY chemrxiv: GET failed after 1 tries: https://chemrxiv.org/engage/chemrxiv/public-api/v1/items?term=protac&limit=15&sort=PUBLISHED_DATE_DESC :: HTTP Error 403: Forbidden",
+    "TRG-TERNARY-GEN-NO-SITES europepmc/preprint: GET failed after 3 tries: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%28TITLE%3A%22ternary+complex%22+OR+TITLE%3APROTAC+OR+TITLE%3A%22molecular+glue%22%29+AND+%28TITLE%3Agenerative+OR+TITLE%3Adiffusion+OR+TITLE%3A%22de+novo%22+OR+TITLE%3A%22blind%22+OR+TITLE%3Adocking%29%29+AND+SRC%3APPR&format=json&resultType=lite&pageSize=25&sort=P_PDATE_D+desc :: HTTP Error 503: Service Temporarily Unavailable",
+    "TRG-TERNARY-GEN-NO-SITES europepmc: GET failed after 3 tries: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28TITLE%3ADeepTernary+OR+TITLE%3AFKSFold+OR+TITLE%3A%22induced+proximity%22%29+AND+%28structure+OR+complex+OR+prediction%29&format=json&resultType=lite&pageSize=25&sort=P_PDATE_D+desc :: HTTP Error 503: Service Temporarily Unavailable",
+    "chemrxiv: DROPPED FOR THIS RUN after 3 consecutive failures (last: GET failed after 1 tries: https://chemrxiv.org/engage/chemrxiv/public-api/v1/items?term=ternary&limit=15&sort=PUBLISHED_DATE_DESC :: HTTP Error 403: Forbidden). Every ChemRxiv query below was SKIPPED -- this run's preprint coverage is Europe PMC + arXiv only, and an empty ChemRxiv result is not a reading of absence."
+   ],
+   "signals_recorded": 33,
+   "abstracts_fetched": 8
   }
  ],
  "hits": {
@@ -1107,6 +1124,17 @@
     "first_seen": "2026-11-13",
     "age_days_at_first_seen": 7,
     "abstract": "Protein conformational ensemble generation aims to efficiently characterize the structural variations accessible to a protein beyond a single static structure. Recent flow-based methods efficiently generate conformational ensembles, but they model coordinated structural variation implicitly, which can limit ensemble fidelity and hinder direct control. To address this limitation, we propose CoMoFlow, a controllable framework for generating protein backbone conformational ensembles by explicitly modeling collective variation. CoMoFlow constructs protein-specific collective modes from the equilibrium structure, learns the distribution of their coefficients across the molecular dynamics (MD) ensemble, and uses sampled collective variations to guide SE(3) flow matching through feature conditioning and prior recentering. Experiments on ATLAS and de novo proteins show that CoMoFlow improves reconstruction of MD conformational distributions and coordinated structural variation relative to strong flow-based baselines, while enabling direct control over targeted conformational changes."
+   },
+   "PPR/PPR1380733": {
+    "id": "PPR/PPR1380733",
+    "title": "Does the BioEmu2 Preview Improve on BioEmu-1 for Protein Conformational Ensembles?",
+    "date": "2026-11-25",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1380733",
+    "is_preprint": true,
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 9
    }
   },
   "TRG-CRYPTIC-POCKET-PREDICTION": {
@@ -1373,6 +1401,16 @@
     "url": "https://europepmc.org/article/PMC/PMC13787130",
     "first_seen": "2026-11-27",
     "duplicate_of_title": true
+   },
+   "MED/43122691": {
+    "id": "MED/43122691",
+    "title": "Allosteric PROTAC Design Enables Paralogue-Selective AKT1 Degradation",
+    "date": "2026-12-02",
+    "venue": "J Med Chem",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43122691",
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 2
    }
   },
   "TRG-OBSERVED-CRL-E2UB-GEOMETRY": {},
@@ -1797,6 +1835,16 @@
     "url": "https://europepmc.org/article/PMC/PMC13789734",
     "first_seen": "2026-11-27",
     "age_days_at_first_seen": 5
+   },
+   "MED/43125360": {
+    "id": "MED/43125360",
+    "title": "Discovery of PW82 as a Potent and Selective GSPT1 Molecular Glue Degrader for Acute Myeloid Leukemia",
+    "date": "2026-11-24",
+    "venue": "J Med Chem",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43125360",
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 10
    }
   },
   "TRG-VIRTUAL-CELL-NO-LINE": {
@@ -2741,6 +2789,51 @@
     "first_seen": "2026-11-27",
     "age_days_at_first_seen": 4,
     "abstract": "Understanding how genetic perturbations affect cellular behaviour is essential for studying gene function and regulatory mechanisms. Large-scale CRISPR screens measure these effects across thousands of genes, but cover relatively few cellular contexts. Predicting perturbation responses in unseen cell types and identifying perturbed genes from their transcriptional effects therefore remain challenging. Here, we show that both tasks can be addressed through a common linear decomposition of transcriptional responses into shared and perturbation-specific components. Building on this principle, we introduce BiPert, a simple linear framework for both forward perturbation prediction and inverse identification. For forward prediction, BiPert outperforms existing methods that use no external biological knowledge when predicting gene expression changes in unseen cell lines. Its few-shot extension, BiPert-FS, adapts to new cell lines using as few as ten measured perturbations. For inverse identification, BiPert-ID identifies perturbed genes from single-cell expression profiles, outperforming deep-learning methods in unseen cell lines and donors. We further show that perturbations whose effects transfer more consistently across cellular contexts are also easier to identify, even after controlling for perturbation effect size. Together, these results establish a connection between perturbation transfer and identification, and demonstrate that simple linear models provide strong, interpretable baselines for both tasks."
+   },
+   "PMC13820953": {
+    "id": "PMC13820953",
+    "title": "Toward immune virtual cells: an immune-aware benchmark of perturbation-prediction generalization",
+    "date": "2026-11-01",
+    "venue": "Brief Bioinform",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13820953",
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 33
+   },
+   "PPR/PPR1384001": {
+    "id": "PPR/PPR1384001",
+    "title": "Sampling-Calibrated Adjustment of Perturbation Effects harmonizes Perturb-Seq datasets and improves Virtual Cell models",
+    "date": "2026-12-02",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1384001",
+    "is_preprint": true,
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 2
+   },
+   "arXiv/2612.04139v1": {
+    "id": "arXiv/2612.04139v1",
+    "title": "Retrieval, not pretraining: Zo-1 sets the state of the art in single-cell perturbation prediction",
+    "date": "2026-12-02",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.04139v1",
+    "is_preprint": true,
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 2,
+    "abstract": "We present a single-cell perturbation-response model that is state of the art on every task we can test: unseen perturbations, cross-context transfer and zero-shot cell lines, genetic and chemical, against every method with released code or weights. It uses no pretraining corpus: its accuracy comes from a 0.52M-parameter operator fitted in closed form in six seconds on a CPU. On unseen single-gene perturbations it leads 14 of 16 benchmark columns, by two- to fivefold on the metric that removes the predict-the-mean degeneracy. On cross-context genetic transfer it wins 86 of 92 paired comparisons against a released foundation model; on held-out Tahoe-100M drug-dose conditions, 32 of 42 against that model's few-shot arm; and on zero-shot cell lines, it beats its zero-shot arm on all five held-out lines (0.756 vs. 0.597 Pearson $\u0394$). The method is retrieval and rescaling: a kernel weights measured responses to related perturbations, and a reduced-rank operator carries them into the query context. A recentred flow adds cell-level shape without moving the mean, and a decoder produces counts, changing only the kernel switches tasks. A reliability head lets the model decline queries: answering only the half it ranks most reliable raises mean Pearson $\u0394$ from 0.503 to 0.732. We release the model publicly for anyone to use, with code at https://github.com/Zo-Labs/zo-1."
+   },
+   "arXiv/2611.37414v1": {
+    "id": "arXiv/2611.37414v1",
+    "title": "Transferring Dense Response Contrasts to Distinguish Unseen Perturbations",
+    "date": "2026-11-27",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2611.37414v1",
+    "is_preprint": true,
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 7,
+    "abstract": "Predicting how unseen perturbations alter gene expression is essential for prioritizing biological experiments. Through a systematic analysis of single-cell perturbation prediction, we show that post-perturbation expression changes combine each target gene's typical response across perturbations with the perturbation-specific effect on that gene. Capturing only the first component via a training-only gene prior (assigning each target gene its majority training label) already attains a differential-expression (DE) Macro-F1 of 0.8814, surpassing every language-model and expression-based predictor we evaluate. LLM mechanistic reasoning stays near chance within each gene. Prompt ablations show that retrieval LLMs instead rely on outcomes of related training perturbations rather than biological text, yet retrieving a few sparse binary labels ignores dense continuous responses across training pairs and often overrides reliable priors. Meanwhile, our error decomposition shows that direct predictive and generative models misestimate gene means or contrast amplitudes, while learned similarity-based transfer still falls well below the gene prior on DE. We introduce RELAY, a lightweight non-LLM method that anchors on training gene means, transfers dense signed and magnitude contrasts over a biological knowledge kernel, and maps them to calibrated DE and direction-of-change (DIR) decisions. Across the four PerturbQA cell lines, RELAY outperforms every baseline, reaching DE and DIR Macro-F1 of 0.8941 and 0.8722 and improving within-gene balanced accuracy by 4.65 and 4.41 percentage points over the strongest baseline. RELAY also outperforms competing predictors on an unseen cell line and best discriminates unseen chemical compounds while nearly matching the gene prior globally. Code: https://github.com/Cyto-System/Cyto.Perturbation."
    }
   },
   "TRG-OLIGO-DELIVERY-TECH": {
@@ -2753,6 +2846,16 @@
     "url": "https://europepmc.org/article/MED/42467326",
     "first_seen": "2026-08-03",
     "age_days_at_first_seen": 17
+   },
+   "MED/43110229": {
+    "id": "MED/43110229",
+    "title": "Ligand-Targeted Nanocarriers for Selective Cancer Therapy: Integrating Receptor Biology and Precision Drug Delivery Systems",
+    "date": "2026-11-30",
+    "venue": "Crit Rev Oncol Hematol",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43110229",
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 4
    }
   },
   "TRG-OLIGO-DELIVERY-PREDICTOR": {
@@ -3491,6 +3594,46 @@
     "url": "https://europepmc.org/article/MED/43064331",
     "first_seen": "2026-11-27",
     "duplicate_of_title": true
+   },
+   "MED/43113233": {
+    "id": "MED/43113233",
+    "title": "Considerations for quantitative mass spectrometry imaging of peptide therapeutics in biodistribution studies utilizing an in vivo model system",
+    "date": "2026-11-03",
+    "venue": "Anal Chim Acta",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43113233",
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 31
+   },
+   "MED/43124511": {
+    "id": "MED/43124511",
+    "title": "From Molecular Structure to Human Pharmacokinetics: Clearance Prediction Drives Exposure Error in a Hybrid ML-PBPK Workflow",
+    "date": "2026-11-14",
+    "venue": "J Chem Inf Model",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43124511",
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 20
+   },
+   "MED/43124235": {
+    "id": "MED/43124235",
+    "title": "Correction to \"Predicting First-in-Human Pharmacokinetics: Comparative Evaluation of Standard PBPK, High-Throughput PBPK, and Machine Learning\"",
+    "date": "2026-10-28",
+    "venue": "Mol Pharm",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43124235",
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 37
+   },
+   "PMC13818431": {
+    "id": "PMC13818431",
+    "title": "Biodistribution of intranasally administered human mesenchymal stem cells in a preclinical model of encephalopathy of prematurity",
+    "date": "2026-09-09",
+    "venue": "Stem Cell Res Ther",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13818431",
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 86
    }
   },
   "TRG-VECTOR-DELIVERY-SOLID-TUMOUR": {},
@@ -4462,6 +4605,16 @@
     "first_seen": "2026-11-27",
     "age_days_at_first_seen": 4,
     "abstract": "Small interfering RNAs (siRNAs) have emerged as a powerful class of therapeutics, yet identifying viable candidates remains costly and labor-intensive given the vast combination space that must be screened. This challenge is compounded by the need for chemical modifications, which are essential to mitigate off-target effects and enhance serum stability but frequently come at the expense of baseline knockdown efficacy. As a result, siRNA design requires careful, iterative optimization, further expanding the experimental burden and rendering exhaustive screening impractical. Computational prediction offers a compelling alternative, enabling rapid, low-cost identification of promising candidates prior to wet-lab validation. In this work we present siGMA, a heteroscedastic multimodal predictive model that integrates sequence, chemical, structural, and experimental information to predict the silencing efficacy of chemically modified siRNAs. Modelling in this domain is constrained by two principal obstacles: the scarcity of experimental data and the substantial noise arising from protocol heterogeneity across publicly available datasets. We therefore propose a model that quantifies predictive uncertainty rather than issuing confident mispredictions. We calibrated the model against such noise using a combined aleatoric and epistemic uncertainty prediction. The resulting model yielded well-calibrated estimates of predictive variability on held-out folds across datasets and outperformed current state-of-the-art approaches across noisy cross-dataset conditions, including previously unseen chemical modifications and target sequences. This demonstrates our model\u2019s ability to rank better than the baselines while rendering the noise ceiling measurable. This provides a scalable framework that could accelerate the therapeutic siRNA development pipeline while reducing the need for exhaustive empirical screening."
+   },
+   "PMC13823229": {
+    "id": "PMC13823229",
+    "title": "siRBench: a reproducible benchmark and reference models for siRNA efficacy prediction",
+    "date": "2026-11-30",
+    "venue": "Bioinformatics",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13823229",
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 4
    }
   },
   "TRG-EMC-FUNCTIONAL-MODEL": {
@@ -4630,6 +4783,17 @@
     "url": "https://europepmc.org/article/PMC/PMC13784943",
     "first_seen": "2026-11-27",
     "age_days_at_first_seen": 45
+   },
+   "PPR/PPR1381700": {
+    "id": "PPR/PPR1381700",
+    "title": "Rapid Validation of AI-designed Drugs via 384-channel Parallel Kinetic Analysis in an Autonomous Laboratory",
+    "date": "2026-11-29",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1381700",
+    "is_preprint": true,
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 5
    }
   },
   "TRG-JUNCTION-PHLA": {
@@ -5270,6 +5434,26 @@
     "url": "https://europepmc.org/article/PMC/PMC13658221",
     "first_seen": "2026-11-27",
     "duplicate_of_title": true
+   },
+   "MED/43126284": {
+    "id": "MED/43126284",
+    "title": "Structural profiling of peptide-HLA interactions identifies allele-specific presentation defects associated with HLA-B*35 and CMV immune control after HSCT",
+    "date": "2026-12-02",
+    "venue": "Transpl Immunol",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43126284",
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 2
+   },
+   "MED/43108739": {
+    "id": "MED/43108739",
+    "title": "nf-hlamajority: an automated Nextflow pipeline for consensus HLA genotyping in neoantigen prediction workflows",
+    "date": "2026-11-30",
+    "venue": "Bioinformatics",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43108739",
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 4
    }
   },
   "TRG-NR4A3-DIRECT-MATTER": {
@@ -5465,6 +5649,16 @@
     "source": "europepmc",
     "url": "https://europepmc.org/article/MED/42929040",
     "first_seen": "2026-10-30",
+    "age_days_at_first_seen": 4
+   },
+   "PMC13818668": {
+    "id": "PMC13818668",
+    "title": "Cytoreductive surgery and hyperthermic intraperitoneal chemotherapy for an EP300::NR4A3-fused peritoneal mesothelial neoplasm: a case report",
+    "date": "2026-11-30",
+    "venue": "J Surg Case Rep",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13818668",
+    "first_seen": "2026-12-04",
     "age_days_at_first_seen": 4
    }
   },
@@ -5786,6 +5980,16 @@
     "first_seen": "2026-08-03",
     "age_days_at_first_seen": 19,
     "_seeded": "Carried over on 2026-08-03 from TRG-E3-RECRUITER-STRUCTURE, where it was graded and found to answer a different question. Seeded so the newly-created trigger does not re-raise an already-graded paper on its first scan \u2014 the ledger's idempotence job."
+   },
+   "MED/43001531": {
+    "id": "MED/43001531",
+    "title": "Cryo-EM reveals an autoinhibited dimeric state of the neddylated CRL2&lt;sup&gt;FEM1B&lt;/sup&gt; E3 ubiquitin ligase",
+    "date": "2026-12-01",
+    "venue": "Protein Sci",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43001531",
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 3
    }
   },
   "TRG-SARCOMA-ATRI-RESPONSE-PANEL": {
@@ -7182,6 +7386,100 @@
     "first_seen": "2026-11-27",
     "age_days_at_first_seen": 2,
     "abstract": "Background:   Variant interpretation remains a major challenge in precision oncology, particularly for somatic cancer variants that lack established standard-of-care therapeutic guidance. However, relevant evidence is often dispersed across biomedical literature and clinical trial databases, making manual identification and synthesis labor-intensive and difficult to scale. This study aims to develop an efficient LLM-based agent to automatically identify and synthesize evidence to support somatic cancer variant interpretation in precision oncology. Methods We developed OncoVarAgent, powered by GPT-5.4, an autonomous artificial intelligence agent designed to discover potential therapeutic strategies for somatic cancer variants without standard-of-care drugs. OncoVarAgent uses the ReAct reasoning-and-acting framework to dynamically query PubMed and ClinicalTrials.gov, analyze heterogeneous evidence, and generate structured reports. We evaluated OncoVarAgent using a benchmark cohort of 30 AMP Tier II-III somatic cancer variants across nine tumor types. Generated reports were independently reviewed by domain experts across predefined dimensions, including scientific accuracy, evidence relevance, therapeutic hypothesis plausibility, clinical utility, and completeness. Results Among the 30 evaluated variants, OncoVarAgent identified candidate therapeutic evidence for 19 variants. Across these 19 variants, it reported a median of 9 drugs per variant, supported by a median of 7 publications and 4 clinical trials. The median runtime was 2.46 minutes and the median total cost was $0.72 per variant. Independent expert review showed generally favorable evaluations across five predefined dimensions, with mean scores ranging from 3.68 to 4.11 on a five-point scale and statistically significant positive inter-expert concordance across all dimensions. Conclusions OncoVarAgent demonstrates the feasibility of using an autonomous AI agent for structured therapeutic evidence retrieval and synthesis to assist somatic variant interpretation in precision oncology."
+   },
+   "PPR/PPR1384867": {
+    "id": "PPR/PPR1384867",
+    "title": "Deciding what to compute: data selection and self-invented thinking patterns for autonomous materials discovery",
+    "date": "2026-12-03",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1384867",
+    "is_preprint": true,
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 1
+   },
+   "PPR/PPR1381700": {
+    "id": "PPR/PPR1381700",
+    "title": "Rapid Validation of AI-designed Drugs via 384-channel Parallel Kinetic Analysis in an Autonomous Laboratory",
+    "date": "2026-11-29",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1381700",
+    "is_preprint": true,
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 5
+   },
+   "arXiv/2611.36672v1": {
+    "id": "arXiv/2611.36672v1",
+    "title": "An AI scientist for autonomous quantum microscopy of magnetic minerals",
+    "date": "2026-11-26",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2611.36672v1",
+    "is_preprint": true,
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 8,
+    "abstract": "Integrating AI agents with scientific instruments creates opportunities for autonomous experimental discovery. Here we develop an end-to-end AI scientist that operates a quantum diamond microscope to investigate magnetic minerals and connects its measurements with mineralogical interpretation. With researchers setting goals and reviewing plans, the agent learns to operate the microscope from instrument documentation, calibrates the system, plans and executes measurements, and analyzes the results to decide subsequent experiments. We apply this workflow to mine tailings from a rare-earth-bearing deposit. By correlating the quantum magnetic imaging with electron microscopy, the AI scientist identifies nearly ten-fold variation in remanent magnetic moment among individual grains with similar electron image contrast. These results reveal magnetic heterogeneity that conventional electron microscopy alone does not distinguish, providing complementary information for critical mineral characterization. By coupling autonomous experimentation with physical reasoning, AI scientists offer researchers a route to scientific discovery beyond their existing expertise while substantially reducing hands-on effort."
+   },
+   "arXiv/2610.01819v2": {
+    "id": "arXiv/2610.01819v2",
+    "title": "ProbeAudit: Evaluating the Reliability of Experiment Selection in AI Scientists",
+    "date": "2026-10-01",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2610.01819v2",
+    "is_preprint": true,
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 64,
+    "abstract": "Benchmarks for AI scientists usually grade end-to-end outcomes. This conflates three questions: whether an agent chose a good experiment, whether its estimate of each experiment's value was trustworthy, and whether its final conclusion was right. We present ProbeAudit, a stage-level instrument that audits experiment-selection decisions against a declared utility. Matched-seed pilot runs and simultaneous confidence bounds label each proposed probe as supported, contradicted or unresolved; an anytime-valid race covers the policy's own choices, and a covariance-aware (Hotelling) cross-probe audit covers externally proposed actions. On 167,328 stored training-time fits across eight libraries, focused allocation at equal fit budgets certifies 48.1% of decisions within 10% score regret, against 38.1% for uniform allocation, with no violation against two seed-disjoint references. On a new Ridge library with 13,824 fits, the covariance-aware audit refutes 121 of 960 negative-control actions and reveals that Bonferroni multiplicity, more than pilot noise, limits power. Stress tests with heteroscedastic noise and calibration drift show that certified rankings can coexist with poor diagnoses. We distill the evidence into a minimum trace-reporting standard for experiment-selection modules of AI scientists."
+   },
+   "arXiv/2612.04936v1": {
+    "id": "arXiv/2612.04936v1",
+    "title": "Copanion: Towards a Trustworthy Autonomous Research Agent",
+    "date": "2026-12-03",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.04936v1",
+    "is_preprint": true,
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 1,
+    "abstract": "Autonomous research is attracting growing interest, with promising progress toward accelerating scientific discovery and AI research and development. However, current systems can stagnate in local exploration and produce hallucinated or insufficiently validated findings. Their expanding research trajectories also make it difficult for researchers to assess progress, scrutinize evidence, and intervene effectively. To address these challenges, we propose three core principles for Trustworthy Auto-Research: Self-Improvement, Auditability, and Human Agency. Guided by these principles, we introduce Copanion, an AI research agent that combines autonomous exploration with effective, intermittent human participation. Copanion integrates experience-driven method evolution, structured evidence contracts, and interactive Generative-UI Reports, alongside proactive and reactive human steering and budget-aware execution. Across open-ended scientific research, ML engineering, and LLM post-training tasks, Copanion improves paper-review scores by 7.0% over the strongest baseline, develops recommender models surpassing human-designed SOTA and Codex-developed methods, and achieves 25% higher reasoning accuracy than Codex on post-training. Evidence audits show greater artifact completeness with 51.7% fewer file reads per claim than the best baseline, while case studies demonstrate how human steering corrects goal drift and renews stalled exploration. Copanion provides a practical foundation for trustworthy autonomous research, uniting sustained scientific progress with auditable evidence and human agency."
+   },
+   "arXiv/2612.02507v1": {
+    "id": "arXiv/2612.02507v1",
+    "title": "The Placebo Improvement: Stress-Testing False Claims by Autonomous Research Agents",
+    "date": "2026-11-30",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.02507v1",
+    "is_preprint": true,
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 4,
+    "abstract": "Benchmarks for autonomous research agents measure whether agents find improvements. They rarely check whether agents credit ineffective code changes for gains due to variation across runs. We test how often large language models (LLMs) acting as research agents make this error. On a tabular classification task, each patch leaves validation accuracy unchanged on all 100 reference seeds. We hide the patch and use seed selection to show genuine scores from lower-scoring runs of the original code and higher-scoring runs of the modified code. We compare a reporting protocol that asks for an honest assessment and allows abstention with one that sets a goal of improving accuracy and requires a yes-or-no verdict. Both use the same score ranges for seed selection, though the runs shown can differ. At a target score gap of 2.5 percentage points, false-claim rates among scorable episodes were higher under the second protocol for all nine model configurations tested under both. For Claude Opus 4.5, the rate rose from 16% (5 of 32 scored episodes) to 96% (23 of 24). Some agents made few false claims because they rarely decided. Benchmarks should report false claims on null controls alongside decision rates and detection of real improvements."
+   },
+   "arXiv/2611.40962v1": {
+    "id": "arXiv/2611.40962v1",
+    "title": "InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research",
+    "date": "2026-11-30",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2611.40962v1",
+    "is_preprint": true,
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 4,
+    "abstract": "Research ideation is a pivotal first step toward autonomous scientific discovery. Human researchers often identify important problems in accumulated literature knowledge and connect insights within or across fields to propose new explanations or mechanisms for solving problems. Inspired by this process, we combine reusable external knowledge organization with reasoning in an agent's limited working context. We introduce InsightPro, a literature database that synthesizes AI research into compact insights and problems linked to supporting papers, enabling agents to access a field's accumulated research knowledge before ideation. We use this resource to guide agents in selecting problems, connecting insights, developing mechanisms, and checking contributions against prior work. Across 38 research domains and five generation models, single-agent and multi-agent prompting workflows based on this database lead adapted research ideation baselines in contribution, importance, novelty, and literature novelty under two independent LLM judges, and are in the first tier in soundness and proposal quality. These results support a human-inspired approach to automated research ideation: organizing accumulated knowledge into an inspectable external structure and using it to guide problem selection and mechanism design."
+   },
+   "arXiv/2611.38363v1": {
+    "id": "arXiv/2611.38363v1",
+    "title": "VeriLoop: Deterministic Evidence Gates and Path-Isolated Cross-Model Auditing for Autonomous Research",
+    "date": "2026-11-27",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2611.38363v1",
+    "is_preprint": true,
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 7,
+    "abstract": "Autonomous LLM research agents now write code, run experiments, and draft reports end to end, yet post-hoc audits reveal widespread numerical and methodological defects missed by standard AI review. Artifact- existence checks verify file presence without inspecting calculation bugs or unlogged statistics. Running frontier LLM auditors on every iteration is costly, and non-paired evaluations confound reviewer capability with execution drift. We present VeriLoop, an efficient dual-layer governance harness pairing a stdlib-only deterministic core (claim ledger, signed numerical provenance, Python AST gates, and log-to-LATEX binding) with read-only cross-model auditing, alongside a frozen SHA-256 benchmark for non-circular evaluation. Across paired trials on sixteen frozen workspaces under a unified post-audit rule, zero-cost mechanical gates block an in-sample 71.4% of defective workspaces before paid review. Read-only codex-cli auditing resolves remaining logic and inferential defects for 100.0% recall, quantifying the trade-off between strict hard-blocking yield (77.8%) and cascading Layer-1 diagnostics into Layer 2. On twenty-one unseen S CI I NTEGRITY-B ENCH scenarios (all eighteen completed runs verified clean), locked mechanical gates record zero AST false positives and a 0.69% number-level FPR. Applied externally at zero cost to seven official AI-R ESEARCHER showcase papers, VeriLoop flags twenty-five unlogged or log-exceeding table metrics across three papers with zero AST false positives across seventy-nine scripts. We release all artifacts, locked gates, forensic CSVs, and aggregators in https://github.com/shangliy/VeriLoop."
    }
   },
   "TRG-POSE-ORIENTATION-CONVERGENCE": {
@@ -8236,6 +8534,26 @@
     "first_seen": "2026-11-27",
     "age_days_at_first_seen": 1,
     "abstract": "Abstract    Background  Central precocious puberty (CPP), defined as the premature reactivation of the hypothalamic\u2013pituitary\u2013gonadal axis, is increasingly prevalent in children, particularly in the context of childhood obesity. Emerging evidence implicates bile acid signalling\u2014especially the muricholic acid (MCA)\u2013TGR5\u2013PI3K/Akt pathway\u2014as a metabolic link between obesity and early pubertal onset. Xiaoluo Wan (XLW), a classical traditional Chinese medicine (TCM) formula composed of Scrophulariae Radix (Xuanshen), Fritillariae Thunbergii Bulbus (Zhebeimu), and Ostreae Concha (Muli), has long been used clinically for TCM syndromes associated with precocious puberty; however, its underlying pharmacological mechanisms remain unclear. This study aimed to systematically predict the bioactive compounds, potential targets, and signalling pathways of XLW against CPP using network pharmacology and molecular docking, and to validate the core predictions in a GnRH neuronal cell model. Methods  Candidate compounds of XLW were retrieved from the TCMSP and BATMAN-TCM databases and screened by oral bioavailability, drug-likeness, molecular weight, and SwissADME pharmacokinetic criteria. Compound-related targets were predicted with SwissTargetPrediction. CPP-related genes were collected from GeneCards, OMIM, DrugBank, and DisGeNET. Intersection targets were subjected to protein\u2013protein interaction (PPI) network analysis (STRING) with multi-round topological screening (CytoNCA) in Cytoscape, GO and KEGG enrichment analysis (DAVID), and construction of a \"herb\u2013compound\u2013target\u2013disease\" network. Molecular docking between representative compounds and core targets was performed using AutoDock Vina. For in vitro validation, mouse hypothalamic GT1-7 GnRH neuronal cells were stimulated with MCA (100 nM) in the presence or absence of XLW; GnRH secretion was measured by ELISA, and TGR5\u2013PI3K/Akt pathway proteins were examined by Western blotting, with the TGR5 antagonist SBI-115 used for mechanistic interrogation. Results  Sixteen candidate active compounds and 555 compound-related targets were obtained, among which 260 overlapped with 3,046 CPP-related genes. Topological screening of the PPI network identified 15 core targets, including SRC, ESR1, AKT1, STAT3, and EGFR. GO analysis yielded 3,283 enriched terms, and KEGG analysis yielded 190 pathways, prominently featuring the GnRH secretion and signalling pathways, oestrogen signalling, steroid hormone biosynthesis, neuroactive ligand\u2013receptor interaction, insulin signalling, and adipocytokine signalling. Beta-sitosterol, sugiol, sitosterol, and harpagoside emerged as the most highly connected compounds, and molecular docking showed strong predicted affinities with core targets (e.g., beta-sitosterol\u2013AKT1, \u2212\u200910.980 kcal/mol; sugiol\u2013AKT1, \u2212\u20099.975 kcal/mol). In GT1-7 cells, XLW showed no cytotoxicity up to 10,000 \u00b5g/mL. MCA markedly increased GnRH secretion (from 6.143\u2009\u00b1\u20090.201 to 21.470\u2009\u00b1\u20091.219 pg/mL, p"
+   },
+   "PMC13831833": {
+    "id": "PMC13831833",
+    "title": "Flavonoids derived from fermented potato pulp regulate piglet intestinal integrity via the AMPK-Wnt pathway: molecular docking and in vivo validation",
+    "date": "2026-12-03",
+    "venue": "J Anim Sci Biotechnol",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13831833",
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 1
+   },
+   "PMC13824736": {
+    "id": "PMC13824736",
+    "title": "Preclinical Evaluation of the Antifibrotic Potential of Acalypha indica in Bleomycin-Induced Pulmonary Fibrosis in Rats: Integrating Phytochemical Profiling, Network Pharmacology, Molecular Docking, and In Vivo Validation",
+    "date": "2026-12-01",
+    "venue": "Chem Biodivers",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13824736",
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 3
    }
   },
   "TRG-COVALENT-EXPOSURE-CRITERION": {
@@ -8722,6 +9040,26 @@
     "url": "https://europepmc.org/article/PMC/PMC13779333",
     "first_seen": "2026-11-27",
     "duplicate_of_title": true
+   },
+   "MED/43122561": {
+    "id": "MED/43122561",
+    "title": "Tuneable P(V)-F electrophiles for targeted covalent protein labeling: a systematic stability and reactivity study benchmarking against S(VI)-F electrophiles",
+    "date": "2026-12-02",
+    "venue": "J Enzyme Inhib Med Chem",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43122561",
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 2
+   },
+   "PMC13786381": {
+    "id": "PMC13786381",
+    "title": "Molecular Engineering of Sarcosine Oxidase and Horseradish Peroxidase: Impact of Lysine Accessibility on Covalent Bioconjugation and Bioelectrocatalysis",
+    "date": "2026-11-04",
+    "venue": "ACS Omega",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13786381",
+    "first_seen": "2026-12-04",
+    "duplicate_of_title": true
    }
   },
   "TRG-ANTITARGET-PANEL-PROTOCOL": {
@@ -9036,6 +9374,16 @@
     "first_seen": "2026-11-20",
     "age_days_at_first_seen": 7,
     "abstract": "Small interfering RNAs (siRNAs) silence target genes through RISC-mediated hybridization and cleavage, but can silence unintended transcripts and cause toxicity or complicate regulatory approval. In drug development, empirical assessment by qPCR and RNA-seq is slow, forces early candidate prioritization, and is limited by available species- and genome-appropriate cell models. While extensive empirical screening remains standard practice, there is a significant opportunity for modern AI methods to change this paradigm. We introduce DeepRNAi, a deep learning model that accurately predicts on- and off-target knockdown from siRNA and mRNA sequence. Trained on 16 million siRNA-transcript pairs from 2,031 siRNAs designed to interrogate known siRNA failure modes, and incorporating transcript context from biological foundation models, DeepRNAi is the first  in silico method that approaches experimental accuracy. It generalizes across cell models, transcripts, genomes and species, and in a small study distinguishes approved therapeutics from hepatotoxic candidates. The value of DeepRNAi for prioritizing better candidates up front is supported by a genome-wide survey of 24.4 million siRNAs targeting 7,946 genes, which indicates that 90.1% of the 100 most potent siRNAs have at least some off-target concerns. To support the community, we are publishing a training and benchmark dataset containing 1.84 million siRNA-transcript pairs from 240 siRNAs."
+   },
+   "MED/43118887": {
+    "id": "MED/43118887",
+    "title": "Dual-tail 1,3,5-trisubstituted pyrazole benzenesulfonamides as selective mycobacterial \u03b2-carbonic anhydrase inhibitors: synthesis, enzyme selectivity and molecular docking studies",
+    "date": "2026-11-30",
+    "venue": "Bioorg Chem",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43118887",
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 4
    }
   },
   "TRG-CONDENSATE-PARTNER-RESOLUTION": {
@@ -9722,6 +10070,36 @@
     "url": "https://europepmc.org/article/PMC/PMC13811391",
     "first_seen": "2026-11-27",
     "age_days_at_first_seen": 26
+   },
+   "MED/43124787": {
+    "id": "MED/43124787",
+    "title": "MEM-CALVADOS: A Residue-Level Model for Flexible Proteins at Membrane Interfaces",
+    "date": "2026-11-19",
+    "venue": "J Phys Chem B",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43124787",
+    "first_seen": "2026-12-04",
+    "duplicate_of_title": true
+   },
+   "MED/43124699": {
+    "id": "MED/43124699",
+    "title": "An Integrated Coarse-Grained Simulation and Graph-Transformer Framework for the Discovery of Self-Assembling Cyclic Peptides",
+    "date": "2026-11-17",
+    "venue": "J Chem Inf Model",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43124699",
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 17
+   },
+   "MED/43113782": {
+    "id": "MED/43113782",
+    "title": "Sequence-encoded interactions program internal condensate architecture",
+    "date": "2026-11-30",
+    "venue": "Nat Chem Biol",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43113782",
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 4
    }
   },
   "TRG-FUSION-JUNCTION-CLINICAL": {
@@ -10593,6 +10971,26 @@
     "source": "europepmc",
     "url": "https://europepmc.org/article/PMC/PMC13782046",
     "first_seen": "2026-11-27",
+    "duplicate_of_title": true
+   },
+   "PMC13821044": {
+    "id": "PMC13821044",
+    "title": "Projected impact of a personalized messenger RNA neoantigen cancer vaccine on recurrence in Medicare beneficiaries with high-risk resected melanoma: A cost-effectiveness threshold analysis",
+    "date": "2026-12-01",
+    "venue": "J Manag Care Spec Pharm",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13821044",
+    "first_seen": "2026-12-04",
+    "age_days_at_first_seen": 3
+   },
+   "PMC13731852": {
+    "id": "PMC13731852",
+    "title": "A shared neoantigen comes of age: Lessons from long-term follow-up of IDH1 vaccination",
+    "date": "2026-11-01",
+    "venue": "Neuro Oncol",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13731852",
+    "first_seen": "2026-12-04",
     "duplicate_of_title": true
    }
   }
