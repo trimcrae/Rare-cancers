@@ -1,6 +1,20 @@
+---
+id: DOC-EMC-EVIDENCE-INDEX
+title: EMC research evidence index
+kind: memo
+status: live
+date: 2026-12-12
+last_verified: 2026-12-12
+purpose: Connect research decisions to public data, analyses and limitations.
+scope: Dated entries across the EMC program. Older entries retain their original verification scope.
+audience: [external reviewers, maintainers]
+---
+
 # EMC research evidence index
 
-Evidence snapshot: December 10, 2026. This index links to public evidence and records what it does and does not establish.
+The December 10, 2026 snapshot is extended by the December 12 lung analysis. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
+
+**[December 12 · Lung metastases and pazopanib response](analyses/2026-12-12-emc-lung/README.md)** — The two lung biopsies outranked both soft tissue biopsies on the broad trial gene list. The narrower ten-gene pattern followed a blood vessel reference even among soft tissue biopsies in other sarcomas. In [23 other sarcomas](analyses/2026-12-12-emc-lung/drug/README.md), the broad list tracked pazopanib outcome categories but weakened under measurement checks. The tissue sources of the ten original trial RNA specimens remain unresolved. Neither score has been validated for treatment selection.
 
 | Research line | Verified on GitHub | Limit to preserve |
 | --- | --- | --- |
