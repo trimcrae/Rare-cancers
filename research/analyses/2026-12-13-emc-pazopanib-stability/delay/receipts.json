@@ -1,0 +1,143 @@
+{
+  "checked": "2026-12-13",
+  "sources": {
+    "citers": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/31331701/citations?format=json&pageSize=1000",
+      "retrieval": "retrieved",
+      "bytes": 28503,
+      "sha256": "367d5d24f9b34810c36c715e1be8b8800606ff2758fd4389d16bec37324453de"
+    },
+    "nct": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22NCT02066285%22&resultType=core&format=json&pageSize=300",
+      "retrieval": "retrieved",
+      "bytes": 216720,
+      "sha256": "e23be0fdbc4e65f3a79505c3b125f6aae4c492c586e8ef2a33e38dbd87344bec"
+    },
+    "primary": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28TITLE_ABS%3A%22extraskeletal+myxoid+chondrosarcoma%22+OR+TITLE_ABS%3A%22extra-skeletal+myxoid+chondrosarcoma%22+OR+TITLE_ABS%3A%22NR4A3-rearranged%22%29+AND+%28%22pazopanib%22+OR+%22Stacchiotti%22%29&resultType=core&format=json&pageSize=300",
+      "retrieval": "retrieved",
+      "bytes": 373440,
+      "sha256": "738f3c6ca2c685c8fcb9b9862f92248587e3ab065006d63f95858e85aaee70c2"
+    },
+    "cross": {
+      "url": "https://api.crossref.org/works?query.bibliographic=pazopanib+extraskeletal+myxoid+chondrosarcoma+phase+2+Stacchiotti&rows=80&select=DOI%2Ctitle%2Cabstract%2Cissued%2Cauthor",
+      "retrieval": "retrieved",
+      "bytes": 64966,
+      "sha256": "d49163b11d54b0d30d4ad9c1e72d0932adfd0a5f0b9efd82d057b75bfdba2766"
+    },
+    "openalex": {
+      "url": "https://api.openalex.org/works/https://doi.org/10.1016/S1470-2045(19)30319-5",
+      "retrieval": "retrieved",
+      "bytes": 52782,
+      "sha256": "ac84f57f114f4727b0d8f12f5471985105a4490ec22297a5c993b801e7158050"
+    },
+    "pubmed": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=pubmed&linkname=pubmed_pubmed_citedin&id=31331701&retmode=json",
+      "retrieval": "retrieved",
+      "bytes": 603,
+      "sha256": "ec596d66725f5c41b288b45dd4e89584b6851e8a022c4781aeae419d2f33ea4c"
+    },
+    "ca": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28EXT_ID%3A42525308+OR+EXT_ID%3A41630035+OR+EXT_ID%3A41408957+OR+EXT_ID%3A41321774+OR+EXT_ID%3A41055792+OR+EXT_ID%3A40885991+OR+EXT_ID%3A40755265+OR+EXT_ID%3A41323055+OR+EXT_ID%3A39801117+OR+EXT_ID%3A39652252+OR+EXT_ID%3A39596278+OR+EXT_ID%3A39115147+OR+EXT_ID%3A38734790+OR+EXT_ID%3A38425591+OR+EXT_ID%3A38162483+OR+EXT_ID%3A38016251+OR+EXT_ID%3A37958362+OR+EXT_ID%3A37875500+OR+EXT_ID%3A37154415+OR+EXT_ID%3A37057757+OR+EXT_ID%3APPR635884+OR+EXT_ID%3A36754860+OR+EXT_ID%3A36825763+OR+EXT_ID%3A36720511+OR+EXT_ID%3A36551696+OR+EXT_ID%3A36599184+OR+EXT_ID%3A36316541+OR+EXT_ID%3A36178573+OR+EXT_ID%3A35932215+OR+EXT_ID%3A35974707+OR+EXT_ID%3A35962783+OR+EXT_ID%3A36103645+OR+EXT_ID%3A35665108+OR+EXT_ID%3A35443099+OR+EXT_ID%3A35255445+OR+EXT_ID%3A35198082+OR+EXT_ID%3A35144048+OR+EXT_ID%3A35163019+OR+EXT_ID%3A34925348+OR+EXT_ID%3A34798363+OR+EXT_ID%3A34725988+OR+EXT_ID%3A34824604+OR+EXT_ID%3A34458187+OR+EXT_ID%3A34303806+OR+EXT_ID%3A34340159+OR+EXT_ID%3A34264900+OR+EXT_ID%3A34204560+OR+EXT_ID%3A33816318+OR+EXT_ID%3A33799327+OR+EXT_ID%3A33391642+OR+EXT_ID%3A33330082+OR+EXT_ID%3A33312707+OR+EXT_ID%3A32967265+OR+EXT_ID%3A32856598+OR+EXT_ID%3A32712457+OR+EXT_ID%3A32607606+OR+EXT_ID%3A32572850+OR+EXT_ID%3A32612944+OR+EXT_ID%3A32547189+OR+EXT_ID%3A31565028+OR+EXT_ID%3A31331698%29+AND+SRC%3AMED&resultType=core&format=json&pageSize=300",
+      "retrieval": "retrieved",
+      "bytes": 492096,
+      "sha256": "d3f018a102b7f4f428658b298bcdd45495b10906e3c0b38575ffb4709279db9e"
+    },
+    "oa": {
+      "url": "https://api.openalex.org/works?filter=cites:W2963162257&per_page=200&select=id,doi,display_name,primary_location",
+      "retrieval": "retrieved",
+      "bytes": 111718,
+      "sha256": "6b102741b375618f6e603a0159ea0d65c87c3310c4c23079e1bedb995d0ee39e"
+    },
+    "cr17": {
+      "url": "https://api.openalex.org/works/https://doi.org/10.1200/JCO.2017.35.15_suppl.11062",
+      "retrieval": "retrieved",
+      "bytes": 32901,
+      "sha256": "c3854bd6473a338b2b3589be30ffee5dccdf44aa7f500fd8b4b6ab43cf321c38"
+    },
+    "pq": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%22extraskeletal+myxoid%22+OR+%22extra-skeletal+myxoid%22+OR+%22NR4A3%22%29+AND+%28pazopanib+OR+%22GW786034%22%29+AND+%28%22late+response%22+OR+%22delayed+response%22+OR+%22time+to+response%22+OR+%22time+to+partial+response%22+OR+%22delayed+responses%22+OR+%22late+responses%22+OR+%22GEIS-32%22%29&resultType=core&format=json&pageSize=300",
+      "retrieval": "retrieved",
+      "bytes": 109387,
+      "sha256": "dabb9d04122661bdd1333893e0f4681d2e2f01fc3a5c6e291e9ec3718e5e92c8"
+    },
+    "oas": {
+      "url": "https://api.openalex.org/works?search=%22extraskeletal+myxoid+chondrosarcoma%22+%22pazopanib%22+%22response%22&per_page=200&select=id%2Cdoi%2Cdisplay_name%2Cprimary_location",
+      "retrieval": "HTTP Error 429: Too Many Requests",
+      "bytes": 0,
+      "sha256": null
+    },
+    "frezza": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5568712/",
+      "retrieval": "retrieved",
+      "bytes": 119603,
+      "sha256": "3de036e88bfb8e8446db158603dccb8cfaecc632b0bebfcc25f6221876586c28"
+    },
+    "update": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%22GEIS-32%22+OR+%22GEIS32%22+OR+%22NCT02066285%22+OR+%22GEIS+32%22+OR+%222013-005456-15%22+OR+%22GEIS-032%22%29+AND+%28%22myxoid%22+OR+%22EMC%22+OR+%22NR4A3%22%29&resultType=core&format=json&pageSize=300",
+      "retrieval": "retrieved",
+      "bytes": 149404,
+      "sha256": "251f7a811b5936c8c2019b8d06d9e27877a984ff09d9cd8486ae99bf277aacbd"
+    },
+    "PMC12504171": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12504171/fullTextXML",
+      "retrieval": "reused 2026-12-12T21:48:21+00:00",
+      "bytes": 291060,
+      "sha256": "7bde5b39f4e409a2ec9877f1ad5c088fc4c2cb317926f38032f56ea551d673eb"
+    },
+    "PMC7563993": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7563993/fullTextXML",
+      "retrieval": "reused 2026-12-12T21:48:13+00:00",
+      "bytes": 133145,
+      "sha256": "cf9d263661f79aa73789736125fdf0a824b83455a49caa56259d3c3bc3dc4d63"
+    },
+    "PMC7732617": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7732617/fullTextXML",
+      "retrieval": "reused 2026-12-12T21:48:45+00:00",
+      "bytes": 250675,
+      "sha256": "647f1daa317524e2f65f42a6e0efa24b7b3b50697762ba6a669495a63fa89eef"
+    },
+    "PMC7308468": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7308468/fullTextXML",
+      "retrieval": "reused 2026-12-12T21:48:37+00:00",
+      "bytes": 74167,
+      "sha256": "cccb37d039620d721bf0bce9a9c06599dbd05eef699ecc3c31342f05f0ccdda2"
+    },
+    "PMC6280406": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6280406/fullTextXML",
+      "retrieval": "reused 2026-12-12T21:48:16+00:00",
+      "bytes": 40286,
+      "sha256": "776085dc427c1f7aec7a9e73bf9e3b48988b0d13cbec17f14e1efeda60c4f954"
+    },
+    "PMC12955024": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12955024/",
+      "retrieval": "reused 2026-12-12T21:47:06+00:00",
+      "bytes": 375652,
+      "sha256": "85bf7eab461b8e36fa83f85f7860b1df9f597bf25b74b809f15502b83dde8400"
+    },
+    "comment": {
+      "url": "https://www.thelancet.com/journals/lanonc/article/PIIS1470-2045(19)30403-6/fulltext",
+      "retrieval": "unavailable evidence, tunnel HTTP 403",
+      "bytes": 0,
+      "sha256": null
+    },
+    "comment2": {
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S1470204519304036",
+      "retrieval": "unavailable evidence, tunnel HTTP 403",
+      "bytes": 0,
+      "sha256": null
+    },
+    "comment3": {
+      "url": "https://api.openalex.org/works/https://doi.org/10.1016/s1470-2045(19)30403-6",
+      "retrieval": "retrieved",
+      "bytes": 11863,
+      "sha256": "31cacbd87c08d7d75d1612528a716386fcfe9d0da0d1904c3fbf47dcb2c9bd16"
+    },
+    "oa17": {
+      "url": "https://api.openalex.org/works?filter=cites:W2891929362&per_page=200&select=id,doi,display_name,primary_location",
+      "retrieval": "retrieved",
+      "bytes": 5014,
+      "sha256": "12076c45144fac132fa07b142f8ef2a31609a6c1c5a432ed4c9e203d67921090"
+    }
+  }
+}
