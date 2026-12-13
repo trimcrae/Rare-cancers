@@ -1,0 +1,207 @@
+{
+  "oa": {
+    "url": "https://api.openalex.org/works/https://doi.org/10.1186/s13018-025-06245-6",
+    "sha256": "1bf9793c246c0a2e9418d144e485a036c3c7986b7c211659dacf3349d0e64106",
+    "bytes": 25867,
+    "date": "2026-12-13T12:10:03.095558+00:00",
+    "status": 200
+  },
+  "oacites": {
+    "url": "https://api.openalex.org/works?filter=cites:W4413842202&per-page=200",
+    "sha256": "0b6f33f8c80bb2da71cdb4f6d8646f9a46de5d0619a7335cd9a7d8dfd7496fa8",
+    "bytes": 27535,
+    "date": "2026-12-13T12:10:19.423999+00:00",
+    "status": 200
+  },
+  "ep": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/40885991/citations?format=json&pageSize=1000",
+    "sha256": "eaed74bdc8b94cbefc9f86c6f1dab1e4ded8b674112bbab396c21edb2274cd54",
+    "bytes": 131,
+    "date": "2026-12-13T12:10:18.849830+00:00",
+    "status": 200
+  },
+  "ep2": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1000&resultType=core&query=CITES%3A40885991_MED",
+    "sha256": "22f6642e91b2801e47d256ca9bd60e1ef3ec4376c03e01f4d98a71d7b255cd69",
+    "bytes": 183,
+    "date": "2026-12-13T12:10:18.431066+00:00",
+    "status": 200
+  },
+  "ep3": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=100&resultType=core&query=DOI%3A%2210.1186/s13018-025-06245-6%22%20OR%20%28TITLE%3A%22The%20role%20of%20radiotherapy%20and%20chemotherapy%20in%20extraskeletal%20myxoid%20chondrosarcoma%22%20AND%20%28TITLE%3Acorrection%20OR%20TITLE%3Aerratum%29%29",
+    "sha256": "2745e834c6990a25791c78a795b8889639ee5563b794248d81208d2a387f4622",
+    "bytes": 7829,
+    "date": "2026-12-13T12:10:19.152252+00:00",
+    "status": 200
+  },
+  "s2": {
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1186/s13018-025-06245-6?fields=title,citations.title,citations.externalIds,citationCount",
+    "sha256": "7d6d03c80a93ff3da61ef181e0d2c3ad15386410fd08e73a27e30750f5889b47",
+    "bytes": 501,
+    "date": "2026-12-13T12:10:19.318143+00:00",
+    "status": 200
+  },
+  "cr": {
+    "url": "https://api.crossref.org/works/10.1186/s13018-025-06245-6",
+    "sha256": "1fec31212387a708a53707b934998ab64761f737d11bd83bb05bcc5b951d894d",
+    "bytes": 21359,
+    "date": "2026-12-13T12:10:03.229401+00:00",
+    "status": 200
+  },
+  "updates": {
+    "url": "https://api.crossref.org/works?filter=updates:10.1186/s13018-025-06245-6",
+    "sha256": "6ec0a900b362c5149fd8a58cf16525b414923941dd1284fb1f8083a4e7d54c97",
+    "bytes": 187,
+    "date": "2026-12-13T12:10:04.813333+00:00",
+    "status": 200
+  },
+  "pm": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40885991&retmode=xml",
+    "sha256": "136a18aeed5a57420aa5fdd943c623c9b869ce430a6e680bb768fedf7c650bf2",
+    "bytes": 25796,
+    "date": "2026-12-13T12:10:03.635363+00:00",
+    "status": 200,
+    "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/40885991/",
+    "title": "The role of radiotherapy and chemotherapy in extraskeletal myxoid chondrosarcoma.",
+    "doi": "10.1186/s13018-025-06245-6"
+  },
+  "pmcites": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=pubmed&db=pubmed&id=40885991&linkname=pubmed_pubmed_citedin&retmode=json",
+    "sha256": "8c727372ce81e9fddb99fd50c3a5ad226070fc5b4c598f8d782ec481327520c7",
+    "bytes": 96,
+    "date": "2026-12-13T12:10:03.940265+00:00",
+    "status": 200
+  },
+  "pms2": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=extraskeletal%5BTitle%5D%20AND%20myxoid%5BTitle%5D%20AND%20chondrosarcoma%5BTitle%5D%20AND%20radiotherapy%5BTitle%5D%20AND%20chemotherapy%5BTitle%5D&retmode=json",
+    "sha256": "8fbb1d1b2314855b872d74f4d0e418965f612242b7f3d54097c2f15b79855bff",
+    "bytes": 300,
+    "date": "2026-12-13T12:10:19.086988+00:00",
+    "status": 200
+  },
+  "citecr": {
+    "url": "https://api.crossref.org/works/10.1097/PAP.0000000000000532",
+    "sha256": "0eabbf442649d6b085b6cfa7ab8b646273b2063dce123d8f11388e3eecfd9bb2",
+    "bytes": 55197,
+    "date": "2026-12-13T12:10:34.637967+00:00",
+    "status": 200,
+    "target_reference": {
+      "key": "R156-20260403",
+      "doi-asserted-by": "crossref",
+      "first-page": "805",
+      "DOI": "10.1186/s13018-025-06245-6",
+      "article-title": "The role of radiotherapy and chemotherapy in extraskeletal myxoid chondrosarcoma",
+      "volume": "20",
+      "author": "Masunaga",
+      "year": "2025",
+      "journal-title": "J Orthop Surg Res"
+    }
+  },
+  "citepm": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=41930936&retmode=xml",
+    "sha256": "9796f7c0a3462f7088559bcea989636fe1998ad8ab82122f60f0b78b75f49aa9",
+    "bytes": 47179,
+    "date": "2026-12-13T12:10:34.668357+00:00",
+    "status": 200,
+    "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/41930936/",
+    "title": "Small Round Cell Tumors of Soft Tissue and Skeleton in Children and Youth: A Narrative and TruSight-Based Illustrative Review of Diagnostic Cases.",
+    "doi": "10.1097/PAP.0000000000000532"
+  },
+  "citess": {
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1186/s13018-025-06245-6/citations?fields=title,contexts,isInfluential,intents",
+    "sha256": "b964880c7c43b878563066795fa2981b0d43d06530f9d694c511b0c4c4b8b175",
+    "bytes": 312,
+    "date": "2026-12-13T12:10:34.443895+00:00",
+    "status": 200
+  },
+  "access": {
+    "url": "https://journals.lww.com/10.1097/PAP.0000000000000532",
+    "date": "2026-12-13T12:11:07.954424+00:00",
+    "status": 402,
+    "bytes": 55,
+    "sha256": "35e642f0e1bd426b9d8b0ee0284aefe801873dc13c18819fbeeaf2bf47136664",
+    "scope": "Access response only. Not read as article text.",
+    "attempts": [
+      {
+        "status": 402
+      }
+    ]
+  },
+  "publisher": {
+    "url": "https://link.springer.com/article/10.1186/s13018-025-06245-6",
+    "sha256": "1d59cc69c5bfb7e3be61ad697476c9970fbd7090ffb825e7a260d03f32de229d",
+    "bytes": 474265,
+    "date": "2026-12-13T12:10:06.378821+00:00",
+    "status": 200
+  },
+  "absfull": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=100&query=%28%22The%20role%20of%20radiotherapy%20and%20chemotherapy%20in%20extraskeletal%20myxoid%20chondrosarcoma%22%20OR%20%22s13018-025-06245-6%22%29",
+    "sha256": "993f8b2f5401e0cab8c750b68874deb1318cdeeff0168356b3410ec1524b87bf",
+    "bytes": 1065,
+    "date": "2026-12-13T12:10:50.029020+00:00",
+    "status": 200
+  },
+  "ep5": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=100&query=%28%22extraskeletal%20myxoid%20chondrosarcoma%22%20AND%20%22Masunaga%22%29%20OR%20%28%22extraskeletal%20myxoid%20chondrosarcoma%22%20AND%20%2238%20months%22%20AND%20%22disease-specific%20survival%22%29",
+    "sha256": "5e290c87af8ab870d9ac1515aac9d80cab4f037d91abb84b8f5e1703463949f4",
+    "bytes": 5396,
+    "date": "2026-12-13T12:10:51.112535+00:00",
+    "status": 200
+  },
+  "ep6": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=100&query=%22extraskeletal%20myxoid%20chondrosarcoma%22%20AND%20%28%2238%20months%22%20OR%20%2241%20months%22%29%20AND%20FIRST_PDATE%3A%5B2025-08-30%20TO%202026-12-13%5D",
+    "sha256": "c7175b879ad855b16b6190d40ba00496a56ecadc18321ad9e1d06d103291ae82",
+    "bytes": 3159,
+    "date": "2026-12-13T12:12:06.773887+00:00",
+    "status": 200
+  },
+  "f25": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12504171/",
+    "sha256": "1d745fcc2b97dbebf1a819d55e21802cad41212a733e9490167e1753e0c31e4f",
+    "bytes": 342705,
+    "date": "2026-12-13T11:55:34.789665+00:00",
+    "status": 200
+  },
+  "meeting": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12772631.1/PMC12772631.1.pdf",
+    "sha256": "136d5a594f07aae246d7bb1a04975bada23634b9737d355c0262b5b51a223b4b",
+    "bytes": 9163226,
+    "date": "2026-12-13T12:11:46.307401+00:00",
+    "status": 200
+  },
+  "alt12910854": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12910854/",
+    "sha256": "998215fc9b725d72b6f598c5b9318b0496dfdc219b64704fbad5eb7557ad0679",
+    "bytes": 266686,
+    "date": "2026-12-13T12:11:00.274890+00:00",
+    "status": 200
+  },
+  "alt12772631": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12772631/",
+    "sha256": "dc87e8831e308a02a227f8b3eac12a927b859d8c08b5bf4092ba3352b0f7b7ce",
+    "bytes": 87425,
+    "date": "2026-12-13T12:11:00.042334+00:00",
+    "status": 200
+  },
+  "citefull": {
+    "url": "https://api.openalex.org/works?filter=fulltext.search:%22extraskeletal%20myxoid%20chondrosarcoma%22%20AND%20%22Masunaga%22,from_publication_date:2025-08-30&per-page=100&select=id,doi,title",
+    "sha256": "80549e33ff7cec154981ca2790b349c53073db354540b3fd03e5832591dd695f",
+    "bytes": 1868,
+    "date": "2026-12-13T12:10:34.918754+00:00",
+    "status": 200
+  },
+  "md1": {
+    "url": "https://api.crossref.org/works/10.3390/curroncol32110615",
+    "sha256": "81a003148c9f7f208bd73e41e96adeb9b84d5815239d4dfad7a1f343d6a6479e",
+    "bytes": 22063,
+    "date": "2026-12-13T12:10:49.171869+00:00",
+    "status": 200
+  },
+  "md2": {
+    "url": "https://api.crossref.org/works/10.3390/cancers18233904",
+    "sha256": "337734fd714fab3913223602e3d97e23003770b283c7d94e057de9e5b42276b2",
+    "bytes": 14919,
+    "date": "2026-12-13T12:10:49.175834+00:00",
+    "status": 200
+  }
+}

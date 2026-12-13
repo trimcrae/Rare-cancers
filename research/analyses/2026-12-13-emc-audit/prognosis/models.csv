@@ -1,0 +1,15 @@
+source,endpoint,factor,adjusted_for,HR,lower95,upper95,printed_p,approximate_Wald_p,CI_p_discordance
+J2,local,size_cm,none,1.05,0.94,1.15,.334,0.342873,False
+J2,local,grade_high,none,1.13,0.4,3.17,.820,0.816974,False
+J3,distant,size_cm,none,1.12,1.05,1.18,<.001,0.000141,False
+J3,distant,grade_high,none,1.81,0.92,3.58,.087,0.086947,False
+J3,distant,size_cm,grade+margin,1.1,1.04,1.17,.002,0.001514,False
+J3,distant,grade_high,size+margin,2.55,1.18,5.52,.018,0.017392,False
+J4,DSS,size_cm,none,1.2,1.06,1.36,.003,0.004134,False
+J4,DSS,grade_high,none,2.6,0.54,12.63,.236,0.234752,False
+J4,DSS,size_cm,site,1.18,1.06,1.33,.004,0.004246,False
+S1,OS,size,none,0.99,0.87,1.12,.824,0.876057,False
+S1,OS,cellularity,none,10.23,0.88,119.42,.064,0.063417,False
+S1,OS,FISH,none,0.84,0.14,5.19,.85,0.849957,False
+S1,OS,metastasis_Firth,none,5.28,1.71,inf,.179,,True
+S1,OS,margin_Firth,none,14.13,4.06,inf,.021,,False

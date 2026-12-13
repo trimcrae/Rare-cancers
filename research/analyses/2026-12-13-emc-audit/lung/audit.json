@@ -1,0 +1,185 @@
+{
+  "Bishop": {
+    "inputs": {
+      "distant_relapses": 13,
+      "lung_involved": 12,
+      "resection_any_site": 5,
+      "systemic_salvage": 8,
+      "disease_deaths": 5,
+      "surgery_p": 0.15,
+      "chemotherapy_p": 0.24
+    },
+    "possible_lung_involved_with_any_resection": [
+      4,
+      5
+    ],
+    "conditional_logrank_scenarios": [
+      {
+        "require_last_censored": false,
+        "surgery_deaths_then_observed_minus_expected_sign_to_overlap_counts": {
+          "0": {
+            "lower": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "1": {
+            "lower": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "2": {
+            "higher": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "lower": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "3": {
+            "higher": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "lower": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "4": {
+            "higher": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "5": {
+            "higher": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      },
+      {
+        "require_last_censored": true,
+        "surgery_deaths_then_observed_minus_expected_sign_to_overlap_counts": {
+          "0": {
+            "lower": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "1": {
+            "lower": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "2": {
+            "higher": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "lower": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "3": {
+            "higher": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "lower": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "4": {
+            "higher": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      }
+    ],
+    "interpretation": "Compatibility of reported margins and rounded P values only. No event assignments observed or inferred."
+  },
+  "Chiusole": {
+    "metastatic": 26,
+    "lung_table": 23,
+    "lung_text": 22,
+    "other_only_curve_approximate_levels": [
+      1.0,
+      0.75,
+      0.5,
+      0.25,
+      0
+    ],
+    "other_only_minimum_events": 4,
+    "locoregional_categories": [
+      23,
+      8,
+      14,
+      2
+    ],
+    "category_total": 47,
+    "reported_locoregional_people": 17
+  },
+  "Fice": {
+    "synchronous_died_by_month_in_text": 17,
+    "died_from_disease_followup_months_table_sorted": [
+      10.5,
+      26
+    ]
+  }
+}
