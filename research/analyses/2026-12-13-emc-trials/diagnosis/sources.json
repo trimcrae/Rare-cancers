@@ -1,0 +1,671 @@
+{
+  "date": "2026-12-13",
+  "scope": "Diagnosis audit of three candidate reports. Reused same-day checked inputs for review XML and two pathology abstracts. Retrieval attempts include failed and secondary discovery sources. HTTP 0 means no HTTP response. Query hit totals are unfiltered. ZIP hashes cover retrieved members individually.",
+  "requests": [
+    {
+      "id": "NCT00474760",
+      "request_url": "https://clinicaltrials.gov/api/v2/studies/NCT00474760",
+      "checked_utc": "2026-12-13T13:06:55+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 213876,
+      "sha256": "565096fc654e34ad4f675f36dc1b8738b4adc6530bc0f4fd8414de2e2b913305"
+    },
+    {
+      "id": "NCT03435952",
+      "request_url": "https://clinicaltrials.gov/api/v2/studies/NCT03435952",
+      "checked_utc": "2026-12-13T13:06:55+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 23970,
+      "sha256": "efd7e13dd6cbbf966d19734833128e24ec0b6843b4169e2a2512f49a0c83ed7d"
+    },
+    {
+      "id": "PMC10425732",
+      "request_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10425732/",
+      "checked_utc": "2026-12-13T13:08:07+00:00",
+      "http": 503,
+      "exit_code": 0,
+      "bytes": 98,
+      "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909"
+    },
+    {
+      "id": "PMC3345255",
+      "request_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3345255/",
+      "checked_utc": "2026-12-13T13:08:07+00:00",
+      "http": 503,
+      "exit_code": 0,
+      "bytes": 98,
+      "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909"
+    },
+    {
+      "id": "PMC4131227",
+      "request_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4131227/",
+      "checked_utc": "2026-12-13T13:08:07+00:00",
+      "http": 503,
+      "exit_code": 0,
+      "bytes": 98,
+      "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909"
+    },
+    {
+      "id": "PMC4946092",
+      "request_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4946092/",
+      "checked_utc": "2026-12-13T13:08:07+00:00",
+      "http": 503,
+      "exit_code": 0,
+      "bytes": 98,
+      "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909"
+    },
+    {
+      "id": "abstracts",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A%2810410173+OR+9781944+OR+23588370%29&format=json&resultType=core&pageSize=10",
+      "checked_utc": "2026-12-13T13:08:21+00:00",
+      "http": 503,
+      "exit_code": 0,
+      "bytes": 190,
+      "sha256": "b429e25e7813a9e2b90dcec11d9cb5287751246128dd6c76a7349774829c5554"
+    },
+    {
+      "id": "aka",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS%3A%28%22skeletal+myxoid+chondrosarcoma%22+OR+%22myxoid+chondrosarcoma+of+bone%22%29&format=json&pageSize=500",
+      "checked_utc": "2026-12-13T13:07:53+00:00",
+      "http": 0,
+      "exit_code": 28,
+      "bytes": 0,
+      "sha256": null
+    },
+    {
+      "id": "alt0",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22NCT00474760%22+AND+%28sarcoma+OR+chondrosarcoma%29&format=json&pageSize=500",
+      "checked_utc": "2026-12-13T13:07:59+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 8385,
+      "sha256": "d603006f01fc1fb82dfc3930b7bdecf8c23b53be7228c1466d1c5977788f7da2",
+      "hits": 9
+    },
+    {
+      "id": "alt1",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22NCT02357810%22+AND+%28sarcoma+OR+chondrosarcoma%29&format=json&pageSize=500",
+      "checked_utc": "2026-12-13T13:07:36+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 13054,
+      "sha256": "5dc8c33cf437b9682e5f70001914baac3f24c135bca520aeb735d7fd9a3b3b5b",
+      "hits": 15
+    },
+    {
+      "id": "alt2",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22NCT03435952%22+AND+%28sarcoma+OR+chondrosarcoma%29&format=json&pageSize=500",
+      "checked_utc": "2026-12-13T13:07:59+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 25951,
+      "sha256": "1b06139656df9a9a9e1810c5ee47265d08750399987c8bffc32434ac95b2f5fd",
+      "hits": 29
+    },
+    {
+      "id": "altcr0",
+      "request_url": "https://api.crossref.org/works?query.bibliographic=NCT00474760%20myxoid%20chondrosarcoma&rows=40&select=title,DOI",
+      "checked_utc": "2026-12-13T13:07:31+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 5025,
+      "sha256": "53c4759e48a897f8d4f2166305910695c01fb547f5744b39c0cac00256aa556b",
+      "hits": 8440
+    },
+    {
+      "id": "altcr1",
+      "request_url": "https://api.crossref.org/works?query.bibliographic=NCT02357810%20myxoid%20chondrosarcoma&rows=40&select=title,DOI",
+      "checked_utc": "2026-12-13T13:07:31+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 5025,
+      "sha256": "f39c93e8827810bc25f9a4a83cc24e9ffd7ab61d579fdc9137ed150ce081e843",
+      "hits": 8440
+    },
+    {
+      "id": "altcr2",
+      "request_url": "https://api.crossref.org/works?query.bibliographic=NCT03435952%20myxoid%20chondrosarcoma&rows=40&select=title,DOI",
+      "checked_utc": "2026-12-13T13:07:31+00:00",
+      "http": 429,
+      "exit_code": 0,
+      "bytes": 0,
+      "sha256": null
+    },
+    {
+      "id": "alternative",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3A%22Skeletal+and+extraskeletal+myxoid+chondrosarcoma%22&format=json&pageSize=500",
+      "checked_utc": "2026-12-13T13:08:07+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 1669,
+      "sha256": "074ed703b7e97d1021736643f49fd78c577a2217833f2591b1c9ddd44e10e5ee",
+      "hits": 2
+    },
+    {
+      "id": "archive",
+      "request_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7563993.1/PMC7563993.1.xml",
+      "checked_utc": "2026-12-13T13:07:53+00:00",
+      "http": 503,
+      "exit_code": 0,
+      "bytes": 98,
+      "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909"
+    },
+    {
+      "id": "cit0",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/20036194/citations?format=json&pageSize=500",
+      "checked_utc": "2026-12-13T13:07:10+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 117282,
+      "sha256": "e02c6c1508de06982838e66df0bf205cd75001dadd0b1e584bee1eb4fb28858e",
+      "hits": 272
+    },
+    {
+      "id": "cit1",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/34050255/citations?format=json&pageSize=500",
+      "checked_utc": "2026-12-13T13:07:08+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 8394,
+      "sha256": "181a77d1f28753977e032bbc9489d0ff7d648f4999fa239832d706069bcaa769",
+      "hits": 19
+    },
+    {
+      "id": "cit2",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/40643985/citations?format=json&pageSize=500",
+      "checked_utc": "2026-12-13T13:07:08+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 9820,
+      "sha256": "af2addde875d705a101e6ac1b064a15f5e15c5ac71cbc2af3d0ec03121f50b40",
+      "hits": 25
+    },
+    {
+      "id": "doi0",
+      "request_url": "https://doi.org/10.1016/S1470-2045(09)70354-7",
+      "checked_utc": "2026-12-13T13:06:54+00:00",
+      "http": 0,
+      "exit_code": 56,
+      "bytes": 0,
+      "sha256": null
+    },
+    {
+      "id": "doi1",
+      "request_url": "https://doi.org/10.1038/s41416-021-01448-0",
+      "checked_utc": "2026-12-13T13:06:56+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 338762,
+      "sha256": "d1613519f7794fda3b38df50c3f04d0a8b82137cafdf9adca6b91f3756927604"
+    },
+    {
+      "id": "doi2",
+      "request_url": "https://doi.org/10.1158/1078-0432.CCR-24-3952",
+      "checked_utc": "2026-12-13T13:06:55+00:00",
+      "http": 403,
+      "exit_code": 0,
+      "bytes": 6135,
+      "sha256": "cafb1ac35d0a17b0bf8f148cf23fb34755b3932a66b23f8a7cad229bb8b7ff6a"
+    },
+    {
+      "id": "e0",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=figitumumab+AND+%28%22myxoid+chondrosarcoma%22+OR+NR4A3+OR+%22extraskeletal+myxoid%22%29&format=json&pageSize=500",
+      "checked_utc": "2026-12-13T13:07:51+00:00",
+      "http": 0,
+      "exit_code": 28,
+      "bytes": 0,
+      "sha256": null
+    },
+    {
+      "id": "e1",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22pazopanib%22+AND+%22topotecan%22+AND+%28%22myxoid+chondrosarcoma%22+OR+NR4A3+OR+%22extraskeletal+myxoid%22%29&format=json&pageSize=500",
+      "checked_utc": "2026-12-13T13:07:51+00:00",
+      "http": 0,
+      "exit_code": 28,
+      "bytes": 0,
+      "sha256": null
+    },
+    {
+      "id": "e2",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22NCT03435952%22+AND+%28%22myxoid+chondrosarcoma%22+OR+NR4A3+OR+%22extraskeletal+myxoid%22%29&format=json&pageSize=500",
+      "checked_utc": "2026-12-13T13:07:09+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 1426,
+      "sha256": "b8cab572701630275e796b9bac8d05f5d96cccc7c72615cad6622081da690e39",
+      "hits": 1
+    },
+    {
+      "id": "e3",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22CP-751%2C871%22+AND+%28%22myxoid+chondrosarcoma%22+OR+NR4A3+OR+%22extraskeletal+myxoid%22%29&format=json&pageSize=500",
+      "checked_utc": "2026-12-13T13:07:52+00:00",
+      "http": 0,
+      "exit_code": 28,
+      "bytes": 0,
+      "sha256": null
+    },
+    {
+      "id": "ef23588370",
+      "request_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=23588370",
+      "checked_utc": "2026-12-13T13:08:34+00:00",
+      "http": 503,
+      "exit_code": 0,
+      "bytes": 98,
+      "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909"
+    },
+    {
+      "id": "ef9781944",
+      "request_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=9781944",
+      "checked_utc": "2026-12-13T13:08:34+00:00",
+      "http": 503,
+      "exit_code": 0,
+      "bytes": 98,
+      "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909"
+    },
+    {
+      "id": "emcreview",
+      "request_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7563993/",
+      "checked_utc": "2026-12-13T13:07:31+00:00",
+      "http": 503,
+      "exit_code": 0,
+      "bytes": 98,
+      "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909"
+    },
+    {
+      "id": "ep23588370",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A23588370&format=json&pageSize=1&resultType=core",
+      "checked_utc": "2026-12-13T13:09:01+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 6914,
+      "sha256": "f04c4ae58998069db7c5aa8cec8f58f12d5f984351a89b839fe1f7f1e36d8835",
+      "hits": 1
+    },
+    {
+      "id": "ep9781944",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A9781944&format=json&pageSize=1&resultType=core",
+      "checked_utc": "2026-12-13T13:09:01+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 10628,
+      "sha256": "06a9fab36b26d08c3b469ab08bfe364e87274fbed92cf1b9c9acb134cb9a73b2",
+      "hits": 1
+    },
+    {
+      "id": "gh",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS%3A%22extraskeletal+myxoid%22+AND+TITLE_ABS%3A%22bone%22+AND+TITLE_ABS%3A%22NR4A3%22&format=json&pageSize=500",
+      "checked_utc": "2026-12-13T13:08:00+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 8332,
+      "sha256": "7007a6f35e92e65fc1789dccf1d45025f64c3aab4be3936b11570754eeca56e0",
+      "hits": 10
+    },
+    {
+      "id": "heml",
+      "request_url": "https://www.cellosaurus.org/CVCL_1238.txt",
+      "checked_utc": "2026-12-13T13:07:09+00:00",
+      "http": 503,
+      "exit_code": 0,
+      "bytes": 98,
+      "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909"
+    },
+    {
+      "id": "img0_23",
+      "request_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/d9c6/2941877/cee8d0ff5b6e/nihms-215906-f0001.jpg",
+      "checked_utc": "2026-12-13T13:06:54+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 30643,
+      "sha256": "1b1b480636f015c561e321f78d2e25957edc1ac648066f96e6985ca49ca6f137"
+    },
+    {
+      "id": "img0_24",
+      "request_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/d9c6/2941877/3cc143cfed6a/nihms-215906-f0002.jpg",
+      "checked_utc": "2026-12-13T13:06:54+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 34461,
+      "sha256": "4658d615e3c62b1e731ef738363354f107aa8923e5c5e3bae663470bfc91e8cb"
+    },
+    {
+      "id": "img0_25",
+      "request_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/d9c6/2941877/b0c9af101060/nihms-215906-f0003.jpg",
+      "checked_utc": "2026-12-13T13:06:54+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 48595,
+      "sha256": "7a12a5cd393a3f5b863b3f1067f315343ebd8c23e0499f2b38d24f360f98bc3c"
+    },
+    {
+      "id": "img1_23",
+      "request_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/0d6d/8368095/6ad25b2545c1/41416_2021_1448_Fig1_HTML.jpg",
+      "checked_utc": "2026-12-13T13:06:55+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 48312,
+      "sha256": "f7065288555ad6e76e96f6267278519779c36fc4667c8331a396e0344cbbbdfa"
+    },
+    {
+      "id": "img1_24",
+      "request_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/0d6d/8368095/9532531aed5b/41416_2021_1448_Fig2_HTML.jpg",
+      "checked_utc": "2026-12-13T13:06:54+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 47218,
+      "sha256": "413f836bd7741592b48e9f87e32f57043cf940a2a60040af40620cfccf2bd0f3"
+    },
+    {
+      "id": "modern",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22extra-skeletal%22+AND+%22myxoid+chondrosarcoma+of+bone%22+OR+TITLE%3A%22skeletal+myxoid+chondrosarcoma%22&format=json&pageSize=500",
+      "checked_utc": "2026-12-13T13:08:03+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 414644,
+      "sha256": "203a677784b2af8387f4f15c748101cbc9b4c0765040bbadfa9157ff5cfa18df",
+      "hits": 4004
+    },
+    {
+      "id": "morph",
+      "request_url": "https://api.openalex.org/works?search=%22skeletal+myxoid+chondrosarcoma%22+%22bone%22+cartilage&per_page=100&select=id%2Cdoi%2Cdisplay_name%2Cprimary_location",
+      "checked_utc": "2026-12-13T13:07:53+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 73925,
+      "sha256": "5251bfa506f65565f08fdd9d467fcece9efa8d68272fa03a5ad68b7cd0a53599",
+      "hits": 57
+    },
+    {
+      "id": "morph2",
+      "request_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22myxoid%20chondrosarcoma%20of%20bone%22&retmode=json",
+      "checked_utc": "2026-12-13T13:07:53+00:00",
+      "http": 503,
+      "exit_code": 0,
+      "bytes": 98,
+      "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909"
+    },
+    {
+      "id": "o0",
+      "request_url": "https://api.openalex.org/works?search=figitumumab+%22myxoid+chondrosarcoma%22&per_page=100&select=id%2Cdoi%2Cdisplay_name%2Cprimary_location",
+      "checked_utc": "2026-12-13T13:06:55+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 32113,
+      "sha256": "2b37cd4251530a1613de138226d63aecc03a8bb9585836813be9d91438ab6540",
+      "hits": 24
+    },
+    {
+      "id": "o1",
+      "request_url": "https://api.openalex.org/works?search=%22pazopanib%22+AND+%22topotecan%22+%22myxoid+chondrosarcoma%22&per_page=100&select=id%2Cdoi%2Cdisplay_name%2Cprimary_location",
+      "checked_utc": "2026-12-13T13:06:55+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 16073,
+      "sha256": "c0d822dc32c059215ac092e6ef839e23c4fb48b1b000e806ab4343299bfd026f",
+      "hits": 11
+    },
+    {
+      "id": "o2",
+      "request_url": "https://api.openalex.org/works?search=%22NCT03435952%22+%22myxoid+chondrosarcoma%22&per_page=100&select=id%2Cdoi%2Cdisplay_name%2Cprimary_location",
+      "checked_utc": "2026-12-13T13:06:56+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 2705,
+      "sha256": "0ae94ca02f0c3c8ee79db548a405ef559379c162a81fc5e3f2d3db7d4d4192e0",
+      "hits": 1
+    },
+    {
+      "id": "o3",
+      "request_url": "https://api.openalex.org/works?search=%22CP-751%2C871%22+%22myxoid+chondrosarcoma%22&per_page=100&select=id%2Cdoi%2Cdisplay_name%2Cprimary_location",
+      "checked_utc": "2026-12-13T13:06:57+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 15078,
+      "sha256": "beb1bf718be447e389859144439bf9dd43fb8b5c1afb8ae25c5387ad7f4455a5",
+      "hits": 11
+    },
+    {
+      "id": "oa23588370",
+      "request_url": "https://api.openalex.org/works/pmid:23588370",
+      "checked_utc": "2026-12-13T13:08:34+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 38642,
+      "sha256": "148e2a8318a69350721c1b7564e67bf407f76b1e1e9d76988a0c62d08ec7d9e0"
+    },
+    {
+      "id": "oa9781944",
+      "request_url": "https://api.openalex.org/works/pmid:9781944",
+      "checked_utc": "2026-12-13T13:08:34+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 30470,
+      "sha256": "f2d4657dc3cc9dacf202b5926c6b3ea785bf5a254cfd7bb477791a98af96610f"
+    },
+    {
+      "id": "pt",
+      "request_url": "https://clinicaltrials.gov/api/v2/studies?query.term=pazopanib%20AND%20topotecan%20AND%20sarcoma",
+      "checked_utc": "2026-12-13T13:06:55+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 128856,
+      "sha256": "457922878448024d45601e2810d2877c8ccb437d3f17d47bacc6fcdee93af815"
+    },
+    {
+      "id": "ptfull",
+      "request_url": "https://clinicaltrials.gov/api/v2/studies/NCT02357810",
+      "checked_utc": "2026-12-13T13:07:31+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 128840,
+      "sha256": "405d52419940ff29a439312c8d5c84cbfd9801cc22303b0bfd5e3e8d30db1779"
+    },
+    {
+      "id": "pub10410173",
+      "request_url": "https://pubmed.ncbi.nlm.nih.gov/10410173/",
+      "checked_utc": "2026-12-13T13:08:20+00:00",
+      "http": 503,
+      "exit_code": 0,
+      "bytes": 98,
+      "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909"
+    },
+    {
+      "id": "pub23588370",
+      "request_url": "https://pubmed.ncbi.nlm.nih.gov/23588370/",
+      "checked_utc": "2026-12-13T13:08:20+00:00",
+      "http": 503,
+      "exit_code": 0,
+      "bytes": 98,
+      "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909"
+    },
+    {
+      "id": "pub9781944",
+      "request_url": "https://pubmed.ncbi.nlm.nih.gov/9781944/",
+      "checked_utc": "2026-12-13T13:08:20+00:00",
+      "http": 503,
+      "exit_code": 0,
+      "bytes": 98,
+      "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909"
+    },
+    {
+      "id": "sec1",
+      "request_url": "https://api.openalex.org/works?search=%22extraskeletal+myxoid+chondrosarcoma%22+%22figitumumab%22+Chawla&per_page=100&select=id%2Cdoi%2Cdisplay_name%2Cprimary_location",
+      "checked_utc": "2026-12-13T13:07:32+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 12823,
+      "sha256": "fec3f065c1c750d80d29e98fb6e9473baa535b9cd182f985652e4e0f2849f0be",
+      "hits": 9
+    },
+    {
+      "id": "sec2",
+      "request_url": "https://api.openalex.org/works?search=%22extraskeletal+myxoid+chondrosarcoma%22+%22NCT02357810%22&per_page=100&select=id%2Cdoi%2Cdisplay_name%2Cprimary_location",
+      "checked_utc": "2026-12-13T13:07:32+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 2546,
+      "sha256": "fe6841a2268df814becb155263ada37ae6d27e3e358d9a1058ecaa32b25af874",
+      "hits": 1
+    },
+    {
+      "id": "sec3",
+      "request_url": "https://api.openalex.org/works?search=%22extraskeletal+myxoid+chondrosarcoma%22+%22NCT03435952%22&per_page=100&select=id%2Cdoi%2Cdisplay_name%2Cprimary_location",
+      "checked_utc": "2026-12-13T13:07:32+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 2761,
+      "sha256": "ce7ea0738219941e38603a7b218e167d4253835668c173bfe263d834d588c14d",
+      "hits": 1
+    },
+    {
+      "id": "tax1",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A25126409+OR+EXT_ID%3A27418340+OR+EXT_ID%3A37265425+OR+EXT_ID%3A22577336+OR+EXT_ID%3A21177764&format=json&pageSize=500",
+      "checked_utc": "2026-12-13T13:08:07+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 4836,
+      "sha256": "90f5a8d820418c2f6adda412239fa2e7466d447882439d4373a8936a10be9f69",
+      "hits": 5
+    },
+    {
+      "id": "tex",
+      "request_url": "https://link.springer.com/article/10.1038/s41416-021-01448-0",
+      "checked_utc": "2026-12-13T13:07:08+00:00",
+      "http": 503,
+      "exit_code": 0,
+      "bytes": 98,
+      "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909"
+    },
+    {
+      "id": "trial_alias",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS%3Afigitumumab+AND+TITLE_ABS%3Asarcom%2A&format=json&pageSize=500",
+      "checked_utc": "2026-12-13T13:08:07+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 11513,
+      "sha256": "2403514d72e299a6bb9a5d16482b4ee728d82fdf566325d980ad668984d8ab2c",
+      "hits": 13
+    },
+    {
+      "id": "xml3345255",
+      "request_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3345255.1/PMC3345255.1.xml",
+      "checked_utc": "2026-12-13T13:08:20+00:00",
+      "http": 503,
+      "exit_code": 0,
+      "bytes": 98,
+      "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909"
+    },
+    {
+      "id": "xml4131227",
+      "request_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4131227.1/PMC4131227.1.xml",
+      "checked_utc": "2026-12-13T13:08:20+00:00",
+      "http": 503,
+      "exit_code": 0,
+      "bytes": 98,
+      "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909"
+    },
+    {
+      "id": "xml4946092",
+      "request_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4946092.1/PMC4946092.1.xml",
+      "checked_utc": "2026-12-13T13:08:20+00:00",
+      "http": 503,
+      "exit_code": 0,
+      "bytes": 98,
+      "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909"
+    },
+    {
+      "id": "PMC2941877ht",
+      "request_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2941877/",
+      "checked_utc": "2026-12-13T13:03:52.544583+00:00",
+      "http": 200,
+      "bytes": 205928,
+      "sha256": "3de72557439f791e506a953eba466fedf193230230f8ac209446ba8e67c8e612",
+      "pmid": "20036194",
+      "doi": "10.1016/S1470-2045(09)70354-7"
+    },
+    {
+      "id": "PMC8368095alt",
+      "request_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8368095/",
+      "checked_utc": "2026-12-13T13:02:29.869646+00:00",
+      "http": 200,
+      "bytes": 169365,
+      "sha256": "bf16143a4e43710f165c8ecbe29651b01c20f81c3d629154e77eb5d88b48c436",
+      "pmid": "34050255",
+      "doi": "10.1038/s41416-021-01448-0"
+    },
+    {
+      "id": "webPMC12434394",
+      "request_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12434394/",
+      "checked_utc": "2026-12-13T12:57:45.111336+00:00",
+      "http": 200,
+      "bytes": 251350,
+      "sha256": "f650e70f37e400271b21eac261b3ee8fa341663fa5308b704b385e610c446d32",
+      "pmid": "40643985",
+      "doi": "10.1158/1078-0432.CCR-24-3952"
+    },
+    {
+      "id": "PMC12434394_ccr-24-3952_f1.jpg",
+      "request_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12434394.1/ccr-24-3952_f1.jpg",
+      "checked_utc": "2026-12-13T12:56:28.399141+00:00",
+      "http": 200,
+      "bytes": 128002,
+      "sha256": "d796dab8d56205eff6fe8615ddd901793b4080cc8e1552907d7445a32cc59f4a"
+    },
+    {
+      "id": "PMC12434394supp",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12434394/supplementaryFiles",
+      "checked_utc": "2026-12-13T13:05:33.920646+00:00",
+      "http": 200,
+      "bytes": 3257836,
+      "sha256": "11b9039c3b155f17ba07c4eafda45e2496a103f76d9afb0d99937bccc572bd44",
+      "files": {
+        "ccr-24-3952_supplementary_figure_s1_supps1.pdf": "ad22d99a36af664902f84910b1eeddd33b8f1bc454c026fcd53892eb2abb49cb",
+        "ccr-24-3952_supplementary_table_s1_supps1.docx": "f86a1aca2cb5c137bf84e76905291904f7b5ecf3ff41c54c3ecae7ed350173ca",
+        "ccr-24-3952_f3.jpg": "345d94d72dd3c7b7375aa25712b0c45178641772d8a10151223804e92950da8a",
+        "ccr-24-3952_f1.jpg": "d796dab8d56205eff6fe8615ddd901793b4080cc8e1552907d7445a32cc59f4a",
+        "ccr-24-3952_f3.gif": "4108118e8da12f3acd0f3c53340624efb05a7cdef504d151387693929d641956",
+        "ccr-24-3952_supplementary_table_s2_supps2.docx": "e3a53e3f35ebee8ba365aecca4949515efbfc8081e1846fc47565aceb45dbf11",
+        "ccr-24-3952_supplementary_figure_s2_supps2.pdf": "0991bd609414be9be0093b0b032f5e38f88563572d1f1859b260d391bb11357c",
+        "ccr-24-3952_f2.gif": "e8bcc9c75fd25340bbbbe92cdbf51e6ee39384589fb6c9d1d2288cd0b239eeca",
+        "ccr-24-3952_supplementary_table_s4_supps4.docx": "919e4cc4cf8df4d18883416c325940f023bd4c5c38d1691dbf96a70acf764e96",
+        "ccr-24-3952_f2.jpg": "c8f898ff0d1fab24041edde9e60eb4b2e30156a0d419bfb06190b79694518c25",
+        "ccr-24-3952_supplementary_file_s1_supps1.pdf": "fc2d3ddd2dedf59bea8cb0c97aeeb5808d0715d87ad684ccad9f73544680ed1c",
+        "ccr-24-3952_f1.gif": "645278ef8b2c4765de214addff4533c5e7c115ab296aae0238109bb130d60674",
+        "ccr-24-3952_supplementary_table_s3_supps3.docx": "185c2912fedb92757cbd438367a9573ad7ee60b334f75b4126f0e28686aba546"
+      }
+    },
+    {
+      "id": "PMC8368095supp",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8368095/supplementaryFiles",
+      "checked_utc": "2026-12-13T13:06:03.189083+00:00",
+      "http": 200,
+      "bytes": 296,
+      "sha256": "c0038c70ffd227f73d9848cee28d9873f91a973d3934c03c92217586bd25f96c"
+    },
+    {
+      "id": "PMC7563993",
+      "request_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7563993.1/PMC7563993.1.xml",
+      "checked_utc": "2026-12-13T01:37:59+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 137150,
+      "sha256": "41cd4d4f7082ce4ac4bef0efbe13c3954689b810f9f25584b6a69c34d6acb576"
+    },
+    {
+      "id": "bigs",
+      "request_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS%3A%28%22extraskeletal+myxoid%22+OR+%22extra-skeletal+myxoid%22%29+AND+%28TITLE_ABS%3Ametasta%2A+OR+TITLE_ABS%3Arecurr%2A+OR+TITLE_ABS%3Apulmonary+OR+TITLE_ABS%3Alung+OR+TITLE_ABS%3Asurvival+OR+TITLE_ABS%3Aprognos%2A%29&format=json&resultType=core&pageSize=500",
+      "checked_utc": "2026-12-13T11:56:14+00:00",
+      "http": 200,
+      "exit_code": 0,
+      "bytes": 1760136,
+      "sha256": "c58954f509e1f7e52d4c173efc0218ff788d2337036d2c04423cf47ed0aacd99",
+      "hits": 278,
+      "abstracts_used": [
+        "9781944",
+        "23588370"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "sites": [
+    {
+      "collection": "text",
+      "additional_lung_censor": 0,
+      "total": 26,
+      "compatible": [
+        {
+          "counts": [
+            10,
+            12,
+            4
+          ],
+          "bone_other_overlap": 0
+        }
+      ]
+    },
+    {
+      "collection": "text",
+      "additional_lung_censor": 0,
+      "total": 27,
+      "compatible": []
+    },
+    {
+      "collection": "text",
+      "additional_lung_censor": 1,
+      "total": 26,
+      "compatible": []
+    },
+    {
+      "collection": "text",
+      "additional_lung_censor": 1,
+      "total": 27,
+      "compatible": []
+    },
+    {
+      "collection": "table",
+      "additional_lung_censor": 0,
+      "total": 26,
+      "compatible": []
+    },
+    {
+      "collection": "table",
+      "additional_lung_censor": 0,
+      "total": 27,
+      "compatible": [
+        {
+          "counts": [
+            10,
+            13,
+            4
+          ],
+          "bone_other_overlap": 1
+        },
+        {
+          "counts": [
+            11,
+            12,
+            4
+          ],
+          "bone_other_overlap": 2
+        }
+      ]
+    },
+    {
+      "collection": "table",
+      "additional_lung_censor": 1,
+      "total": 26,
+      "compatible": []
+    },
+    {
+      "collection": "table",
+      "additional_lung_censor": 1,
+      "total": 27,
+      "compatible": [
+        {
+          "counts": [
+            11,
+            12,
+            4
+          ],
+          "bone_other_overlap": 2
+        }
+      ]
+    }
+  ],
+  "curves": [
+    {
+      "group": "lung",
+      "pixels": 1,
+      "minimum_first_risk": 10,
+      "possible_deaths": [
+        3
+      ],
+      "paths": 1
+    },
+    {
+      "group": "mixed",
+      "pixels": 1,
+      "minimum_first_risk": 12,
+      "possible_deaths": [
+        9,
+        10
+      ],
+      "paths": 2
+    },
+    {
+      "group": "other",
+      "pixels": 1,
+      "minimum_first_risk": 4,
+      "possible_deaths": [
+        4
+      ],
+      "paths": 1
+    },
+    {
+      "group": "lung",
+      "pixels": 2,
+      "minimum_first_risk": 10,
+      "possible_deaths": [
+        3
+      ],
+      "paths": 1
+    },
+    {
+      "group": "mixed",
+      "pixels": 2,
+      "minimum_first_risk": 12,
+      "possible_deaths": [
+        9,
+        10
+      ],
+      "paths": 2
+    },
+    {
+      "group": "other",
+      "pixels": 2,
+      "minimum_first_risk": 4,
+      "possible_deaths": [
+        4
+      ],
+      "paths": 1
+    },
+    {
+      "group": "lung",
+      "pixels": 3,
+      "minimum_first_risk": 10,
+      "possible_deaths": [
+        3
+      ],
+      "paths": 1
+    },
+    {
+      "group": "mixed",
+      "pixels": 3,
+      "minimum_first_risk": 12,
+      "possible_deaths": [
+        9,
+        10
+      ],
+      "paths": 2
+    },
+    {
+      "group": "other",
+      "pixels": 3,
+      "minimum_first_risk": 4,
+      "possible_deaths": [
+        4
+      ],
+      "paths": 1
+    },
+    {
+      "group": "lung",
+      "pixels": 5,
+      "minimum_first_risk": 10,
+      "possible_deaths": [
+        3
+      ],
+      "paths": 1
+    },
+    {
+      "group": "mixed",
+      "pixels": 5,
+      "minimum_first_risk": 12,
+      "possible_deaths": [
+        9,
+        10
+      ],
+      "paths": 6
+    },
+    {
+      "group": "other",
+      "pixels": 5,
+      "minimum_first_risk": 4,
+      "possible_deaths": [
+        4
+      ],
+      "paths": 1
+    }
+  ],
+  "treatment": {
+    "truncation_pairs": [
+      [
+        6,
+        13
+      ]
+    ],
+    "scenarios": [
+      {
+        "scenario": "component fractions",
+        "start": [
+          5,
+          9,
+          0
+        ],
+        "min_status_changes": 2,
+        "can_reach_by_exclusion_only": false
+      },
+      {
+        "scenario": "unclear excluded",
+        "start": [
+          5,
+          8,
+          1
+        ],
+        "min_status_changes": 1,
+        "can_reach_by_exclusion_only": false
+      },
+      {
+        "scenario": "unclear controlled",
+        "start": [
+          6,
+          8,
+          0
+        ],
+        "min_status_changes": 1,
+        "can_reach_by_exclusion_only": true
+      }
+    ]
+  },
+  "time_sensitivity": {
+    "annual_ties": {
+      "schedules": 20,
+      "minimum": 0.041888,
+      "maximum": 0.104056,
+      "matches": 0
+    },
+    "within_year_orders": {
+      "schedules": 3780,
+      "minimum": 0.044369,
+      "maximum": 0.213569,
+      "matches": 17
+    }
+  }
+}

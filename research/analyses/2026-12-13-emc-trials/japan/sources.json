@@ -1,0 +1,236 @@
+{
+  "scope": "December 13 refresh of the clinical article, citations, correction searches and public contact details. Receipt key names local response bytes. Dynamic indexes may change. No correspondence sent.",
+  "limits": "Three additional OpenAlex text filters returned HTTP 429. Europe PMC title and text queries ran successfully. The Nagy publisher article, additional DataCite search and Crossmark web dialog returned HTTP 503. Crossref updates, PubMed and OpenAlex records were accessible.",
+  "receipts": {
+    "jpdf2": {
+      "url": "https://link.springer.com/content/pdf/10.1186/s13018-025-06245-6.pdf",
+      "sha256": "4ae16c8e3b901398a2c881007d64d74ce94176f997f2b3d069ac17c2de00461a",
+      "bytes": 1763019,
+      "date": "2026-12-13T12:53:36.994856+00:00",
+      "status": 200
+    },
+    "jpdf3": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12398172.1/PMC12398172.1.pdf",
+      "sha256": "4ae16c8e3b901398a2c881007d64d74ce94176f997f2b3d069ac17c2de00461a",
+      "bytes": 1763019,
+      "date": "2026-12-13T12:53:35.207170+00:00",
+      "status": 200
+    },
+    "publisher": {
+      "url": "https://link.springer.com/article/10.1186/s13018-025-06245-6",
+      "sha256": "70415b2f51056ca16bb30e4d20f14a0866188dc5f05fcbca6a95bb7c0b224d7d",
+      "bytes": 474231,
+      "date": "2026-12-13T12:53:35.069375+00:00",
+      "status": 200
+    },
+    "japan": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12398172/fullTextXML",
+      "sha256": "ddd2d79667d12b7d416f4047f5672e263c0ee56cd4a11af999d46a157b755f17",
+      "bytes": 121974,
+      "date": "2026-12-13T12:53:51.472316+00:00",
+      "status": 200
+    },
+    "jsupp": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12398172.1/13018_2025_6245_MOESM1_ESM.docx",
+      "sha256": "0bd2fd0c408e5bdacbc91c3ff507199a35353acd72cb3bf4395930b1bda67cf0",
+      "bytes": 24923,
+      "date": "2026-12-13T12:53:35.659607+00:00",
+      "status": 200
+    },
+    "channel": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=AUTH%3A%22Tsukamoto%20S%22%20AND%20TITLE%3A%28sarcoma%20OR%20chondrosarcoma%29%20AND%20FIRST_PDATE%3A%5B2025-01-01%20TO%202026-12-13%5D&format=json&resultType=core&pageSize=80",
+      "sha256": "156f478623e8d0e44e8a41156a552e20d16f60f4d471a217d764c60e363cd38a",
+      "bytes": 22677,
+      "date": "2026-12-13T12:53:41.458697+00:00",
+      "status": 200
+    },
+    "pm": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40885991&retmode=xml",
+      "sha256": "136a18aeed5a57420aa5fdd943c623c9b869ce430a6e680bb768fedf7c650bf2",
+      "bytes": 25796,
+      "date": "2026-12-13T12:53:33.871550+00:00",
+      "status": 200,
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/40885991/"
+    },
+    "pms2": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=extraskeletal%5BTitle%5D%20AND%20myxoid%5BTitle%5D%20AND%20chondrosarcoma%5BTitle%5D%20AND%20radiotherapy%5BTitle%5D%20AND%20chemotherapy%5BTitle%5D&retmode=json",
+      "sha256": "8fbb1d1b2314855b872d74f4d0e418965f612242b7f3d54097c2f15b79855bff",
+      "bytes": 300,
+      "date": "2026-12-13T12:53:34.099548+00:00",
+      "status": 200
+    },
+    "pmcorr": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&term=%28%22extraskeletal%20myxoid%20chondrosarcoma%22%5BTitle%5D%20AND%20%28correction%5BTitle%5D%20OR%20erratum%5BTitle%5D%20OR%20update%5BTitle%5D%20OR%20%22Published%20Erratum%22%5BPublication%20Type%5D%29%29%20OR%20%28%2210.1186/s13018-025-06245-6%22%5BAID%5D%29",
+      "sha256": "3cb266d943fd1fca04ec0b375be39dd535076f7343a1bb65e1d1d3f26352cbfc",
+      "bytes": 400,
+      "date": "2026-12-13T12:53:36.240056+00:00",
+      "status": 200
+    },
+    "corrs": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=38259711,29390404&retmode=xml",
+      "sha256": "74c7e860ccf3034e62c9eab6649952b1093b5c49fc19b68358cdee6154ff2761",
+      "bytes": 7590,
+      "date": "2026-12-13T12:54:22.657821+00:00",
+      "status": 200
+    },
+    "cr": {
+      "url": "https://api.crossref.org/works/10.1186/s13018-025-06245-6",
+      "sha256": "1fec31212387a708a53707b934998ab64761f737d11bd83bb05bcc5b951d894d",
+      "bytes": 21359,
+      "date": "2026-12-13T12:53:33.577864+00:00",
+      "status": 200
+    },
+    "updates": {
+      "url": "https://api.crossref.org/works?filter=updates:10.1186/s13018-025-06245-6",
+      "sha256": "6ec0a900b362c5149fd8a58cf16525b414923941dd1284fb1f8083a4e7d54c97",
+      "bytes": 187,
+      "date": "2026-12-13T12:53:33.858634+00:00",
+      "status": 200
+    },
+    "ep": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/40885991/citations?format=json&pageSize=1000",
+      "sha256": "eaed74bdc8b94cbefc9f86c6f1dab1e4ded8b674112bbab396c21edb2274cd54",
+      "bytes": 131,
+      "date": "2026-12-13T12:53:36.238766+00:00",
+      "status": 200
+    },
+    "ep3": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=100&resultType=core&query=DOI%3A%2210.1186/s13018-025-06245-6%22%20OR%20%28TITLE%3A%22The%20role%20of%20radiotherapy%20and%20chemotherapy%20in%20extraskeletal%20myxoid%20chondrosarcoma%22%20AND%20%28TITLE%3Acorrection%20OR%20TITLE%3Aerratum%29%29",
+      "sha256": "fc8b8cdd6d57ea7a1e437f0e207d255e1b2db60156c55c00a4b7fb08e21c1f01",
+      "bytes": 7829,
+      "date": "2026-12-13T12:53:36.719432+00:00",
+      "status": 200
+    },
+    "ep_direct": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=100&query=%22s13018-025-06245-6%22%20OR%20%28%22extraskeletal%20myxoid%20chondrosarcoma%22%20AND%20%22Masunaga%22%29%20OR%20%28%22extraskeletal%20myxoid%20chondrosarcoma%22%20AND%20%28%2238%20months%22%20OR%20%2241%20months%22%29%20AND%20FIRST_PDATE%3A%5B2025-08-30%20TO%202026-12-13%5D%29",
+      "sha256": "e631c84c77da6663d96daa427381167c6c6afe16c936919d944170213764883a",
+      "bytes": 3961,
+      "date": "2026-12-13T12:53:40.588310+00:00",
+      "status": 200
+    },
+    "oa": {
+      "url": "https://api.openalex.org/works/https://doi.org/10.1186/s13018-025-06245-6",
+      "sha256": "0d5c43b53c6724c19e869ce14ecff9d12adad3093ded93008075939969f66553",
+      "bytes": 25867,
+      "date": "2026-12-13T12:53:33.337427+00:00",
+      "status": 200
+    },
+    "oacites": {
+      "url": "https://api.openalex.org/works?filter=cites:W4413842202&per-page=200",
+      "sha256": "34cc488161e5204e032427915ecaa69f50e9b710fbb70bf097a30933ef46f891",
+      "bytes": 27535,
+      "date": "2026-12-13T12:53:33.339715+00:00",
+      "status": 200
+    },
+    "s2": {
+      "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1186/s13018-025-06245-6?fields=title,citations.title,citations.externalIds,citationCount",
+      "sha256": "7d6d03c80a93ff3da61ef181e0d2c3ad15386410fd08e73a27e30750f5889b47",
+      "bytes": 501,
+      "date": "2026-12-13T12:53:33.539366+00:00",
+      "status": 200
+    },
+    "citecr": {
+      "url": "https://api.crossref.org/works/10.1097/PAP.0000000000000532",
+      "sha256": "0eabbf442649d6b085b6cfa7ab8b646273b2063dce123d8f11388e3eecfd9bb2",
+      "bytes": 55197,
+      "date": "2026-12-13T12:53:34.128389+00:00",
+      "status": 200,
+      "citation": {
+        "key": "R156-20260403",
+        "doi-asserted-by": "crossref",
+        "first-page": "805",
+        "DOI": "10.1186/s13018-025-06245-6",
+        "article-title": "The role of radiotherapy and chemotherapy in extraskeletal myxoid chondrosarcoma",
+        "volume": "20",
+        "author": "Masunaga",
+        "year": "2025",
+        "journal-title": "J Orthop Surg Res"
+      }
+    },
+    "citepm": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=41930936&retmode=xml",
+      "sha256": "9796f7c0a3462f7088559bcea989636fe1998ad8ab82122f60f0b78b75f49aa9",
+      "bytes": 47179,
+      "date": "2026-12-13T12:53:34.267272+00:00",
+      "status": 200,
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/41930936/"
+    },
+    "citess": {
+      "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1186/s13018-025-06245-6/citations?fields=title,contexts,isInfluential,intents",
+      "sha256": "c7c462592b4fbf2544c745daecee719b1ee1eb733f322ad9e930bebd7f1ceae3",
+      "bytes": 312,
+      "date": "2026-12-13T12:53:34.401959+00:00",
+      "status": 200
+    },
+    "nagyOA": {
+      "url": "https://api.openalex.org/works/W7148716736",
+      "sha256": "fd6e69de76c5904c873425b057894e8193d74d359d0acca2d00a4e1a15d68339",
+      "bytes": 25091,
+      "date": "2026-12-13T12:57:44.639708+00:00",
+      "status": 200
+    },
+    "pmcTitle": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pmc&retmode=json&term=%28%2210.1097/PAP.0000000000000532%22%5BAID%5D%29",
+      "sha256": "a34efbe0dca35596690e91c5e3d61d403c5900398407deab65d3f616ee5c313a",
+      "bytes": 357,
+      "date": "2026-12-13T12:57:44.619624+00:00",
+      "status": 200
+    },
+    "full": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=100&resultType=core&query=%28TITLE%3A%22extraskeletal%20myxoid%20chondrosarcoma%22%20OR%20TITLE%3A%22extraskeletal%20myxoid%20chondrosarcomas%22%29%20AND%20FIRST_PDATE%3A%5B2025-08-30%20TO%202026-12-13%5D",
+      "sha256": "23e962d790ffde6acf2d093b459e9eeca608b3b79943b54651c1edfcd7cece01",
+      "bytes": 107807,
+      "date": "2026-12-13T12:55:25.661182+00:00",
+      "status": 200
+    },
+    "PMC12504171": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12504171/",
+      "sha256": "86abe116308def18cca9873a517ce4f609ac43fcc25c792efb3958825b8d388b",
+      "bytes": 342705,
+      "date": "2026-12-13T12:54:46.510215+00:00",
+      "status": 200
+    },
+    "PMC12660641": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12660641/",
+      "sha256": "a57275705102a7ae2832ba6dda454e945d88d52fabe9d715a10cef726b109d59",
+      "bytes": 146275,
+      "date": "2026-12-13T12:54:46.681358+00:00",
+      "status": 200
+    },
+    "PMC12750061": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12750061/",
+      "sha256": "b29496a1b85aa4f9e55a3f6a8f7149d013c0160065f82e404765a12384bd63f7",
+      "bytes": 213710,
+      "date": "2026-12-13T12:54:46.804961+00:00",
+      "status": 200
+    },
+    "PMC12962739": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12962739/",
+      "sha256": "c4b4e51dcab76b15dd23808ab52564050adc05fa3fc37aa5ea72b89e13f31cae",
+      "bytes": 167545,
+      "date": "2026-12-13T12:54:46.513789+00:00",
+      "status": 200
+    },
+    "PMC13136674": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13136674/",
+      "sha256": "67c4262dfe9ad68b10b6103f6e9e04e4aebe985fce6c4f2ebe28b788145f6e47",
+      "bytes": 136824,
+      "date": "2026-12-13T12:54:46.456197+00:00",
+      "status": 200
+    },
+    "PMC13374579": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374579/",
+      "sha256": "154864314ca2596dd56833b6695c8941ef5dd5dd4eb87beffa9736610c635fac",
+      "bytes": 315329,
+      "date": "2026-12-13T12:54:46.536727+00:00",
+      "status": 200
+    },
+    "PMC13598529": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13598529/",
+      "sha256": "650daacc46988c4b8158afaf11f035f2a7a266c2130f0c5b0f0a50422741a224",
+      "bytes": 129057,
+      "date": "2026-12-13T12:54:46.497546+00:00",
+      "status": 200
+    }
+  }
+}

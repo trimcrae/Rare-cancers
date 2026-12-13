@@ -143,6 +143,17 @@
       "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8395296/",
       "verified": true
     },
+    "sorafenibSTS2009": {
+      "short": "Maki 2009 (sorafenib STS)",
+      "title": "Phase II study of sorafenib in patients with metastatic or recurrent sarcomas.",
+      "authors": "Maki RG, et al.",
+      "journal": "J Clin Oncol",
+      "year": 2009,
+      "pmcid": "PMC2716936",
+      "doi": "10.1200/JCO.2008.20.4495",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2716936/",
+      "verified": true
+    },
     "cabozantinibSTS2022": {
       "short": "O'Sullivan Coyne 2022 (cabozantinib STS)",
       "title": "Clinical Activity of Single-Agent Cabozantinib (XL184), a Multi-receptor Tyrosine Kinase Inhibitor, in Patients with Refractory Soft-Tissue Sarcomas",
@@ -294,7 +305,7 @@
       "drug": "Regorafenib, cabozantinib, lenvatinib, nintedanib, sorafenib, axitinib, vandetanib, tivozanib, fruquintinib (approved multi-target VEGFR-TKIs)",
       "drugClass": "anti-angiogenic multikinase (VEGFR) TKI",
       "regulatoryStatus": "FDA/EMA-approved (other indications)",
-      "notTriedInEmc": true,
+      "notTriedInEmc": false,
       "enumeratedAgents": [
         "nintedanib",
         "sorafenib",
@@ -306,7 +317,7 @@
         "cabozantinib",
         "ponatinib"
       ],
-      "enumerationProvenance": "Systematic DGIdb target->drug enumeration (research/hypotheses/target-drug-matrix.json): each carries an 'inhibitor' interaction against EMC's VEGFR/PDGFR/KIT/RET targets and is neither catalogued nor reported as tried in EMC. Triaged OUT of this cluster: erlotinib & romiplostim (no inhibitor edge - indirect/regulatory) and rabeprazole (a PPI - biologically implausible DGIdb artifact).",
+      "enumerationProvenance": "Systematic DGIdb target->drug enumeration (research/hypotheses/target-drug-matrix.json): each carries an 'inhibitor' interaction against EMC's VEGFR/PDGFR/KIT/RET targets in the original screen. Target overlap does not establish whether a patient with EMC has received a drug. Triaged OUT of this cluster: erlotinib & romiplostim (no inhibitor edge - indirect/regulatory) and rabeprazole (a PPI - biologically implausible DGIdb artifact).",
       "mechanism": "VEGFR2-centred multikinase inhibition suppressing tumour angiogenesis.",
       "emcVulnerability": {
         "claim": "Anti-angiogenic TKIs are EMC's most consistently active systemic class, and EMC expresses VEGFR/PDGFR-family kinases.",
@@ -324,12 +335,18 @@
           "sourceId": "emcNGS2017"
         },
         {
-          "claim": "Cabozantinib (VEGF+MET TKI) was active in refractory soft-tissue sarcoma broadly (6/54 partial responses) but has not been reported specifically in EMC.",
-          "context": "soft-tissue sarcoma (not EMC-specific)",
+          "claim": "Cabozantinib had six confirmed partial responses across 54 evaluable sarcoma patients. Table 1 lists three people with EMC enrolled and Results identifies one confirmed partial response in EMC. The assessment denominator for EMC is unclear.",
+          "context": "EMC within a mixed prospective trial",
           "sourceId": "cabozantinibSTS2022"
+        },
+        {
+          "claim": "Appendix Table A3 lists one person with EMC and stable disease on sorafenib among patients without progression at six months or beyond. This selected subset cannot supply an EMC response rate.",
+          "context": "EMC within a mixed prospective trial",
+          "sourceId": "sorafenibSTS2009"
         }
       ],
-      "rationale": "If VEGFR blockade is the most active class, other already-approved VEGFR-TKIs with deeper sarcoma data are rational, shelf-ready candidates never reported in EMC. A systematic public-database screen (DGIdb) independently surfaced this exact cluster - nintedanib, sorafenib, axitinib, vandetanib and tivozanib were among the highest target-reach approved agents untried in EMC - converting this from a hand-picked example into a reproducible shortlist.",
+      "rationale": "Several drugs in this class affect targets implicated in EMC. Cabozantinib and sorafenib have published EMC observations. Those observations do not establish benefit or justify extending a claim to the other agents. Evaluate each candidate separately.",
+      "correctionNote": "2026-12-13. Corrected the group-wide claim of no prior EMC exposure after checking the trial results and appendix. The flag is false when any listed agent has been tried. Novelty reduced from 2 to 1 without raising the class evidence score. See research/analyses/2026-12-13-emc-trials.",
       "evidenceTier": "T1-preclinical-or-analog",
       "speculationLevel": "low",
       "keyRisks": "Class toxicity (hypertension, hand-foot, bleeding); likely to share pazopanib's resistance; TAF15::NR4A3 tumours may respond less.",
@@ -342,9 +359,9 @@
         "availability": 3,
         "safety": 2,
         "biomarker": 2,
-        "novelty": 2
+        "novelty": 1
       },
-      "priorityScore": 14,
+      "priorityScore": 13,
       "evidenceType": "clinical-class",
       "evidenceStrength": 4,
       "rank": 3

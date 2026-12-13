@@ -16,6 +16,8 @@ audience: [external reviewers, maintainers]
 
 **[Seven additional prospective trial groups](additional.csv)** each provide at least one response observation or a logical constraint on it. Six appear in the Europe PMC search alone and one in both searches. The earlier eight-row file mentions IMMUNOSARC I, but its partial response falls outside the three cohorts used for the 47. The seven were identified in this focused search. They do not represent all other studies. A row is a trial group, and unique people cannot be counted across groups.
 
+**Follow-up.** The seven are the original extraction. [Rechecking INBRX-109](../../2026-12-13-emc-trials/survey/README.md#a-correction-to-the-first-screen) identified a clinical entry alongside the laboratory model. Its diagnosis is qualified and a response can only be partially constrained. The historical selection remains frozen for comparisons.
+
 ## A sustained response with documented lung involvement
 
 [O’Sullivan Coyne and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC8776602/) reported three EMC enrollments in the single-agent cabozantinib study. Results describe one confirmed partial response under RECIST 1.1. Multiple lung nodules were observed for two years before treatment. The investigators reported the response after ten 28-day cycles and continued participation after 99 cycles at the data cutoff. Figure 2C compares chest images at baseline and after 98 cycles. Total time receiving treatment, time after the response and the date of the illustrated scan are different quantities.
