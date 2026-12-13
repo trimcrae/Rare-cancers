@@ -1,0 +1,271 @@
+{
+  "hypothesis": "2026-12-13. Independently test whether every detailed diagnosis in the LUSC CPTAC file is on the adenocarcinoma branch, compare with source paper intended cohort and current public portal, check whether previously reported. Stop on verified implication or access exhaustion. No individual diagnosis inference or identifiers retained.",
+  "files": [
+    {
+      "key": "file",
+      "rows": 108,
+      "both_names_adenocarcinoma_and_code_LUSC": 108
+    },
+    {
+      "key": "old0",
+      "rows": 108,
+      "both_names_adenocarcinoma_and_code_LUSC": 108
+    },
+    {
+      "key": "old1",
+      "rows": 108,
+      "both_names_adenocarcinoma_and_code_LUSC": 108
+    },
+    {
+      "key": "old2",
+      "rows": 108,
+      "both_names_adenocarcinoma_and_code_LUSC": 108
+    },
+    {
+      "key": "old3",
+      "rows": 108,
+      "both_names_adenocarcinoma_and_code_LUSC": 108
+    },
+    {
+      "key": "old4",
+      "rows": 108,
+      "both_names_adenocarcinoma_and_code_LUSC": 108
+    }
+  ],
+  "requests": [
+    {
+      "id": "file",
+      "url": "https://media.githubusercontent.com/media/cBioPortal/datahub/d5f07cdbc33a25089222f91c6ec07a972da783a4/public/lusc_cptac_2021/data_clinical_sample.txt",
+      "checked": "2026-12-13T18:37:39.444432+00:00",
+      "status": 200,
+      "bytes": 43541,
+      "sha256": "017caf3816e728a10b42814c7b2075f81c2c8d1a7963d0c19f5794e0f450e59b",
+      "type": "text/plain",
+      "redirected_to": "https://media.githubusercontent.com/media/cBioPortal/datahub/d5f07cdbc33a25089222f91c6ec07a972da783a4/public/lusc_cptac_2021/data_clinical_sample.txt"
+    },
+    {
+      "id": "header",
+      "url": "https://raw.githubusercontent.com/cBioPortal/datahub/d5f07cdbc33a25089222f91c6ec07a972da783a4/public/lusc_cptac_2021/meta_study.txt",
+      "checked": "2026-12-13T18:37:39.445343+00:00",
+      "status": 200,
+      "bytes": 486,
+      "sha256": "57c9d740d4cb79a0429b63dc47abe5d2e93d2fcc11d6df65f72355496a5a8419",
+      "type": "text/plain; charset=utf-8",
+      "redirected_to": "https://raw.githubusercontent.com/cBioPortal/datahub/d5f07cdbc33a25089222f91c6ec07a972da783a4/public/lusc_cptac_2021/meta_study.txt"
+    },
+    {
+      "id": "study",
+      "url": "https://www.cbioportal.org/api/studies/lusc_cptac_2021",
+      "checked": "2026-12-13T18:37:39.445826+00:00",
+      "status": 200,
+      "bytes": 992,
+      "sha256": "f5a0471244c63cf85350c3722213bceaefdaa0cf39bc0bdbb83f79000e5ac3a1",
+      "type": "application/json",
+      "redirected_to": "https://www.cbioportal.org/api/studies/lusc_cptac_2021"
+    },
+    {
+      "id": "history",
+      "url": "https://api.github.com/repos/cBioPortal/datahub/commits?path=public/lusc_cptac_2021/data_clinical_sample.txt",
+      "checked": "2026-12-13T18:37:39.629491+00:00",
+      "status": 200,
+      "bytes": 16396,
+      "sha256": "57dc7ab565900cd2e23b26c0a464060f4a1e0f0a5c962c5b5c75ff216f80371c",
+      "type": "application/json; charset=utf-8",
+      "redirected_to": "https://api.github.com/repos/cBioPortal/datahub/commits"
+    },
+    {
+      "id": "initial",
+      "url": "https://api.github.com/repos/cBioPortal/datahub/commits/bff058c24a9/pulls",
+      "checked": "2026-12-13T18:38:12.464397+00:00",
+      "status": 200,
+      "bytes": 18877,
+      "sha256": "916d14f6a46d35dd4327203cb478a606bde3ff36d2bc9b2f0cb0c4b2298f8bd8",
+      "type": "application/json; charset=utf-8",
+      "redirected_to": "https://api.github.com/repos/cBioPortal/datahub/commits/bff058c24a9/pulls"
+    },
+    {
+      "id": "readme",
+      "url": "https://raw.githubusercontent.com/cBioPortal/datahub/d5f07cdbc33a25089222f91c6ec07a972da783a4/public/lusc_cptac_2021/README.md",
+      "checked": "2026-12-13T18:38:56.179234+00:00",
+      "status": 200,
+      "bytes": 4367,
+      "sha256": "0e838e43c56bc43240de79b46a7484b9ecc71c75358c4d03250295c5e31a0f82",
+      "type": "text/plain; charset=utf-8",
+      "redirected_to": "https://raw.githubusercontent.com/cBioPortal/datahub/d5f07cdbc33a25089222f91c6ec07a972da783a4/public/lusc_cptac_2021/README.md"
+    },
+    {
+      "id": "pub",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=34358469",
+      "checked": "2026-12-13T18:37:54.520094+00:00",
+      "status": 200,
+      "bytes": 119476,
+      "sha256": "71a28e05e39f992a41dc2765f717bf9cafdc0aff61c38d8e6b664824e65b6f75",
+      "type": "text/xml; charset=UTF-8",
+      "redirected_to": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
+    },
+    {
+      "id": "s3",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8475722.1/PMC8475722.1.xml",
+      "checked": "2026-12-13T18:38:12.456427+00:00",
+      "status": 200,
+      "bytes": 584586,
+      "sha256": "9d07c0fcd1578477cb1cdb58bac9fb999d5e6661255c9205498545e723c4e493",
+      "type": "binary/octet-stream",
+      "redirected_to": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8475722.1/PMC8475722.1.xml"
+    },
+    {
+      "id": "pmc",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8475722/",
+      "checked": "2026-12-13T18:38:12.443399+00:00",
+      "status": 200,
+      "bytes": 823135,
+      "sha256": "7105f1b32a97794e95739ab5ec577c5595cbbf8b3246974f0ebe023e0c1adfb5",
+      "type": "text/html; charset=utf-8",
+      "redirected_to": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8475722/"
+    },
+    {
+      "id": "table",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8475722.1/NIHMS1730863-supplement-8.xlsx",
+      "checked": "2026-12-13T18:39:01.784200+00:00",
+      "status": 404,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "CANCER_TYPE",
+      "url": "https://www.cbioportal.org/api/studies/lusc_cptac_2021/clinical-data?clinicalDataType=SAMPLE&attributeId=CANCER_TYPE&pageSize=1000",
+      "checked": "2026-12-13T18:37:39.848244+00:00",
+      "status": 200,
+      "bytes": 27434,
+      "sha256": "3f1088c28f2e168f4e4c1b4ee6701cfb67a9d6147d802b1eaeb501c54cc40754",
+      "type": "application/json",
+      "redirected_to": "https://www.cbioportal.org/api/studies/lusc_cptac_2021/clinical-data"
+    },
+    {
+      "id": "CANCER_TYPE_DETAILED",
+      "url": "https://www.cbioportal.org/api/studies/lusc_cptac_2021/clinical-data?clinicalDataType=SAMPLE&attributeId=CANCER_TYPE_DETAILED&pageSize=1000",
+      "checked": "2026-12-13T18:37:39.672093+00:00",
+      "status": 200,
+      "bytes": 28406,
+      "sha256": "0b7981efcd818a06a18557d6afe8030719293be156070d5e84eb9017e50799a0",
+      "type": "application/json",
+      "redirected_to": "https://www.cbioportal.org/api/studies/lusc_cptac_2021/clinical-data"
+    },
+    {
+      "id": "ONCOTREE_CODE",
+      "url": "https://www.cbioportal.org/api/studies/lusc_cptac_2021/clinical-data?clinicalDataType=SAMPLE&attributeId=ONCOTREE_CODE&pageSize=1000",
+      "checked": "2026-12-13T18:37:39.791468+00:00",
+      "status": 200,
+      "bytes": 26030,
+      "sha256": "21a69d7c00915eafd74298ec195a08adbac8f661d1859d397d350723fef7fbf9",
+      "type": "application/json",
+      "redirected_to": "https://www.cbioportal.org/api/studies/lusc_cptac_2021/clinical-data"
+    },
+    {
+      "id": "PATHOLOGY_BASED_HISTOLOGY_ASSESSMENT",
+      "url": "https://www.cbioportal.org/api/studies/lusc_cptac_2021/clinical-data?clinicalDataType=SAMPLE&attributeId=PATHOLOGY_BASED_HISTOLOGY_ASSESSMENT&pageSize=1000",
+      "checked": "2026-12-13T18:37:54.519357+00:00",
+      "status": 200,
+      "bytes": 30161,
+      "sha256": "503945b3d7416c4331b5fa7ac60eb99ae20112f1c4a8ec4f92ce5829705dc06e",
+      "type": "application/json",
+      "redirected_to": "https://www.cbioportal.org/api/studies/lusc_cptac_2021/clinical-data"
+    },
+    {
+      "id": "old0",
+      "url": "https://media.githubusercontent.com/media/cBioPortal/datahub/0dd135a54412b969be818ac5a412dc1cc9d00ea5/public/lusc_cptac_2021/data_clinical_sample.txt",
+      "checked": "2026-12-13T18:38:12.009238+00:00",
+      "status": 200,
+      "bytes": 43541,
+      "sha256": "017caf3816e728a10b42814c7b2075f81c2c8d1a7963d0c19f5794e0f450e59b",
+      "type": "text/plain",
+      "redirected_to": "https://media.githubusercontent.com/media/cBioPortal/datahub/0dd135a54412b969be818ac5a412dc1cc9d00ea5/public/lusc_cptac_2021/data_clinical_sample.txt"
+    },
+    {
+      "id": "old1",
+      "url": "https://media.githubusercontent.com/media/cBioPortal/datahub/edc811d86c5278a11bd2f741071e3af2a5bb381a/public/lusc_cptac_2021/data_clinical_sample.txt",
+      "checked": "2026-12-13T18:38:12.009796+00:00",
+      "status": 200,
+      "bytes": 43545,
+      "sha256": "cd8d4a40349b52d26a4bfbf53bf6a34c4e39225bce0537fd92efb7182b580b1b",
+      "type": "text/plain",
+      "redirected_to": "https://media.githubusercontent.com/media/cBioPortal/datahub/edc811d86c5278a11bd2f741071e3af2a5bb381a/public/lusc_cptac_2021/data_clinical_sample.txt"
+    },
+    {
+      "id": "old2",
+      "url": "https://media.githubusercontent.com/media/cBioPortal/datahub/5744d99a5e5163e140eaec2538d5a6c9334bc482/public/lusc_cptac_2021/data_clinical_sample.txt",
+      "checked": "2026-12-13T18:38:12.010602+00:00",
+      "status": 200,
+      "bytes": 43544,
+      "sha256": "f729990c72ae55faa38eed7ddd1e34fd8026e6fac1493da20f4b48a9389dbd65",
+      "type": "text/plain",
+      "redirected_to": "https://media.githubusercontent.com/media/cBioPortal/datahub/5744d99a5e5163e140eaec2538d5a6c9334bc482/public/lusc_cptac_2021/data_clinical_sample.txt"
+    },
+    {
+      "id": "old3",
+      "url": "https://media.githubusercontent.com/media/cBioPortal/datahub/28e31ec626fef7dde81281b594bf025be2f8c75a/public/lusc_cptac_2021/data_clinical_sample.txt",
+      "checked": "2026-12-13T18:38:12.011063+00:00",
+      "status": 200,
+      "bytes": 42296,
+      "sha256": "8f4e5469d868555a94577c1a394b4ac7961e89f0fca8c1bbf1466d6d13cf6fe4",
+      "type": "text/plain",
+      "redirected_to": "https://media.githubusercontent.com/media/cBioPortal/datahub/28e31ec626fef7dde81281b594bf025be2f8c75a/public/lusc_cptac_2021/data_clinical_sample.txt"
+    },
+    {
+      "id": "old4",
+      "url": "https://media.githubusercontent.com/media/cBioPortal/datahub/bff058c24a9f1112567fc8a6e0ea9196f3c15236/public/lusc_cptac_2021/data_clinical_sample.txt",
+      "checked": "2026-12-13T18:38:12.434406+00:00",
+      "status": 200,
+      "bytes": 42307,
+      "sha256": "aa238ae5122958b4730b1e1b157fb914dc2b5e33f53282e20520bea109320c9b",
+      "type": "text/plain",
+      "redirected_to": "https://media.githubusercontent.com/media/cBioPortal/datahub/bff058c24a9f1112567fc8a6e0ea9196f3c15236/public/lusc_cptac_2021/data_clinical_sample.txt"
+    }
+  ],
+  "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34358469/",
+  "doi": "10.1016/j.cell.2021.07.016",
+  "issue_search": {
+    "date": "2026-12-13",
+    "method": "GitHub connector search after HTTP 422 from direct issue search",
+    "terms": [
+      "repo:cBioPortal/datahub \"lusc_cptac_2021\"",
+      "repo:cBioPortal/datahub \"LUSC\" \"CPTAC\""
+    ],
+    "issues_checked": [
+      1566,
+      1586,
+      1590,
+      1863,
+      1895,
+      1897
+    ],
+    "originating_pr": 1522
+  },
+  "api_check": {
+    "CANCER_TYPE": {
+      "Lung Adenocarcinoma": 108
+    },
+    "CANCER_TYPE_DETAILED": {
+      "Lung Adenocarcinoma": 108
+    },
+    "ONCOTREE_CODE": {
+      "LUSC": 108
+    },
+    "PATHOLOGY_BASED_HISTOLOGY_ASSESSMENT": {
+      "classical SqCC": 29,
+      "MD SqCC with focal basaloid features": 13,
+      "PD SqCC with basaloid features": 4,
+      "SqCC": 20,
+      "MD SqCC with basaloid features": 1,
+      "Basaloid SqCC": 12,
+      "MD-PD SqCC  with basaloid features": 2,
+      "MD SqCC": 4,
+      "SqCC with myxoid stroma, fibroblasts": 16,
+      "MD-PD SqCC  with clear cell features": 1,
+      "PD SqCC": 2,
+      "Adenosquamous? With dominate SqCC": 1,
+      "PD SqCC with basaloid and sarcomatoid features": 1,
+      "MD-PD SqCC": 1,
+      "MD  SqCC": 1
+    }
+  }
+}
