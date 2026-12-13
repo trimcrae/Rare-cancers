@@ -34,6 +34,12 @@ We applied this check to the [three full reports and initial stage groups](clini
 
 The metastatic mesenchymal group illustrates why the choice of time matters. Five-year survival of 19.9% alone would not resolve the question. The published two-year value excludes an 18-month median if these estimates describe one curve. A fourth article available to us as an abstract has a possible additional discrepancy. We excluded it because group and time alignment could not be checked in full. The [selection record](clinical/README.md) retains it and the other exclusions.
 
+## What the figures add
+
+The [EMC paper’s Figure 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC12398172/#Fig1) plots the groups separately. The curve for people with metastases falls below half well after five years. The uncertainty band is wide and the figure lacks numbers at risk. The [earlier curve check](../2026-12-13-emc-trials/japan/README.md) shows why late steps can be unstable. The pooled curve is absent. We did not extract a new survival median. EMC has a historical name. The source describes a mesenchymal tumor of uncertain differentiation. The other two cancers serve as reporting comparisons only.
+
+For dedifferentiated chondrosarcoma without distant spread, [Figure 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC11905765/) suggests survival was still above half at 14.5 months. This is a visual assessment. The independent numerical test keeps this comparison inconclusive on printed percentages alone. The six conflicts are unchanged. [Bibliographic records](articles.json) include the six PubMed results and statistical references.
+
 ## What can the accompanying ranges mean?
 
 We asked a separate, conditional question. Could the endpoints of the published interquartile ranges be survival-time quartiles estimated from the same curves? The first and third quartiles of time to an event correspond to estimated survival reaching 75% and 25%. See [SAS documentation](https://support.sas.com/documentation/cdl/en/statug/68162/HTML/default/statug_lifetest_details03.htm), [R survival documentation](https://stat.ethz.ch/R-manual/R-devel/library/survival/html/quantile.survfit.html) and [Clark et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC2394262/) on survival and follow-up. The papers do not establish that the authors intended that interpretation.

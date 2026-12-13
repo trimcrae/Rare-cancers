@@ -184,6 +184,18 @@ def main(args):
         "new terms": [51, 32, 0, 0, 51, 0.10, 21.79, 4],
         "leaf": [152, 148, 0, 116, 29, 1.80, 12.42, 8],
     }
+    # Every sample in a given cell shares both selections. Compare sets, not totals.
+    code_members, name_members = membership(True)
+    signatures = defaultdict(list)
+    for k in sorted(qualify(expanded)):
+        signature = tuple(
+            (k in code_members[c], k in name_members[n]) for c, n in cells
+        )
+        signatures[signature].append(k)
+    aliases = [v for v in signatures.values() if len(v) > 1]
+    assert len(signatures) == 83
+    assert aliases == [["AMPCA", "AMPULLA_OF_VATER"], ["GBC", "ICPN"]]
+    print("Expanded terms returning identical pairs of sets", aliases)
     fixed = qualify(exact)
     additional = qualify(expanded) - fixed
     print(

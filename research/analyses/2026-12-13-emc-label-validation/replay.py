@@ -12,6 +12,7 @@ if __name__ == "__main__":
     for script in [
         "../2026-12-13-emc-cohort-labels/replay.py",
         "descendants.py",
+        "grouping.py",
         "editor/check.py",
         "aliases/scan.py",
         "portal/check.py",
