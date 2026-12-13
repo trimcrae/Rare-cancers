@@ -12,6 +12,8 @@ audience: [external reviewers, maintainers]
 
 # Reading deeper recovered more than adding sarcoma papers
 
+**Historical extraction.** This section and its replay retain the original six before adjudication. Use [the corrected five-group result](../../2026-12-13-emc-validation/README.md) for best overall response. The original count includes a target-lesion label. A [separate figure finding](../../2026-12-13-emc-validation/adjudication/README.md) is conditional.
+
 **One trial group yielded a specific EMC response category from its indexed title and abstract. Six did after targeted reading of the reports and figures. All six were among the papers already retrieved in the original screen.** The 629 papers outside that screen yielded no further *clear* category under the chosen rules. The point of the comparison is retrieval. The numbers do not describe how often a treatment works.
 
 ## Two different comparisons

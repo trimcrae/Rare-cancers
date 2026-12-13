@@ -13,6 +13,8 @@ audience: [external reviewers, maintainers]
 
 # What two single EMC participants tell us
 
+**Follow-up.** [Recovered T-DXd files](../../2026-12-13-emc-validation/supplements/README.md) did not resolve the overall response.
+
 Neither trial supplies evidence of an objective response in extraskeletal myxoid chondrosarcoma (EMC). **Only one supplies a labeled growth curve.** Each trial includes one author-labeled case. Neither establishes NR4A3 confirmation for that individual. Do not pool these observations across drugs or count registry and paper separately.
 
 ## Trastuzumab deruxtecan (T-DXd)

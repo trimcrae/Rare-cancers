@@ -14,13 +14,13 @@ audience: [external reviewers, maintainers]
 
 **Read the trial reports across cancer types, including tables and figures.** The most useful new leads for extraskeletal myxoid chondrosarcoma (EMC) came from trials whose abstracts gave no EMC result. The most consequential correction concerns a survival figure that could easily be mistaken for a prognosis.
 
-[31 evidence entries with source links and limitations](outcomes.csv) · [Paired comparison](survey/README.md) · [Previous audit](../2026-12-13-emc-audit/README.md) · [Evidence index](../../EMC_EVIDENCE_INDEX.md)
+[Updated 34-entry index](../2026-12-13-emc-validation/outcomes.csv) · [Paired comparison](survey/README.md) · [Previous audit](../2026-12-13-emc-audit/README.md) · [Evidence index](../../EMC_EVIDENCE_INDEX.md)
 
 ## What a reader would miss
 
-In a [fixed search](survey/plan.md) of 659 sarcoma papers, titles and abstracts alone established a best response category for at least one person with EMC in **one trial group**. Searching the articles and checking relevant tables, figures and supplements raised this to **six groups**. Five additional groups offered partial information. A further report contained a disputed figure. A qualifying outcome could be shrinkage, stable disease or progression. This comparison measures how much can be learned from different parts of the same papers.
+In a [fixed search](survey/plan.md) of 659 sarcoma papers, titles and abstracts alone established a best response category for at least one person with EMC in **one trial group**. Searching the articles and checking relevant tables, figures and supplements raised this to **five groups** on [repeat review](../2026-12-13-emc-validation/README.md). The original count of six included a target-lesion label. [A different possible sixth case](../2026-12-13-emc-validation/adjudication/README.md) lacks an individual key. A further report contained a disputed figure. A qualifying outcome could be shrinkage, stable disease or progression. This comparison measures how much can be learned from different parts of the same papers.
 
-All six clear results came from the 30 papers also found in the first 59-paper screen. The **629 papers outside it added no clear category** under our rule. Additional trial results can still be missed by electronic text searches, especially in unlabelled graphs and inaccessible supplements. An earlier [ten-group exercise](matched/README.md) yielded two clear groups from abstracts and seven after further reading. Those examples were selected with prior knowledge. The sets overlap and cannot be added.
+All five clear results came from the 30 papers also found in the first 59-paper screen. The 629 papers outside it yielded no further clear interventional category. They did contain [one observational eribulin case](../2026-12-13-emc-validation/eribulin/README.md). Additional trial results can still be missed by electronic text searches, especially in unlabelled graphs and inaccessible supplements. An earlier [ten-group exercise](matched/README.md) yielded two clear groups from abstracts and seven after further reading. Those examples were selected with prior knowledge. The sets overlap and cannot be added.
 
 Two separate searches across cancers added [286 records for screening](survey/extra.csv). Two observations outside both the 59 and 659 stand out.
 
@@ -59,7 +59,7 @@ The [survey ledger](survey/frame.csv) contains 945 unique records and the [fixed
 | Remaining decision | Evidence needed |
 | --- | --- |
 | Which figures justify assignment? | Recheck the [12 unclear papers](unclear/README.md), [three further trials](extension/README.md), [two mixed trials](baskets/README.md) and [diagnostic exclusions](diagnosis/README.md) with independent clinical review. Resolve conflicting labels or retain exclusions. |
-| Are further public outcomes accessible? | Check for missing Kelly, Dickson, Alliance and T-DXd supplements, the full ALTER-S007 report, preliminary navtemadlin results and other access gaps in the linked logs. Refresh the deposited search frames and review new or changed records separately. |
+| Are further public outcomes accessible? | Check Kelly and hyperthermia supplements and preliminary navtemadlin efficacy. [Three supplements](../2026-12-13-emc-validation/supplements/README.md) and [ALTER-S007](../2026-12-13-emc-validation/updates/README.md) have now been evaluated. Refresh the deposited search frames and review new or changed records separately. |
 | Can the registry resolve the missing cases? | The [posted-results screen](registry/README.md) searched selected fields for 81,416 studies. R1507 was the only separate EMC efficacy group found. A mixed group containing a centrally classified EMC yielded a pathology constraint. No standalone scan outcome follows from it. A diagnosis key or disaggregated results would be needed. |
 | Is this worth submitting? | Reproduce the paired comparison with independent review and update the prior-work search. If the additional cases cannot be defended, retain the corrected evidence index even if the paper is dropped. |
 

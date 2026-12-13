@@ -12,6 +12,8 @@ audience: [maintainers, external reviewers]
 
 # Three additional trials name EMC
 
+**Follow-up.** The [original Alliance supplement](../../2026-12-13-emc-validation/supplements/README.md) is now available. The individual EMC outcomes remain unresolved.
+
 **None securely links a specific best response to an assessable participant with EMC in the sources checked.** One registry does rule out any *recorded* objective response across its entire treated population. That distinction matters when some people never reached their first follow-up scan. Keep these trial records separate from the ten previously selected examples. Where the broader search lists the same trial, count it once.
 
 ## Selinexor

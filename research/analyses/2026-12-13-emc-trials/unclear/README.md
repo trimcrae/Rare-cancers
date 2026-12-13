@@ -12,6 +12,8 @@ audience: [maintainers, external reviewers]
 
 # Five studies constrain response
 
+**Follow-up.** [Overall response review](../../2026-12-13-emc-validation/reread/README.md) separates Gounder’s target lesions from overall stability. The [Pollack graph](../../2026-12-13-emc-validation/adjudication/README.md) gives a conditional result. See the [recovered supplements](../../2026-12-13-emc-validation/supplements/README.md) and [ALTER-S007 exclusion](../../2026-12-13-emc-validation/updates/README.md) before using the original access notes below.
+
 **A color key identifies a first-line anlotinib case. Two figures disagree about a different combination treatment.** Rechecking all 12 unclear papers yielded usable information from five prospective studies. In three, complete lists of responders and explicit assessment denominators tell us which outcomes are excluded. None supplies a reliable estimate of treatment benefit for EMC.
 
 [The observations](observations.csv) separate enrollment, evidence of assessment and reported outcomes. Stable disease means the scans did not meet criteria for response or progression during the relevant assessment. EMC can grow slowly without treatment. Study duration and time without progression are different measurements.
