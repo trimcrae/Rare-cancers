@@ -1,0 +1,260 @@
+{
+  "question": "2026-12-13. Test whether primary supplement explicitly identifies lung lesions behind the 18% decrease seen at eight weeks during cemiplimab in one EMC patient, and whether additional sites have measured changes or any trial report gives more detail. Alternative is no separate lung measurement. Stop if direct verification or reasonable public routes exhausted. No attribution based on CT appearance alone.",
+  "case_doi": "10.1634/theoncologist.2017-0344",
+  "trial_report_doi": "10.1158/1078-0432.CCR-19-2609",
+  "trial_appendix_doi": "10.1158/1078-0432.22476956.v1",
+  "previously_recorded_asset": {
+    "file": "immune-case-supplement.pdf",
+    "url": "https://oup.silverchair-cdn.com/oup/backfile/Content_public/Journal/oncolo/23/1/10.1634_theoncologist.2017-0344/4/oncolo_23_1_118_s1.pdf",
+    "bytes": 386022,
+    "sha256": "b0def1d419fd5103895152eeb205e5064b92ea0ad6191bcea2db30440c1b38df"
+  },
+  "observations": {
+    "manual_visual_review": "Supplementary Figure 4, PDF page 13, fifth row. Myxoid chondrosarcoma, blue bar, single purple marker. Coordinates in the cropped figure rendered by PyMuPDF at 2.6x with clip [52,110,550,370] PDF points.",
+    "month_axis_pixels": {
+      "0": 319,
+      "20": 1201
+    },
+    "stable_marker_x": 402,
+    "bar_end_x": 423,
+    "bar_end_interpretation": "Unspecified. No survival inference."
+  },
+  "sources": [
+    {
+      "id": "pmc",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5759826/",
+      "checked": "2026-12-13T18:24:22.817703+00:00",
+      "status": 200,
+      "bytes": 123637,
+      "sha256": "40f1751fa112055f895d78e6dce6b4f6956cfe3b3a96eb19ab6331e74fb3ecf1",
+      "type": "text/html; charset=utf-8",
+      "redirected_to": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5759826/"
+    },
+    {
+      "id": "registry",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02383212",
+      "checked": "2026-12-13T18:24:22.600193+00:00",
+      "status": 200,
+      "bytes": 20868,
+      "sha256": "5ddae8138d57adfa17de0ecb7c7574ced773433ebfb1bfc6a93ae148ec1868a7",
+      "type": "application/json",
+      "redirected_to": "https://clinicaltrials.gov/api/v2/studies/NCT02383212"
+    },
+    {
+      "id": "paired",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=100&term=%28REGN2810%20OR%20cemiplimab%29%20AND%20%28chondrosarcoma%20OR%20Anti-Hu%20OR%20%28sarcoma%20AND%20encephalitis%29%29",
+      "checked": "2026-12-13T18:25:12.229903+00:00",
+      "status": 200,
+      "bytes": 1297,
+      "sha256": "362018fe52403986454ebe8f4a83ed3c25f8d409bd7c1594ec0a4c2e6d150b97",
+      "type": "application/json; charset=UTF-8",
+      "redirected_to": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "ids": [
+        "29158368"
+      ]
+    },
+    {
+      "id": "trial",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=100&term=NCT02383212%20OR%20%28REGN2810%20AND%20dose%20escalation%29",
+      "checked": "2026-12-13T18:25:10.612943+00:00",
+      "status": 200,
+      "bytes": 1041,
+      "sha256": "e1c3d8e1870025472b48ed2fb2e849ca31119cb0f033901e2555fe553aad9e45",
+      "type": "application/json; charset=UTF-8",
+      "redirected_to": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "ids": [
+        "43151771",
+        "42962928",
+        "42173654",
+        "42028885",
+        "40713179",
+        "40152791",
+        "39652449",
+        "39422598",
+        "39172480",
+        "38898592",
+        "38362837",
+        "36251503",
+        "33942954",
+        "33831732",
+        "33768419",
+        "33728546",
+        "32554615",
+        "31796520",
+        "29863979",
+        "27879972"
+      ]
+    },
+    {
+      "id": "pub",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=27879972,29158368,29863979,31796520,32554615,33728546,33768419,33831732,33942954,36251503,38362837,38898592,39172480,39422598,39652449,40152791,40713179,42028885,42173654,42962928,43151771",
+      "checked": "2026-12-13T18:25:13.607771+00:00",
+      "status": 200,
+      "bytes": 581789,
+      "sha256": "85cac183316b5523c54dd1c5db0a4d1af55f28c8aedc0c8fef60d78a6a4fd84e",
+      "type": "text/xml; charset=UTF-8",
+      "redirected_to": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
+    },
+    {
+      "id": "cemfig",
+      "url": "https://api.figshare.com/v2/articles?resource_doi=10.1158/1078-0432.CCR-19-2609",
+      "checked": "2026-12-13T18:25:29.462377+00:00",
+      "status": 200,
+      "bytes": 1421,
+      "sha256": "5c5221a897d83ea1c1002916bdc46f69c215ca8fc42e0a42753a442a821271c6",
+      "type": "application/json",
+      "redirected_to": "https://api.figshare.com/v2/articles"
+    },
+    {
+      "id": "22476956",
+      "url": "https://api.figshare.com/v2/articles/22476956",
+      "checked": "2026-12-13T18:25:48.071629+00:00",
+      "status": 200,
+      "bytes": 8930,
+      "sha256": "67cd021177a9b8cf26dd2e35c4b212ef0dd319d275cb17e60d84bda1db62a100",
+      "type": "application/json",
+      "redirected_to": "https://api.figshare.com/v2/articles/22476956"
+    },
+    {
+      "id": "10780432ccr192609-sup-227005_1_supp_5872952_q0cs5k.pdf",
+      "url": "https://ndownloader.figshare.com/files/39928454",
+      "checked": "2026-12-13T18:25:56.812810+00:00",
+      "status": 200,
+      "bytes": 579690,
+      "sha256": "f035aa26827c6f4bef2ae6e8f02ac9568b6182479e5c2e44c7a82490fb0b810a",
+      "type": "application/pdf",
+      "redirected_to": "https://s3-eu-west-1.amazonaws.com/figshare-production-eu-aacr-storage5856-eu-west-1/39928454/10780432ccr192609sup227005_1_supp_5872952_q0cs5k.pdf"
+    },
+    {
+      "id": "cempop1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8225544/",
+      "checked": "2026-12-13T18:25:29.802694+00:00",
+      "status": 200,
+      "bytes": 205306,
+      "sha256": "6c9199c29fb0b9f04dfa8ff5566a186e27fb2c995550bfcd1856fbcc173aef16",
+      "type": "text/html; charset=utf-8",
+      "redirected_to": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8225544/"
+    },
+    {
+      "id": "cempop2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8107152/",
+      "checked": "2026-12-13T18:25:29.819042+00:00",
+      "status": 200,
+      "bytes": 177979,
+      "sha256": "336ae5e1d1575b565bf23942640fd194acab17be837b539438064a8efafe8982",
+      "type": "text/html; charset=utf-8",
+      "redirected_to": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8107152/"
+    },
+    {
+      "id": "crossref",
+      "url": "https://api.crossref.org/works/10.1634/theoncologist.2017-0344",
+      "checked": "2026-12-13T18:24:23.124574+00:00",
+      "status": 200,
+      "bytes": 9127,
+      "sha256": "de8aa531153d87e17c8566ecd4341e7beef867df909af6b51c9bfdf966fd69b3",
+      "type": "application/json",
+      "redirected_to": "https://api.crossref.org/works/10.1634/theoncologist.2017-0344"
+    },
+    {
+      "id": "posterxref",
+      "url": "https://api.crossref.org/works/10.1093/ajcp/aqw162.013",
+      "checked": "2026-12-13T18:24:34.355160+00:00",
+      "status": 200,
+      "bytes": 2425,
+      "sha256": "f0cb683157ce46435b80f0190bdb2ea4c88e4f289535e610eedb8e2663cceec9",
+      "type": "application/json",
+      "redirected_to": "https://api.crossref.org/works/10.1093/ajcp/aqw162.013"
+    },
+    {
+      "id": "ajcp",
+      "url": "https://academic.oup.com/ajcp/article/146/suppl_1/75/2246954",
+      "checked": "2026-12-13T18:24:55.473684+00:00",
+      "status": 403,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "ajcpPDF",
+      "url": "https://academic.oup.com/ajcp/article-pdf/146/suppl_1/75/6652612/aqw162.013.pdf",
+      "checked": "2026-12-13T18:24:55.474057+00:00",
+      "status": 403,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "ouparticle",
+      "url": "https://academic.oup.com/oncolo/article/23/1/118/6438711",
+      "checked": "2026-12-13T18:24:55.472910+00:00",
+      "status": 403,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "oup",
+      "url": "https://oup.silverchair-cdn.com/oup/backfile/Content_public/Journal/oncolo/23/1/10.1634_theoncologist.2017-0344/4/oncolo_23_1_118_s1.pdf",
+      "checked": "2026-12-13T18:24:21.975940+00:00",
+      "status": 403,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "pmcs",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/5759826/bin/supp_the2017-0344_onco12309-sup-0001-suppinfo01.pdf",
+      "checked": "2026-12-13T18:24:34.103098+00:00",
+      "status": 200,
+      "bytes": 1817,
+      "sha256": "e9abed99f91d3a0b00b659bcccab3c304de0d4bf4aa4ebd0f5c33b30e6884425",
+      "type": "text/html; charset=utf-8",
+      "redirected_to": "https://pmc.ncbi.nlm.nih.gov/articles/instance/5759826/bin/supp_the2017-0344_onco12309-sup-0001-suppinfo01.pdf",
+      "outcome": "HTML download preparation only"
+    },
+    {
+      "id": "zipretry",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5759826/supplementaryFiles",
+      "checked": "2026-12-13T18:26:04.224332+00:00",
+      "status": 200,
+      "bytes": 296,
+      "sha256": "d9de2a82cc88fa1f7c5303242ab6b7fe186ff8731f8e82fcea6080dfe114d020",
+      "type": "application/xml",
+      "redirected_to": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5759826/supplementaryFiles",
+      "outcome": "Europe PMC returned an XML access error, not files."
+    },
+    {
+      "id": "s3",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC5759826.",
+      "checked": "2026-12-13T18:24:22.847930+00:00",
+      "status": 200,
+      "bytes": 257,
+      "sha256": "dfb18d5b7a53401eeb3f51ebd23f8ec0c23fdcada13f01704c1e79653e8ffe5a",
+      "type": "application/xml",
+      "redirected_to": "https://pmc-oa-opendata.s3.amazonaws.com/"
+    },
+    {
+      "id": "wileyasset",
+      "url": "https://onlinelibrary.wiley.com/doi/suppl/10.1634/theoncologist.2017-0344/supinfo/onco12309-sup-0001-suppinfo01.pdf",
+      "checked": "2026-12-13T18:24:55.869936+00:00",
+      "status": 403,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "figshare",
+      "url": "https://api.figshare.com/v2/articles?resource_doi=10.1634/theoncologist.2017-0344",
+      "checked": "2026-12-13T18:24:56.133207+00:00",
+      "status": 200,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type": "application/json",
+      "redirected_to": "https://api.figshare.com/v2/articles"
+    },
+    {
+      "id": "aacr",
+      "url": "https://aacrjournals.org/clincancerres/article/26/5/1025/83084/First-In-Human-Study-of-Cemiplimab-Alone-or-In",
+      "checked": "2026-12-13T18:25:47.545324+00:00",
+      "status": 403,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "aacrPDF",
+      "url": "https://aacrjournals.org/clincancerres/article-pdf/26/5/1025/2065161/1025.pdf",
+      "checked": "2026-12-13T18:25:47.546135+00:00",
+      "status": 403,
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ]
+}
