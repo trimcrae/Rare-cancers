@@ -1,0 +1,43 @@
+---
+id: DOC-EMC-SIX-MONTH-LETTER
+title: Checking the six-month progression-free survival benchmark in extraskeletal myxoid chondrosarcoma
+kind: memo
+status: live
+date: 2026-12-13
+last_verified: 2026-12-13
+purpose: Provide a draft technical letter for scientific review before any external submission.
+scope: Compatibility of published survival summaries under stated assumptions.
+audience: [external reviewers, maintainers]
+---
+
+# Checking the six-month progression-free survival benchmark in extraskeletal myxoid chondrosarcoma
+
+To the Editor,
+
+In their review of metastasectomy and chemotherapy for extraskeletal myxoid chondrosarcoma (EMC), Wąż and colleagues [1] cite an Italian series in which 50% of patients were reported to be alive without progression at six months. The original investigators suggested that series like theirs could serve as external controls [2]. Before using this percentage as a historical benchmark, we would like to clarify a discrepancy in the original report.
+
+Stacchiotti and colleagues [2] studied 11 patients with advanced, molecularly confirmed EMC. Ten were evaluable for tumor response. The authors reported progression-free survival (PFS) for the entire group. They counted progression or death as an event. When a patient underwent complete surgery without progression, they censored follow-up at surgery. A censored patient leaves the group at risk without causing a downward step in a Kaplan–Meier curve.
+
+Table 2 marks three such operations at months 5, 5 and 7. The two patients censored at month five are the only entries ending that month. Yet Figure 2 falls from about 73% to 52% at month five. The text’s 50% could be a rounded description of the graph. The discrepancy concerns the graph and the surgical censoring marks.
+
+We assumed a common time origin, all 11 patients at risk initially and the usual convention of counting events before censoring at tied times. Only four entries end before month five, at months 2, 3, 4 and 4. Even if all four were events, the six-month estimate would be 7/11 (63.6%). Treating any of those events as censored would raise this value. All 256 ways to classify the eight unmarked entries while retaining the three surgical censors give at least 63.6%. Rounding times to the nearest month leaves this bound intact.
+
+A second check needs less timing information. Figure 2 shows five patients at risk at six months and no step at that time. If the two early operations had occurred by then, at least two of the six exits were censors. The smallest possible estimate occurs when both censors precede all four events. This leaves nine at risk before the first event and gives 5/9 (55.6%), still above the plotted value. Both the plotted curve and a calculation treating all unmarked entries as events reach a median of eight months. Agreement on the median therefore misses the discrepancy.
+
+A different example illustrates why a percentage and a count alone need not conflict. The IMMUNOSARC II EMC abstract [3] reports 77% six-month PFS and 16 of 23 patients free of progression. If 16 remained under observation at six months, one censor followed by five events and another censor would give 17/22 (77.3%) by Kaplan–Meier. This is a mathematical example. The abstract does not specify that sequence or estimator. We found no evidence that the trial derived its 50% null rate from the Italian series.
+
+The published summaries cannot establish a corrected rate or identify which record needs revision. Could the investigators clarify the time origin, the analysis population and how surgery entered the PFS calculation? An aggregate table showing the number at risk, events and censorings at each distinct time through six months would allow independent verification without releasing individual records. Until then, the six-month figure merits a qualification wherever it is used as a historical control.
+
+## References
+
+1. Wąż J, Remiszewski P, Spałek M, et al. The role of metastasectomy and chemotherapy in the multimodal treatment of extraskeletal myxoid chondrosarcoma — a case series with literature review. Oncol Clin Pract. 2026. [doi 10.5603/ocp.108816](https://doi.org/10.5603/ocp.108816).
+2. Stacchiotti S, Dagrada GP, Sanfilippo R, et al. Anthracycline-based chemotherapy in extraskeletal myxoid chondrosarcoma: a retrospective study. Clin Sarcoma Res. 2013, 3, 16. [doi 10.1186/2045-3329-3-16](https://doi.org/10.1186/2045-3329-3-16).
+3. Hindi N, Palmerini E, Carrasco-Garcia I, et al. Phase II of sunitinib plus nivolumab in extraskeletal myxoid chondrosarcoma: Results from the GEIS, ISG, and UCL IMMUNOSARC II Study. J Clin Oncol. 2025, 43 (16 suppl), abstract 11513. [doi 10.1200/JCO.2025.43.16_suppl.11513](https://doi.org/10.1200/JCO.2025.43.16_suppl.11513).
+
+## Data and methods
+
+This analysis used publicly reported aggregate outcomes and published follow-up times. The [calculation and sensitivity checks](../benchmark/README.md) and [event-order enumeration](landmarks.py) are available for inspection.
+
+## Use of artificial intelligence
+
+OpenAI language models were used to search the literature, extract reported measurements, write and run analysis code, draft this letter and check the interpretation. This draft awaits independent human verification and author approval.

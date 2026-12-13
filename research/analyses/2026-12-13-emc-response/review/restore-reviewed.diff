@@ -1,0 +1,42 @@
+--- a/note/landmarks.py
++++ b/note/landmarks.py
+@@ -3,4 +2,0 @@
+-import argparse
+-import csv
+-import io
+-import json
+@@ -11 +7,4 @@
+-
++import argparse
++import csv
++import io
++import json
+--- a/benchmark/check_2013.py
++++ b/benchmark/check_2013.py
+@@ -2,3 +1,0 @@
+-import json
+-import sys
+-import xml.etree.ElementTree as ET
+@@ -7,0 +5 @@
++import json
+@@ -8,0 +7 @@
++import sys
+@@ -9,0 +9,2 @@
++import xml.etree.ElementTree as ET
++
+@@ -100 +100,0 @@
+-
+--- a/benchmark/README.md
++++ b/benchmark/README.md
+@@ -40 +40 @@
+-The [2025 IMMUNOSARC II abstract](https://doi.org/10.1200/JCO.2025.43.16_suppl.11513) gives a 50% null without documenting its derivation. The [cohort protocol and source audit](../endpoint/README.md) provide clinical context and a two-stage rule. The background paragraph cites a different chemotherapy series. The [2026 review](https://doi.org/10.5603/ocp.108816) repeats the Italian six-month figure on page 2, citing the original as reference 11. The protocol does not attribute the trial’s 50% null to the Italian series. No reconstructed estimate should replace it. Before using this historical comparator, request clarification of PFS origin, unrounded event and censoring counts by interval, analytic population and estimator. The exact-title Europe PMC and Crossref DOI metadata checks did not surface a correction. No external contact was made.
++The [2025 IMMUNOSARC II abstract](https://doi.org/10.1200/JCO.2025.43.16_suppl.11513) gives a 50% null without documenting its derivation. The [cohort protocol and source audit](../endpoint/README.md) provide clinical context and a two-stage rule. The background paragraph cites a different chemotherapy series. The [2026 review](https://doi.org/10.5603/ocp.108816) repeats the Italian six-month figure on page 2, citing the original as reference 11. Do not attribute it to this series or substitute any reconstructed estimate. Before using this historical comparator, request clarification of PFS origin, unrounded event and censoring counts by interval, analytic population and estimator. The exact-title Europe PMC and Crossref DOI metadata checks did not surface a correction. No external contact was made.
+--- a/endpoint/README.md
++++ b/endpoint/README.md
+@@ -6,2 +6 @@
+-scope: GEIS-52 public documents and the chemotherapy series cited for EMC.
+-audience: [external reviewers, maintainers]
++level: L3
+@@ -26,2 +24,0 @@
+-
+-See the [exact calculation and internal controls](boundary.md) for the consequences of reading the interim threshold literally.

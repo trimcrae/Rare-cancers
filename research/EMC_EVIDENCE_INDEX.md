@@ -3,8 +3,8 @@ id: DOC-EMC-EVIDENCE-INDEX
 title: EMC research evidence index
 kind: memo
 status: live
-date: 2026-12-12
-last_verified: 2026-12-12
+date: 2026-12-13
+last_verified: 2026-12-13
 purpose: Connect research decisions to public data, analyses and limitations.
 scope: Dated entries across the EMC program. Older entries retain their original verification scope.
 audience: [external reviewers, maintainers]
@@ -12,7 +12,11 @@ audience: [external reviewers, maintainers]
 
 # EMC research evidence index
 
-The December 10, 2026 snapshot is extended by the December 12 lung analysis. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
+The December 10, 2026 snapshot is extended by the December 12 and 13 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
+
+**[December 13 · Treatment response and six-month benchmarks](analyses/2026-12-13-emc-response/README.md)** — The 2013 chemotherapy table and reported surgical censoring are difficult to reconcile with the six-month curve. Qualify the published 50% figure pending clarification. Neither mathematical lower bound supplies a corrected survival rate. [Draft letter and sources](analyses/2026-12-13-emc-response/note/letter.md). Further tests of the lung-associated gene list do not justify treatment prediction.
+
+**Update to the August endpoint analysis.** The [GEIS-52 protocol](analyses/2026-12-13-emc-response/endpoint/README.md) specifies a Simon two-stage design for EMC and cites Drilon in the rationale. Its 50% threshold has no established derivation from the 2013 series. The [interim rule calculation](analyses/2026-12-13-emc-response/endpoint/boundary.md) supersedes interpretation of a fixed-sample 16/23 comparison as the trial test. Actual interim conduct remains unknown.
 
 **[December 12 · Lung metastases and pazopanib response](analyses/2026-12-12-emc-lung/README.md)** — The two lung biopsies outranked both soft tissue biopsies on the broad trial gene list. The narrower ten-gene pattern followed a blood vessel reference even among soft tissue biopsies in other sarcomas. In [23 other sarcomas](analyses/2026-12-12-emc-lung/drug/README.md), the broad list tracked pazopanib outcome categories but weakened under measurement checks. The tissue sources of the ten original trial RNA specimens remain unresolved. Neither score has been validated for treatment selection.
 

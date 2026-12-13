@@ -1,0 +1,24 @@
+Focused repair verification, 13 December 2026
+
+PASS for the revised technical letter. Its SHA-256 matches the requested version. The letter explicitly states how months were inferred, assumes both surgeries occurred strictly before six months, and removes the 2025 illustration. It consistently distinguishes conditional mathematical bounds from a corrected clinical estimate. No unresolved methodological blocker for a clarification draft. Human source verification and author approval remain outstanding.
+
+All earlier input digests, scripts and numeric outputs match the first review. Both local replays passed. Figure 2 reads 51.85% at six months, below 55.56% with arbitrary ordering of the six exits and at least two earlier censors, and below 63.64% retaining the printed timing. Both readings can have an eight-month median.
+
+The updated memo correctly links the 2026 citation and the GEIS-52 two-stage design, checked against protocol v8 p.64 and reference 37. Small wording issue only in the memo. Replace “Do not attribute it to this series” with “The protocol does not attribute the trial’s 50% null to the Italian series” to avoid ambiguity with the 2026 review’s actual attribution. Other lung-series citations were outside this repair check.
+
+SHA-256
+34b0c6c16b3c9428144f2b45482ca0e3c7ae4d6c72b0a60c5c8b6cf122b3608b  /tmp/dec13/method_review.txt
+85ee3eccb13396758f6cc0b3ca47abdf2e3add3f54114febed8c0a03e4127931  /tmp/dec13/stac
+b80df98ebbb96697835a31e07820b69a8e2e7c106efe40d356d88435e39cbdcf  /tmp/dec13/waz
+e859020694beeb88c8e82c43cd9942246d79923daf3376800a40ee2e62756415  /tmp/emc-next-clinical/xml
+c04b81537eea4c82ffd681e8972f228be052cd720d8a2c5b09a294e3715176ea  /tmp/emc-next-clinical/endpoint/contract_8.pdf
+a34f5de3375f08d05cf5b249ed4ef9c0077ad4d5e31d4ee35fd3b683a73b1499  modalities/km-figure-readings.json
+b2d26e555045d69e983b124d11601e4c1b317735d8e1c9d4be3c7c7f4f8fbf9a  modalities/figures/stacchiotti2013-csr-3-16-fig2.png
+68cf5d99f4598955f85ee30f02fcb3d16a1dce0fb086b3bf66564a3f839f82da  analyses/2026-12-13-emc-response/note/letter.md
+75ad45d40a5ff8820a5eb15fe6bee1c52d816fb45dc04cc461c14f7d1a29f1dc  analyses/2026-12-13-emc-response/note/landmarks.py
+0d0ef3a288736bf7f7c7550200530c1836061d1fd67d5971f3918c10369f6976  analyses/2026-12-13-emc-response/note/bounds.csv
+4e294f7e103ee72176d6fa98db91aa661c892f1332a9ed41a2201f183fec852f  analyses/2026-12-13-emc-response/note/readings.csv
+10fcc4763ea90d14f5d7c86fa8075da200a8efa3dd9c2688deede8b5ff70a689  analyses/2026-12-13-emc-response/benchmark/README.md
+a723a22610cbc859ed5af62bea7ff4454d83b3ef07ea695e9570b3eaf425ae7e  analyses/2026-12-13-emc-response/benchmark/check_2013.py
+e5978c9686bdd6e06fa86272c75b718d0ccb6f75898a20873a7a631fa20fc47b  analyses/2026-12-13-emc-response/benchmark/result.txt
+9241f7cf6274ad22be377f6c621690421a9252c7f8479255f5a5f8a7234be345  analyses/2026-12-13-emc-response/endpoint/README.md

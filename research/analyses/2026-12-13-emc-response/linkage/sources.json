@@ -1,0 +1,335 @@
+{
+  "scope": "Selected retrieval receipts on 2026-12-13. SHA-256 hashes cover exact response bytes, including access-denial messages for failed requests. Dynamic indexes may change. Full-text review is limited to the items described.",
+  "requests": [
+    {
+      "key": "asco2018-oa",
+      "url": "https://api.openalex.org/works/W2889977747",
+      "utc": "2026-12-13T01:31:48+00:00",
+      "status": 200,
+      "bytes": 32182,
+      "sha256": "324dc6a5a045baf3f7ec7352cc6c8afcc48c78381848a5e8dd9bd09ad35505c0",
+      "type": "application/json",
+      "review": "ASCO abstract with treatment counts. Reconstruct words using indices from abstract_inverted_index."
+    },
+    {
+      "key": "clinical-dfsp",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT01059656",
+      "utc": "2026-12-13T01:30:43+00:00",
+      "status": 200,
+      "bytes": 12690,
+      "sha256": "7795d611e5699ee841c4b8274cfa1d3ec559b0c408e903232a007664e3ca4313",
+      "type": "application/json",
+      "review": "NCT01059656 links EudraCT 2009-014096-46 and P090402. hasResults false."
+    },
+    {
+      "key": "eu-dfsp-reg",
+      "url": "https://www.clinicaltrialsregister.eu/ctr-search/trial/2009-014096-46/FR",
+      "utc": "2026-12-13T01:31:15+00:00",
+      "status": 200,
+      "bytes": 52756,
+      "sha256": "de92da99d42a0adc1845f1aa7d0bf12cf7b117c7e6d77c11025c26303d3e973e",
+      "type": "text/html; charset=UTF-8",
+      "review": "French trial protocol P090402."
+    },
+    {
+      "key": "eu-dfsp",
+      "url": "https://www.clinicaltrialsregister.eu/ctr-search/search?query=dermatofibrosarcoma%20AND%20pazopanib",
+      "utc": "2026-12-13T01:30:43+00:00",
+      "status": 200,
+      "bytes": 30421,
+      "sha256": "6ebba5ddac95d9132d680172223f14cb0db3fe6c7df653b958369831e4e2f330",
+      "type": "text/html; charset=UTF-8",
+      "review": "Search result for 2009-014096-46 reports no results available."
+    },
+    {
+      "key": "pmc-dfsp",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A32956651&resultType=core&format=json",
+      "utc": "2026-12-13T01:31:16+00:00",
+      "status": 200,
+      "bytes": 12955,
+      "sha256": "2dc4bfbde821df2e0b511752de74feb6bbbf57dbbf853ea023a40ea4949001c4",
+      "type": "application/json;charset=UTF-8",
+      "review": "Study abstract. No GEO code to response mapping."
+    },
+    {
+      "key": "geo-list",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE150nnn/GSE150787/suppl/",
+      "utc": "2026-12-13T01:30:44+00:00",
+      "status": 200,
+      "bytes": 597,
+      "sha256": "df27edc154f990f987013cb414150f64e0b6b0bacd2852c5e6a13d3f84036587",
+      "type": "text/html;charset=UTF-8",
+      "review": "Only one workbook in the supplement directory."
+    },
+    {
+      "key": "geo-sheet",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE150nnn/GSE150787/suppl/GSE150787_data_sheets.xlsx",
+      "utc": "2026-12-13T01:30:43+00:00",
+      "status": 200,
+      "bytes": 133938,
+      "sha256": "5f55b15f27d439b1c9d9308e40cb546630dddd77e984237b6fea026a93f7c2b7",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "review": "Baseline and non-normalized measurements. Same SHA-256 used by the earlier replay."
+    },
+    {
+      "key": "geo-soft",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE150nnn/GSE150787/soft/GSE150787_family.soft.gz",
+      "utc": "2026-12-13T01:30:44+00:00",
+      "status": 200,
+      "bytes": 2580,
+      "sha256": "798fd666e6424ec4546831cf4e07b7b516eaffc74bd63fd8596296864dafa079",
+      "type": "application/x-gzip",
+      "review": "20 sample titles. No individual responses or on-treatment times seen in sample attributes."
+    },
+    {
+      "key": "trial-proj",
+      "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA633581",
+      "utc": "2026-12-13T01:31:16+00:00",
+      "status": 200,
+      "bytes": 53384,
+      "sha256": "b11622801860906dab2faa3ee67f418bc0eb4a38ad418898cd9ab221f85cb6bc",
+      "type": "text/html; charset=UTF-8",
+      "review": "BioProject description and GEO links."
+    },
+    {
+      "key": "dt-dfsp",
+      "url": "https://api.datacite.org/dois?query=%22GSE150787%22+OR+%22NCT01059656%22+OR+%22PRJNA633581%22+OR+%2210.1016%2Fj.jid.2020.06.039%22",
+      "utc": "2026-12-13T01:30:42+00:00",
+      "status": 200,
+      "bytes": 204,
+      "sha256": "f0fdd098468f65800993c4fb426a26bd412f979729b5e40b9658ca8dbb3a7321",
+      "type": "application/json; charset=utf-8",
+      "review": "Zero indexed DOI records returned for the identifiers queried."
+    },
+    {
+      "key": "biostudies",
+      "url": "https://www.ebi.ac.uk/biostudies/api/v1/search?query=GSE150787",
+      "utc": "2026-12-13T01:30:43+00:00",
+      "status": 200,
+      "bytes": 319,
+      "sha256": "4c16bbd3bc2e6595b57e65716789ec0b5a52a03d82108ade8c0dbc8b3ccaedc2",
+      "type": "application/json;charset=UTF-8",
+      "review": "Zero hits for GSE150787."
+    },
+    {
+      "key": "dad-dfsp",
+      "url": "https://www.ebi.ac.uk/biostudies/api/v1/search?query=NCT01059656",
+      "utc": "2026-12-13T01:31:16+00:00",
+      "status": 200,
+      "bytes": 331,
+      "sha256": "2e1a5427008ba2fe55b90fd3d2b93e7df12633735598261ff4b85da429dbbdbb",
+      "type": "application/json;charset=UTF-8",
+      "review": "Zero hits for NCT01059656."
+    },
+    {
+      "key": "ena-dfsp",
+      "url": "https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=study_accession%3D%22PRJNA633581%22&format=json",
+      "utc": "2026-12-13T01:31:16+00:00",
+      "status": 200,
+      "bytes": 5,
+      "sha256": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d",
+      "type": "application/json",
+      "review": "No read runs returned for this exact query. This is a targeted expression study."
+    },
+    {
+      "key": "oa-dfsp2",
+      "url": "https://api.openalex.org/works?search=%22GSE150787%22+OR+%22NCT01059656%22+OR+%22dermatofibrosarcome%22+AND+%22pazopanib%22&per_page=100&select=id,doi,title,open_access",
+      "utc": "2026-12-13T01:30:42+00:00",
+      "status": 200,
+      "bytes": 13022,
+      "sha256": "16f2ff71a1355e9c37bffdbab519314794d0f0488574c8b4fb13bc5bfbad43ad",
+      "type": "application/json",
+      "review": "Title screening for French and earlier studies."
+    },
+    {
+      "key": "fr2018",
+      "url": "https://api.crossref.org/works/10.1016/j.annder.2018.09.148",
+      "utc": "2026-12-13T01:31:15+00:00",
+      "status": 200,
+      "bytes": 5163,
+      "sha256": "6da4ab20e97aee4a9d7dd7018d01ac2da6035f76d75e782d90bf931b1e38c1ec",
+      "type": "application/json",
+      "review": "French abstract metadata only."
+    },
+    {
+      "key": "oa-dfsp-citing",
+      "url": "https://api.openalex.org/works?filter=cites:W3087190874&per_page=200&select=id,doi,title,open_access",
+      "utc": "2026-12-13T01:31:48+00:00",
+      "status": 200,
+      "bytes": 8709,
+      "sha256": "308b65baa44c4af954a5b56d133b8cb5e2380c2f24a6ab3544290ea02bc6d4a5",
+      "type": "application/json",
+      "review": "Citation titles screened for a direct linkage or a related cohort."
+    },
+    {
+      "key": "follow-2021-bioc",
+      "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC8124845/unicode",
+      "utc": "2026-12-13T01:32:33+00:00",
+      "status": 200,
+      "bytes": 93222,
+      "sha256": "16d5acfa4fa857b92abc7bda50608a43a1dba6f66d4644f2be00f0ac1179149e",
+      "type": "application/json",
+      "review": "Related series, four patients received pazopanib. No GEO linkage found."
+    },
+    {
+      "key": "follow-2021-oa",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8124845.1/PMC8124845.1.xml",
+      "utc": "2026-12-13T01:32:33+00:00",
+      "status": 200,
+      "bytes": 109117,
+      "sha256": "043b6366865bac018429a016f5351e9788ba43ca2c5d4b235d1ad650e10814bc",
+      "type": "binary/octet-stream",
+      "review": "Related series, article XML and table check."
+    },
+    {
+      "key": "hal-dfsp",
+      "url": "https://api.archives-ouvertes.fr/search/?q=doiId_s%3A%2210.1016%2Fj.jid.2020.06.039%22&fl=title_s,doiId_s,files_s,fileMain_s,linkExtUrl_s,uri_s,fileLicenses_s",
+      "utc": "2026-12-13T01:30:42+00:00",
+      "status": 200,
+      "bytes": 680,
+      "sha256": "ff884ccd00bf3729c0f854f28394818a2a776b58e41de1f35a2964073f131073",
+      "type": "application/json; charset=utf-8",
+      "review": "French HAL metadata lists an accepted manuscript URL."
+    },
+    {
+      "key": "hal-pdf",
+      "url": "https://amu.hal.science/hal-03623658/file/S0022202X20320674.pdf",
+      "utc": "2026-12-13T01:30:42+00:00",
+      "status": 403,
+      "bytes": 93,
+      "sha256": "0d3e98ca727fc1201b436170af5a63f23348aaf146a3ac6234f6c4da283e8b34",
+      "type": "text/html",
+      "review": "HTTP access denied to the PDF."
+    },
+    {
+      "key": "jid-pdf",
+      "url": "https://www.jidonline.org/article/S0022202X20320674/pdf",
+      "utc": "2026-12-13T01:31:16+00:00",
+      "status": 403,
+      "bytes": 5892,
+      "sha256": "29e23293a2b17ae30620c3661b1371b9bbdad1377d45faf43109f6c193a87d77",
+      "type": "text/html; charset=UTF-8",
+      "review": "HTTP challenge rather than article content."
+    },
+    {
+      "key": "oa-dfsp-data",
+      "url": "https://api.openalex.org/works/W3087190874?select=id,doi,has_content,content_urls,locations",
+      "utc": "2026-12-13T01:31:15+00:00",
+      "status": 200,
+      "bytes": 2976,
+      "sha256": "03a8a4a497badf1c668c6b7b9213eae40135190c6817b97d98f7828062d1742b",
+      "type": "application/json",
+      "review": "OpenAlex metadata lists content links."
+    },
+    {
+      "key": "openalex-pdf",
+      "url": "https://content.openalex.org/works/W3087190874.pdf",
+      "utc": "2026-12-13T01:31:21+00:00",
+      "status": 401,
+      "bytes": 121,
+      "sha256": "a51a6fb41efa67bc3eaa6f96a1f8bbe74716087a26174490cb54bb1d4279c0a8",
+      "type": "application/json",
+      "review": "Anonymous content access returned API key required."
+    },
+    {
+      "key": "openalex-grobid_xml",
+      "url": "https://content.openalex.org/works/W3087190874.grobid-xml",
+      "utc": "2026-12-13T01:31:21+00:00",
+      "status": 401,
+      "bytes": 121,
+      "sha256": "a51a6fb41efa67bc3eaa6f96a1f8bbe74716087a26174490cb54bb1d4279c0a8",
+      "type": "application/json",
+      "review": "Anonymous content access returned API key required."
+    },
+    {
+      "key": "hal-emc",
+      "url": "https://api.archives-ouvertes.fr/search/?q=doiId_s%3A%2210.1016%2FS1470-2045%2819%2930319-5%22+OR+%28title_t%3Apazopanib+AND+title_t%3Aextraskeletal%29&fl=title_s,doiId_s,files_s,fileMain_s,linkExtUrl_s,uri_s",
+      "utc": "2026-12-13T01:30:42+00:00",
+      "status": 200,
+      "bytes": 116,
+      "sha256": "316b596864c92e18c8f6688107ad49ecfc3fe632ebdc85efe82c65ed28ba8064",
+      "type": "application/json; charset=utf-8",
+      "review": "No hit with this DOI or joint title query."
+    },
+    {
+      "key": "geis-istex",
+      "url": "https://api.istex.fr/document/?q=doi%3A%2210.1016%2FS1470-2045%2819%2930319-5%22&output=id,title",
+      "utc": "2026-12-13T01:31:16+00:00",
+      "status": 200,
+      "bytes": 591,
+      "sha256": "6ad798177bc7d2848cd93addab680fb85e9513dcb6bcb6f517e8423639fe7d2f",
+      "type": "application/json; charset=utf-8",
+      "review": "DOI matched one article."
+    },
+    {
+      "key": "istex-metadata",
+      "url": "https://api.istex.fr/document/DAA2FE9025AA5E1AA19C9CC8DC2466C7FE4C64A6",
+      "utc": "2026-12-13T01:31:48+00:00",
+      "status": 200,
+      "bytes": 28234,
+      "sha256": "83c2cbc4da3af272821848e42b9673ecfed7144215ed9c535c480765aeea1ea2",
+      "type": "application/json; charset=utf-8",
+      "review": "Record lists accessCondition.value closed. Metadata and abstract only."
+    },
+    {
+      "key": "sem-geis",
+      "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/S1470-2045(19)30319-5?fields=title,openAccessPdf",
+      "utc": "2026-12-13T01:30:43+00:00",
+      "status": 200,
+      "bytes": 246,
+      "sha256": "e8863f52ce53925d18bd57601c55e3b24fd79bf3983cb62ec6bf33c44c257cab",
+      "type": "application/json",
+      "review": "No open PDF link listed."
+    },
+    {
+      "key": "oa-geis-data",
+      "url": "https://api.openalex.org/works/W2963162257?select=id,doi,has_content,content_urls,locations",
+      "utc": "2026-12-13T01:31:15+00:00",
+      "status": 200,
+      "bytes": 3530,
+      "sha256": "e89ab4251fb6f0334f91f76f4cb38b60d4044bf9987c6f632e27f0b061e26ae1",
+      "type": "application/json",
+      "review": "No full content listed."
+    },
+    {
+      "key": "oa-geis-italy",
+      "url": "https://api.openalex.org/works?search=%22pazopanib%22+%22condrosarcoma+mixoide+extrascheletrico%22&per_page=100&select=id,doi,title,open_access",
+      "utc": "2026-12-13T01:31:16+00:00",
+      "status": 200,
+      "bytes": 1244,
+      "sha256": "52018d4060f2bf1282e8a62df87cd9d852c2385ff3830afdab55f2b4598a4eab",
+      "type": "application/json",
+      "review": "No hits with this search."
+    },
+    {
+      "key": "oa-geis-spain",
+      "url": "https://api.openalex.org/works?search=%22pazopanib%22+%22condrosarcoma+mixoide+extraesquel%C3%A9tico%22&per_page=100&select=id,doi,title,open_access",
+      "utc": "2026-12-13T01:31:16+00:00",
+      "status": 200,
+      "bytes": 1676,
+      "sha256": "50498bc7169edead08a97bcbec82050904fbcb5782d90d05e4d3a599f1fc7e75",
+      "type": "application/json",
+      "review": "A different sarcoma."
+    },
+    {
+      "key": "oa-geis-sites",
+      "url": "https://api.openalex.org/works?search=%22pazopanib%22+%22extraskeletal+myxoid%22+%22primary+tumours%22+%22GEIS%22&per_page=100&select=id,doi,title,open_access",
+      "utc": "2026-12-13T01:31:16+00:00",
+      "status": 200,
+      "bytes": 3402,
+      "sha256": "6429e5aef027da62c293dfd1050af615ac5c4e426c92ab20d61e5153587c1146",
+      "type": "application/json",
+      "review": "Guidelines and recommendations at title screening."
+    },
+    {
+      "key": "geis-eu-reg",
+      "url": "https://www.clinicaltrialsregister.eu/ctr-search/trial/2013-005456-15/IT",
+      "utc": "2026-12-13T01:32:02+00:00",
+      "status": 200,
+      "bytes": 69007,
+      "sha256": "07c134b8e55bca227397bcc9b951feca99dcc9e52d97f83b259e56947862ff42",
+      "type": "text/html; charset=UTF-8",
+      "review": "EMC translational objectives on protein assays in primary tumor. No RNA specimen roster."
+    }
+  ]
+}

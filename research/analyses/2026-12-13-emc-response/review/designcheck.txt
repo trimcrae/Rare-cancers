@@ -1,0 +1,19 @@
+GEIS-52 Stage 2, Cohort 2 (EMC) — independent check
+
+The public rule and the nominal design disagree by one person at interim under a standard binomial Simon model. This is a documentation question. Actual conduct and the clinical interpretation of the signal cannot be recovered from aggregate counts.
+
+Sources. Full protocol v8 p.64 and CTIS contract_12 PDF p.106 (printed v11 p.104) specify 50% versus 80% six-month progression-free survival, 5% type I error, 90% power. Both say “at least 13” of the first 20 and “at least 15” of 22. The v11 synopsis and Spanish summary repeat the counts. The explicit cohort paragraph is more specific than generic survival-design language. Sections 11.3–11.6 allow extra recruitment for unevaluable cases, distinguish analysis sets, describe proportions and Kaplan–Meier, and defer interim details to the statistical analysis plan.
+
+Method. For independent complete binary outcomes with common probability p, no early success and binding futility, continue if X≥a in m and declare promising if X+Y≥b in N. Compute Pr(go)=sum over i=a…m of Pr[Bin(m,p)=i] Pr[Bin(N−m,p)≥b−i]. Evaluate at p=.50 and .80. Minimax first minimizes maximum N under both constraints, breaking ties by smaller expected enrollment under the null, m+(N−m) Pr₀(X≥a). Enumerating N=2…22, 1≤m<N, 1≤a≤m and a≤b≤N gives exactly one feasible rule. An interim threshold below one merely gives a fixed design. A final threshold below a adds nothing.
+
+Rule                                      Type I error   Power
+Printed ≥13/20 then ≥15/22                  .066900      .943855
+Unique minimax ≥14/20 then ≥15/22           .048418      .908943
+Either interim then ≥16/22                  .026239      .867049
+Illustrative fixed ≥16/23                   .046570      .928494
+
+The printed gate only stops paths that could never reach 15 with two more successes. Its overall decision probabilities equal fixed ≥15/22. In conventional Simon notation r1=13 can mean STOP with 13 or fewer, hence continue with 14 or more. This reconciles the targets mathematically. It cannot establish what investigators meant or did. Adjacent Simon cohorts 3–6 (PDF pp.106–107) reproduce their own minimax rules using inclusive printed thresholds, so applying a blanket change to the meaning of “at least” is unwarranted.
+
+Hindi et al. ASCO 2025 abstract 11513 (doi:10.1200/JCO.2025.43.16_suppl.11513) reports 24 accrued, 23 evaluable, 16/23 free of progression, and 77% six-month PFS. If these 23 supplied the same binary outcomes and contained all planned cases, any 20 contain ≥13 successes and any 22 contain ≥15. Exactly 13/20 remains possible if all last three succeeded. Only in that case would the reconstructed interim rule matter. A fixed one-sided binomial tail for 16/23 (.04657) cannot be presented as the trial test.
+
+16/23=69.6%. An illustrative Kaplan–Meier sequence starting at 23 with one event, two censors and four further events before six months leaves 16 followed event-free and yields (22/23)×(16/20)=76.52%, rounding to 77%. This establishes compatibility only. The estimator, event ordering, censoring, exact interim and final populations and any replacement rules require the contemporaneous statistical analysis plan and aggregate counts. Neither deviation nor treatment benefit follows from this check.

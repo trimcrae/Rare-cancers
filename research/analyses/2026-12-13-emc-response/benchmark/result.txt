@@ -1,0 +1,25 @@
+Table 2 exit times [2, 3, 4, 4, 5, 5, 7, 7, 8, 8, 10]
+Starred surgical censor times [5, 5, 7]
+Only lung listed [('PD', 2), ('SD', 2)]
+Initially localized subset [('PD', 1), ('SD', 2)]
+Other patterns [('NV', 1), ('PD', 1), ('PR', 4), ('SD', 1)]
+Initially localized subset [('NV', 1), ('PD', 1), ('PR', 2)]
+After exits [[2, 10], [4, 7], [6, 5], [8, 1], [10, 0]]
+Reference plateaus [(2, 0.909684), (2, 0.909149), (3, 0.818833), (3, 0.817764), (4, 0.727982), (4, 0.726913), (4, 0.726379), (5, 0.518491), (5, 0.517422), (8, 0.173258), (8, 0.172189), (10, 0.003313), (10, 0.003313), (7, 0.517422)]
+Unstarred as events censor times [5, 5, 7]
+Step values {2: 0.909091, 3: 0.818182, 4: 0.636364, 5: 0.636364, 7: 0.509091, 8: 0.169697, 10: 0.0} maximum error 0.118942 six-month value 7/11 median 8
+Holding surgical censors 256 minimum six-month value 7/11 best max error 0.118942
+Status assignments 2048
+Tolerance 0.005 assignments 2 distinct censor-time patterns 1
+Tolerance 0.01 assignments 2 distinct censor-time patterns 1
+Tolerance 0.02 assignments 2 distinct censor-time patterns 1
+Tolerance 0.05 assignments 2 distinct censor-time patterns 1
+Closest figure fit at fixed times censor times [4, 7, 7]
+Step values {2: 0.909091, 3: 0.818182, 4: 0.727273, 5: 0.519481, 7: 0.519481, 8: 0.17316, 10: 0.0} maximum error 0.003313 six-month value 40/77 median 8
+Mid-plateau crop estimates [(2.5, 0.909684), (3.5, 0.818833), (4.5, 0.726913), (5.5, 0.518491), (6, 0.518491), (6.5, 0.518491), (7.5, 0.518491), (8.5, 0.172189), (9.5, 0.172189)]
+Nearest-month lower bound by six months (all unstarred failures)
+whole series (Fraction(7, 11), 5)
+omit early nonevaluable case (Fraction(7, 10), 5)
+Whole series, unobserved binary outcomes after two early surgeries: ['5/11', '6/11', '7/11']
+One-month stress, retain five after month six False (Fraction(36, 77), 4)
+One-month stress, retain five after month six True (Fraction(45, 77), 5)

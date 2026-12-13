@@ -1,0 +1,31 @@
+Independent computational review of the six-month EMC note, 13 December 2026
+
+Finding. The mathematical discrepancy survives challenge under the stated Kaplan–Meier assumptions. The useful scientific contribution is a specific warning about reusing a quoted six-month figure, together with a simple compatibility check. It does not establish a revised survival estimate, a particular mistaken record, a causal effect of surgery or chemotherapy, or any effect on design or interpretation of a subsequent trial. A short technical clarification is proportionate. This was an AI-assisted check, not human peer review or author approval.
+
+What I verified
+* Read the complete seven draft, code and output files listed below. Ran note/landmarks.py in verification mode. Ran benchmark/check_2013.py against the local Europe PMC XML and repository JSON. Its stdout matched result.txt byte for byte. No repo changes or external communication.
+* Wąż et al., Oncol Clin Pract. 2026, volume 22, e00526091, page 2 quotes 50% progression-free at six months and an eight-month median, explicitly citing Stacchiotti et al. as reference 11. This verifies present-day repetition, without showing formal use as a trial control.
+* Stacchiotti et al., Clin Sarcoma Res. 2013, 3, 16, pages 2–6. The PDF and XML agree on the 11 PFS times, starred operations, endpoint and censoring. The ten response-evaluable patients and 11-person PFS population differ. The paper suggests potential external-control use. The table header says PFS and graph axis says Time. Months are inferred from the published range and caption. Figure 2 has five at risk at six, and no jump there. An independent in-memory render of p. 5 at 220 dpi gave approximate vertical tick locations 461 and 805 and plateau locations 555 and 627 relative to the lower page half, yielding about 73% and 52%. These agree with the repository's calibrated crop. Both the plotted and all-unmarked-events scenarios reach a median of eight months.
+* The 256 assignments retaining all three starred censors give a minimum of 7/11 at six months. The two of 2,048 unrestricted assignments fitting the plotted plateaus require a different censor pattern. Enumerated independently from PDF-sorted times and grouped hazards. Mathematical assignments also include clinically implausible states. Permitting them strengthens the impossibility argument. Nearest-month rounding does not change the minimum assuming events precede tied censors. The one-month sensitivity numbers 45/77 and 36/77 are correct under their respective timing assumptions. The latter example produces a step at six absent from the plotted curve.
+* Separate check of all bounds.csv rows using S = R/N multiplied by (j+1)/j for each censor with j remaining after that exit. For 11 entrants, five remaining and at least two censors, the minimum under any ordering is 5/9. For 23 entrants, 16 remaining, 13 of 128 binary exit orders yield 77% rounded to nearest percent, all with exactly two censors. The illustrative sequence censor, five events, censor gives 17/22. The Hindi et al. abstract in Crossref and OpenAlex reports 77%, 16/23, a 50% null, and follow-up 18 months (8–29). Neither estimator nor derivation of the null is stated.
+
+Suggested wording and scope
+* Specify that the two early surgeries occurred strictly before six months and were counted among those six exits. A pre-event risk count with a failure exactly at six could otherwise give a different post-event value. The observed graph has no such step. Different analysis populations, time origins or censoring rules would require clarification, not an accusation of error. A coarse summary of 52% as 50% is plausible.
+* For IMMUNOSARC II say “If 23 entered the PFS risk set and 16 remained at risk at six months ...”. Continued clinical observation after progression would be distinct. Reported follow-up of 8–29 months does not establish whether earlier PFS censoring occurred. The two-censor example is strictly illustrative. If complete six-month PFS ascertainment with no earlier censoring were confirmed, that explanation would fail.
+* The benchmark memo's separate material about other lung series was read for scope. I verified Table 2 lung counts but did not audit those additional citations or the entire trial-provenance literature. No claim of priority or a resolved clinical benchmark is warranted.
+
+SHA-256 of source artifacts and materials reviewed
+85ee3eccb13396758f6cc0b3ca47abdf2e3add3f54114febed8c0a03e4127931  /tmp/dec13/stac
+b80df98ebbb96697835a31e07820b69a8e2e7c106efe40d356d88435e39cbdcf  /tmp/dec13/waz
+607a0f6349e67e153ac6cf3b78c904dbe71bb90d78c494b28eb09b7145e86376  /tmp/dec13/immu0
+e859020694beeb88c8e82c43cd9942246d79923daf3376800a40ee2e62756415  /tmp/emc-next-clinical/xml
+79eddbcaed55e4023127b2444b7ee2dc71f83832d21cac4486bdca79e6457a9a  /tmp/emc-next-clinical/endpoint/source
+a34f5de3375f08d05cf5b249ed4ef9c0077ad4d5e31d4ee35fd3b683a73b1499  modalities/km-figure-readings.json
+b2d26e555045d69e983b124d11601e4c1b317735d8e1c9d4be3c7c7f4f8fbf9a  modalities/figures/stacchiotti2013-csr-3-16-fig2.png
+6a549b50c6c69bd238c27a49e58433860d0176cafdbced20cdab64f6cd7939d1  analyses/2026-12-13-emc-response/note/letter.md
+75ad45d40a5ff8820a5eb15fe6bee1c52d816fb45dc04cc461c14f7d1a29f1dc  analyses/2026-12-13-emc-response/note/landmarks.py
+0d0ef3a288736bf7f7c7550200530c1836061d1fd67d5971f3918c10369f6976  analyses/2026-12-13-emc-response/note/bounds.csv
+4e294f7e103ee72176d6fa98db91aa661c892f1332a9ed41a2201f183fec852f  analyses/2026-12-13-emc-response/note/readings.csv
+8598d45d872b059dfdfeb483b576fdcf838908c5a0db136d74f6265795b8d1d5  analyses/2026-12-13-emc-response/benchmark/README.md
+a723a22610cbc859ed5af62bea7ff4454d83b3ef07ea695e9570b3eaf425ae7e  analyses/2026-12-13-emc-response/benchmark/check_2013.py
+e5978c9686bdd6e06fa86272c75b718d0ccb6f75898a20873a7a631fa20fc47b  analyses/2026-12-13-emc-response/benchmark/result.txt

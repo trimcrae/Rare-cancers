@@ -1,0 +1,47 @@
+Independent language-model readability review | 13 December 2026 UTC
+
+Reviewed in full
+/workspace/Rare-cancers/research/analyses/2026-12-13-emc-response/note/letter.md
+SHA-256 6a549b50c6c69bd238c27a49e58433860d0176cafdbced20cdab64f6cd7939d1
+
+Scope
+I read all 43 lines of this draft letter. For this review I did not inspect any accompanying document, source article, figure, program or output. I checked the arithmetic and logical transitions that can be checked from the draft alone. This is a readability review by an AI model. It does not verify the source data, establish an error in a clinical study or authorize submission.
+
+What I understood as a nonspecialist
+
+Question. An older study reported that about half its patients were alive without worsening disease at six months. A recent review quoted that figure. Can researchers rely on it when comparing a new EMC treatment with past outcomes?
+
+Approach. The letter compares three parts of the old report. These are the patient follow-up times, the stated rule for handling surgery, and the survival graph with its counts of patients still being followed. If follow-up stops at surgery and the cancer has not worsened, this alone should not lower the graph. The authors ask whether any ordering or classification of the reported observations can explain the graph under their assumptions.
+
+Finding. The graph appears to drop when the only two recorded departures are operations that should not cause a drop. Taking the listed times literally, the lowest possible six-month estimate is 63.6% if only four patients could have worsened or died by then. Even disregarding most dates, the reported number still under observation and the two early operations imply a lower limit of 55.6% under the stated conditions. Both are above the roughly 52% read from the graph. Neither lower limit is a proposed replacement rate. The close agreement between the graph and the text's 50% is not the central concern.
+
+Limits. These comparisons depend on common starting times, the same 11 people contributing to the summaries, the meaning and precision of the table's dates, the handling of surgery and an approximate reading of a graph. Agreement on the median cannot ensure that the curves agree at six months. This analysis cannot identify which source of information differs, determine the true rate, establish drug benefit or demonstrate a problem with the separate IMMUNOSARC II trial.
+
+Justified next step. Ask the original investigators for the start date definition, analysis population, surgery rule and a time-by-time count of events and departures from observation through six months. Flag the uncertainty when citing this figure as a comparison standard. Do not substitute either calculated limit as a new standard or infer a change in care.
+
+Section-by-section review and smallest repairs
+
+Lines 1–15, metadata, title and salutation. The disease and time point are clear. The title could identify the precise question with “Does the reported six-month progression-free survival in EMC agree with the surgery records?” Spell out EMC in a standalone title. The current title is serviceable. Keep repository metadata out of correspondence. “To the Editor” fits the format. There is no separate abstract and none is needed for this readability assessment.
+
+Line 17, opening. The connection between a recent review and an older study is understandable. The reader has to infer the clinical stakes of an external control. Replace “serve as external controls” with “provide a comparison group for future trials.” Identify the Italian study as the 2013 chemotherapy series at first mention. Do not imply the recent review introduced the discrepancy.
+
+Line 19, cohort and censoring. The difference between 11 patients and ten evaluable for shrinkage is important. Keep it. Make the statistical rule concrete with “After surgery, these patients stopped contributing follow-up. Only cancer progression or death could lower the curve.” Keep “censored” once for technical readers. If available, name the starting point as stated in the original methods and distinguish this from the assumption of a shared starting point across the table and graph.
+
+Line 21, visible discrepancy. This is the clearest paragraph. Retain the distinction between rounding 52% to 50% and the larger incompatibility. Explicitly say whether the curve remains near 52% through month six. A reader needs that value at month six to interpret both bounds. Describe the step as “near month five” if its time is read visually. Define whether the surgical marks indicate actual follow-up end dates or how the letter interprets the marks.
+
+Line 23, first bound and enumeration. This is the most important repair. “Only four entries end before month five” and “the only entries ending that month” leave month six unstated. A reader cannot infer how many possible events occurred by six months. If the source supports it, add “No other follow-up ends before month seven, so at most four events could have occurred by month six.” Then explain that the four possible events precede both month-five censors, leaving 7 of 11 event-free in the calculation. Identify the 256 assignments as two choices, event or censoring, for each of eight entries. The events-first convention and nearest-month sensitivity could move to Methods. Explain why rounding cannot move the next listed time across six months. If the next entry is earlier than month seven, revisit the argument instead of inserting this sentence.
+
+Line 25, alternative bound and median. The second check is useful but shares the same sample, starting-point and early-surgery assumptions. The lower limit of 5/9 follows because early departures leave fewer people over whom each subsequent event is counted. Add a short explanation of this fact. Clarify whether five at risk is the number immediately before or after the six-month mark and how a possible exit exactly then is handled. State the approximate six-month graph reading beside 55.6%. Since the gap is only about 3.6 percentage points, explain the reading precision or qualify this as a supporting check conditional on the plotted value being below 55.6%. Keep the median sentence if space allows.
+
+Line 27, separate example. The distinction between a simple count and an estimate adjusted for incomplete follow-up is useful. This is also the biggest detour. If space is tight, cut this paragraph and reference 3. If retained, introduce it as a separate trial with no demonstrated dependence on the Italian estimate. Make the arithmetic plain. “After one patient leaves follow-up, five events among 22 leave an estimated 17/22. One more departure leaves 16 people still observed without changing the estimate.” Call the null rate a “prespecified comparison rate” only if documented. Clarify the source of that 50% or drop the number. Keep the explicit warning that the sequence is hypothetical.
+
+Line 29, conclusion and request. Proportionate and actionable. “Which record needs revision” presumes an erroneous record. Prefer “which assumptions or definitions account for the difference.” Direct the request explicitly to the authors of the 2013 study. Explain that an aggregate table would show how the curve was calculated. With only 11 patients, distinct times could still be identifying when linked to published details. Avoid an unconditional privacy guarantee and request a suitably de-identified summary.
+
+Lines 31–35, references. The three citations have clear roles and the DOIs make them traceable. I have not checked them. Name “Table 2 and Figure 2 of the 2013 report [2]” at the point of comparison to avoid ambiguity between studies. If the separate trial example is kept, cite the exact source for the later trial's design threshold. Follow the target journal's citation style at submission.
+
+Lines 37–39, data and methods. The relative links work only with the expected file layout. For a standalone letter, provide a stable versioned record or an accompanying supplement. Include the assumptions, all eleven follow-up times or a compact count by month, the source of each surgical mark, the at-risk convention, and how graph heights and times were read. Distinguish values transcribed from the publication from the authors' classification choices. This is the most efficient place to explain 2 to the eighth power and nearest-month rounding. I did not open the linked materials.
+
+Lines 41–43, AI disclosure. Specific and candid about the extent of model involvement. It clearly identifies outstanding human review. Retain this status until a named human author independently checks the graph, source table, dates, code and interpretation and accepts responsibility. Ensure the singular or plural author voice reflects actual authorship. Do not treat this review as that verification.
+
+Bottom line
+The letter's central caution is understandable. Make the missing month-six premise explicit, qualify the visual estimate and preserve the distinction between a conditional lower bound and a corrected clinical result. The separate trial example is optional. No publication or scientific approval is implied.
