@@ -12,6 +12,8 @@ purpose: Find missed pulmonary outcomes and test diagnostic and timing limits.
 
 # A lung history in a supplement and an author reply
 
+**14 December update.** A [preprint comparison](../../2026-12-14-emc-nagoya/jp/README.md) traces the cavity date change. The myxoid subtype remains unverified. See the [timing check](../../2026-12-14-emc-nagoya/timeline/README.md).
+
 **One patient had 23 lung deposits, initial lung stability on pazopanib, later growth and new lesions, then a collapsed lung.** [Aiba et al., 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8284672/) include this person among 20 people with lung metastases. The [supplement, row 8 and footnote 3](https://pmc-oa-opendata.s3.amazonaws.com/PMC8284672.1/pone.0254866.s001.docx) calls the diagnosis extraskeletal chondrosarcoma. The myxoid subtype and an NR4A3 result are unverified. Keep this course separate from confirmed extraskeletal myxoid chondrosarcoma (EMC).
 
 - Row 8 gives 18 deposits near the lung surface and five deeper, bone involvement and no prior lung treatment. Best response was stable disease. The footnote explicitly describes stability of the lung metastases. There are no paired diameters here.

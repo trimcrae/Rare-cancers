@@ -20,6 +20,8 @@ Of five local disease-term records, only Rubinger has a Winnipeg or Manitoba aff
 
 ## A separate Canadian finding about lung risk
 
+**14 December update.** The [publisher tables](../../2026-12-14-emc-nagoya/toronto/README.md) confirm eight distinct lung cases and 34 classified contrast scans. The following abstract-only range and hypothetical group of 38 are superseded. See [two revised examples using the actual margins](../../2026-12-14-emc-nagoya/bounds/README.md).
+
 [Ashburner et al., publisher abstract](https://link.springer.com/article/10.1007/s00256-025-05050-w) and [PubMed](https://pubmed.ncbi.nlm.nih.gov/41074947/) report pretreatment MRI in 44 patients with extraskeletal myxoid chondrosarcoma (EMC). They report pulmonary metastases in three cases before surgery and five after surgery (14–128 months), plus four patients with lymph node spread on preoperative imaging. The abstract does not explicitly say whether a patient can appear in both lung counts. Five to eight distinct people could contribute. There are 25 EWSR1::NR4A3 and six other NR4A3 fusion cases. None of the site counts by itself identifies a particular fusion. No link to the interferon case was found.
 
 The authors report an association between a “solid” pattern of contrast enhancement in the primary tumor and metastatic disease (P = 0.035). **The abstract cannot tell us whether this feature predicts later lung spread.** Some patients already had metastases. The reported enhancement percentages also point to a smaller analysis group.
