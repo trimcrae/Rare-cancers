@@ -12,6 +12,8 @@ audience: [maintainers, external reviewers]
 
 # What a platinum drug mention can tell us about lung response
 
+**Follow-up, 14 December 2026.** The [archived journal PDF and timeline](../../2026-12-14-emc-pediatric/report/README.md) now establish that the authors described lung pathology consistent with metastasis. There are still no measurements isolating the first course of chemotherapy. The original abstract-only assessment follows.
+
 **The patient with the most relevant lung history also had surgery.** In [Ibrahim et al., 2014, abstract](https://pubmed.ncbi.nlm.nih.gov/25550031/), a right lower lung mass was noted five months after amputation for reported pediatric EMC. The patient received one course of ifosfamide, carboplatin and etoposide, had the mass removed, then received eight further courses. The authors describe remission on imaging at two-year follow-up. They do not give dimensions on either side of the first course in the abstract. A [later case report, Discussion](https://pmc.ncbi.nlm.nih.gov/articles/PMC6485760/) calls the earlier lesion metastatic. We could not verify its pathology or the reference date for the remission assessment from the full original. The publisher PDF returned an access error. This is a different combination from the one cited in 1987. There is no way to isolate a drug effect from the available account.
 
 Tracing this citation led to the [Ankara surgical study](../timing/README.md). Its individual rows do not specify chemotherapy drugs. The earlier pediatric case must not be counted in that series on the strength of a citation.
