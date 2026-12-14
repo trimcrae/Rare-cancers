@@ -4,7 +4,7 @@ title: EMC research evidence index
 kind: memo
 status: live
 date: 2026-12-13
-last_verified: 2026-12-13
+last_verified: 2026-12-14
 purpose: Connect research decisions to public data, analyses and limitations.
 scope: Dated entries across the EMC program. Older entries retain their original verification scope.
 audience: [external reviewers, maintainers]
@@ -12,7 +12,9 @@ audience: [external reviewers, maintainers]
 
 # EMC research evidence index
 
-The December 10, 2026 snapshot is extended by the December 12 and 13 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
+The December 10, 2026 snapshot is extended by the December 12–14 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
+
+**[December 14 · Four EMC cases in the first IMMUNOSARC trial](analyses/2026-12-14-emc-lung-growth/README.md)** — All four plotted cases extend past 11 months without earlier progression. Only one formal partial response was reported. Across 49 people with different sarcomas, the six-month estimate checks out, but the [reported confidence limits](analyses/2026-12-14-emc-lung-growth/precision/README.md) are unusually narrow. [Separate recruitment periods](analyses/2026-12-14-emc-lung-growth/membership/README.md) · [Lung measurements and a Japanese summary discrepancy](analyses/2026-12-14-emc-lung-growth/east/README.md)
 
 **[December 13 · What did stable disease mean on pazopanib?](analyses/2026-12-13-emc-pazopanib-stability/README.md)** — Assuming the two trial charts track the same people, 6 of 8 stable cases with some shrinkage and 1 of 8 without were still being followed without progression at month 20. Missing scan dates prevent an early prediction. [Checks on the printed counts](analyses/2026-12-13-emc-pazopanib-stability/figure/README.md) · [Which group reproduces the one- and two-year estimates?](analyses/2026-12-13-emc-pazopanib-stability/overall/README.md)
 
