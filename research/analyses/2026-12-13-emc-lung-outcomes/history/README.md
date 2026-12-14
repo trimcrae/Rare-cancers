@@ -12,6 +12,8 @@ audience: [maintainers, external reviewers]
 
 # What the earlier studies can tell us
 
+**December 14 update.** The [recovered McGrory report](../../2026-12-14-emc-series/han/README.md) describes outcomes for three people who initially had lung metastases. Two accounts imply different numbers of deaths among chemotherapy recipients. Lung measurements remain unavailable. The original abstract-based assessment follows.
+
 **A response in someone with lung metastases can come from tumors elsewhere.** There is evidence consistent with improvement in the lungs on sunitinib. The numerical change we could trace in that report describes an abdominal metastasis. We found no separate, paired lung measurements in the material checked here.
 
 ## Sunitinib
