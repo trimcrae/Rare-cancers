@@ -12,6 +12,8 @@ audience: [external reviewers, maintainers]
 
 # Reading deeper recovered more than adding sarcoma papers
 
+**Correction, 14 December 2026.** Khoury et al. (PMC2987713) explicitly list one EMC participant in Tables 1 and 5. The original supplementary ledger incorrectly says “without explicit EMC.” [The additional table search](../../2026-12-14-emc-japan/back/README.md) explains why the record was missed. The report gives no assignable treatment response and falls outside the main 659 reports. The original ledger is preserved.
+
 **Historical extraction.** This section and its replay retain the original six before adjudication. Use [the corrected five-group result](../../2026-12-13-emc-validation/README.md) for best overall response. The original count includes a target-lesion label. A [separate figure finding](../../2026-12-13-emc-validation/adjudication/README.md) is conditional.
 
 **One trial group yielded a specific EMC response category from its indexed title and abstract. Six did after targeted reading of the reports and figures. All six were among the papers already retrieved in the original screen.** The 629 papers outside that screen yielded no further *clear* category under the chosen rules. The point of the comparison is retrieval. The numbers do not describe how often a treatment works.
