@@ -22,6 +22,16 @@ related: [DOC-EMC-BIOMARKER-SELECTED]
 
 # TSC2 inactivation in EMC — measured, and what it does and does not open
 
+## Evidence update, 15 December 2026
+
+**The previous zero-exposure statement is superseded.** The [Michigan treatment history](../../analyses/2026-12-15-emc-profiling/mtor/README.md) documents rapamycin use in metastatic EMC. [Davis et al., Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC5400622/) and the [clinical supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC5400622.1/oncotarget-08-21770-s002.docx) describe lung progression before treatment and at discontinuation. [Two trial participants](https://pmc.ncbi.nlm.nih.gov/articles/PMC3342254/) may overlap this history. The third reopening condition below has been met for evidence review. Neither a TSC-directed treatment decision nor benefit from mTOR inhibition is established.
+
+The [source audit](../../analyses/2026-12-15-emc-profiling/us/README.md) also identifies a diagnostic conflict in the sole PDMR donor. Treat its EMC status and the historical single-copy conclusion as unresolved. Excluding that donor leaves zero of two in the earlier non-MSK mutation comparison. The original one-in-75 MSK result is unchanged. New allele-specific data require separate validation. Keep the proposed paper on hold.
+
+## Historical assessment, 24 August 2026
+
+The following text and the August JSON preserve the earlier assessment. Apply the updates above when reusing them.
+
 > ## ⏸ STATUS: DEPRIORITISED — the finding stands, the paper is not being written
 >
 > **trimcrae, 2026-08-24, on being shown the measured rate:** *"if it's 1 in 75, that doesn't really

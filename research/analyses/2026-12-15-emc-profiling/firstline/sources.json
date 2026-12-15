@@ -1,0 +1,665 @@
+{
+  "retrieval": {
+    "2014oa": {
+      "url": "https://api.openalex.org/works/https://doi.org/10.1016/j.ejca.2014.03.013",
+      "checked": "2026-12-15T14:07:21.742758+00:00",
+      "status": 200,
+      "bytes": 33819,
+      "sha256": "f81026e53ab86f836691db38ae1d87c6ac847adf9f0644f391a617cb40ae22bd"
+    },
+    "2014sup": {
+      "url": "https://api.crossref.org/works/10.1016/j.ejca.2014.03.013",
+      "checked": "2026-12-15T14:06:41.724702+00:00",
+      "status": 200,
+      "bytes": 9938,
+      "sha256": "942981b57a2024ac6ff05d1334ec60d7bb87979199037a931849298867cb3075"
+    },
+    "2017paz": {
+      "url": "https://api.crossref.org/works/10.1200/jco.2017.35.15_suppl.11062",
+      "checked": "2026-12-15T14:05:35.892371+00:00",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    "2017paz2": {
+      "url": "https://api.crossref.org/works/10.1200/jco.2017.35.15_suppl.11062",
+      "checked": "2026-12-15T14:06:12.094007+00:00",
+      "status": 200,
+      "bytes": 7961,
+      "sha256": "92bbd7e850c385a437c68cb1462ceacec3054712affe355ce09ce39230a75350"
+    },
+    "2018kit": {
+      "url": "https://api.crossref.org/works/10.3390/ijms19071855",
+      "checked": "2026-12-15T14:05:35.661210+00:00",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    "2018kit2": {
+      "url": "https://api.crossref.org/works/10.3390/ijms19071855",
+      "checked": "2026-12-15T14:06:07.733342+00:00",
+      "status": 200,
+      "bytes": 13753,
+      "sha256": "f7eabca6900c7f4000f8b89636c29fbf02754aa9d661abb75d8f2c071f4afa33"
+    },
+    "2020full": {
+      "url": "https://link.springer.com/article/10.1245/s10434-020-08737-7",
+      "checked": "2026-12-15T14:06:41.654790+00:00",
+      "status": 200,
+      "bytes": 354038,
+      "sha256": "30bd4174daa9093fb5e6ee4f7325d5a1fc8f11d15011dcb3840923f04fba349e"
+    },
+    "2020pdf": {
+      "url": "https://link.springer.com/content/pdf/10.1245/s10434-020-08737-7.pdf",
+      "checked": "2026-12-15T14:06:41.656615+00:00",
+      "status": 200,
+      "bytes": 354038,
+      "sha256": "ac1038cc55371192dd402db4c0a356e490b4f0e2d75de1319de5e443246dd716"
+    },
+    "PMC6073125": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6073125.1/PMC6073125.1.xml",
+      "checked": "2026-12-15T14:06:40.895573+00:00",
+      "status": 200,
+      "bytes": 55102,
+      "sha256": "6ef84cece3c06c836e646ed2b5f1b490e1e81d83b4dd4245c440660bdff880e1"
+    },
+    "PMC6073125inv": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC6073125.1/",
+      "checked": "2026-12-15T14:07:23.718258+00:00",
+      "status": 200,
+      "bytes": 2452,
+      "sha256": "b7dc98eceb617d911cf985a4cf72f9c7f0a80757a6cd0bb5f17816ce6f1da47d"
+    },
+    "PMC6766969": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6766969.1/PMC6766969.1.xml",
+      "checked": "2026-12-15T14:06:40.895010+00:00",
+      "status": 200,
+      "bytes": 141063,
+      "sha256": "392a903479b68203b19d6ad46c643d21229164fe93ef4a096011b3920aab2324"
+    },
+    "PMC6766969inv": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC6766969.1/",
+      "checked": "2026-12-15T14:07:23.362928+00:00",
+      "status": 200,
+      "bytes": 4657,
+      "sha256": "bd127ae792063590d755deb2dc824fe031023a4fd59a93d7f72b7b69e406d50a"
+    },
+    "PMC9780071": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9780071.1/PMC9780071.1.xml",
+      "checked": "2026-12-15T14:06:40.894100+00:00",
+      "status": 200,
+      "bytes": 88584,
+      "sha256": "811133c16638db0290f4a79d4b4761e9bc0c84bf0252d8d7860decc72ea57fdd"
+    },
+    "PMC9780071inv": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC9780071.1/",
+      "checked": "2026-12-15T14:07:24.092378+00:00",
+      "status": 200,
+      "bytes": 1818,
+      "sha256": "f07bbb70dc09e8395e40c89eb371b43da831128bf2a90f284f83ed8c995687c3"
+    },
+    "asco": {
+      "url": "https://api.crossref.org/works/?query.title=myxoid+chondrosarcoma&filter=from-pub-date%3A2000%2Cuntil-pub-date%3A2016%2Cprefix%3A10.1200&rows=100",
+      "checked": "2026-12-15T14:05:36.949321+00:00",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    "asco2": {
+      "url": "https://api.crossref.org/works/?query.title=myxoid+chondrosarcoma&filter=from-pub-date%3A2000%2Cuntil-pub-date%3A2016%2Cprefix%3A10.1200&rows=100",
+      "checked": "2026-12-15T14:06:21.477950+00:00",
+      "status": 200,
+      "bytes": 128976,
+      "sha256": "8d2eafc668554cb3f8776925c16bcc1dd86f5932edf487216af578db94a056e9"
+    },
+    "asco2014": {
+      "url": "https://api.crossref.org/works/10.1200/jco.2014.32.15_suppl.10589",
+      "checked": "2026-12-15T14:05:35.412864+00:00",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    "asco20142": {
+      "url": "https://api.crossref.org/works/10.1200/jco.2014.32.15_suppl.10589",
+      "checked": "2026-12-15T14:06:03.458806+00:00",
+      "status": 200,
+      "bytes": 4698,
+      "sha256": "b86d28d60a062f39796af9a9145e9a95621864a0be9ca72ff254b03bafc71511"
+    },
+    "asco2014abs": {
+      "url": "https://ascopubs.org/doi/10.1200/JCO.2014.32.15_suppl.10589",
+      "checked": "2026-12-15T14:06:41.501513+00:00",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    "asco2016": {
+      "url": "https://api.crossref.org/works/10.1200/jco.2016.34.15_suppl.11059",
+      "checked": "2026-12-15T14:05:35.546826+00:00",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    "asco20162": {
+      "url": "https://api.crossref.org/works/10.1200/jco.2016.34.15_suppl.11059",
+      "checked": "2026-12-15T14:06:05.595414+00:00",
+      "status": 200,
+      "bytes": 5109,
+      "sha256": "202ee03d9002d545fab5f0dc230547d193c97236071a2b197c4afab30d27d789"
+    },
+    "asco2016abs": {
+      "url": "https://ascopubs.org/doi/10.1200/JCO.2016.34.15_suppl.11059",
+      "checked": "2026-12-15T14:06:41.652371+00:00",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    "author": {
+      "url": "https://api.openalex.org/works?search=%22extraskeletal+myxoid+chondrosarcoma%22+AND+%22anthracycline%22&per_page=200&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Clocations",
+      "checked": "2026-12-15T14:04:37.609236+00:00",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    "author2": {
+      "url": "https://api.openalex.org/works?search=%22extraskeletal+myxoid+chondrosarcoma%22+AND+%22anthracycline%22&per_page=200&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships%2Clocations",
+      "checked": "2026-12-15T14:06:31.256478+00:00",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    "biostudies": {
+      "url": "https://www.ebi.ac.uk/biostudies/api/v1/search?query=10.1186%2F2045-3329-3-16",
+      "checked": "2026-12-15T14:05:37.259350+00:00",
+      "status": 200,
+      "bytes": 273,
+      "sha256": "5beb302d19ab62b373aafd8a4797869e676686f4b39327e5473a6f4edacc7ced"
+    },
+    "citing": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=41635359,41074947,41055792,40885991,36720511,36430263,36103645,35665108,32967265,32612944,32572850,31020999,30534357,29937513,29657686,29141017,28423517,27591381,26848421",
+      "checked": "2026-12-15T14:07:45.907019+00:00",
+      "status": 200,
+      "bytes": 478169,
+      "sha256": "a19d6f49cd9b1e519465213553e798d5d5403e51d5677c3767b125be12ebead6"
+    },
+    "datacite": {
+      "url": "https://api.datacite.org/dois?query=10.1186%2F2045-3329-3-16",
+      "checked": "2026-12-15T14:05:37.962115+00:00",
+      "status": 200,
+      "bytes": 134,
+      "sha256": "83041c7c8fce297791bca6c5feeba8b32c7b893e38100a3f73858728af231820"
+    },
+    "doc": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6766969.1/PATH-249-90-s001.docx",
+      "checked": "2026-12-15T14:07:44.949458+00:00",
+      "status": 200,
+      "bytes": 26782,
+      "sha256": "89b3f6382531de52ee7089cea33934c3973b0b05f41cc239d1a87e25680d6743"
+    },
+    "esmo": {
+      "url": "https://api.crossref.org/works/?query.title=myxoid+chondrosarcoma&filter=from-pub-date%3A2000%2Cuntil-pub-date%3A2016%2Cprefix%3A10.1093&rows=100",
+      "checked": "2026-12-15T14:05:36.041421+00:00",
+      "status": 200,
+      "bytes": 410376,
+      "sha256": "6677f799a0c9cf4197c1758bf74a7bdc6124a6bdde0052ff72a5ce57fe06dbb5"
+    },
+    "euro": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28AUTH%3AStacchiotti+OR+AUTH%3ASanfilippo+OR+AUTH%3ADagrada+OR+AUTH%3ACasali%29+AND+%28TITLE_ABS%3A%22myxoid+chondrosarcoma%22+OR+TITLE_ABS%3A%22extraskeletal+chondrosarcoma%22%29&format=json&pageSize=200",
+      "checked": "2026-12-15T14:05:37.211036+00:00",
+      "status": 200,
+      "bytes": 12218,
+      "sha256": "81acfc1df9c00b670c5349a70a952add89d65110146d23171d617ad29098faba"
+    },
+    "fig1": {
+      "url": "https://link.springer.com/article/10.1186/2045-3329-3-16/figures/1",
+      "checked": "2026-12-15T14:05:35.169301+00:00",
+      "status": 200,
+      "bytes": 213442,
+      "sha256": "29c00fa6ca575ce8e8b2ad77acc59712a025ae2d2534d1f9bd1eedad94a5a021"
+    },
+    "figshare": {
+      "url": "https://api.figshare.com/v2/articles?resource_doi=10.1186%2F2045-3329-3-16",
+      "checked": "2026-12-15T14:05:37.253527+00:00",
+      "status": 200,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "full": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3879193.1/PMC3879193.1.xml",
+      "checked": "2026-12-15T14:04:37.009755+00:00",
+      "status": 200,
+      "bytes": 67501,
+      "sha256": "f8fc3a7371d223871f7a169efc720132097a6194e7dafa4d0b599ea025ddc754"
+    },
+    "human": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6766969.1/PATH-249-90-s005.xlsx",
+      "checked": "2026-12-15T14:07:45.399166+00:00",
+      "status": 200,
+      "bytes": 107870,
+      "sha256": "e14f783d32f5ba70c2128c4a6658134649504bead22c26955d903879a5c0dc17"
+    },
+    "inv": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC3879193.1/",
+      "checked": "2026-12-15T14:04:37.010934+00:00",
+      "status": 200,
+      "bytes": 2128,
+      "sha256": "72bfb101490f930092e39f1fe50df7f62220ebe01c37e64861a988fb1eb60f2b"
+    },
+    "itaRepo": {
+      "url": "https://air.unimi.it/simple-search?query=anthracycline%20extraskeletal%20myxoid%20chondrosarcoma",
+      "checked": "2026-12-15T14:06:41.866551+00:00",
+      "status": 200,
+      "bytes": 107883,
+      "sha256": "d2b9d78f45f98af5a8dbe6d3531ea1e00b5a540cda005722208bbea7d82a7984"
+    },
+    "italian": {
+      "url": "https://api.crossref.org/works?query.bibliographic=Stacchiotti+myxoid+chondrosarcoma+anthracycline&rows=100",
+      "checked": "2026-12-15T14:04:37.011615+00:00",
+      "status": 200,
+      "bytes": 515850,
+      "sha256": "66e89d6374108f3aff197d6373828bb8096da424c4e9837b09f88a35445797bb"
+    },
+    "italy2020": {
+      "url": "https://api.crossref.org/works/10.1245/s10434-020-08737-7",
+      "checked": "2026-12-15T14:05:35.787967+00:00",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    "italy20202": {
+      "url": "https://api.crossref.org/works/10.1245/s10434-020-08737-7",
+      "checked": "2026-12-15T14:06:09.939079+00:00",
+      "status": 200,
+      "bytes": 13889,
+      "sha256": "7ffeef313f230a009807c0667a3ec85e5c9a209446291193d4f7d1afb16efdd5"
+    },
+    "italypub": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?term=%28%22myxoid+chondrosarcoma%22%5BTitle%2FAbstract%5D+OR+%22extraskeletal+chondrosarcoma%22%5BTitle%2FAbstract%5D%29+AND+%28Stacchiotti%5Bauthor%5D+OR+Sanfilippo%5Bauthor%5D+OR+Dagrada%5Bauthor%5D+OR+Casali%5Bauthor%5D%29&db=pubmed&retmode=json&retmax=250",
+      "checked": "2026-12-15T14:05:35.167453+00:00",
+      "status": 200,
+      "bytes": 482,
+      "sha256": "71760a0fa482c8947b031f8bda7e9f3e50447ec79a9dbe3309bdd95412f0a01e"
+    },
+    "italypuba": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=36568164,32967265,32607606,32572850,31331701,31020999,29937513,28383167,24703573,24555529,24345066,23775297,23058004",
+      "checked": "2026-12-15T14:05:35.885289+00:00",
+      "status": 200,
+      "bytes": 259543,
+      "sha256": "dea64717c751e0c4a4ce1e3abac46c90dfdabddfd2e134e3d357da09c207441e"
+    },
+    "med": {
+      "url": "https://api.crossref.org/works?query.title=%22extraskeletal+myxoid+chondrosarcoma%22&filter=from-pub-date%3A2000%2Cuntil-pub-date%3A2015&rows=250",
+      "checked": "2026-12-15T14:07:23.138868+00:00",
+      "status": 200,
+      "bytes": 1467707,
+      "sha256": "5c1e724501dbed4ddf8f945d268c17cb78711327ca50d73ca19f5085cd5e5bab"
+    },
+    "metadata": {
+      "url": "https://api.crossref.org/works/10.1186/2045-3329-3-16",
+      "checked": "2026-12-15T14:05:35.170512+00:00",
+      "status": 200,
+      "bytes": 15132,
+      "sha256": "c44e593d52e37802e3362becb66783480122c2aff2ef4f3c1fbd3a90504771fc"
+    },
+    "milano": {
+      "url": "https://air.unimi.it/handle/2434/643374",
+      "checked": "2026-12-15T14:07:21.064322+00:00",
+      "status": 200,
+      "bytes": 68865,
+      "sha256": "acb20997d6f04adc8c3e22095c1b1f1e5b26ab62619e2f956bebdf3dbddfa21e"
+    },
+    "milano2014": {
+      "url": "https://air.unimi.it/handle/2434/484366",
+      "checked": "2026-12-15T14:07:44.948993+00:00",
+      "status": 200,
+      "bytes": 72031,
+      "sha256": "f557569349ad67641aefc11600f62d4a06ced5408c873cc7e01c6fbf51695fb2"
+    },
+    "milanopdf": {
+      "url": "https://air.unimi.it/retrieve/dfa8b99e-56c0-748b-e053-3a05fe0a3a96/2045-3329-3-16.pdf",
+      "checked": "2026-12-15T14:07:44.948112+00:00",
+      "status": 200,
+      "bytes": 2609773,
+      "sha256": "1df76e6b01167c7737a34bd4ab93659b3d2a7b38797fad4783667e24f7ab774a"
+    },
+    "milanosearch": {
+      "url": "https://air.unimi.it/simple-search?query=%22extraskeletal+myxoid+chondrosarcoma%22&rpp=100",
+      "checked": "2026-12-15T14:07:21.065209+00:00",
+      "status": 200,
+      "bytes": 152410,
+      "sha256": "6c7414987ef574ea2e4502bc1a644733fa8031575896ab713bb36f18448f9898"
+    },
+    "oaPub": {
+      "url": "https://api.openalex.org/works/https://doi.org/10.1186/2045-3329-3-16",
+      "checked": "2026-12-15T14:06:43.909358+00:00",
+      "status": 200,
+      "bytes": 30554,
+      "sha256": "7072935154c6a6e4219c4b27293141d67505e57bbdd1a154bee717e080b1dc6d"
+    },
+    "paper": {
+      "url": "https://link.springer.com/content/pdf/10.1186/2045-3329-3-16.pdf",
+      "checked": "2026-12-15T14:04:37.010598+00:00",
+      "status": 200,
+      "bytes": 1627737,
+      "sha256": "85ee3eccb13396758f6cc0b3ca47abdf2e3add3f54114febed8c0a03e4127931"
+    },
+    "pmclinks": {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=pubmed&db=pubmed&id=24345066&linkname=pubmed_pubmed_citedin&retmode=json",
+      "checked": "2026-12-15T14:07:23.152516+00:00",
+      "status": 200,
+      "bytes": 383,
+      "sha256": "849ae7d3afcb5f73a8c88af0ab953512de6b96b3661393068005a259ba82822b"
+    },
+    "primarycorr": {
+      "url": "https://api.crossref.org/works?filter=relation.object:10.1186%2F2045-3329-3-16",
+      "checked": "2026-12-15T14:05:38.148553+00:00",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    "primarycorr2": {
+      "url": "https://api.crossref.org/works?filter=relation.object:10.1186%2F2045-3329-3-16",
+      "checked": "2026-12-15T14:06:26.788341+00:00",
+      "status": 200,
+      "bytes": 187,
+      "sha256": "6ec0a900b362c5149fd8a58cf16525b414923941dd1284fb1f8083a4e7d54c97"
+    },
+    "pubcit": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/24345066/citations?format=json&pageSize=1000",
+      "checked": "2026-12-15T14:06:44.103742+00:00",
+      "error": "The read operation timed out"
+    },
+    "pubcit2": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/24345066/citations?format=json&pageSize=100",
+      "checked": "2026-12-15T14:07:22.141064+00:00",
+      "error": "The read operation timed out"
+    },
+    "publisher": {
+      "url": "https://link.springer.com/article/10.1186/2045-3329-3-16",
+      "checked": "2026-12-15T14:05:35.168095+00:00",
+      "status": 200,
+      "bytes": 378956,
+      "sha256": "c14a3317a33d69888db1033d2656ca41733964b139cb8b03a1b1192c11546327"
+    },
+    "review": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12504171.1/PMC12504171.1.xml",
+      "checked": "2026-12-15T14:04:37.764246+00:00",
+      "status": 200,
+      "bytes": 287530,
+      "sha256": "66fb2be34ebf640cd7cd822a3108e49a4547f489c4f94202272af39caa97b59b"
+    },
+    "review2": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7563993.1/PMC7563993.1.xml",
+      "checked": "2026-12-15T14:04:38.122362+00:00",
+      "status": 200,
+      "bytes": 137150,
+      "sha256": "41cd4d4f7082ce4ac4bef0efbe13c3954689b810f9f25584b6a69c34d6acb576"
+    },
+    "sunit": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3534218.1/PMC3534218.1.xml",
+      "checked": "2026-12-15T14:04:37.649771+00:00",
+      "status": 200,
+      "bytes": 55613,
+      "sha256": "75c38f957141befdd1afc797b0220d6451394065e955ba137675a817f725174d"
+    },
+    "sup14": {
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0959804914002561-mmc1.pdf",
+      "checked": "2026-12-15T14:07:21.065645+00:00",
+      "error": "HTTP Error 404: Not Found"
+    },
+    "sup14doc": {
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0959804914002561-mmc1.doc",
+      "checked": "2026-12-15T14:07:21.426323+00:00",
+      "error": "HTTP Error 404: Not Found"
+    },
+    "table2": {
+      "url": "https://link.springer.com/article/10.1186/2045-3329-3-16/tables/2",
+      "checked": "2026-12-15T14:05:35.171283+00:00",
+      "status": 200,
+      "bytes": 218370,
+      "sha256": "c3e3c2811aad36fb816cbd11389f70573c84406a9e087ea399c4e5b728650b39"
+    },
+    "title": {
+      "url": "https://api.crossref.org/works?query.title=extraskeletal+myxoid+chondrosarcoma&query.author=Stacchiotti&rows=100",
+      "checked": "2026-12-15T14:04:37.012482+00:00",
+      "status": 200,
+      "bytes": 370401,
+      "sha256": "7520ad3fbb5a3cde9db58db677093c97923d3db935e4bfeaee397a2bf48c7b71"
+    },
+    "tumori": {
+      "url": "https://api.crossref.org/works/?query.bibliographic=condrosarcoma+mixoide+extrascheletrico+chemioterapia+antracicline+Stacchiotti&rows=60",
+      "checked": "2026-12-15T14:05:37.071906+00:00",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    "tumori2": {
+      "url": "https://api.crossref.org/works/?query.bibliographic=condrosarcoma+mixoide+extrascheletrico+chemioterapia+antracicline+Stacchiotti&rows=60",
+      "checked": "2026-12-15T14:06:14.208767+00:00",
+      "status": 200,
+      "bytes": 234342,
+      "sha256": "dbbac5973ca5ee0d599095fd34a7a51153911eb562565b8b841df18d0bea55bc"
+    },
+    "updates": {
+      "url": "https://api.crossref.org/works/?filter=updates:10.1186%2F2045-3329-3-16",
+      "checked": "2026-12-15T14:05:35.169825+00:00",
+      "status": 200,
+      "bytes": 187,
+      "sha256": "6ec0a900b362c5149fd8a58cf16525b414923941dd1284fb1f8083a4e7d54c97"
+    }
+  },
+  "pubmed": {
+    "36568164": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36568164/",
+      "title": "Transcription regulators and ultra-rare and other rare translocation-related sarcomas treated with trabectedin: A proof of principle from a post-hoc analysis.",
+      "abstract": true
+    },
+    "32967265": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32967265/",
+      "title": "Extraskeletal Myxoid Chondrosarcoma: State of the Art and Current Research on Biology and Clinical Management.",
+      "abstract": true
+    },
+    "32607606": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32607606/",
+      "title": "ASO Author Reflections: Extraskeletal Myxoid Chondrosarcoma: A Rare Sarcoma Associated With Prolonged Survival.",
+      "abstract": false
+    },
+    "32572850": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32572850/",
+      "title": "Extraskeletal Myxoid Chondrosarcoma with Molecularly Confirmed Diagnosis: A Multicenter Retrospective Study Within the Italian Sarcoma Group.",
+      "abstract": true
+    },
+    "31331701": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31331701/",
+      "title": "Pazopanib for treatment of advanced extraskeletal myxoid chondrosarcoma: a multicentre, single-arm, phase 2 trial.",
+      "abstract": true
+    },
+    "31020999": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31020999/",
+      "title": "NR4A3 fusion proteins trigger an axon guidance switch that marks the difference between EWSR1 and TAF15 translocated extraskeletal myxoid chondrosarcomas.",
+      "abstract": true
+    },
+    "29937513": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29937513/",
+      "title": "Identification of an Actionable Mutation of KIT in a Case of Extraskeletal Myxoid Chondrosarcoma.",
+      "abstract": true
+    },
+    "28383167": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28383167/",
+      "title": "HSPA8 as a novel fusion partner of NR4A3 in extraskeletal myxoid chondrosarcoma.",
+      "abstract": true
+    },
+    "24703573": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24703573/",
+      "title": "Activity of sunitinib in extraskeletal myxoid chondrosarcoma.",
+      "abstract": true
+    },
+    "24555529": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24555529/",
+      "title": "Emerging therapies for adult soft tissue sarcoma.",
+      "abstract": true
+    },
+    "24345066": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24345066/",
+      "title": "Anthracycline-based chemotherapy in extraskeletal myxoid chondrosarcoma: a retrospective study.",
+      "abstract": true
+    },
+    "23775297": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23775297/",
+      "title": "Adjuvant therapy for high-risk soft tissue sarcoma in the adult.",
+      "abstract": true
+    },
+    "23058004": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23058004/",
+      "title": "Extraskeletal myxoid chondrosarcoma: tumor response to sunitinib.",
+      "abstract": true
+    }
+  },
+  "citing": {
+    "41635359": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41635359/",
+      "title": "A Case Report of a Patient Presenting With Extra-skeletal Myxoid Chondrosarcoma.",
+      "abstract": true
+    },
+    "41074947": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41074947/",
+      "title": "Clinical and magnetic resonance imaging features of soft tissue extraskeletal myxoid chondrosarcoma: A retrospective observational cohort study.",
+      "abstract": true
+    },
+    "41055792": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41055792/",
+      "title": "From pathogenesis to the patient's bedside: a comprehensive review of extraskeletal myxoid chondrosarcoma.",
+      "abstract": true
+    },
+    "40885991": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40885991/",
+      "title": "The role of radiotherapy and chemotherapy in extraskeletal myxoid chondrosarcoma.",
+      "abstract": true
+    },
+    "36720511": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36720511/",
+      "title": "Extraskeletal myxoid chondrosarcoma in the pelvis successfully treated with proton beam radiotherapy.",
+      "abstract": true
+    },
+    "36430263": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36430263/",
+      "title": "Receptor Tyrosine Kinase Inhibitors for the Treatment of Recurrent and Unresectable Bone Sarcomas.",
+      "abstract": true
+    },
+    "36103645": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36103645/",
+      "title": "Identification of Novel PGR-NR4A3 Fusion in Extraskeletal Myxoid Chondrosarcoma and Resultant Patient Benefit From Tamoxifen Therapy.",
+      "abstract": false
+    },
+    "35665108": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35665108/",
+      "title": "Primary intracranial extraskeletal myxoid chondrosarcoma: A case report and review of literature.",
+      "abstract": true
+    },
+    "32967265": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32967265/",
+      "title": "Extraskeletal Myxoid Chondrosarcoma: State of the Art and Current Research on Biology and Clinical Management.",
+      "abstract": true
+    },
+    "32612944": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32612944/",
+      "title": "Extraskeletal Myxoid Chondrosarcoma: Clinical and Molecular Characteristics and Outcomes of Patients Treated at Two Institutions.",
+      "abstract": true
+    },
+    "32572850": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32572850/",
+      "title": "Extraskeletal Myxoid Chondrosarcoma with Molecularly Confirmed Diagnosis: A Multicenter Retrospective Study Within the Italian Sarcoma Group.",
+      "abstract": true
+    },
+    "31020999": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31020999/",
+      "title": "NR4A3 fusion proteins trigger an axon guidance switch that marks the difference between EWSR1 and TAF15 translocated extraskeletal myxoid chondrosarcomas.",
+      "abstract": true
+    },
+    "30534357": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30534357/",
+      "title": "Extraskeletal myxoid chondrosarcoma with massive pulmonary metastases.",
+      "abstract": true
+    },
+    "29937513": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29937513/",
+      "title": "Identification of an Actionable Mutation of KIT in a Case of Extraskeletal Myxoid Chondrosarcoma.",
+      "abstract": true
+    },
+    "29657686": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29657686/",
+      "title": "Extraskeletal Myxoid Chondrosarcoma of Nasopharynx: An Oncologic Entity Rarely Reported.",
+      "abstract": true
+    },
+    "29141017": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29141017/",
+      "title": "Temozolomide post pazopanib treatment failure in patients with advanced sarcoma: A case series.",
+      "abstract": true
+    },
+    "28423517": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28423517/",
+      "title": "Next generation sequencing of extraskeletal myxoid chondrosarcoma.",
+      "abstract": true
+    },
+    "27591381": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27591381/",
+      "title": "Pulmonary extraskeletal myxoid chondrosarcoma: A case report and literature review.",
+      "abstract": true
+    },
+    "26848421": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26848421/",
+      "title": "Unresectable Extraskeletal Myxoid Chondrosarcoma of the Neck: Early Tumor Response to Chemoradiotherapy.",
+      "abstract": true
+    }
+  },
+  "crossref": {
+    "10.1891/9780826148537.0022": {
+      "title": "Extraskeletal Myxoid Chondrosarcoma",
+      "abstract": false
+    },
+    "10.1186/2045-3329-2-22": {
+      "title": "Extraskeletal myxoid chondrosarcoma: tumor response to sunitinib",
+      "abstract": false
+    },
+    "10.1245/s10434-020-08774-2": {
+      "title": "ASO Author Reflections: Extraskeletal Myxoid Chondrosarcoma: A Rare Sarcoma Associated With Prolonged Survival",
+      "abstract": false
+    },
+    "10.1016/j.ejca.2014.03.013": {
+      "title": "Activity of sunitinib in extraskeletal myxoid chondrosarcoma",
+      "abstract": false
+    },
+    "10.1200/jco.2018.36.15_suppl.11561": {
+      "title": "Characterization of tumor microenvironment in extraskeletal myxoid chondrosarcoma (EMC).",
+      "abstract": false
+    },
+    "10.1186/2045-3329-3-16": {
+      "title": "Anthracycline-based chemotherapy in extraskeletal myxoid chondrosarcoma: a retrospective study",
+      "abstract": false
+    },
+    "10.3390/cancers12092703": {
+      "title": "Extraskeletal Myxoid Chondrosarcoma: State of the Art and Current Research on Biology and Clinical Management",
+      "abstract": true
+    },
+    "10.1200/jco.2016.34.15_suppl.11059": {
+      "title": "Sunitinib (SM) in advanced extraskeletal myxoid chondrosarcoma (EMC): Updated analysis in 11 patients (pts).",
+      "abstract": false
+    },
+    "10.1200/jco.2018.36.15_suppl.e23547": {
+      "title": "Identification of an actionable mutation of <i>KIT</i> in extraskeletal myxoid chondrosarcoma (EMC).",
+      "abstract": false
+    },
+    "10.3390/ijms19071855": {
+      "title": "Identification of an Actionable Mutation of KIT in a Case of Extraskeletal Myxoid Chondrosarcoma",
+      "abstract": true
+    },
+    "10.1200/jco.2014.32.15_suppl.10589": {
+      "title": "Extraskeletal myxoid chondrosarcoma: A retrospective analysis of 69 patients with localized disease and molecularly confirmed diagnosis.",
+      "abstract": false
+    },
+    "10.1245/s10434-020-08737-7": {
+      "title": "Extraskeletal Myxoid Chondrosarcoma with Molecularly Confirmed Diagnosis: A Multicenter Retrospective Study Within the Italian Sarcoma Group",
+      "abstract": false
+    },
+    "10.1016/s1470-2045(19)30319-5": {
+      "title": "Pazopanib for treatment of advanced extraskeletal myxoid chondrosarcoma: a multicentre, single-arm, phase 2 trial",
+      "abstract": false
+    },
+    "10.1200/jco.2025.43.16_suppl.11513": {
+      "title": "Phase II of sunitinib plus nivolumab in extraskeletal myxoid chondrosarcoma: Results from the GEIS, ISG, and UCL IMMUNOSARC II Study.",
+      "abstract": true
+    },
+    "10.1002/gcc.22462": {
+      "title": "<scp>HSPA</scp>8 as a novel fusion partner of <scp>NR</scp>4<scp>A</scp>3 in extraskeletal myxoid chondrosarcoma",
+      "abstract": true
+    },
+    "10.1200/jco.2017.35.15_suppl.11062": {
+      "title": "International single-arm phase II trial of pazopanib in advanced extraskeletal myxoid chondrosarcoma: A Collaborative Spanish (GEIS), Italian (ISG) and French (FSG) Sarcoma Groups study.",
+      "abstract": true
+    },
+    "10.1093/annonc/mdz283.054": {
+      "title": "Myoepithelial tumours of soft tissues and extraskeletal myxoid chondrosarcomas feature a distinct transcriptional pattern",
+      "abstract": false
+    },
+    "10.1002/path.5284": {
+      "title": "NR4A3 fusion proteins trigger an axon guidance switch that marks the difference between EWSR1 and TAF15 translocated extraskeletal myxoid chondrosarcomas",
+      "abstract": true
+    }
+  }
+}
