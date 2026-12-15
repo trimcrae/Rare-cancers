@@ -1,0 +1,516 @@
+{
+  "ep0": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%22myxoid+chondrosarcoma%22+OR+%22myxoid+chondrosarcomas%22+OR+%22NR4A3%22+OR+%22EMCS%22%29+AND+%28%22Choi+criteria%22+OR+%22Choi+response%22+OR+%22modified+Choi%22+OR+%22Choi+and+RECIST%22+OR+%22Choi+partial%22+OR+%22criteria+of+Choi%22+OR+%22Choi+PR%22+OR+%22Choi+responders%22+OR+%22according+to+Choi%22%29&format=json&pageSize=1000",
+    "checked": "2026-12-15T23:03:03.226593+00:00",
+    "status": 200,
+    "bytes": 17508,
+    "sha256": "177455719070c116329dd3f48042566b7ad9fb3b47c7cf99f3ceaa7bafd9c78f"
+  },
+  "ep1": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%22myxoid+chondrosarcoma%22+OR+%22myxoid+chondrosarcomas%22%29+AND+Choi+AND+RECIST&format=json&pageSize=1000",
+    "checked": "2026-12-15T23:03:03.227388+00:00",
+    "status": 200,
+    "bytes": 19842,
+    "sha256": "cd04a10c3f77e7b676ab71355b87a123b8926687a25731842efefe38ccedc6ea"
+  },
+  "ep2": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28sarcoma+OR+chondrosarcoma%29+AND+%28%22Choi+criteria%22+OR+%22modified+Choi%22%29+AND+%28APATINIB+OR+PAZOPANIB+OR+sunitinib+OR+trabectedin+OR+ANLOTINIB+OR+sorafenib+OR+CABOZANTINIB+OR+regorafenib%29+NOT+TITLE_ABS%3AGIST&format=json&pageSize=1000",
+    "checked": "2026-12-15T23:03:03.227869+00:00",
+    "status": 200,
+    "bytes": 158468,
+    "sha256": "de654fc66ee994993acd1bc59a5ae2263432db819644a1cd5a4809caf27fe68c"
+  },
+  "ct": {
+    "url": "https://clinicaltrials.gov/api/v2/studies?query.term=%28%22myxoid+chondrosarcoma%22+OR+%22myxoid+chondrosarcomas%22+OR+NR4A3+OR+EMCS%29+AND+%28Choi+OR+density%29&countTotal=true&pageSize=100",
+    "checked": "2026-12-15T23:02:34.072095+00:00",
+    "status": 200,
+    "bytes": 193572,
+    "sha256": "cdaca84b2c9bb682fe2dd4acbfa8149597a571c1b31df472039ee59b53f63707"
+  },
+  "ct2": {
+    "url": "https://clinicaltrials.gov/api/v2/studies?query.term=%28Sarcoma+OR+Chondrosarcoma%29+AND+Choi&countTotal=true&pageSize=200",
+    "checked": "2026-12-15T23:02:34.073122+00:00",
+    "status": 200,
+    "bytes": 1213470,
+    "sha256": "03412afa01731c7d46d9efc5dcad097e047e4275987cf2c886f14fbf40666257"
+  },
+  "cr": {
+    "url": "https://api.crossref.org/works?query.bibliographic=%22extraskeletal+myxoid+chondrosarcoma%22+%22Choi+criteria%22+RECIST&rows=100",
+    "checked": "2026-12-15T23:02:34.491963+00:00",
+    "status": 200,
+    "bytes": 455033,
+    "sha256": "329d4328b1d7fb61943cbf67745ae626696503ba581f7e92dc6a3be3138cad26"
+  },
+  "oa": {
+    "url": "https://api.openalex.org/works?search=%22myxoid+chondrosarcoma%22+AND+%22Choi+criteria%22&per_page=100",
+    "checked": "2026-12-15T23:02:34.759705+00:00",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "pub": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?term=%28%22myxoid+chondrosarcoma%22%5Btiab%5D+OR+%22myxoid+chondrosarcomas%22%5Btiab%5D+OR+NR4A3%5Btiab%5D+OR+EMCS%5Btiab%5D%29+AND+Choi%5Btiab%5D&db=pubmed&retmode=json&retmax=250",
+    "checked": "2026-12-15T23:02:34.069141+00:00",
+    "status": 200,
+    "bytes": 433,
+    "sha256": "f3a18d5eca59339661b80da7804616e6f23a6b400378e5bae27e3009c4214618"
+  },
+  "ax1": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10628187.1/41416_2023_2416_Fig1_HTML.jpg",
+    "checked": "2026-12-15T23:05:59.578402+00:00",
+    "status": 200,
+    "bytes": 87925,
+    "sha256": "78f79027c80598b3f589af1dcd23b36d5492df793b663c699e4ecdfc3737b590"
+  },
+  "ax2": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10628187.1/41416_2023_2416_Fig2_HTML.jpg",
+    "checked": "2026-12-15T23:05:59.579285+00:00",
+    "status": 200,
+    "bytes": 49835,
+    "sha256": "ff7eb0b3097245b64bae9db9a775470164b11a34e3bf3302de8c60d5419b21af"
+  },
+  "axcor": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&term=%28%22Axi-STS%22%5Btitle%5D%20OR%20%22axitinib%20in%20patients%20with%20advanced/metastatic%20soft%20tissue%20sarcoma%22%5Btitle%5D%29",
+    "checked": "2026-12-15T23:05:59.759412+00:00",
+    "status": 200,
+    "bytes": 347,
+    "sha256": "9bca72bc73b6388d3c42f2b9772cf0f3105055b084581a2c3c08bd119278c996"
+  },
+  "axcr": {
+    "url": "https://api.crossref.org/works/10.1038/s41416-023-02416-6",
+    "checked": "2026-12-15T23:05:59.580417+00:00",
+    "status": 200,
+    "bytes": 23906,
+    "sha256": "6e27068abf71a02a287126fd764799bb15fd44fee74c5988e234c09f3566cb87"
+  },
+  "axerr": {
+    "url": "https://api.crossref.org/works?query.title=correction%20Axi-STS%20axitinib%20in%20patients%20with%20advanced%20metastatic%20soft%20tissue%20sarcoma&rows=25",
+    "checked": "2026-12-15T23:06:00.379380+00:00",
+    "status": 200,
+    "bytes": 135725,
+    "sha256": "9b9ac32b92ed3de10cd2f7654a13b0fa01209cee3ca7a8c9c407f6ef066104ed"
+  },
+  "axfig": {
+    "url": "https://www.nature.com/articles/s41416-023-02416-6/figures/2",
+    "checked": "2026-12-15T23:05:59.590046+00:00",
+    "status": 200,
+    "bytes": 162564,
+    "sha256": "01e3628c21522a8ab18961702d13bb11144c218b70ff725cd1f0755dee38b65c"
+  },
+  "axi": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10628187.1/41416_2023_2416_MOESM1_ESM.pdf",
+    "checked": "2026-12-15T23:05:19.933703+00:00",
+    "status": 200,
+    "bytes": 1909416,
+    "sha256": "421d63bcb18d2dac910c44407ad57c8a80d1436859a55d426bfffd2f2cbd36d8"
+  },
+  "axnat": {
+    "url": "https://www.nature.com/articles/s41416-023-02416-6",
+    "checked": "2026-12-15T23:05:59.581552+00:00",
+    "status": 200,
+    "bytes": 405480,
+    "sha256": "5f49a1e4ddd32caf213a4b0b2ef8f92d558afcfd6fa9c9103f8b900f96481363"
+  },
+  "axnct": {
+    "url": "https://clinicaltrials.gov/api/v2/studies/NCT01140737",
+    "checked": "2026-12-15T23:06:00.375583+00:00",
+    "status": 200,
+    "bytes": 16555,
+    "sha256": "8111d7b07274e4c671bdc458e741dd5bd54cbbb7201c5fdfadd8f56f50f80e1b"
+  },
+  "axpdf": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10628187.1/PMC10628187.1.pdf",
+    "checked": "2026-12-15T23:05:59.579949+00:00",
+    "status": 200,
+    "bytes": 1248905,
+    "sha256": "fbbe32e95f00b8c180fda0e1454d95b76b8f8b59aa89685c5630a435468935e0"
+  },
+  "axpub": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=37684354,19097774",
+    "checked": "2026-12-15T23:05:59.581871+00:00",
+    "status": 200,
+    "bytes": 34515,
+    "sha256": "8fb49ebfccf92bb78929c7e4bd97a3f2cb941c51d820036b1bdd098696880639"
+  },
+  "axis": {
+    "url": "https://www.isrctn.com/ISRCTN60791336",
+    "checked": "2026-12-15T23:05:59.993045+00:00",
+    "status": 200,
+    "bytes": 1206,
+    "sha256": "ff250b06e6848ee2e2ee86544c0e853039caccaadc65210b05da20aa6ef13482",
+    "note": "Challenge page only"
+  },
+  "gedis": {
+    "url": "https://www.isrctn.com/ISRCTN07742377",
+    "checked": "2026-12-15T23:06:00.230086+00:00",
+    "status": 200,
+    "bytes": 1206,
+    "sha256": "d80688cb3fa2ec75b25781a68e440b6e309dd16145f616c24e20895b1768d9a0",
+    "note": "Challenge page only"
+  },
+  "ged": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5622179.1/mmc1.pdf",
+    "checked": "2026-12-15T23:05:19.934140+00:00",
+    "status": 200,
+    "bytes": 648005,
+    "sha256": "ce471df88ae876a78442ba7909be489fa6c9e073a9ea088d6537185fcda04c69"
+  },
+  "axeures": {
+    "url": "https://www.clinicaltrialsregister.eu/ctr-search/trial/2008-006007-23/results",
+    "checked": "2026-12-15T23:08:16.477050+00:00",
+    "status": 200,
+    "bytes": 525190,
+    "sha256": "497a1b09e2879b88d0bd73753d0e6dbd5b63a42b4d442bcda6fca1861a59a49c"
+  },
+  "axeu": {
+    "url": "https://www.clinicaltrialsregister.eu/ctr-search/trial/2008-006007-23/GB",
+    "checked": "2026-12-15T23:08:16.475973+00:00",
+    "status": 200,
+    "bytes": 51997,
+    "sha256": "800e5b2859fcb270e3fb34faa6d075139662ea5957ec72f466371c46411c542b"
+  },
+  "axwho": {
+    "url": "https://trialsearch.who.int/Trial2.aspx?TrialID=ISRCTN60791336",
+    "checked": "2026-12-15T23:08:16.477266+00:00",
+    "status": 200,
+    "bytes": 84607,
+    "sha256": "881d3de3f87ba7b7df38bc6ff6454a51606ef0ff25888e66aef88c5b7cfcaa92"
+  },
+  "axep": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3A%22Axi-STS%22&format=json",
+    "checked": "2026-12-15T23:08:16.476774+00:00",
+    "status": 200,
+    "bytes": 1214,
+    "sha256": "55937fc4a0561ad5f0ec29be130e91240596f5b57b97b18a2bb52eab1494b934"
+  },
+  "axpub2": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&term=%28%28axitinib%5Btitle%5D%20AND%20sarcoma%5Btitle%5D%29%20OR%20%22Axi-STS%22%5Btitle%5D%29",
+    "checked": "2026-12-15T23:08:16.477977+00:00",
+    "status": 200,
+    "bytes": 278,
+    "sha256": "a88786d2d66e8ef60b2d512f25d017cb97b6bf7f784109e591f4a12c312e9173"
+  },
+  "epi0": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22GeDDiS%22+AND+%28%22Choi+criteria%22+OR+%22Choi+response%22+OR+%22Choi%22+OR+%22myxoid+chondrosarcoma%22%29&format=json&pageSize=500",
+    "checked": "2026-12-15T23:05:19.934556+00:00",
+    "error": "The read operation timed out"
+  },
+  "epi1": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22Axi-STS%22+AND+%28%22Choi%22+OR+%22myxoid+chondrosarcoma%22%29&format=json&pageSize=500",
+    "checked": "2026-12-15T23:05:19.935493+00:00",
+    "error": "The read operation timed out"
+  },
+  "cri0": {
+    "url": "https://api.crossref.org/works?query.title=GeDDiS+Choi+response+criteria+sarcoma&rows=100",
+    "checked": "2026-12-15T23:05:19.935088+00:00",
+    "status": 200,
+    "bytes": 584301,
+    "sha256": "6f1b91382bec7b2fb69932c0195916b9b3c221a8fa20324b5907f7fe649d4bdd"
+  },
+  "cri1": {
+    "url": "https://api.crossref.org/works?query.title=Axi-STS+axitinib+soft+tissue+sarcoma+Choi&rows=100",
+    "checked": "2026-12-15T23:05:19.936607+00:00",
+    "status": 200,
+    "bytes": 1450528,
+    "sha256": "c3e7c401fff181252493ba6de1c7a88908e3a14d38190d12f5bd48f8e9480d25"
+  },
+  "pubi": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?term=%28%28GeDDiS%5Btiab%5D+OR+%22Axi-STS%22%5Btiab%5D%29+AND+sarcoma%5Btiab%5D%29+OR+%28%28axitinib%5Btiab%5D+OR+gemcitabine%5Btiab%5D%29+AND+%28Choi%5Btiab%5D%29+AND+sarcoma%5Btiab%5D%29&db=pubmed&retmode=json&retmax=250",
+    "checked": "2026-12-15T23:05:19.932839+00:00",
+    "status": 200,
+    "bytes": 459,
+    "sha256": "3d1de8e0ccced165ce3140eedc73d8c61d9ed46f123001ade5b54a9f31e3ef90"
+  },
+  "pubia": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=39551985,37684354,30528807,28882536,28882535,26555460,25269954",
+    "checked": "2026-12-15T23:05:20.797511+00:00",
+    "status": 200,
+    "bytes": 107861,
+    "sha256": "cca8ace482549080181d01d796899d6abc974f4a6e560d128dfd0d4358398673"
+  },
+  "reg": {
+    "url": "https://clinicaltrials.gov/api/v2/studies/NCT00401388",
+    "checked": "2026-12-15T23:03:24.674467+00:00",
+    "status": 200,
+    "bytes": 12359,
+    "sha256": "d237c29c52998e5d22ace549465a1d6f9ccbe7ab5e38068542bf2178c42e6838"
+  },
+  "sarcres0": {
+    "url": "https://sarctrials.org/clinical-trials/sarc007/",
+    "checked": "2026-12-15T23:03:35.119343+00:00",
+    "status": 200,
+    "bytes": 121912,
+    "sha256": "db0e57b332f24b10023bcc559b7dece6babb8e02b1110778bdcc43e4dbf04427"
+  },
+  "sarcres1": {
+    "url": "https://sarctrials.org/research/clinical-data-repository/",
+    "checked": "2026-12-15T23:03:35.119957+00:00",
+    "status": 200,
+    "bytes": 127740,
+    "sha256": "cdbe2c3a7042e7772076d25ec21fa0c06aa2e52b328a0812fd5e6bc1d799122a"
+  },
+  "form": {
+    "url": "https://sarctrials.org/app/uploads/2026/08/SARC-Data-Access-Application-Form_2026-2027.pdf",
+    "checked": "2026-12-15T23:04:09.562241+00:00",
+    "status": 200,
+    "bytes": 571327,
+    "sha256": "7cf06ad048b0515b506a73b301585aa911d324815fa00932c1ca33052174e213"
+  },
+  "reg009": {
+    "url": "https://clinicaltrials.gov/api/v2/studies/NCT00464620",
+    "checked": "2026-12-15T23:04:09.564160+00:00",
+    "status": 200,
+    "bytes": 94670,
+    "sha256": "aa7b1b1810acbb35c0efa932c5c777d535f877f5169e8573f129937a8414fd9e"
+  },
+  "pubp": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?term=%28perifosine%5Btiab%5D+AND+%28sarcoma%5Btiab%5D+OR+chondrosarcoma%5Btiab%5D+OR+sarcomas%5Btiab%5D+OR+ASPS%5Btiab%5D%29%29+OR+NCT00401388+OR+NCT00411502&db=pubmed&retmode=json&retmax=250",
+    "checked": "2026-12-15T23:03:20.908027+00:00",
+    "status": 200,
+    "bytes": 524,
+    "sha256": "0ab7e0f64beebadb7afc84d0189533c4b6fbb6628762824008e40d4b7d84a12c"
+  },
+  "pubpa": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=30824188,28582410,25999349,22866097,21183581,19528443,19218147,19216841,17058289,16528479,15569974",
+    "checked": "2026-12-15T23:03:21.706274+00:00",
+    "status": 200,
+    "bytes": 169428,
+    "sha256": "c22e0db162d46c63e52a08fda29f82cf2bafe3c3bae15600b6f8eb0557ea6854"
+  },
+  "datacite": {
+    "url": "https://api.datacite.org/dois?query=NCT00401388%20OR%20NCT00411502%20OR%20%22Perifosine%20214%22",
+    "checked": "2026-12-15T23:03:24.466110+00:00",
+    "status": 200,
+    "bytes": 170,
+    "sha256": "bda80f928a23f57ea92d892e905e5d6ce66379155d89ef54711e1dac639c8f4b"
+  },
+  "sarc007dc": {
+    "url": "https://api.datacite.org/dois?query=SARC007",
+    "checked": "2026-12-15T23:03:36.302080+00:00",
+    "status": 200,
+    "bytes": 117,
+    "sha256": "dd06634c0c90d9191eff95f043cb332bf539442065cb66003fe6eab85d0db2e4"
+  },
+  "sarc007cr": {
+    "url": "https://api.crossref.org/works?query.bibliographic=SARC007&rows=20",
+    "checked": "2026-12-15T23:03:36.357321+00:00",
+    "status": 200,
+    "bytes": 187,
+    "sha256": "6ec0a900b362c5149fd8a58cf16525b414923941dd1284fb1f8083a4e7d54c97"
+  },
+  "sarc007ep": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SARC007+OR+%22SARC+007%22+OR+%22Perifosine+214%22&format=json&pageSize=100",
+    "checked": "2026-12-15T23:03:35.127762+00:00",
+    "status": 200,
+    "bytes": 2858,
+    "sha256": "7d3d1137ff9912438930e565d8f8d05f7b9d525a504d13a735b0daf490911079"
+  },
+  "epp0": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=NCT00401388+OR+NCT00411502&format=json&pageSize=500",
+    "checked": "2026-12-15T23:03:20.908978+00:00",
+    "status": 200,
+    "bytes": 3555,
+    "sha256": "2574dd3455a4c22484afcd6396d3335ce9f3465aed5bfbcd0f06f93122ecc796"
+  },
+  "epp1": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%22myxoid+chondrosarcoma%22+OR+%22myxoid+chondrosarcomas%22%29+AND+%28perifosine+OR+KRX-0401+OR+%22D-21266%22%29&format=json&pageSize=500",
+    "checked": "2026-12-15T23:03:20.909326+00:00",
+    "status": 200,
+    "bytes": 6982,
+    "sha256": "2269f312f81aeed3e67266cf6b54b947483e766b5d73219e878a2f69275e8628"
+  },
+  "epp2": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS%3A%28perifosine+AND+%28sarcomas+OR+chondrosarcoma+OR+sarcoma%29%29&format=json&pageSize=500",
+    "checked": "2026-12-15T23:03:20.909911+00:00",
+    "status": 200,
+    "bytes": 9169,
+    "sha256": "263a5b9e74c17db0d9eafb9c5bdf8abdcb72d940f78bdaf2c31eabcc91320db0"
+  },
+  "regold": {
+    "url": "https://clinicaltrials.gov/api/int/studies/NCT00401388/history/list",
+    "checked": "2026-12-15T23:03:24.713706+00:00",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  "PMC10166169": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10166169.1/PMC10166169.1.xml",
+    "checked": "2026-12-15T23:04:09.567044+00:00",
+    "status": 200,
+    "bytes": 148797,
+    "sha256": "e6951b815033193e15a7f8c63d24161fa9eed7f646c22faa3de7d3deeb2a2a09"
+  },
+  "PMC10628187": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10628187.1/PMC10628187.1.xml",
+    "checked": "2026-12-15T23:04:36.523704+00:00",
+    "status": 200,
+    "bytes": 111034,
+    "sha256": "f57fcb56bedf533f5095cf3df6214bce44713f7b0dac8ef434dfba8d22893417"
+  },
+  "PMC12665324": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12665324.1/PMC12665324.1.xml",
+    "checked": "2026-12-15T23:04:09.575969+00:00",
+    "status": 200,
+    "bytes": 227341,
+    "sha256": "5dca063b48502a4f4e89a767ad88cc3ed73844cf4729abe1e7fe5e28bbc1f671"
+  },
+  "PMC12955024": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12955024.1/PMC12955024.1.xml",
+    "checked": "2026-12-15T23:04:09.585193+00:00",
+    "status": 200,
+    "bytes": 359303,
+    "sha256": "1e03ab06f7fcf238513b3766ae933d50985c726f1e942c0f40c222075fb66201"
+  },
+  "PMC3684198": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3684198.1/PMC3684198.1.xml",
+    "checked": "2026-12-15T23:04:11.146186+00:00",
+    "error": "HTTP Error 404: Not Found"
+  },
+  "ePMC3684198": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3684198/fullTextXML",
+    "checked": "2026-12-15T23:04:11.484864+00:00",
+    "error": "The read operation timed out"
+  },
+  "PMC4180491": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4180491.1/PMC4180491.1.xml",
+    "checked": "2026-12-15T23:04:11.491127+00:00",
+    "status": 200,
+    "bytes": 72220,
+    "sha256": "d0007a17d117700fa92a37f1a57ffb0da603c1470ad7a12bedc5bb6ef889efd4"
+  },
+  "PMC4322543": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4322543.1/PMC4322543.1.xml",
+    "checked": "2026-12-15T23:04:12.439832+00:00",
+    "status": 200,
+    "bytes": 273386,
+    "sha256": "17a641de9d253e2cac2b125b694da231f02b823626594a763305121aad23b42d"
+  },
+  "PMC5568712": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5568712.1/PMC5568712.1.xml",
+    "checked": "2026-12-15T23:04:14.296058+00:00",
+    "status": 200,
+    "bytes": 33912,
+    "sha256": "00f21f48f09ff6557f60d221ce7bc22969e41bff82cea93b598e7eef3c8b19e4"
+  },
+  "PMC5622179": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5622179.1/PMC5622179.1.xml",
+    "checked": "2026-12-15T23:04:14.673700+00:00",
+    "status": 200,
+    "bytes": 152252,
+    "sha256": "cc29c128ad6465ffdf48c7abce4df7a30265b50225115cab58a9d646816d37a4"
+  },
+  "PMC5805807": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5805807.1/PMC5805807.1.xml",
+    "checked": "2026-12-15T23:04:15.211761+00:00",
+    "status": 200,
+    "bytes": 277671,
+    "sha256": "ba44ab874d48eca25acc56d7bffc99a9488c372324d5d7eb3430cc27331488ca"
+  },
+  "PMC6522548": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6522548/",
+    "checked": "2026-12-15",
+    "source": "prior public XML",
+    "bytes": 152853,
+    "sha256": "d70a21e97575e1195f8a913d2b7ce547b9ae43021445e7035faada75d8e5c995"
+  },
+  "PMC6557357": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6557357.1/PMC6557357.1.xml",
+    "checked": "2026-12-15T23:04:16.754624+00:00",
+    "error": "HTTP Error 404: Not Found"
+  },
+  "ePMC6557357": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6557357/fullTextXML",
+    "checked": "2026-12-15T23:04:17.197615+00:00",
+    "error": "HTTP Error 500: Internal Server Error"
+  },
+  "PMC6768308": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6768308.1/PMC6768308.1.xml",
+    "checked": "2026-12-15T23:04:23.278925+00:00",
+    "error": "HTTP Error 404: Not Found"
+  },
+  "ePMC6768308": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6768308/fullTextXML",
+    "checked": "2026-12-15T23:04:23.691831+00:00",
+    "error": "The read operation timed out"
+  },
+  "PMC6882314": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6882314/",
+    "checked": "2026-12-15",
+    "source": "prior public XML",
+    "bytes": 325628,
+    "sha256": "48b4c8229e3ae8174ce18a40b3cea410fb923484525e8abbcb609c43f8ce49ef"
+  },
+  "PMC7103182": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7103182.1/PMC7103182.1.xml",
+    "checked": "2026-12-15T23:04:25.744160+00:00",
+    "status": 200,
+    "bytes": 2893823,
+    "sha256": "e033be8cd1fd9c357184e5813113c4d237adeebe5da6629be556a4caaae7528a"
+  },
+  "PMC7237692": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7237692.1/PMC7237692.1.xml",
+    "checked": "2026-12-15T23:04:26.045840+00:00",
+    "status": 200,
+    "bytes": 90916,
+    "sha256": "f287316793a6c971868ef1a0ebef77cd359768306b6a7cde04be6305f107515e"
+  },
+  "PMC7563993": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7563993/",
+    "checked": "2026-12-15",
+    "source": "prior public XML",
+    "bytes": 133145,
+    "sha256": "cf9d263661f79aa73789736125fdf0a824b83455a49caa56259d3c3bc3dc4d63"
+  },
+  "PMC7674086": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7674086.1/PMC7674086.1.xml",
+    "checked": "2026-12-15T23:04:26.655277+00:00",
+    "status": 200,
+    "bytes": 131155,
+    "sha256": "bcf8a751fec8c9a33ed1177750e0ecb9d36373ec901d05aa257d372230a20bff"
+  },
+  "PMC7732617": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7732617/",
+    "checked": "2026-12-15",
+    "source": "prior public XML",
+    "bytes": 250675,
+    "sha256": "647f1daa317524e2f65f42a6e0efa24b7b3b50697762ba6a669495a63fa89eef"
+  },
+  "PMC7973355": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7973355.1/PMC7973355.1.xml",
+    "checked": "2026-12-15T23:04:26.672670+00:00",
+    "status": 200,
+    "bytes": 122249,
+    "sha256": "04fbfd617893ded5d1b7e47b55dcd25c538f14caca379907e4164b4be7503824"
+  },
+  "PMC8534061": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8534061.1/PMC8534061.1.xml",
+    "checked": "2026-12-15T23:04:26.756839+00:00",
+    "status": 200,
+    "bytes": 142266,
+    "sha256": "e39315d5f659cb90454ae2f7f400894bbd9183ee43f42a326de7964d6ec03da5"
+  },
+  "PMC8698536": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8698536.1/PMC8698536.1.xml",
+    "checked": "2026-12-15T23:04:27.235949+00:00",
+    "status": 200,
+    "bytes": 206393,
+    "sha256": "b2d762e80d73298d6898ef8f87830a3cf72dad29bfd4663b288388629b2db0ce"
+  },
+  "PMC9862566": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9862566/",
+    "checked": "2026-12-15",
+    "source": "prior public XML",
+    "bytes": 164253,
+    "sha256": "c979fa33f7f56df28af775db1639fc353aad01319c31574d4c66320e3f58667b"
+  },
+  "PMC2779719": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2779719.1/PMC2779719.1.xml",
+    "checked": "2026-12-15T23:04:10.237159+00:00",
+    "status": 200,
+    "bytes": 81936,
+    "sha256": "5d6744e4431bdec0798e470a97ecf97099e7c1a346f80bc97d752b5d428bc090"
+  },
+  "PMC4274445": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4274445.1/PMC4274445.1.xml",
+    "checked": "2026-12-15T23:04:11.972460+00:00",
+    "status": 200,
+    "bytes": 41581,
+    "sha256": "53c1f1d9b7b846546bea46a41d379e1c6ac9d29fa3dbb11202a129474581a62b"
+  }
+}

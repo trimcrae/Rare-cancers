@@ -1,0 +1,406 @@
+{
+  "PMC7563993": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7563993.1/PMC7563993.1.xml",
+    "checked": "2026-12-14T23:03:05.534633+00:00",
+    "status": 200,
+    "bytes": 137150,
+    "sha256": "41cd4d4f7082ce4ac4bef0efbe13c3954689b810f9f25584b6a69c34d6acb576"
+  },
+  "PMC7674086": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7674086.1/PMC7674086.1.xml",
+    "checked": "2026-12-15T02:05:45.134702+00:00",
+    "status": 200,
+    "bytes": 131155,
+    "sha256": "bcf8a751fec8c9a33ed1177750e0ecb9d36373ec901d05aa257d372230a20bff"
+  },
+  "PMC9853527": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9853527.1/PMC9853527.1.xml",
+    "date": "2026-12-14T20:05:14.897006+00:00",
+    "status": 200,
+    "bytes": 302439,
+    "sha256": "feabe699a70c429ebc7d543ed46cb00bf1426558c641be3195f7ffd2dec84710"
+  },
+  "acite": {
+    "id": "acite",
+    "url": "https://api.openalex.org/works?filter=cites:W3100757401&per_page=200&select=doi,title,abstract_inverted_index",
+    "date": "2026-12-14T02:04:50.699142+00:00",
+    "sha256": "e4f0277e8f07a6b7d5e6b4aaa270b5691f72247301cfe075a68b259a39ada46d",
+    "bytes": 500903,
+    "status": 200
+  },
+  "biostudies": {
+    "url": "https://www.ebi.ac.uk/biostudies/api/v1/search?query=IMMUNOSARC%20OR%20%22GEIS-52%22%20OR%20NCT03277924",
+    "checked": "2026-12-15T23:02:21.182265+00:00",
+    "status": 200,
+    "bytes": 12006,
+    "sha256": "4d77f63d7093ce675eecf1135212d8b6119a3ed2ef098f1e4732372d925ed711"
+  },
+  "bs": {
+    "url": "https://www.ebi.ac.uk/biostudies/api/v1/search?query=IMMUNOSARC%20OR%20NCT03277924&pageSize=100",
+    "checked": "2026-12-15T23:02:51.564990+00:00",
+    "status": 200,
+    "bytes": 28049,
+    "sha256": "d1419cd741e05b745040da245cf4a16ebcbabedd5cd4edf6c633ad00dfab6064"
+  },
+  "cr3": {
+    "url": "https://api.crossref.org/works?query.title=extraskeletal+immunotherapy+nivolumab+myxoid+chondrosarcoma&rows=60",
+    "checked": "2026-12-15T23:02:51.722760+00:00",
+    "status": 200,
+    "bytes": 290762,
+    "sha256": "d1061927a5f3aee3ab8da41afc22d39f9d29c550a05e77c1ba240b2e0df7309b"
+  },
+  "dat2": {
+    "url": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier:%2210.1136/jitc-2020-001561%22",
+    "checked": "2026-12-15T23:02:51.566573+00:00",
+    "status": 200,
+    "bytes": 175472,
+    "sha256": "8ae6fe851ec01f3c32c95500999b9077b1a76be2457d82ffe891dc5c3a4cc799"
+  },
+  "data": {
+    "url": "https://api.datacite.org/dois?query=IMMUNOSARC%20OR%20%22GEIS-52%22%20OR%20NCT03277924&page[size]=100",
+    "checked": "2026-12-15T23:02:21.181113+00:00",
+    "status": 200,
+    "bytes": 180,
+    "sha256": "6e61d352089cb885e201e43378dcf53862311770d113277c1f5d01437fd5a604"
+  },
+  "databio": {
+    "url": "https://api.openaire.eu/search/datasets?format=json&keywords=immunosarc",
+    "checked": "2026-12-15T23:02:21.593142+00:00",
+    "error": "HTTP Error 405: Method Not Allowed"
+  },
+  "ecite": {
+    "id": "ecite",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/33203665/citations?format=json&pageSize=500",
+    "date": "2026-12-14T02:04:50.912614+00:00",
+    "sha256": "17fbd9d94af3f6b1d40c7928bcf1b5bb66ae44b4aa0c2e25f9c9b4fa1a908fe3",
+    "bytes": 69696,
+    "status": 200
+  },
+  "ef0": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=32601077,33316779,33391642,33498238,33611603,33717062,33799327,33804155,33917001,33936075,34065010,34068344,34069269,34107450,34188019,34200924,34284873,34340159,34371128,34458187,34716194,34722269,34771683,34844463,34887682,34925348,34944614,34980128,35144048,35211124,35251555,35327375,35327458,35381744,35412415,35456944,35493483,35494187,35527786,35582530,35585940,35662745,35665108,35675031,35715140,35717681,35764018,35800372,35830892,35837704,35878421,35910216,35932215,35942596,35974707,36055298,36097623,36153483,36168619,36275056,36302173,36326382,36380108,36424693,36599184,36628569,36686827,36729198,36751522,36811446,36825763,36854710,36905579,36910639,36948401,36967299,36980528,37007160,37046623,37046760,37058275,37190214,37220319,37295983,37326105,37334350,37375814,37382656,37429302,37446319,37451697,37504306,37569894,37672694,37681936,37705036,37745839,37787759,37907082,37958362",
+    "checked": "2026-12-15T23:02:58.462052+00:00",
+    "status": 200,
+    "bytes": 3901865,
+    "sha256": "ff47ae35e6e9756db63af989ec859e43c2271897675956a8336e99ca09a508c5"
+  },
+  "ef100": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=37980418,38010997,38016251,38136307,38192615,38263321,38271245,38279265,38323364,38339014,38365355,38421462,38438349,38479120,38489731,38492514,38507897,38585276,38657118,38726845,38734790,38781557,38803474,38891109,38892288,38899283,38912648,38973299,39099398,39125735,39164643,39245737,39283727,39367667,39405335,39453774,39502403,39522640,39533576,39540661,39546097,39567011,39575028,39596278,39606948,39717304,39780187,39796641,39826454,39868378,39886754,39980372,40056281,40171452,40190554,40260360,40289241,40323082,40336633,40421971,40469285,40495323,40563544,40579407,40606996,40651390,40668466,40743869,40747950,40776758,40808685,40874581,40885991,40888855,40909947,40911493,40927310,40959206,40960558,41007078,41020828,41055792,41074947,41081427,41115150,41143677,41242041,41244900,41315062,41315659,41323055,41357670,41391500,41408957,41437719,41451550,41476450,41537707,41635359,41676176",
+    "checked": "2026-12-15T23:03:03.373624+00:00",
+    "status": 200,
+    "bytes": 4062190,
+    "sha256": "d21b94bba06cc3c93a721cb2a7ba3da9b4e8c37bb1e7022a031a40929f7d97cc"
+  },
+  "ef200": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=41719753,41755350,41792726,41796914,41836677,41999612,42105786,42149317,42152812,42172443,42205857,42258994,42308594,42344169,42378032,42417161,42465974,42512423,42518808,42542734,42650028,42958422",
+    "checked": "2026-12-15T23:03:05.797097+00:00",
+    "status": 200,
+    "bytes": 813588,
+    "sha256": "1260d869202e9e4f72985a8f95dd24cd74d7d822ae7a8c6cfd8e20f37f118948"
+  },
+  "epo": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=500&query=IMMUNOSARC%20OR%20%22GEIS-52%22%20OR%20NCT03277924",
+    "checked": "2026-12-15T23:02:21.182924+00:00",
+    "error": "The read operation timed out"
+  },
+  "epo2": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=500&query=IMMUNOSARC%20OR%20NCT03277924",
+    "checked": "2026-12-15T23:02:51.566068+00:00",
+    "status": 200,
+    "bytes": 109971,
+    "sha256": "182634826c477ec4475f9f7d25f07652ffdb28315b33f610c340bdaa883e9a5d"
+  },
+  "geo": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&retmode=json&term=IMMUNOSARC%20OR%20%22GEIS-52%22%20OR%20NCT03277924",
+    "checked": "2026-12-15T23:02:21.181651+00:00",
+    "status": 200,
+    "bytes": 603,
+    "sha256": "46595c6a7f583796d3a97d63a0334259f73d14d3f95d9b147f00ba570052f136"
+  },
+  "oa": {
+    "url": "https://api.openalex.org/works?filter=cites:W3100757401&select=id,doi,ids,title&per_page=200",
+    "checked": "2026-12-15T23:02:51.567416+00:00",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "otherreg": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=100&query=%28%22Marjanska%22%20AND%20%28%22nivolumab%22%20OR%20%22chondrosarcoma%22%29%29%20OR%20%28%22pediatric%22%20AND%20%22myxoid%20chondrosarcoma%22%20AND%20nivolumab%29",
+    "checked": "2026-12-15T23:05:11.183583+00:00",
+    "error": "The read operation timed out"
+  },
+  "pco": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&query=TITLE_ABS%3A%22Nationwide%22%20AND%20AUTH%3A%22Marjanska%22",
+    "checked": "2026-12-15T23:06:21.225906+00:00",
+    "status": 200,
+    "bytes": 1375,
+    "sha256": "698f4dd6ca6e8fc09a51ae2e533a7f14028ad6f7b9b3ff1cf5283589ca776c11"
+  },
+  "pcorr": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&term=nationwide%5BTitle%5D%20AND%20advanced%5BTitle%5D%20AND%20melanoma%5BTitle%5D%20AND%20Hodgkin%5BTitle%5D",
+    "checked": "2026-12-15T23:07:06.469903+00:00",
+    "status": 200,
+    "bytes": 260,
+    "sha256": "ba7b1843be8addf6fabaabe9cae330bd4d539a6129d9c88bd47eba67905253ea"
+  },
+  "pcr": {
+    "url": "https://api.crossref.org/works/10.3390/cancers16050968",
+    "checked": "2026-12-15T23:06:21.225413+00:00",
+    "status": 200,
+    "bytes": 20721,
+    "sha256": "4daa305ec3f07db7faec86f405a0321465e8b0934e8b25645b76e8fe870ba705"
+  },
+  "ped": {
+    "url": "https://ar.iiarjournals.org/content/40/12/7095",
+    "checked": "2026-12-15T23:04:55.931015+00:00",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  "pedcr": {
+    "url": "https://api.crossref.org/works/10.21873/anticanres.14738",
+    "checked": "2026-12-15T23:04:56.119580+00:00",
+    "status": 200,
+    "bytes": 3395,
+    "sha256": "ba9da1c867073a0c44b0c7519f2a27d9d9215276a00e528cafddc704b9ee2a59"
+  },
+  "pedia": {
+    "url": "https://ar.iiarjournals.org/content/40/12/7095.full.pdf",
+    "checked": "2026-12-15T23:04:56.213772+00:00",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  "pedo": {
+    "url": "https://ar.iiarjournals.org/content/40/12/7095.full-text",
+    "checked": "2026-12-15T23:04:56.138580+00:00",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  "pedpdf": {
+    "url": "https://ar.iiarjournals.org/content/anticanres/40/12/7095.full.pdf",
+    "checked": "2026-12-15T23:04:55.931789+00:00",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  "pedpub": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=33288608",
+    "checked": "2026-12-15T23:04:55.931568+00:00",
+    "status": 200,
+    "bytes": 9339,
+    "sha256": "bff23ce81dbab5340d9ebf337712e5445065fe02d3c2e9779d2826594bcfd632"
+  },
+  "peds": {
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.21873/anticanres.14738/citations?fields=title,externalIds,contexts&limit=250",
+    "checked": "2026-12-15T23:04:55.932796+00:00",
+    "status": 200,
+    "bytes": 9819,
+    "sha256": "a7fcc81663870d72eab62503ffaff98e94cd32878601e33a306e636481f6da14"
+  },
+  "pedss": {
+    "url": "https://api.openalex.org/works/https://doi.org/10.21873/anticanres.14738",
+    "checked": "2026-12-15T23:04:56.303947+00:00",
+    "status": 200,
+    "bytes": 31286,
+    "sha256": "023ea7f9078021f20df03cd4fff9f92ccdeec0fe6cd39c072c3b5319bfc99c78"
+  },
+  "pp1": {
+    "url": "https://ppm.edu.pl/info/article/SUM6ef10099fa504b9dbb99700101e1227f/",
+    "checked": "2026-12-15T23:05:25.651468+00:00",
+    "status": 200,
+    "bytes": 3782,
+    "sha256": "705ff463feb82c574fb7687157ae41b7ad4f12c79dd2dfa86a00d9d59162c505"
+  },
+  "pp2": {
+    "url": "https://ppm.edu.pl/info/article/UJCMdb77b967791a448e83ad40ee20a285b2/",
+    "checked": "2026-12-15T23:05:25.652367+00:00",
+    "status": 200,
+    "bytes": 3782,
+    "sha256": "705ff463feb82c574fb7687157ae41b7ad4f12c79dd2dfa86a00d9d59162c505"
+  },
+  "pp3": {
+    "url": "https://ruj.uj.edu.pl/xmlui/handle/item/266075",
+    "checked": "2026-12-15T23:05:25.652828+00:00",
+    "status": 200,
+    "bytes": 1010445,
+    "sha256": "c8d3b607c1660ce7a736454af77259bcd4cb3bccaeef5785de9a81920981d826"
+  },
+  "pp4": {
+    "url": "https://ruj.uj.edu.pl/server/api/pid/find?id=item/266075",
+    "checked": "2026-12-15T23:05:25.653367+00:00",
+    "status": 200,
+    "bytes": 7895,
+    "sha256": "2e792551cd7b6552deae1e2f3a5dc8f51e17cb18d6cb04f61ec039a6f61d7d5f"
+  },
+  "pp5": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10931151.1/PMC10931151.1.xml",
+    "checked": "2026-12-15T23:05:25.653832+00:00",
+    "status": 200,
+    "bytes": 160794,
+    "sha256": "77a13068d2c6ce7a5563eb15bbfa08f4bb56cdb09905f9306f17459762dd1b92"
+  },
+  "ppcit": {
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.3390/cancers16050968/citations?fields=title,contexts,externalIds&limit=100",
+    "checked": "2026-12-15T23:06:21.226308+00:00",
+    "status": 200,
+    "bytes": 2556,
+    "sha256": "b8287e9a82bb989e025e0af072b8096376a0576ce1a25592570612dd7a73439e"
+  },
+  "ppcurr": {
+    "url": "https://www.mdpi.com/2072-6694/16/5/968/pdf",
+    "checked": "2026-12-15T23:07:36.169915+00:00",
+    "status": 200,
+    "bytes": 2096480,
+    "sha256": "52df6c9ee4d1ecad2fe00fcde432499603aa39c6c43e1608311a53e74508a961"
+  },
+  "ppcurr2": {
+    "url": "https://mdpi-res.com/d_attachment/cancers/cancers-16-00968/article_deploy/cancers-16-00968-v2.pdf",
+    "checked": "2026-12-15T23:07:36.171499+00:00",
+    "status": 200,
+    "bytes": 2096480,
+    "sha256": "52df6c9ee4d1ecad2fe00fcde432499603aa39c6c43e1608311a53e74508a961"
+  },
+  "ppmdpi": {
+    "url": "https://www.mdpi.com/2072-6694/16/5/968",
+    "checked": "2026-12-15T23:06:21.224872+00:00",
+    "status": 200,
+    "bytes": 583865,
+    "sha256": "502c9fd660c40640d1d1e9ae7ee46517a3d75cf9d2d34867a15c3857f17eb976"
+  },
+  "pporig": {
+    "url": "https://www.mdpi.com/2072-6694/16/5/968/pdf-vor",
+    "checked": "2026-12-15T23:07:36.169181+00:00",
+    "status": 200,
+    "bytes": 54943,
+    "sha256": "99b707cabb9256d8a0ca0b5c0823ec71868a12eb22649d46b15d2a516f865419"
+  },
+  "pporig2": {
+    "url": "https://mdpi-res.com/d_attachment/cancers/cancers-16-00968/article_deploy/cancers-16-00968.pdf",
+    "checked": "2026-12-15T23:07:36.170761+00:00",
+    "status": 200,
+    "bytes": 2096228,
+    "sha256": "59e6dfe94c7ddd0cb53202f6dac4e273032bd40edb507d20e17ebfa8386991c9"
+  },
+  "pppdf": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10931151.1/PMC10931151.1.pdf",
+    "checked": "2026-12-15T23:06:21.223977+00:00",
+    "status": 200,
+    "bytes": 2096228,
+    "sha256": "59e6dfe94c7ddd0cb53202f6dac4e273032bd40edb507d20e17ebfa8386991c9"
+  },
+  "ppub": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=38473329",
+    "checked": "2026-12-15T23:07:06.467022+00:00",
+    "status": 200,
+    "bytes": 28704,
+    "sha256": "972433ddcc159e7637360cfcc5bbb38d2a40e89ede49da87cf76e8320557ff13"
+  },
+  "ppv": {
+    "url": "https://www.mdpi.com/2072-6694/16/5/968/notes",
+    "checked": "2026-12-15T23:07:06.473040+00:00",
+    "status": 200,
+    "bytes": 70746,
+    "sha256": "c3e81b58a9d7367b96c1c83b7f6541a03de3212d3476ff3faed2720709e0c86c"
+  },
+  "ppxml": {
+    "url": "https://www.mdpi.com/2072-6694/16/5/968/xml",
+    "checked": "2026-12-15T23:07:36.170394+00:00",
+    "status": 200,
+    "bytes": 54864,
+    "sha256": "73391f66b2660942c5bf709ea9235a398fa0fd59b6ab6148c82c8332139ce2e1"
+  },
+  "pupd": {
+    "url": "https://api.crossref.org/works?filter=updates:10.3390/cancers16050968",
+    "checked": "2026-12-15T23:07:06.468503+00:00",
+    "status": 200,
+    "bytes": 187,
+    "sha256": "6ec0a900b362c5149fd8a58cf16525b414923941dd1284fb1f8083a4e7d54c97"
+  },
+  "reviewpdf": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9853527.1/PMC9853527.1.pdf",
+    "checked": "2026-12-15T23:05:11.178702+00:00",
+    "status": 200,
+    "bytes": 1997721,
+    "sha256": "45c2827fcbb3c23bb35fa4ff229e4c12ba853e234e5ff6018b007f5245056506"
+  },
+  "src": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&query=AUTH%3AMarjanska%20AND%20%28chondrosarcoma%20OR%20nivolumab%29",
+    "checked": "2026-12-15T23:06:21.406133+00:00",
+    "status": 200,
+    "bytes": 5993,
+    "sha256": "0f4c86a6a60d1856f18d34b7baf3652f1bd2b5b95c3af8937b2c69cb8884c6d7"
+  },
+  "ss0": {
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1136/jitc-2020-001561/citations?fields=title,externalIds,contexts&limit=500",
+    "checked": "2026-12-15T23:02:22.589998+00:00",
+    "status": 200,
+    "bytes": 77406,
+    "sha256": "f49ed05521c4031c2e27a5a3eef88a3617a1763f11bc10dea688acd229cc5657"
+  },
+  "ss1": {
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1093/annonc/mdz283.002/citations?fields=title,externalIds,contexts&limit=500",
+    "checked": "2026-12-15T23:02:23.232987+00:00",
+    "status": 200,
+    "bytes": 4467,
+    "sha256": "fa64f7da38250dcc3618b2c8b455b6adcecdfd99de95f019fb5a1fb6d8d5d208"
+  },
+  "ss2": {
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1158/1078-0432.CCR-24-1782/citations?fields=title,externalIds,contexts&limit=500",
+    "checked": "2026-12-15T23:02:23.506537+00:00",
+    "status": 200,
+    "bytes": 3000,
+    "sha256": "4c5642e454911af9dc3a30ef391ceae70f3b4be633cda05222d14da0e78c6f1a"
+  },
+  "ss3": {
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.3390/cancers12092703/citations?fields=title,externalIds,contexts&limit=500",
+    "checked": "2026-12-15T23:02:23.947847+00:00",
+    "status": 200,
+    "bytes": 27685,
+    "sha256": "c070032299c703fabe5ea7ca2a4a6ff228f07c01b978337b0c476aa85ad69fa7"
+  },
+  "star": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7993298.1/PMC7993298.1.xml",
+    "checked": "2026-12-15T23:04:55.930319+00:00",
+    "status": 200,
+    "bytes": 104921,
+    "sha256": "dae6fad71999426985ea6255bf24294643f1a5bba47a6db93ee72684d7634e33"
+  },
+  "starRepo": {
+    "url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC7993298",
+    "checked": "2026-12-15T23:04:56.231750+00:00",
+    "error": "HTTP Error 404: Not Found"
+  },
+  "starone": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7993298.1/jitc-2020-001458supp001.pdf",
+    "checked": "2026-12-15T23:05:11.175697+00:00",
+    "status": 200,
+    "bytes": 3747099,
+    "sha256": "a25d7f9138c852bb936f901e64a67b4bca1e1c5d40d3fea7923a16615a686952"
+  },
+  "starpdf": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7993298.1/PMC7993298.1.pdf",
+    "checked": "2026-12-15T23:05:11.177634+00:00",
+    "status": 200,
+    "bytes": 2742887,
+    "sha256": "628a6220cc3dda85d50b955217f5f04f22d1f0485dcb6d87855bf4e39d2e8c76"
+  },
+  "startwo": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7993298.1/jitc-2020-001458supp002.xlsx",
+    "checked": "2026-12-15T23:05:11.176954+00:00",
+    "status": 200,
+    "bytes": 202018,
+    "sha256": "66f411b85af84ca16bab4bdd012bd13e5d40ee63f93e17ae3fd2d80b1da6e9c7"
+  },
+  "xl": {
+    "url": "https://api.crossref.org/works?query=NCT03277924&rows=30",
+    "checked": "2026-12-15T23:02:51.567202+00:00",
+    "status": 200,
+    "bytes": 196,
+    "sha256": "d376f5076c7f708135c885b2b85b2eb124d95ec22ab5aa1147ee29c9163baef8"
+  },
+  "zenodo": {
+    "url": "https://zenodo.org/api/records?q=IMMUNOSARC%20OR%20%22GEIS-52%22%20OR%20NCT03277924",
+    "checked": "2026-12-15T23:02:21.183211+00:00",
+    "status": 200,
+    "bytes": 14437,
+    "sha256": "e9d0df20c13d2bb7aa73d896b799558637a9b91fa496bc3364a2d9b7ccb59dd4"
+  },
+  "PMC10417069": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10417069.1/PMC10417069.1.xml",
+    "checked": "2026-12-15T23:03:47.605290+00:00",
+    "status": 200,
+    "bytes": 327274,
+    "sha256": "4d8a88f7ee6cf7d2f05977a9ad5c8def7980a6f173c97999f77a7c150f4625bc"
+  }
+}
