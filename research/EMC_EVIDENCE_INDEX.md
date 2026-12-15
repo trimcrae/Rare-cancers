@@ -4,7 +4,7 @@ title: EMC research evidence index
 kind: memo
 status: live
 date: 2026-12-13
-last_verified: 2026-12-14
+last_verified: 2026-12-15
 purpose: Connect research decisions to public data, analyses and limitations.
 scope: Dated entries across the EMC program. Older entries retain their original verification scope.
 audience: [external reviewers, maintainers]
@@ -12,7 +12,9 @@ audience: [external reviewers, maintainers]
 
 # EMC research evidence index
 
-The December 10, 2026 snapshot is extended by the December 12–14 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
+The December 10, 2026 snapshot is extended by the December 12–15 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
+
+**[December 15 · Lung radiation, reference mismatches and bone spread](analyses/2026-12-15-emc-bone/README.md)** — Two studies identify people treated for EMC lung metastases without individual response data. In a 2026 review, 49 of 53 supplementary rows lead by number to different first authors. The main article and its named figure agree on the two critical exclusions. The registry tables support four to six joint lung and bone cases under a common-denominator assumption. [Reference lookup](analyses/2026-12-15-emc-bone/rad/lookup.csv) · [Full review check](analyses/2026-12-15-emc-bone/rad/README.md) · [Radiation and registry counts](analyses/2026-12-15-emc-bone/mixedbone/README.md) · [Newer validation rules for 9231](analyses/2026-12-15-emc-bone/codes/README.md)
 
 **[December 14 · Five postoperative lung cases, two with earlier nodal spread](analyses/2026-12-14-emc-nagoya/README.md)** — The Toronto tables identify eight distinct lung cases. The reported MRI association can coexist with opposite patterns of later lung spread. A Japanese supplement lists four EMC diagnoses without individual drug links. Its mixed-sarcoma treatment summary puts 26% under trabectedin, while the detailed counts give 5% for trabectedin and 26% for eribulin. [MRI timing](analyses/2026-12-14-emc-nagoya/bounds/README.md) · [Treatment tables](analyses/2026-12-14-emc-nagoya/controls/README.md) · [EMC subgroup limits](analyses/2026-12-14-emc-nagoya/nagoya/README.md) · [Nagoya version changes](analyses/2026-12-14-emc-nagoya/jp/README.md)
 
