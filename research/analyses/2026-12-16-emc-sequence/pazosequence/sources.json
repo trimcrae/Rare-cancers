@@ -1,0 +1,178 @@
+{
+  "pair1": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28NCT02066285+OR+%22GEIS-32%22+OR+%222013-005456-15%22%29+AND+%28nivolumab+OR+sunitinib+OR+immunosarc+OR+NCT03277924%29&format=json&pageSize=1000",
+    "checked": "2026-12-16T02:01:13.046702+00:00",
+    "status": 200,
+    "bytes": 17127,
+    "sha256": "beb5870829e82569aa11c775b17af2a37c333c3f66ab3772169f759ecd3808fd"
+  },
+  "pair2": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22myxoid+chondrosarcoma%22+AND+pazopanib+AND+%28nivolumab+OR+immunosarc+OR+NCT03277924%29&format=json&pageSize=1000",
+    "checked": "2026-12-16T02:01:41.157167+00:00",
+    "status": 200,
+    "bytes": 44455,
+    "sha256": "2692274fed62e47d8f5442b857d44337bda5df7a2ed4f837ea9468b24d1ce9e1"
+  },
+  "pair3": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22myxoid+chondrosarcoma%22+AND+pazopanib+AND+%28%22subsequent+treatment%22+OR+%22further+treatment%22+OR+%22post-progression%22+OR+%22salvage%22+OR+%22prior+antiangiogenic%22%29&format=json&pageSize=1000",
+    "checked": "2026-12-16T02:01:13.048918+00:00",
+    "status": 200,
+    "bytes": 26549,
+    "sha256": "e304833425473c04f59884e4894a4290516ef17ee1527968f0e8a291dacb2bcf"
+  },
+  "elink": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=pubmed&db=pmc&retmode=json&id=31331698,31565028,32547189,32572850,32607606,32612944,32712457,32856598,32967265,33312707,33330082,33391642,33799327,33816318,34204560,34264900,34303806,34340159,34458187,34725988,34798363,34824604,34925348,35144048,35163019,35198082,35255445,35443099,35665108,35932215,35962783,35974707,36103645,36178573,36316541,36551696,36599184,36720511,36754860,36825763,37057757,37154415,37875500,37958362,38016251,38162483,38425591,38734790,39115147,39596278,39652252,39801117,40755265,40885991,41055792,41321774,41323055,41408957,41630035,42525308",
+    "checked": "2026-12-16T02:01:41.469375+00:00",
+    "status": 200,
+    "bytes": 12482,
+    "sha256": "89a275de93af57b366130fc002a4a8addce3c3eabd7f4c05f91cb547ca4fea0f"
+  },
+  "open": {
+    "url": "https://api.openalex.org/works?filter=cites%3AW2963162257&select=ids%2Ctitle%2Cdoi%2Clocations&per_page=200",
+    "checked": "2026-12-16T02:01:41.156462+00:00",
+    "status": 200,
+    "bytes": 349811,
+    "sha256": "6a9cb2b7916f1616c916f774d4324245eca61aa5a99b730207df5e4efea36314"
+  },
+  "pub": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=pubmed&db=pubmed&linkname=pubmed_pubmed_citedin&id=31331701&retmode=json",
+    "checked": "2026-12-16T02:01:13.963949+00:00",
+    "status": 200,
+    "bytes": 603,
+    "sha256": "ec596d66725f5c41b288b45dd4e89584b6851e8a022c4781aeae419d2f33ea4c"
+  },
+  "ss": {
+    "url": "https://api.semanticscholar.org/graph/v1/paper/PMID:31331701?fields=title,citations.title,citations.externalIds",
+    "checked": "2026-12-16T02:01:13.420479+00:00",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "citing": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/31331701/citations?format=json&pageSize=1000",
+    "checked": "2026-12-16T02:01:13.049943+00:00",
+    "status": 200,
+    "bytes": 28503,
+    "sha256": "367d5d24f9b34810c36c715e1be8b8800606ff2758fd4389d16bec37324453de"
+  },
+  "full": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=31331701",
+    "checked": "2026-12-16T02:01:41.157958+00:00",
+    "status": 200,
+    "bytes": 18733,
+    "sha256": "cfd37a3084eb0618babc5b64aa27f7fea880758253cd38df6e74b6ed40fd89d7"
+  },
+  "core": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:31331701&format=json&resultType=core",
+    "checked": "2026-12-16T02:01:41.157624+00:00",
+    "status": 200,
+    "bytes": 18606,
+    "sha256": "da351cb35b8cc933d6f6c3f8224a0dd775f8d56423cd799646190f182f4e9d7a"
+  },
+  "bs": {
+    "url": "https://www.ebi.ac.uk/biostudies/api/v1/search?query=NCT02066285",
+    "checked": "2026-12-16T02:01:14.020259+00:00",
+    "status": 200,
+    "bytes": 6480,
+    "sha256": "128d96b296e92a86c9cd67118299313d93b7682f7ac33e547c292c499a77d266"
+  },
+  "ds": {
+    "url": "https://api.datacite.org/dois?query=NCT02066285%20OR%20%22GEIS-32%22",
+    "checked": "2026-12-16T02:01:13.722653+00:00",
+    "status": 200,
+    "bytes": 142,
+    "sha256": "a2cbda987c77903621b65ab82e23ea3bd9761ddbb68b667d72d240ceac58b9ba"
+  },
+  "gov": {
+    "url": "https://clinicaltrials.gov/api/v2/studies?query.term=%22GEIS-32%22%20OR%20%222013-005456-15%22%20OR%20NCT02066285",
+    "checked": "2026-12-16T02:01:13.823783+00:00",
+    "status": 200,
+    "bytes": 16720,
+    "sha256": "9110ee639325efc71ced0651c1285787f9ba1a0d8434da8ff7b5c7f436605339"
+  },
+  "ct": {
+    "url": "https://clinicaltrials.gov/api/v2/studies/NCT02066285",
+    "checked": "2026-12-15T17:01:49.283823+00:00",
+    "status": 200,
+    "bytes": 16704,
+    "sha256": "c1888c0985b0ba7195e65d2ba6ba4d7084943e25b62dac6ae21c2a37ccaa9bbc"
+  },
+  "ct2": {
+    "url": "https://clinicaltrials.gov/api/v2/studies/NCT03277924",
+    "checked": "2026-12-15T17:01:49.795624+00:00",
+    "status": 200,
+    "bytes": 50583,
+    "sha256": "cd132c5b8c6e54a5f5e8eddb88cbeef794d837b4a62fa829fc237e8fed934a7b"
+  },
+  "jco": {
+    "url": "https://api.crossref.org/works/10.1200/JCO.2017.35.15_suppl.11062",
+    "checked": "2026-12-15T17:01:49.286025+00:00",
+    "status": 200,
+    "bytes": 7961,
+    "sha256": "92bbd7e850c385a437c68cb1462ceacec3054712affe355ce09ce39230a75350"
+  },
+  "jco2025": {
+    "url": "https://api.crossref.org/works/10.1200/JCO.2025.43.16_suppl.11513",
+    "checked": "2026-12-15T17:01:50.061394+00:00",
+    "status": 200,
+    "bytes": 9397,
+    "sha256": "79eddbcaed55e4023127b2444b7ee2dc71f83832d21cac4486bdca79e6457a9a"
+  },
+  "a.pdf": {
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S1470204519303195-mmc1.pdf",
+    "checked": "2026-12-15T17:01:49.285474+00:00",
+    "status": 200,
+    "bytes": 1889887,
+    "sha256": "d4c465946c1a167b0e142835e362d2b69fd9936d3b869684b3ae5215ec423b7d"
+  },
+  "PMC12955024": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12955024.1/PMC12955024.1.xml",
+    "checked": "2026-12-15T23:04:09.585193+00:00",
+    "status": 200,
+    "bytes": 359303,
+    "sha256": "1e03ab06f7fcf238513b3766ae933d50985c726f1e942c0f40c222075fb66201"
+  },
+  "PMC6280406": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6280406.1/PMC6280406.1.xml",
+    "checked": "2026-12-15T11:01:44.840991+00:00",
+    "sha256": "e4cf82a372896c57b2e3ff241e3c179032e5cdc45c1fd48a7908a88f6012e17e",
+    "status": 200,
+    "bytes": 39329
+  },
+  "PMC10855420": {
+    "filename": "PMC10855420",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10855420.1/PMC10855420.1.xml",
+    "status": 200,
+    "sha256": "2e51b1e4f6e03a355f2ec46f54dcb659ccefcc4c87d8a57716cc4af5fd3fd6ba",
+    "bytes": 145081,
+    "date": "2026-12-13T12:54:53.098306+00:00"
+  },
+  "PMC6990941": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6990941.1/PMC6990941.1.xml",
+    "checked": "2026-12-16T02:02:53.152107+00:00",
+    "error": "HTTP Error 404: Not Found"
+  },
+  "PMC6990941pdf": {
+    "url": "https://europepmc.org/articles/PMC6990941?pdf=render",
+    "checked": "2026-12-16T02:02:54.617838+00:00",
+    "error": "HTTP Error 404: Not Found"
+  },
+  "v8.pdf": {
+    "url": "https://euclinicaltrials.eu/ctis-public-api/documents/2024-514776-40-00/081464dc-a989-47db-8751-8540302b10c4/download",
+    "sha256": "c04b81537eea4c82ffd681e8972f228be052cd720d8a2c5b09a294e3715176ea",
+    "date": "2026-12-13"
+  },
+  "supplement.pdf": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7674086.1/jitc-2020-001561supp001.pdf",
+    "checked": "2026-12-15T20:03:11.009283+00:00",
+    "status": 200,
+    "bytes": 4269926,
+    "sha256": "144d1141e199260a9709af13e6e96866962ea4da64c1c724f555baac3feb7d43"
+  },
+  "trial.xml": {
+    "filename": "PMC7674086",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7674086.1/PMC7674086.1.xml",
+    "status": 200,
+    "sha256": "bcf8a751fec8c9a33ed1177750e0ecb9d36373ec901d05aa257d372230a20bff",
+    "bytes": 131155,
+    "date": "2026-12-13T12:55:55.860155+00:00"
+  }
+}

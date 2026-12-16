@@ -1,0 +1,419 @@
+{
+  "trial.xml": {
+    "filename": "PMC7674086",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7674086.1/PMC7674086.1.xml",
+    "status": 200,
+    "sha256": "bcf8a751fec8c9a33ed1177750e0ecb9d36373ec901d05aa257d372230a20bff",
+    "bytes": 131155,
+    "date": "2026-12-13T12:55:55.860155+00:00"
+  },
+  "trial.pdf": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7674086.1/PMC7674086.1.pdf",
+    "checked": "2026-12-15T20:03:36.108229+00:00",
+    "status": 200,
+    "bytes": 529371,
+    "sha256": "2869688dba5426516415a388457213e6c6fa87f46a58ee3cb7b432fe0635f40f"
+  },
+  "supplement.pdf": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7674086.1/jitc-2020-001561supp001.pdf",
+    "checked": "2026-12-15T20:03:11.009283+00:00",
+    "status": 200,
+    "bytes": 4269926,
+    "sha256": "144d1141e199260a9709af13e6e96866962ea4da64c1c724f555baac3feb7d43"
+  },
+  "bundles": {
+    "url": "https://idus.us.es/server/api/core/items/572b4701-7a64-40e8-9b9f-e8a8f66f76d4/bundles",
+    "checked": "2026-12-16T02:02:30.971650+00:00",
+    "status": 200,
+    "bytes": 4075,
+    "sha256": "24f8ffe0bd8afa66d721a69f5a69423c08510938f8cb78dfa0877ea547f8427d"
+  },
+  "cr1": {
+    "url": "https://api.crossref.org/works?query.bibliographic=growth+modulation+index+sarcoma&query.author=Martin+Broto&rows=45&select=DOI%2Ctitle%2Cabstract",
+    "checked": "2026-12-16T01:59:53.953679+00:00",
+    "status": 200,
+    "bytes": 38088,
+    "sha256": "a6bd03ec594a3ce859f652983c5cd1540d36409f0229dca001249f6b2af833de"
+  },
+  "cr2": {
+    "url": "https://api.crossref.org/works?query.title=IMMUNOSARC&rows=80&select=DOI%2Ctitle%2Cabstract",
+    "checked": "2026-12-16T01:59:53.954332+00:00",
+    "status": 200,
+    "bytes": 24091,
+    "sha256": "fd996f01909447780c62ce6ea6cc937328e9a0eaedf5b993f39c4d53f7a295dd"
+  },
+  "dc": {
+    "url": "https://api.datacite.org/dois?query=%22IMMUNOSARC%22%20OR%20%22GEIS-52%22%20OR%20%22EudraCT%202016-004040-10%22",
+    "checked": "2026-12-16T01:59:53.955301+00:00",
+    "status": 200,
+    "bytes": 185,
+    "sha256": "22bf24361d4ce69abb598906f4d2d892e5d73d8e6ca7ff0d00f1cce5065c1019"
+  },
+  "ep1": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%22growth+modulation+index%22+OR+%22progression+free+survival+ratio%22%29+AND+%28%22nivolumab%22+AND+%22sunitinib%22%29+AND+%28sarcoma+OR+EMC+OR+IMMUNOSARC%29&format=json&pageSize=150",
+    "checked": "2026-12-16T02:00:20.612751+00:00",
+    "status": 200,
+    "bytes": 3134,
+    "sha256": "2c84ea8dcffcd851762ace276fcb47368ace9284ecd56ce6258090b1a0c7c1c5"
+  },
+  "ep2": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28IMMUNOSARC+OR+%2203277924%22+OR+%22NCT03277924%22+OR+%22GEIS-52%22%29+AND+%28%22antiangiogenic%22+OR+%22prior%22+OR+%22previous%22%29+AND+%28%22growth+modulation%22+OR+GMI+OR+%2226.82%22%29&format=json&pageSize=150",
+    "checked": "2026-12-16T02:00:20.747601+00:00",
+    "status": 200,
+    "bytes": 1505,
+    "sha256": "efc98df64391730fe0e29ef14f80f9da2ba6689bd012d682185d29fe43cb1498"
+  },
+  "ep3": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=AUTH%3A%22Martin-Broto+J%22+AND+%28%22growth+modulation%22+OR+GMI+OR+%22progression+free+survival+ratio%22%29&format=json&pageSize=150",
+    "checked": "2026-12-16T02:00:20.833106+00:00",
+    "status": 200,
+    "bytes": 5636,
+    "sha256": "70b701d5c0ae8ed2f8e05976c244b3bc0733dc25414b710e165f19c494b0bd2f"
+  },
+  "ep4": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%2226.82%22+OR+%22growth+modulation+index%22%29+AND+%28%22extraskeletal+myxoid+chondrosarcoma%22+OR+%22extraskeletal+myxochondrosarcoma%22%29&format=json&pageSize=150",
+    "checked": "2026-12-16T02:00:20.917804+00:00",
+    "status": 200,
+    "bytes": 5584,
+    "sha256": "01ff97b82bef2c4c54c0b55dc326a92abaacdce848020ae037ce7d517568df61"
+  },
+  "esupdate": {
+    "url": "https://api.openaire.eu/search/publications?keywords=IMMUNOSARC+prior+antiangiogenic&format=json&size=100",
+    "checked": "2026-12-16T02:01:50.909452+00:00",
+    "status": 200,
+    "bytes": 455,
+    "sha256": "b710d66562b2dc05fe9ae3edde5fbda63a6968075742774100a22e02cf7a612e"
+  },
+  "geistra": {
+    "url": "https://www.mdpi.com/2072-6694/13/4/792",
+    "checked": "2026-12-16T02:00:29.246492+00:00",
+    "status": 200,
+    "bytes": 613139,
+    "sha256": "0758112609103f230e4d7b5201a6646c0b7a1830ede664fae8a3802a5fb75b72"
+  },
+  "geistrameta": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.3390/cancers13040792&format=json",
+    "checked": "2026-12-16T02:00:29.247374+00:00",
+    "error": "The read operation timed out"
+  },
+  "geistraoa": {
+    "url": "https://api.openalex.org/works/https://doi.org/10.3390/cancers13040792",
+    "checked": "2026-12-16T02:00:29.247934+00:00",
+    "status": 200,
+    "bytes": 44773,
+    "sha256": "26252f470113ad5e001a3bd7f4744d55bd3f3db5acda3ff8fbbe7f48cb9e3235"
+  },
+  "italy": {
+    "url": "https://iris.unito.it/simple-search?query=IMMUNOSARC",
+    "checked": "2026-12-16T02:01:50.674328+00:00",
+    "status": 200,
+    "bytes": 60612,
+    "sha256": "ce2c7d43ac3405fdfa8330830d2a04b98df09503bdfac1b8d1515d53bc9fd0c2"
+  },
+  "o10": {
+    "url": "https://api.openalex.org/works?search=%22antiangiogenic%22+%22sunitinib%22+%227.3%22+%22GEIS-52%22&per_page=100&select=id%2Cdoi%2Ctitle%2Copen_access%2Clocations%2Cabstract_inverted_index",
+    "checked": "2026-12-16T02:00:20.593024+00:00",
+    "status": 200,
+    "bytes": 1233,
+    "sha256": "d5dfacf37f0b93c1223ea607e7bbff940377c57aad3f4146db88c07b92096bee"
+  },
+  "o11": {
+    "url": "https://api.openalex.org/works?search=%22sarcoma%22+%22%C3%ADndice+de+modulaci%C3%B3n%22+%22sunitinib%22&per_page=100&select=id%2Cdoi%2Ctitle%2Copen_access%2Clocations%2Cabstract_inverted_index",
+    "checked": "2026-12-16T02:00:20.600386+00:00",
+    "status": 200,
+    "bytes": 1262,
+    "sha256": "32db45f88d31d03c4b2ded75d56050aa8b2a294cbccf6405a5f659cb8b52b329"
+  },
+  "o3": {
+    "url": "https://api.openalex.org/works?search=%22IMMUNOSARC%22+%2226.82%22&per_page=100&select=id%2Cdoi%2Ctitle%2Copen_access%2Clocations%2Cabstract_inverted_index",
+    "checked": "2026-12-16T02:00:20.004848+00:00",
+    "status": 200,
+    "bytes": 15763,
+    "sha256": "2414ba076ea012fa2c759d17ef0bd1c8d2ff7789a480d914f0951f31d1f49b34"
+  },
+  "o4": {
+    "url": "https://api.openalex.org/works?search=%22extraskeletal+myxoid+chondrosarcoma%22+%22growth+modulation+index%22&per_page=100&select=id%2Cdoi%2Ctitle%2Copen_access%2Clocations%2Cabstract_inverted_index",
+    "checked": "2026-12-16T02:00:20.005490+00:00",
+    "status": 200,
+    "bytes": 60622,
+    "sha256": "b4b3837b8aebf93d137e30fcbf9d81da31772196e74ec93d8a212605aeb493d5"
+  },
+  "o5": {
+    "url": "https://api.openalex.org/works?search=%22nivolumab%22+%22growth+modulation+index%22+%22sunitinib%22+%22sarcoma%22&per_page=100&select=id%2Cdoi%2Ctitle%2Copen_access%2Clocations%2Cabstract_inverted_index",
+    "checked": "2026-12-16T02:00:20.005974+00:00",
+    "status": 200,
+    "bytes": 30952,
+    "sha256": "bfd6fc5f3f55b85512c8c5a89ac5eae1b0a1124d0726053a2367889d60c029f4"
+  },
+  "o6": {
+    "url": "https://api.openalex.org/works?search=%22Martin-Broto%22+%22growth+modulation+index%22+%22sarcoma%22&per_page=100&select=id%2Cdoi%2Ctitle%2Copen_access%2Clocations%2Cabstract_inverted_index",
+    "checked": "2026-12-16T02:00:20.006807+00:00",
+    "status": 200,
+    "bytes": 111533,
+    "sha256": "19bfdb4b0ccd9870f8a6710b1995c83d1f6851730a68f950cdabe8ea3db9d204"
+  },
+  "o7": {
+    "url": "https://api.openalex.org/works?search=%22extraskeletal+myxoid+chondrosarcoma%22+%22previous+antiangiogenic%22&per_page=100&select=id%2Cdoi%2Ctitle%2Copen_access%2Clocations%2Cabstract_inverted_index",
+    "checked": "2026-12-16T02:00:20.006576+00:00",
+    "status": 200,
+    "bytes": 28146,
+    "sha256": "a2ae84155c0258ae3836958eff787d271ae06089d249b4ec5b119f59b5dd5f68"
+  },
+  "o8": {
+    "url": "https://api.openalex.org/works?search=%22IMMUNOSARC%22+%22previous+antiangiogenic%22&per_page=100&select=id%2Cdoi%2Ctitle%2Copen_access%2Clocations%2Cabstract_inverted_index",
+    "checked": "2026-12-16T02:00:20.453155+00:00",
+    "status": 200,
+    "bytes": 28045,
+    "sha256": "181960e94bea41e5438f973f5c5e18326bbe141340468d58f624cf86df77b1e5"
+  },
+  "o9": {
+    "url": "https://api.openalex.org/works?search=%22extraskeletal+myxoid+chondrosarcoma%22+%22prior+antiangiogenic%22&per_page=100&select=id%2Cdoi%2Ctitle%2Copen_access%2Clocations%2Cabstract_inverted_index",
+    "checked": "2026-12-16T02:00:20.524603+00:00",
+    "status": 200,
+    "bytes": 14837,
+    "sha256": "2e7a0a96482da94b6ed230e50a06f5041ec543298c8073d97bf213658328e08e"
+  },
+  "oa1": {
+    "url": "https://api.openalex.org/works?search=%22IMMUNOSARC%22+%22growth+modulation%22&per_page=100",
+    "checked": "2026-12-16T01:59:41.617320+00:00",
+    "status": 200,
+    "bytes": 67066,
+    "sha256": "34c94e47a372da53789aa78f988d53f4c60b34981031afe835c9f1764074001f"
+  },
+  "oa2": {
+    "url": "https://api.openalex.org/works?search=%22IMMUNOSARC%22&per_page=100&filter=type%3Adissertation",
+    "checked": "2026-12-16T01:59:53.954851+00:00",
+    "status": 200,
+    "bytes": 86855,
+    "sha256": "4741759c6646d381a69025383a3e3b847c3291e07706a48b3d0b33269d309dbc"
+  },
+  "opa1": {
+    "url": "https://api.openaire.eu/search/publications?keywords=IMMUNOSARC&format=json&size=100",
+    "checked": "2026-12-16T01:59:42.016233+00:00",
+    "status": 200,
+    "bytes": 659733,
+    "sha256": "422c46ff398b2c34678ace63c89cfc0251f0c0c6e527efd7e4b418ee4c3a3929"
+  },
+  "other1": {
+    "url": "https://toyama.repo.nii.ac.jp/record/2002226/files/13201_iyaku_kou_510.pdf",
+    "checked": "2026-12-16T02:01:04.925803+00:00",
+    "status": 200,
+    "bytes": 1261575,
+    "sha256": "1ae454c7ea59c4a018b7c1f216bcfb064e446cf349b87870c244c7bee0a2a809"
+  },
+  "other2": {
+    "url": "https://idus.us.es/bitstreams/dba03ade-5488-47b0-8500-53feadfb9de1/download",
+    "checked": "2026-12-16T02:01:05.051599+00:00",
+    "status": 200,
+    "bytes": 1299290,
+    "sha256": "668f7bab70663c9606b4dcd6c666e47862118e31499f341512dc43a47d19e2fe"
+  },
+  "pmc10698259": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10698259.1/PMC10698259.1.xml",
+    "checked": "2026-12-16T02:01:03.597381+00:00",
+    "status": 200,
+    "bytes": 99292,
+    "sha256": "2523ff1de14adf52593f6d9557fbca034ccff5e0c3602ce2a79f6c65c2f23063"
+  },
+  "pmc10698259mmc1.docx": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10698259.1/mmc1.docx",
+    "checked": "2026-12-16T02:01:50.071369+00:00",
+    "status": 200,
+    "bytes": 16947,
+    "sha256": "c9e215fc5c33bd582f34a5c279ebe0a2d86de0a0a94ed56de0bc7bdc27e54985"
+  },
+  "pmc10698259mmc2.docx": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10698259.1/mmc2.docx",
+    "checked": "2026-12-16T02:01:50.196621+00:00",
+    "status": 200,
+    "bytes": 14614,
+    "sha256": "bc3c33d31458da978796441c3734ba47e0532363972db65a447ea9b46119d4e6"
+  },
+  "pmc10698259mmc3.docx": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10698259.1/mmc3.docx",
+    "checked": "2026-12-16T02:01:50.500205+00:00",
+    "status": 200,
+    "bytes": 14069,
+    "sha256": "f99b82d5be79d62c2acc1b4cf20c397202ff1fabecf0320624e9db8dd3fdd520"
+  },
+  "pmc10813902": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10813902.1/PMC10813902.1.xml",
+    "checked": "2026-12-16T02:01:04.240347+00:00",
+    "status": 200,
+    "bytes": 131040,
+    "sha256": "cea5362f9f596f01812bec199c53547f78f0d9f881aa8405a70d0228060db9ed"
+  },
+  "pmc12081581": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12081581.1/PMC12081581.1.xml",
+    "checked": "2026-12-16T02:01:03.594556+00:00",
+    "status": 200,
+    "bytes": 419366,
+    "sha256": "f660a28390b18e1c8e39afc0602c8f500f9f5beeb8ab7d65c0d011f873cf0d43"
+  },
+  "pmc1208158111912_2025_1667_MOESM1_ESM.docx": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12081581.1/11912_2025_1667_MOESM1_ESM.docx",
+    "checked": "2026-12-16T02:01:49.091691+00:00",
+    "status": 200,
+    "bytes": 14561,
+    "sha256": "ebf2cacdaa85cb93e845b751ff81f788316fced7dc58f810b40cd2187f29057d"
+  },
+  "pmc1208158111912_2025_1667_MOESM2_ESM.docx": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12081581.1/11912_2025_1667_MOESM2_ESM.docx",
+    "checked": "2026-12-16T02:01:49.092434+00:00",
+    "status": 200,
+    "bytes": 28171,
+    "sha256": "761966a216f5034ee0c6023232161c90df2bb63048665507bf23416f00502b70"
+  },
+  "pmc1208158111912_2025_1667_MOESM3_ESM.docx": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12081581.1/11912_2025_1667_MOESM3_ESM.docx",
+    "checked": "2026-12-16T02:01:49.093589+00:00",
+    "status": 200,
+    "bytes": 55556,
+    "sha256": "6964633bc0d21be64e11419650ba1bbe63cbaaea3cad1820bada6f280a78db53"
+  },
+  "pmc1208158111912_2025_1667_MOESM4_ESM.docx": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12081581.1/11912_2025_1667_MOESM4_ESM.docx",
+    "checked": "2026-12-16T02:01:49.093242+00:00",
+    "status": 200,
+    "bytes": 59964,
+    "sha256": "2540e2346e0d847d4fb89398cdfbcc2de98c458b8605a3fbf39be1310ce2c12a"
+  },
+  "pmc1208158111912_2025_1667_MOESM5_ESM.docx": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12081581.1/11912_2025_1667_MOESM5_ESM.docx",
+    "checked": "2026-12-16T02:01:49.094199+00:00",
+    "status": 200,
+    "bytes": 80551,
+    "sha256": "ee390888991a474d5f04dc77f844611fc82ebea7376cc651d031430fd790b013"
+  },
+  "pmc1208158111912_2025_1667_MOESM6_ESM.docx": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12081581.1/11912_2025_1667_MOESM6_ESM.docx",
+    "checked": "2026-12-16T02:01:49.496610+00:00",
+    "status": 200,
+    "bytes": 84412,
+    "sha256": "18168c4c52b760549802fcea02f6c9754c3f9093c91d4ce1a7143a21625a64fc"
+  },
+  "pmc1208158111912_2025_1667_MOESM7_ESM.docx": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12081581.1/11912_2025_1667_MOESM7_ESM.docx",
+    "checked": "2026-12-16T02:01:49.682611+00:00",
+    "status": 200,
+    "bytes": 25772,
+    "sha256": "95ae3f9d9df87dd0cc8c197d42976f3fe712619eec6688a0c49b679a47e3401e"
+  },
+  "pmc1208158111912_2025_1667_MOESM8_ESM.docx": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12081581.1/11912_2025_1667_MOESM8_ESM.docx",
+    "checked": "2026-12-16T02:01:49.931060+00:00",
+    "status": 200,
+    "bytes": 23501,
+    "sha256": "f7f21f191b217f0c027cf46b8003e36ce6df9bf2169b8b7a0482e6b2b67e2b1b"
+  },
+  "pmc12205094": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12205094.1/PMC12205094.1.xml",
+    "checked": "2026-12-16T02:01:03.595360+00:00",
+    "status": 200,
+    "bytes": 95730,
+    "sha256": "167460b02377e19ddc622999207b6a409a5ad1b22a365490096914b4e2f22625"
+  },
+  "pmc1220509441392_2025_2278_MOESM1_ESM.docx": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12205094.1/41392_2025_2278_MOESM1_ESM.docx",
+    "checked": "2026-12-16T02:01:49.964361+00:00",
+    "status": 200,
+    "bytes": 94989,
+    "sha256": "d2f602fca4ae39b7cec6f0c31ba6ef37ec38841727b7506b16289e67a4e0724b"
+  },
+  "pmc1220509441392_2025_2278_MOESM2_ESM.pdf": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12205094.1/41392_2025_2278_MOESM2_ESM.pdf",
+    "checked": "2026-12-16T02:01:50.054377+00:00",
+    "status": 200,
+    "bytes": 2990907,
+    "sha256": "d31ca1215124e035215a82ae71247f114c50ea15aa62aa27fb02f53f2d6b17ee"
+  },
+  "pmc4271084": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4271084/",
+    "checked": "2026-12-14",
+    "id": "pmc4271084",
+    "http": 200,
+    "sha256": "1e05dfc827bd6f6780f63de3cb326c79ba8fdbf80e7219f864e437e1c14c87c6",
+    "bytes": 175956
+  },
+  "pmc7764328": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7764328.1/PMC7764328.1.xml",
+    "checked": "2026-12-16T02:01:03.598354+00:00",
+    "status": 200,
+    "bytes": 102899,
+    "sha256": "681fc5d42b70058bb8a5fe41e97c303286a1fd7e806c1b2c89666971b1926a84"
+  },
+  "pmc7917652": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7917652.1/PMC7917652.1.xml",
+    "checked": "2026-12-16T02:01:03.597821+00:00",
+    "status": 200,
+    "bytes": 164241,
+    "sha256": "88e5200dd2386615bde2e0d93221d0ea1770d1e2b1975108cd5a608175890023"
+  },
+  "pmc9031293": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9031293.1/PMC9031293.1.xml",
+    "checked": "2026-12-16T02:01:04.366245+00:00",
+    "status": 200,
+    "bytes": 140631,
+    "sha256": "fa3f0cfd1922c7f3cb6686f18a8874aefe066488b4cbdb587bb8d5130786593d"
+  },
+  "port": {
+    "url": "https://api.openaire.eu/search/publications?keywords=sunitinib+nivolumab+sarcoma+growth+modulation&format=json&size=100",
+    "checked": "2026-12-16T02:01:50.925912+00:00",
+    "status": 200,
+    "bytes": 469,
+    "sha256": "9924433d1bf50085d8bdf0185790e3ff9ae9a76ca82fcfd8edb00f9c0aa9b883"
+  },
+  "ref28": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4271084.1/PMC4271084.1.xml",
+    "checked": "2026-12-16T02:00:29.245733+00:00",
+    "error": "HTTP Error 404: Not Found"
+  },
+  "scophtml": {
+    "url": "https://link.springer.com/article/10.1007/s11912-025-01667-1",
+    "checked": "2026-12-16T02:01:04.428766+00:00",
+    "status": 200,
+    "bytes": 1016572,
+    "sha256": "ef38cd50719bef96c627fcfc9ba138169ac55cd12104a9cbacfbacd286f577ef"
+  },
+  "scopsupp": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12081581/supplementaryFiles",
+    "checked": "2026-12-16T02:01:04.600507+00:00",
+    "error": "The read operation timed out"
+  },
+  "se0": {
+    "url": "https://idus.us.es/server/api/core/bitstreams/0491b969-c0e9-431e-8179-6290a792b62b/content",
+    "checked": "2026-12-16T02:02:37.094038+00:00",
+    "status": 200,
+    "bytes": 542082,
+    "sha256": "14ffb60292f324f898577524b36baca7a925370bfa35d42357f9baf8680b82f5"
+  },
+  "sefiles": {
+    "url": "https://idus.us.es/server/api/core/bundles/0f16c35a-347b-4b67-9edf-c123fe05a397/bitstreams",
+    "checked": "2026-12-16T02:02:36.657634+00:00",
+    "status": 200,
+    "bytes": 1918,
+    "sha256": "1cce2741a8c436596a2f2140af0e284b0719681296da32f3566fa8dcec8e5e85"
+  },
+  "seville": {
+    "url": "https://idus.us.es/server/api/discover/search/objects?query=IMMUNOSARC",
+    "checked": "2026-12-16T02:01:50.571620+00:00",
+    "status": 200,
+    "bytes": 33065,
+    "sha256": "500e90cda769423de9f294cf2757dd90a366717dc5281c06636860487202e676"
+  },
+  "spain": {
+    "url": "https://riuma.uma.es/server/api/discover/search/objects?query=IMMUNOSARC",
+    "checked": "2026-12-16T02:01:50.548154+00:00",
+    "error": "HTTP Error 404: Not Found"
+  },
+  "ss1": {
+    "url": "https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=%22IMMUNOSARC%22&fields=title%2Cabstract%2CopenAccessPdf%2CexternalIds",
+    "checked": "2026-12-16T01:59:54.456971+00:00",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "thesis1": {
+    "url": "https://theses.hal.science/tel-04861171/document",
+    "checked": "2026-12-16T02:01:04.736498+00:00",
+    "error": "HTTP Error 403: Forbidden"
+  }
+}

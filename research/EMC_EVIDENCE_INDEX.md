@@ -4,7 +4,7 @@ title: EMC research evidence index
 kind: memo
 status: live
 date: 2026-12-13
-last_verified: 2026-12-15
+last_verified: 2026-12-16
 purpose: Connect research decisions to public data, analyses and limitations.
 scope: Dated entries across the EMC program. Older entries retain their original verification scope.
 audience: [external reviewers, maintainers]
@@ -12,7 +12,9 @@ audience: [external reviewers, maintainers]
 
 # EMC research evidence index
 
-The December 10, 2026 snapshot is extended by the December 12–15 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
+The December 10, 2026 snapshot is extended by the December 12–16 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
+
+**[December 16 · A treatment table appears to combine two cancers](analyses/2026-12-16-emc-sequence/README.md)** — A review lists Ewing-type chemotherapy as the first-line standard for EMC. Its source addresses mesenchymal chondrosarcoma. The cabozantinib responder with improved chest scans had no recorded prior VEGF-targeting therapy. Published results for sunitinib plus nivolumab cannot establish an advantage for first-line use. [Treatment table](analyses/2026-12-16-emc-sequence/guidance/README.md) · [Cabozantinib](analyses/2026-12-16-emc-sequence/switches/README.md) · [First-line comparison](analyses/2026-12-16-emc-sequence/recheck/README.md) · [2026 reviews](analyses/2026-12-16-emc-sequence/poster/README.md)
 
 **[December 15 · Metastatic disease, prior therapy and scan response in two EMC cohorts](analyses/2026-12-15-emc-criteria/README.md)** — At least three of four initial EMC participants appear to have had metastases at entry and over 11 months without recorded progression. The sole partial responder may have had prior antiangiogenic therapy. In the separate expansion at least ten of 16 progression-free at six months had stable disease as their best response. No lung-specific assignment. [Initial cohort](analyses/2026-12-15-emc-criteria/esmo/README.md) · [Previous therapy](analyses/2026-12-15-emc-criteria/median/README.md) · [Later cohort](analyses/2026-12-15-emc-criteria/expansion/README.md) · [Axitinib caption](analyses/2026-12-15-emc-criteria/paired/README.md)
 
