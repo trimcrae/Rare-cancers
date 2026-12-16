@@ -1,0 +1,454 @@
+{
+  "reports": [
+    {
+      "group": "domanski",
+      "pmid": "14708728",
+      "pmcid": "",
+      "doi": "10.1080/01913120390239999",
+      "other_doi": "10.1080/716100782",
+      "evidence": "registered_alias",
+      "year": "2003",
+      "volume": "27",
+      "pages": "363-368",
+      "route": "retrieve_primary"
+    },
+    {
+      "group": "rao",
+      "pmid": "10330205",
+      "pmcid": "",
+      "doi": "10.1016/s1084-8592(96)70025-5",
+      "other_doi": "10.1054/modi00100099",
+      "evidence": "metadata_match",
+      "year": "1996",
+      "volume": "1",
+      "pages": "99-107",
+      "route": "retrieve_mixed"
+    },
+    {
+      "group": "inuganti",
+      "pmid": "33500692",
+      "pmcid": "PMC7827372",
+      "doi": "10.25259/cytojournal_69_2019",
+      "other_doi": "",
+      "evidence": "distinct_report",
+      "year": "2021",
+      "volume": "18",
+      "pages": "1",
+      "route": "proposed_exclude_other_disease"
+    },
+    {
+      "group": "dubal",
+      "pmid": "",
+      "pmcid": "PMC8645513",
+      "doi": "10.25259/cytojournal_61_2020",
+      "other_doi": "",
+      "evidence": "distinct_report",
+      "year": "2021",
+      "volume": "18",
+      "pages": "29",
+      "route": "retrieve_primary"
+    }
+  ],
+  "sources": [
+    {
+      "file": "pleural.xml",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8645513.1/PMC8645513.1.xml",
+      "time": "2026-12-16T13:34:43.500399+00:00",
+      "status": 200,
+      "sha256": "9b1b82c438be9acb1e359d2f81712307c66b8619afdf89dbc4990cc9531777be",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "pleural.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8645513.1/PMC8645513.1.pdf",
+      "time": "2026-12-16T13:34:43.962476+00:00",
+      "status": 200,
+      "sha256": "6d890a6932675156f0c9967921ebb16d3b756e12da7806a52018342a043a3b37",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "33500692.xml",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=33500692&retmode=xml",
+      "final": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "time": "2026-12-16T13:34:43.389079+00:00",
+      "status": 200,
+      "sha256": "fd1cd5eb6c9046b3846622daf1e49e71198cb241c50d0601437a90cfe45cbbc1",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "33500692.epmc",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A33500692+AND+SRC%3AMED&resultType=core&format=json",
+      "final": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "time": "2026-12-16T13:34:58.081532+00:00",
+      "status": 0,
+      "sha256": null,
+      "coverage": "unavailable evidence"
+    },
+    {
+      "file": "33500692.pm",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33500692/",
+      "time": "2026-12-16T13:34:43.716597+00:00",
+      "status": 203,
+      "sha256": "026918f5de8d28f228db411060dea1ad325ae1dde4a4f1e830e6720802f2b401",
+      "coverage": "unavailable evidence",
+      "finding": "interstitial"
+    },
+    {
+      "file": "idmap.json",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/?ids=33500692,PMC8645513&format=json",
+      "final": "https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/",
+      "time": "2026-12-16T13:34:43.651815+00:00",
+      "status": 400,
+      "sha256": "60a2a29bc47c6d8fca66de2f6636873c6491cb80ae5babda0f829f2d937ae388",
+      "coverage": "unavailable evidence",
+      "finding": "mixed input rejected, replaced with separate queries"
+    },
+    {
+      "file": "0.cr",
+      "url": "https://api.crossref.org/works/10.1080/716100782",
+      "final": "https://api.crossref.org/works/10.1080/01913120390239999",
+      "time": "2026-12-16T13:34:44.383431+00:00",
+      "status": 200,
+      "sha256": "1148a2d732da1b14f7ba6b5eef808212e54fc9985dad6ca776210ad674f880b2",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "1.cr",
+      "url": "https://api.crossref.org/works/10.1080/01913120390239999",
+      "time": "2026-12-16T13:34:44.132903+00:00",
+      "status": 200,
+      "sha256": "1148a2d732da1b14f7ba6b5eef808212e54fc9985dad6ca776210ad674f880b2",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "2.cr",
+      "url": "https://api.crossref.org/works/10.1054/modi00100099",
+      "time": "2026-12-16T13:34:44.178488+00:00",
+      "status": 404,
+      "sha256": "ae8462e3af85ca7577aaa97ff22a194f9dfd7fada58cf4944b53d2fdfa7b1f92",
+      "coverage": "evaluated",
+      "finding": "unresolved identifier in tested service"
+    },
+    {
+      "file": "3.cr",
+      "url": "https://api.crossref.org/works/10.1016/s1084-8592(96)70025-5",
+      "time": "2026-12-16T13:34:44.399662+00:00",
+      "status": 200,
+      "sha256": "d61ef337ca9bdd6b0d1e690fdee5a9ee1f8ed42e934a10d301a7364e94138f23",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "4.cr",
+      "url": "https://api.crossref.org/works/10.25259/cytojournal_69_2019",
+      "time": "2026-12-16T13:34:44.350864+00:00",
+      "status": 200,
+      "sha256": "d4d642422e10e6d5b349539733c8da8f73116e2c9af3b5a7988fd90c7811e93a",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "5.cr",
+      "url": "https://api.crossref.org/works/10.25259/cytojournal_61_2020",
+      "time": "2026-12-16T13:34:44.559725+00:00",
+      "status": 200,
+      "sha256": "9fc885567c2679947b4390d648881da9d89df2201acc1ba8dc76984f4a60ca29",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "0.doi",
+      "url": "https://doi.org/10.1080/716100782",
+      "final": "https://www.tandfonline.com/doi/full/10.1080/01913120390239999",
+      "time": "2026-12-16T13:34:44.918745+00:00",
+      "status": 403,
+      "sha256": "609d9c9ba1dd4d49b0a397d1a36b075a2337368ddab31e20e8cd9e7032d8c7c3",
+      "coverage": "unavailable evidence"
+    },
+    {
+      "file": "1.doi",
+      "url": "https://doi.org/10.1080/01913120390239999",
+      "final": "https://www.tandfonline.com/doi/full/10.1080/01913120390239999",
+      "time": "2026-12-16T13:34:44.860989+00:00",
+      "status": 403,
+      "sha256": "a59d1c0db888b947c2579417f464f6f18955fee7bd4b688b1d34cf0bb129119c",
+      "coverage": "unavailable evidence"
+    },
+    {
+      "file": "2.doi",
+      "url": "https://doi.org/10.1054/modi00100099",
+      "time": "2026-12-16T13:34:45.085020+00:00",
+      "status": 404,
+      "sha256": "8b113eea4c3c2cc2f2fc46bfd560e7119bbe03bea4a57ef7f583f2a57c0b0c20",
+      "coverage": "evaluated",
+      "finding": "unresolved identifier in tested service"
+    },
+    {
+      "file": "3.doi",
+      "url": "https://doi.org/10.1016/s1084-8592(96)70025-5",
+      "final": "https://linkinghub.elsevier.com/retrieve/pii/S1084859296700255",
+      "time": "2026-12-16T13:34:44.991674+00:00",
+      "status": 0,
+      "sha256": null,
+      "coverage": "unavailable evidence"
+    },
+    {
+      "file": "4.doi",
+      "url": "https://doi.org/10.25259/cytojournal_69_2019",
+      "final": "https://cytojournal.com/diagnosis-of-a-rare-case-of-malignant-metastatic-tumor-on-fine-needle-aspiration-of-cervical-lymph-nodes-and-subcutaneous-nodules/",
+      "time": "2026-12-16T13:34:47.149858+00:00",
+      "status": 200,
+      "sha256": "8c769e1f339123f13a1d3965748c02bc46e57086ca81aa12eb89b3e439805090",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "5.doi",
+      "url": "https://doi.org/10.25259/cytojournal_61_2020",
+      "final": "https://cytojournal.com/an-uncommon-diagnosis-in-pleural-effusion-cytology/",
+      "time": "2026-12-16T13:34:46.828627+00:00",
+      "status": 200,
+      "sha256": "bd2b81cdbce30871c921d29804cb32326048a51883c8f3ce3a849f426619b47e",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "33500692.map",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/?ids=33500692&format=json",
+      "final": "https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/",
+      "time": "2026-12-16T13:35:17.394297+00:00",
+      "status": 200,
+      "sha256": "4a3a0fae6a9ba8486a9a2de92d84973bf27cd236282103b94a7dadaacf8057c2",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "PMC8645513.map",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/?ids=PMC8645513&format=json",
+      "final": "https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/",
+      "time": "2026-12-16T13:35:17.387197+00:00",
+      "status": 200,
+      "sha256": "c711f92084724f4736bfd14fdaaf337ea1c228ece1a6029afb9cb14c982bb1d8",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "PMC7827372.map",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/?ids=PMC7827372&format=json",
+      "final": "https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/",
+      "time": "2026-12-16T13:35:17.392361+00:00",
+      "status": 200,
+      "sha256": "6d0e7805b8dd181e13e04157b8d77c5ac94d028c159295dfea14123b6063eb3f",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "nodes.xml",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7827372.1/PMC7827372.1.xml",
+      "time": "2026-12-16T13:35:17.535809+00:00",
+      "status": 200,
+      "sha256": "958c1b23acd55d1c2cf83a0fb570060369729d7e04bbc74228e161c528462639",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "nodes.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7827372.1/PMC7827372.1.pdf",
+      "time": "2026-12-16T13:35:18.360930+00:00",
+      "status": 200,
+      "sha256": "06a0d0cdd430dce356311450c2fd1b855f8d7aa4225f005ed1bc5c60ae0f5114",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "pair.pmc",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pmc&id=8645513,7827372&retmode=json",
+      "final": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi",
+      "time": "2026-12-16T13:35:17.757570+00:00",
+      "status": 200,
+      "sha256": "943225543859aaefb5bc9e45723726b403bd132a7e004844fb0c8f8fb3fc5ed3",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "pleural.ep",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID%3APMC8645513&resultType=core&format=json",
+      "final": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "time": "2026-12-16T13:35:31.318128+00:00",
+      "status": 200,
+      "sha256": "066d148ee7b3f980f4925765517c6559b25188a3b64ea55915c2f480e381a64a",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "nodes.ep",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID%3APMC7827372&resultType=core&format=json",
+      "final": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "time": "2026-12-16T13:35:32.569400+00:00",
+      "status": 0,
+      "sha256": null,
+      "coverage": "unavailable evidence"
+    },
+    {
+      "file": "pleural.pmid",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=10.25259%2FCytojournal_61_2020%5Bdoi%5D&retmode=json",
+      "final": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "time": "2026-12-16T13:35:18.234824+00:00",
+      "status": 200,
+      "sha256": "9bbc96954f65d387dbc63b4d8969b42e1fd89839b783ff4550d4b0558bf11954",
+      "coverage": "evaluated",
+      "finding": "query translation changed the identifier, superseded by pmdoi"
+    },
+    {
+      "file": "0.handle",
+      "url": "https://doi.org/api/handles/10.1080/716100782",
+      "time": "2026-12-16T13:35:18.454129+00:00",
+      "status": 200,
+      "sha256": "3f2a4c2bf6849ba461c00e6eeeff83ead0fbdba30efd4f01a1dbdf3432639cc1",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "1.handle",
+      "url": "https://doi.org/api/handles/10.1080/01913120390239999",
+      "time": "2026-12-16T13:35:18.490418+00:00",
+      "status": 200,
+      "sha256": "1521997a2f0c6070db99e6e45aab44e965579cde8aed1b6acffb7abda8f48b58",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "2.handle",
+      "url": "https://doi.org/api/handles/10.1054/modi00100099",
+      "time": "2026-12-16T13:35:18.659485+00:00",
+      "status": 404,
+      "sha256": "93318192b621958e625491458ae9a13d3bfd6a6832f06c9551174017606dd548",
+      "coverage": "evaluated",
+      "finding": "unresolved identifier in tested service"
+    },
+    {
+      "file": "3.handle",
+      "url": "https://doi.org/api/handles/10.1016/s1084-8592(96)70025-5",
+      "time": "2026-12-16T13:35:18.626048+00:00",
+      "status": 200,
+      "sha256": "5ab414f5fb98fd76e8114d4a65b693938d1f8bf8a745ff66ab0cba40b1fce3cd",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "2u.cr",
+      "url": "https://api.crossref.org/works/10.1054/MODI00100099",
+      "time": "2026-12-16T13:35:18.863760+00:00",
+      "status": 404,
+      "sha256": "ae8462e3af85ca7577aaa97ff22a194f9dfd7fada58cf4944b53d2fdfa7b1f92",
+      "coverage": "evaluated",
+      "finding": "unresolved identifier in tested service"
+    },
+    {
+      "file": "2u.doi",
+      "url": "https://doi.org/10.1054/MODI00100099",
+      "time": "2026-12-16T13:35:19.084800+00:00",
+      "status": 404,
+      "sha256": "63a5520f95f38408bf71cda5a5ff1e916e13e115c5e100f91ddee8f06afd45bc",
+      "coverage": "evaluated",
+      "finding": "unresolved identifier in tested service"
+    },
+    {
+      "file": "2.pii",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1084859296000070",
+      "time": "2026-12-16T13:35:18.890911+00:00",
+      "status": 0,
+      "sha256": null,
+      "coverage": "unavailable evidence"
+    },
+    {
+      "file": "3.pii",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1084859296700255",
+      "time": "2026-12-16T13:35:18.912877+00:00",
+      "status": 0,
+      "sha256": null,
+      "coverage": "unavailable evidence"
+    },
+    {
+      "file": "inuganti.ep",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A33500692%20AND%20SRC%3AMED&format=json",
+      "final": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "time": "2026-12-16T13:36:14.708304+00:00",
+      "status": 200,
+      "sha256": "7e1d04ec0b467194823739bc6be8e36d12a0614dd108e4fdfa42209bc9679659",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "nodedoi.ep",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.25259/Cytojournal_69_2019%22&format=json",
+      "final": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "time": "2026-12-16T13:36:14.924943+00:00",
+      "status": 200,
+      "sha256": "4e2e0a6f973c21c3eb5d2a5864887fed4a06c85cce3c68b42833c1fd9298e4b9",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "dubladoi.ep",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.25259/Cytojournal_61_2020%22&format=json",
+      "final": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "time": "2026-12-16T13:36:14.873512+00:00",
+      "status": 200,
+      "sha256": "81d5650ef916c1da5af8e6345889384cbbeca9b997acfeb28fcf50da98579db5",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "nodepmc.ep",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID%3APMC7827372&format=json",
+      "final": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "time": "2026-12-16T13:36:14.835744+00:00",
+      "status": 200,
+      "sha256": "0712e06fa96dfe0b9e5e59bd0e177b82d8b8dd2d62fa16964dc0ec63932b801d",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "pmquery",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22An%20uncommon%20diagnosis%20in%20pleural%20effusion%20cytology%22%5BTitle%5D&retmode=json",
+      "final": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "time": "2026-12-16T13:36:15.027976+00:00",
+      "status": 200,
+      "sha256": "5b646f2f98c92d53deaf4f4c7f6eed2e7a8384377b1c09a37ce3b2346cc26bce",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "pmdoi",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%2210.25259/Cytojournal_61_2020%22%5BAID%5D&retmode=json",
+      "final": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "time": "2026-12-16T13:36:15.066576+00:00",
+      "status": 200,
+      "sha256": "2cddff30b01b41432a40babb04c0bb92bdd0669ba8f54720692f3432f542ba8f",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "3.oa",
+      "url": "https://api.openalex.org/works/W2021021127",
+      "time": "2026-12-16T13:36:15.329072+00:00",
+      "status": 200,
+      "sha256": "2a81bacd2c77b027e25f0a5484203ae2fdec23ff24a7cb979770d6859e93b602",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "1.oa",
+      "url": "https://api.openalex.org/works/W2014242243",
+      "time": "2026-12-16T13:36:15.333220+00:00",
+      "status": 200,
+      "sha256": "6f92ff0aff9f577b761feddec428b0fd634eaf59f40cd8fda3aa944a2c9e8416",
+      "coverage": "evaluated"
+    },
+    {
+      "file": "pm0400.xml",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=16918143%2C16816935%2C16786132%2C16756948%2C16704491%2C16557276%2C16528507%2C16528370%2C16445821%2C16337717%2C16283441%2C16220270%2C16141523%2C16112421%2C16007428%2C15998372%2C15992919%2C15980139%2C15920699%2C15851089%2C15810095%2C15796887%2C15782574%2C15714337%2C15581026%2C15304169%2C15262426%2C15256140%2C15212958%2C15201968%2C15188455%2C15187889%2C15157219%2C15133639%2C15108227%2C14708728%2C14657948%2C14521439%2C12946219%2C12940774%2C12909830%2C12909828%2C12866586%2C12826747%2C12820050%2C12767886%2C12754636%2C12748252%2C12743501%2C12723492%2C12722122%2C12709428%2C12692436%2C12691324%2C12673561%2C12672100%2C12652628%2C12599237%2C12598313%2C12543801%2C12530579%2C12412972%2C12378528%2C12360027%2C12181708%2C12174996%2C12134922%2C12049818%2C12009094%2C11981607%2C11953597%2C11917595%2C11900566%2C11865845%2C11854598%2C11793445%2C11793371%2C11757867%2C11737310%2C11679947%2C11673470%2C11504379%2C11493979%2C11493975%2C11406651%2C11376100%2C11328537%2C11311919%2C11265153%2C11259746%2C11257623%2C11156374%2C11153986%2C11038663%2C10982652%2C10982298%2C10955458%2C10896330%2C10895826%2C10883455",
+      "time": "2026-12-16T13:23:18.341836+00:00",
+      "sha256": "9e089ad04c180f366a5d394e63a8fc7137b9e5de1b591afb14a89aa9c883d487",
+      "status": 200,
+      "coverage": "verified evaluation reused"
+    },
+    {
+      "file": "pm0500.xml",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=10834009%2C10820534%2C10809219%2C10782472%2C10767194%2C10748851%2C10746677%2C10728817%2C10721413%2C10602520%2C10602519%2C10592057%2C10591950%2C10571515%2C10564385%2C10537274%2C10524534%2C10478665%2C10469211%2C10450885%2C10445287%2C10439798%2C10410173%2C10389622%2C10366145%2C10359536%2C10358337%2C10192057%2C10071252%2C9869820%2C9844602%2C9812230%2C9781944%2C9711893%2C9490269%2C9408761%2C9344317%2C9293889%2C9289691%2C9149016%2C9158707%2C9134340%2C9060841%2C8950765%2C9118432%2C8865499%2C8689637%2C8689636%2C8869802%2C10330205%2C8734708%2C8642019%2C8849479%2C8570200%2C9037350%2C8634690%2C8605741%2C8527748%2C7590695%2C8847071%2C8539235%2C7501862%2C7635565%2C8520007%2C7541966%2C7672988%2C7671211%2C7628841%2C7606973%2C7571087%2C7648738%2C7773957%2C7726361%2C7900708%2C7539287%2C8548119%2C7828142%2C7534681%2C8058170%2C7932117%2C8579153%2C8172314%2C8191303%2C8118720%2C8191636%2C8177615%2C7924809%2C8118603%2C8214255%2C7513394%2C8368904%2C8249186%2C8472444%2C8318288%2C8473087%2C8310804%2C8154989%2C1451062%2C1436593%2C1440978",
+      "time": "2026-12-16T13:23:19.759465+00:00",
+      "sha256": "d6ea60cf3f46ca41cc298d9731eb37e28a493b9aa2b5e39bfc6c2086c20b0772",
+      "status": 200,
+      "coverage": "verified evaluation reused"
+    },
+    {
+      "file": "expanded-006.json.gz",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%22extraskeletal+myxoid+chondrosarcoma%22+OR+%22extra-skeletal+myxoid+chondrosarcoma%22+OR+%22extraskeletal+myxoid+chondrosarcomas%22+OR+%22EWSR1-NR4A3%22+OR+%22TAF15-NR4A3%22+OR+%22EWS-CHN%22+OR+%22EWS-TEC%22%29&format=json&resultType=core&pageSize=100&cursorMark=AoIIQAVmVCg0Nzk5NzY2Ng%3D%3D",
+      "time": "2026-09-12T12:42:30.665478+00:00",
+      "sha256": "6250df8ee3de643209a25ad50660d174efa34564e49107c04a77634bfe478549",
+      "status": 200,
+      "coverage": "verified evaluation reused",
+      "digest": "uncompressed",
+      "repo_file": "research/literature/emc-census-2026-09-12/sources/expanded-006.json.gz"
+    }
+  ]
+}

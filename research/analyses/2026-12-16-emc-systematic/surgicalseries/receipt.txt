@@ -1,0 +1,14 @@
+Independent AI check on 16 December 2026, PMID 36326382.
+
+I transcribed the 13 size, follow-up and death indicator triples from the article PDF on p. 1185 and computed survival comparisons before reading the other analysis. I then compared the two analyses, checked my transcription against the original XML and tested alternate ways to choose and evaluate the size cutoff. Run python -B crosscheck.py offline and optionally supply the original XML path as the sole argument.
+
+The published P of 0.014 agrees with grouping both 11 cm observations with larger tumors. That gives five recorded deaths in six and a log-rank statistic of 6.01334, P = 0.01420. The Discussion’s strict wording gives four deaths in four and 3.05785, P = 0.08035. This assumes the displayed centimeter values, Ex as death, blanks as censored and an event first at the tied 42 months. If the censor came first the results would be 0.01660 and 0.08996. The precise measurements are unknown. Adding ten months to every observation reproduces the size-specific 3-year and 5-year estimates and medians without changing either log-rank test. That agreement cannot validate a time origin. Both comparisons describe this series only.
+
+An additional check illustrates why identifying how the cutoff was chosen matters. Across the observed whole-centimeter splits, the point nearest perfect sensitivity and specificity in the ROC plane selects at least 11 cm. Maximizing sensitivity plus specificity selects at least 12 cm. The paper does not specify the optimization rule. No clinical threshold follows.
+
+I also independently verified the alternate exact ROC test, counting 95 of 1,716 label assignments at least as far from 0.5 as the observed area of 0.82143. The paper's P of 0.045 is compatible with a normal approximation. For continuous independent scores under the null, dropping the smaller order term in the rank variance gives (7+6)/(12 × 7 × 6) and a two-sided P of 0.04535. Keeping the extra one in the numerator gives 0.05378. Both approximations ignore ties. This example shows method sensitivity and cannot identify what software settings the authors used. The conditional exact calculation also assumes exchangeable death indicators and ignores time to event.
+
+This check supports the boundary wording correction and the conditional interpretation of the ROC comparison. It offers no evidence for a replacement treatment recommendation. The alternate cutoff and normal approximation were explored after reading the other analysis. No human verification has been performed.
+Original independent script before formatting, SHA-256 0f16c50ee4660c43e12eb99df8e5c3b188ea8ef892dcdd7b71a36c56b6ade99b
+ba8c2d516db47c10329309963befddf3e1a4fa5be4931a0331b593370a2fe3de  ../surgicalseries/raw/xml
+bc2186cf1d4573c5d7147537589882b41008d2ada04235b95609a971e50c0263  ../surgicalseries/raw/pdf

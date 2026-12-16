@@ -1129,6 +1129,24 @@
       ],
       "read_by": [
         {
+          "file": "research/analyses/2026-12-16-emc-systematic/laboratory/README.md",
+          "use": "The Higuchi reporting audit identifies the same disputed model in the cell and mouse work and checks which endpoint Figure 7 measured. Retain model-level observations only.",
+          "classification": "survives_relabelled",
+          "correction_marker": "The mouse work carries the same identity uncertainty as the cell work."
+        },
+        {
+          "file": "research/analyses/2026-12-16-emc-systematic/laboratory/check.py",
+          "use": "Check the printed cell line, model description and public identity caution against the archived sources.",
+          "classification": "unaffected",
+          "why_unaffected": "This checks the reported name and provenance. Neither the transcription nor the arithmetic requires a confirmed EMC model."
+        },
+        {
+          "file": "research/analyses/2026-12-16-emc-systematic/laboratory/sources.json",
+          "use": "Public article, figure and model identity receipts for the Higuchi reporting audit.",
+          "classification": "unaffected",
+          "why_unaffected": "The receipts trace the disputed label to its sources without making a disease-specific inference."
+        },
+        {
           "file": "research/analyses/2026-12-13-emc-trials/diagnosis/sources.json",
           "use": "Retrieval receipt for a laboratory reference encountered in the trial diagnostic audit",
           "classification": "unaffected",
