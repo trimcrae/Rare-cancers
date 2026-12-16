@@ -15,13 +15,13 @@ audience: [maintainers, external reviewers]
 [Download the Excel tracker](EMC-review-progress.xlsx) · [Filter the records on GitHub](progress.csv) · [Review protocol and amendments](../analyses/2026-12-16-emc-systematic/protocol.md) · [Evidence index](../EMC_EVIDENCE_INDEX.md)
 
 <!-- coverage:start -->
-**Review through 2026-12-16** · 3,036 tracked records across all sources, including contextual comparisons.
+**Review through 2026-12-16** · 3,114 tracked records across all sources, including contextual comparisons.
 
-Paired AI screening covers 2,121 of 2,930 original candidates. 809 still need paired screening. Across all sources, 236 records have at least one claim check (1,479 checks).
+Paired AI screening covers 2,241 of 2,930 original candidates. 689 still need paired screening. Across all sources, 263 records have at least one claim check (1,786 checks).
 
 | Pending | Partial | Fully audited | Inaccessible | Excluded |
 |---:|---:|---:|---:|---:|
-| 2,800 | 236 | 0 | 0 | 0 |
+| 2,851 | 256 | 7 | 0 | 0 |
 
 Independent human verification is documented for 0 reports. The number of eligible EMC papers remains open.
 <!-- coverage:end -->

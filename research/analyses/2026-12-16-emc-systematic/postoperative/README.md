@@ -35,8 +35,10 @@ The Discussion on p. 7 attributes three survival ranges to one series, [referenc
 |---|---:|---:|---:|
 | Lai, Discussion | 82–90% | 65–70% | 58–60% |
 | McGrory, Results, initially localized | 87% | 63% | Unverified |
-| [Drilon, Results and Figure 2D](https://pmc.ncbi.nlm.nih.gov/articles/PMC2779719/), 86 patients | 82% | 65% | 58% |
+| [Drilon, Results text](https://pmc.ncbi.nlm.nih.gov/articles/PMC2779719/), 86 patients | 82% | 65% | 58% |
 | [Meis-Kindblom, abstract](https://pubmed.ncbi.nlm.nih.gov/10366145/), 117 cases, 99 followed | 90% | 70% | 60% |
+
+**Subsequent check on December 16.** The lower bounds match Drilon’s text. The [archived Figure 2D appears lower at 15 years](../../2026-12-16-emc-combination/courses/README.md). The ten-year point is sensitive to a nearby step. Verify both before reuse.
 
 **Suggested correction.** Give the two earlier series separately with their own sources. [An earlier paper, references 3 and 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC5400622/), explicitly cites both for these ranges. [Another prior case report](https://pmc.ncbi.nlm.nih.gov/articles/PMC9330136/) also reports the ranges. This supports a mismatch in citation and population. It cannot establish how the wording arose. The ranges have no pooled interpretation, and cannot serve as a prognosis for this patient. The [1999 report's survival population and time origin remain uncertain](../../2026-12-14-emc-series/meis/README.md), and [the McGrory graphs remain unavailable](../../2026-12-14-emc-series/rounded/README.md). Even a further estimate in a graph would leave the published ten-year mismatch for the localized group.
 
