@@ -16,6 +16,8 @@ The December 10, 2026 snapshot is extended by the December 12–16 analyses. See
 
 **[Live EMC review tracker](emc-review-progress/README.md)** — Audit every eligible EMC paper. Track screening, claim checks, full audits, access barriers, exclusions and independent human review on every run. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
 
+**[December 16 · What do we know about radiation for 41 people with EMC?](analyses/2026-12-16-emc-landmarks/README.md)** — The graph shows 17 relapses or deaths without an arm breakdown. Two different exclusion totals need verification. Separate checks cover a disease mix-up, postoperative complications and public expression profiles. Fourteen full AI audits await human verification. [Next checks](analyses/2026-12-16-emc-landmarks/handoff.txt).
+
 **[December 16 · Which EMC survival estimates agree with the graph?](analyses/2026-12-16-emc-combination/README.md)** — The reported 15-year survival differs from the archived curve. The treatment and blood-test audits distinguish people from courses and samples. Seven complete AI coverage records await human verification. [Next checks](analyses/2026-12-16-emc-combination/handoff.txt).
 
 **[December 16 · What do the lung scans show?](analyses/2026-12-16-emc-safety/README.md)** — Five people with EMC appear in a lung surgery study. Its diagram and text disagree on whether everyone had a malignant nodule. The discussion also assigns the benign group’s percentage to malignant nodules. A separate EMC series reports four local recurrences among nine followed, with conflicting time windows. Includes trial, safety, pathology and laboratory checks.
