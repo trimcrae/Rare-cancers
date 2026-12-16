@@ -1,0 +1,718 @@
+{
+  "reports": [
+    {
+      "file": "PMC8319065",
+      "doi": "10.1002/cncr.33618",
+      "pmcid": "PMC8319065.1",
+      "pmid": "33910263",
+      "pubmed": "https://pubmed.ncbi.nlm.nih.gov/33910263/",
+      "use": "Targeted source check"
+    },
+    {
+      "file": "PMC9843435",
+      "doi": "10.1158/1078-0432.CCR-22-2509",
+      "pmcid": "PMC9843435.1",
+      "pmid": "36288393",
+      "pubmed": "https://pubmed.ncbi.nlm.nih.gov/36288393/",
+      "use": "Targeted source check"
+    },
+    {
+      "file": "samba101",
+      "doi": "10.1158/1078-0432.CCR-22-3629",
+      "pmcid": "PMC10150251.1",
+      "pmid": "37058010",
+      "pubmed": "https://pubmed.ncbi.nlm.nih.gov/37058010/",
+      "use": "Aggregate overlap check only"
+    },
+    {
+      "file": "genie",
+      "doi": "10.1158/1078-0432.CCR-23-0876",
+      "pmcid": "PMC11874058.1",
+      "pmid": "37643131",
+      "pubmed": "https://pubmed.ncbi.nlm.nih.gov/37643131/",
+      "use": "Downstream citation passages only"
+    }
+  ],
+  "routes": [
+    {
+      "name": "PMC8319065",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8319065.1/PMC8319065.1.xml",
+      "date": "2026-12-13T12:58:09.121694+00:00",
+      "status": 200,
+      "sha256": "42b949757bd3333b169f33cc92a9e45fde20d33e51d0d6782c03ad15dfe87952",
+      "bytes": 83162,
+      "use": "evaluated"
+    },
+    {
+      "name": "PMC9843435",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9843435.1/PMC9843435.1.xml",
+      "date": "2026-12-16T11:07:40.922621+00:00",
+      "status": 200,
+      "sha256": "cdfc6dc62c0ad2eee75fd8a4914fa5e1bc7650d2b7d54064f0192f989d1c7400",
+      "bytes": 126895,
+      "use": "evaluated"
+    },
+    {
+      "name": "ctos-alt-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33910263",
+      "date": "2026-12-16T14:11:35.916687+00:00",
+      "status": 203,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-alt-4",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8319065/pdf",
+      "date": "2026-12-16T14:11:35.918155+00:00",
+      "status": 200,
+      "sha256": "28200f4231fdc2fbaf26da85874efd11ad4ff39a2fa6f3fd9d500e5665b03ed7",
+      "bytes": 1817,
+      "use": "unavailable evidence",
+      "reason": "HTML instead of file"
+    },
+    {
+      "name": "ctos-alt-5",
+      "url": "https://hdl.handle.net/11250/3451269",
+      "date": "2026-12-16T14:11:36.106647+00:00",
+      "status": 200,
+      "sha256": "5248134b01bcd3f63b16ed885edb9372cf2817793a42bef7077071189083dd20",
+      "bytes": 3305,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "ctos-alt-6",
+      "url": "https://hdl.handle.net/2434/912824",
+      "date": "2026-12-16T14:11:36.433831+00:00",
+      "status": 200,
+      "sha256": "e333bc9bb72a36774b97241c7c445a138214d220e53dc75f2d575f483e1c99d7",
+      "bytes": 96017,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "ctos-alt-7",
+      "url": "https://hdl.handle.net/11343/298490",
+      "date": "2026-12-16T14:11:36.495776+00:00",
+      "status": "ReadTimeout",
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-alt-8",
+      "url": "https://lup.lub.lu.se/record/8404cf48-3b5a-436c-914a-5951ea9b9f51",
+      "date": "2026-12-16T14:11:36.603161+00:00",
+      "status": 200,
+      "sha256": "0b5a8366d29d34f7e6a528b078a365ae282158e5fbb4cf652d7dfbfd2bc7b9a8",
+      "bytes": 44763,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "ctos-alt-9",
+      "url": "http://hdl.handle.net/11577/3389399",
+      "date": "2026-12-16T14:11:37.746797+00:00",
+      "status": 200,
+      "sha256": "01b2551f3e8436d4aa75d127c2599419ebc398e97386ba2304ae81c19ad62bcd",
+      "bytes": 90702,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "ctos-corr",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmax=100&term=%28ultra-rare%5Bti%5D%20AND%20sarcomas%5Bti%5D%29%20AND%20%28consensus%5Bti%5D%20OR%20corrigendum%5Bti%5D%20OR%20correction%5Bti%5D%20OR%20erratum%5Bti%5D%29&retmode=json",
+      "date": "2026-12-16T14:12:34.173336+00:00",
+      "status": 429,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-crossmark",
+      "url": "https://crossmark.crossref.org/dialog/?doi=10.1002/cncr.33618",
+      "date": "2026-12-16T14:10:40.789487+00:00",
+      "status": 200,
+      "sha256": "5c9c1a21f3928dbe4ceff99636d1bffc8f1bbb3ecb6f4c43b794b345d8f356b9",
+      "bytes": 20854,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "ctos-crossref",
+      "url": "https://api.crossref.org/works/10.1002/cncr.33618",
+      "date": "2026-12-16T14:10:40.262652+00:00",
+      "status": 200,
+      "sha256": "a2a4a7dcf2e029abb84368e9d2284bb5f4fcbecdfbde6b0b332e40de0dd4689f",
+      "bytes": 23402,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "ctos-doi",
+      "url": "https://doi.org/10.1002/cncr.33618",
+      "date": "2026-12-16T14:10:40.691449+00:00",
+      "status": 403,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-efetch",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=33910263&retmode=xml",
+      "date": "2026-12-16T14:11:13.210664+00:00",
+      "status": 200,
+      "sha256": "c21fed3266a537c4bcc6934923b66983d4be68517739298bb87935caa49832c8",
+      "bytes": 30977,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "ctos-epmc",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:33910263%20AND%20SRC:MED&format=json&resultType=core",
+      "date": "2026-12-16T14:10:40.702344+00:00",
+      "status": "ReadTimeout",
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-errata",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3A%22Ultra%E2%80%90rare%20sarcomas%22%20AND%20%28TITLE%3ACorrection%20OR%20TITLE%3AErratum%20OR%20TITLE%3ACorrigendum%29&format=json",
+      "date": "2026-12-16T14:11:13.256982+00:00",
+      "status": 503,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-euro-data",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8319065/supplementaryFiles?includeInlineImage=false",
+      "date": "2026-12-16T14:12:31.445352+00:00",
+      "status": "ReadTimeout",
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-euro-full",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8319065/fullTextXML",
+      "date": "2026-12-16T14:12:31.443704+00:00",
+      "status": "ReadTimeout",
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-euro-pdf",
+      "url": "https://europepmc.org/articles/PMC8319065?pdf=render",
+      "date": "2026-12-16T14:11:12.643270+00:00",
+      "status": 503,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-europe-alt1",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8319065/supplementaryFiles?file=NIHMS1699569-supplement-Supporting_Table_1.docx",
+      "date": "2026-12-16T14:12:30.894114+00:00",
+      "status": 200,
+      "sha256": "abd5d176f6e72d77e28f6ad4547480498003091d0d0d92af52ccf0f967392dbd",
+      "bytes": 275,
+      "use": "unavailable evidence",
+      "reason": "API error document"
+    },
+    {
+      "name": "ctos-europe-alt2",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8319065/supplementaryFiles?file=NIHMS1699569-supplement-Supporting_Table_2.docx",
+      "date": "2026-12-16T14:12:30.895705+00:00",
+      "status": 200,
+      "sha256": "97a41dc089bc0fde95f42725cb8863873f8775316217e09c186a3a6e0e59450b",
+      "bytes": 296,
+      "use": "unavailable evidence",
+      "reason": "API error document"
+    },
+    {
+      "name": "ctos-europe1",
+      "url": "https://europepmc.org/articles/PMC8319065/bin/NIHMS1699569-supplement-Supporting_Table_1.docx",
+      "date": "2026-12-16T14:12:30.893560+00:00",
+      "status": 520,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-europe2",
+      "url": "https://europepmc.org/articles/PMC8319065/bin/NIHMS1699569-supplement-Supporting_Table_2.docx",
+      "date": "2026-12-16T14:12:30.895047+00:00",
+      "status": 520,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-eurozip",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8319065/supplementaryFiles",
+      "date": "2026-12-16T14:11:12.436143+00:00",
+      "status": 503,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-html",
+      "url": "https://acsjournals.onlinelibrary.wiley.com/doi/full/10.1002/cncr.33618",
+      "date": "2026-12-16T14:11:12.434065+00:00",
+      "status": 403,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-italy",
+      "url": "https://air.unimi.it/bitstream/2434/912824/2/Stacchiotti%2c%20Ultrarare%20sarcomas.pdf",
+      "date": "2026-12-16T14:12:31.213615+00:00",
+      "status": 200,
+      "sha256": "a306073405a017a75214da4654c43faeeb6f4d921c921666733f1e426b733d06",
+      "bytes": 257432,
+      "use": "evaluated"
+    },
+    {
+      "name": "ctos-journal0",
+      "url": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/cncr.33618",
+      "date": "2026-12-16T14:11:12.432794+00:00",
+      "status": 403,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-journal1",
+      "url": "https://onlinelibrary.wiley.com/doi/full-xml/10.1002/cncr.33618",
+      "date": "2026-12-16T14:11:12.433361+00:00",
+      "status": 403,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-journal2",
+      "url": "https://acsjournals.onlinelibrary.wiley.com/doi/pdf/10.1002/cncr.33618",
+      "date": "2026-12-16T14:11:12.434258+00:00",
+      "status": 403,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-kin",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=41819027,40789252,40368740,39466087,39265219,39133752,38479120,36791667,36031697,34090171,33910263&retmode=xml",
+      "date": "2026-12-16T14:13:06.253300+00:00",
+      "status": 200,
+      "sha256": "0571acc72488e3331ab6827becec6f4ff9fdd5c835da168d669dc8434d9772bd",
+      "bytes": 321804,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "ctos-oa",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1002/cncr.33618",
+      "date": "2026-12-16T14:11:13.249854+00:00",
+      "status": 200,
+      "sha256": "21636431a891c952c3887f6d0ba8c642fd0042980e217c755a76b9df83739f55",
+      "bytes": 90081,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "ctos-pdf-0",
+      "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/cncr.33618",
+      "date": "2026-12-16T14:11:35.915206+00:00",
+      "status": 403,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-pdf-2",
+      "url": "https://scholarlypublications.universiteitleiden.nl/download/1887/3274150/1?col=81522199330002711",
+      "date": "2026-12-16T14:11:35.915980+00:00",
+      "status": 200,
+      "sha256": "14a0367f79165003d123aa5cf0f70894a9ac05729e5b475588cde1bbd8b0705e",
+      "bytes": 323720,
+      "use": "evaluated"
+    },
+    {
+      "name": "ctos-pdf-4",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8319065/pdf",
+      "date": "2026-12-16T14:11:35.917405+00:00",
+      "status": 200,
+      "sha256": "617a192aa37159d94737b3c3d8559f56de934c008199be3db5b29e241af42ac5",
+      "bytes": 1817,
+      "use": "unavailable evidence",
+      "reason": "HTML instead of file"
+    },
+    {
+      "name": "ctos-pmc-pdf",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8319065/pdf/nihms-1699569.pdf",
+      "date": "2026-12-16T14:11:12.628337+00:00",
+      "status": 200,
+      "sha256": "37631f48c8a3e58cd191d2f68ed2bdd49781416f7f15d204de01314eadab017a",
+      "bytes": 1817,
+      "use": "unavailable evidence",
+      "reason": "HTML instead of file"
+    },
+    {
+      "name": "ctos-pmc",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8319065/",
+      "date": "2026-12-16T14:11:12.757135+00:00",
+      "status": 200,
+      "sha256": "b9f768b55effe3415c2f849d646b4accd7c4c24f38a2a30d2f6756496f11c02f",
+      "bytes": 209853,
+      "use": "evaluated"
+    },
+    {
+      "name": "ctos-pmc1.docx",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8319065/bin/NIHMS1699569-supplement-Supporting_Table_1.docx",
+      "date": "2026-12-16T14:11:12.836701+00:00",
+      "status": 200,
+      "sha256": "176e4e30e49c2bb26e00c66bfcd25e6a51fb949d8064f9c1a60d0849d2f41f7d",
+      "bytes": 21589,
+      "use": "unavailable evidence",
+      "reason": "HTML instead of file"
+    },
+    {
+      "name": "ctos-pmc2.docx",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8319065/bin/NIHMS1699569-supplement-Supporting_Table_2.docx",
+      "date": "2026-12-16T14:11:13.069649+00:00",
+      "status": 200,
+      "sha256": "3113f5df84983c8cfd505c018ede8609c275f441a0817b809173b91764b7c505",
+      "bytes": 21586,
+      "use": "unavailable evidence",
+      "reason": "HTML instead of file"
+    },
+    {
+      "name": "ctos-pub-correction",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%22ultra%20rare%20sarcomas%22%5BTitle%5D%29%20AND%20%28correction%5BTitle%5D%20OR%20erratum%5BTitle%5D%20OR%20corrigendum%5BTitle%5D%29&retmode=json",
+      "date": "2026-12-16T14:11:38.832143+00:00",
+      "status": 200,
+      "sha256": "add8b2045a428c8c9625f18529d8991107368c813466dede8630bb264256548d",
+      "bytes": 364,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "ctos-pubmed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33910263/",
+      "date": "2026-12-16T14:10:40.259032+00:00",
+      "status": 203,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-s3",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC8319065.1/",
+      "date": "2026-12-16T14:11:12.755692+00:00",
+      "status": 200,
+      "sha256": "4d8f742e8b28bb6382eeb3d29da522e6d10ac42fd52c3da91a34ee2c7843b685",
+      "bytes": 1188,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "ctos-table1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/8319065/bin/NIHMS1699569-supplement-Supporting_Table_1.docx",
+      "date": "2026-12-16T14:11:38.442076+00:00",
+      "status": 200,
+      "sha256": "cd0455907692a4fd77fbc9c73b46813d7d615b7acdbc2088bcc3e2ae051ae09a",
+      "bytes": 1817,
+      "use": "unavailable evidence",
+      "reason": "HTML instead of file"
+    },
+    {
+      "name": "ctos-table2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/8319065/bin/NIHMS1699569-supplement-Supporting_Table_2.docx",
+      "date": "2026-12-16T14:11:38.674867+00:00",
+      "status": 200,
+      "sha256": "9062709134d51db3ccdf0ae5d4cf344e5eae50456e11d87936536f6f1f8fa8ff",
+      "bytes": 1817,
+      "use": "unavailable evidence",
+      "reason": "HTML instead of file"
+    },
+    {
+      "name": "ctos-title-check",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Stacchiotti%5Bau%5D%20AND%20ultra-rare%5Bti%5D&retmode=json",
+      "date": "2026-12-16T14:12:49.258224+00:00",
+      "status": 200,
+      "sha256": "5a7a6f5c3b7d05b11f8c47de22d5c2c5d6b2d2b12e8cd2773d559f7a2db9e4c3",
+      "bytes": 325,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "ctos-wiley-alt1",
+      "url": "https://onlinelibrary.wiley.com/doi/suppl/10.1002/cncr.33618/supinfo/cncr33618-sup-0001-supptable1.docx",
+      "date": "2026-12-16T14:12:30.894691+00:00",
+      "status": 403,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-wiley-alt2",
+      "url": "https://onlinelibrary.wiley.com/doi/suppl/10.1002/cncr.33618/supinfo/cncr33618-sup-0002-supptable2.docx",
+      "date": "2026-12-16T14:12:31.125620+00:00",
+      "status": 403,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-wiley1.docx",
+      "url": "https://acsjournals.onlinelibrary.wiley.com/doi/suppl/10.1002/cncr.33618/supinfo/cncr33618-sup-0001-supptable1.docx",
+      "date": "2026-12-16T14:11:13.068547+00:00",
+      "status": 403,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos-wiley2.docx",
+      "url": "https://acsjournals.onlinelibrary.wiley.com/doi/suppl/10.1002/cncr.33618/supinfo/cncr33618-sup-0002-supptable2.docx",
+      "date": "2026-12-16T14:11:13.099347+00:00",
+      "status": 403,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8319065.1/PMC8319065.1.pdf",
+      "date": "2026-12-16T14:10:40.238956+00:00",
+      "status": 404,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos1.docx",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8319065.1/NIHMS1699569-supplement-Supporting_Table_1.docx",
+      "date": "2026-12-16T14:10:40.240960+00:00",
+      "status": 404,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "ctos2.docx",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8319065.1/NIHMS1699569-supplement-Supporting_Table_2.docx",
+      "date": "2026-12-16T14:10:40.244730+00:00",
+      "status": 404,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "genie",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11874058.1/PMC11874058.1.xml",
+      "date": "2026-12-16T14:13:06.252760+00:00",
+      "status": 200,
+      "sha256": "a8c8f3cced3e467fb6fe1903b3ab1ce77649ae9a58a8bb7107ac12d3d54b44b8",
+      "bytes": 87544,
+      "use": "evaluated"
+    },
+    {
+      "name": "samba-collection",
+      "url": "https://api.figshare.com/v2/collections/6532743/articles",
+      "date": "2026-12-16T14:11:39.321820+00:00",
+      "status": 200,
+      "sha256": "c707e9a8df2ef702c5d5e3796c9ef125bbf65a8a13eae701493d926c2ce415b7",
+      "bytes": 1399,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "samba-corr",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmax=100&term=%28zebras%5Bti%5D%20AND%20%28sarcomas%5Bti%5D%20OR%20sarcoma%5Bti%5D%29%29%20OR%20%28SAMBA%5Bti%5D%20AND%20ultrarare%5Bti%5D%29&retmode=json",
+      "date": "2026-12-16T14:12:33.530026+00:00",
+      "status": 200,
+      "sha256": "4e8b5a90b08a91927130e0e51cf319b44ee17313b60bbca4ec53fb08fcf351c7",
+      "bytes": 304,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "samba-crossmark",
+      "url": "https://crossmark.crossref.org/dialog/?doi=10.1158/1078-0432.CCR-22-2509",
+      "date": "2026-12-16T14:10:41.906624+00:00",
+      "status": 200,
+      "sha256": "018769bc8de248bec0c5a52d6d9e765c54f9fe666443659630ab16d661e48845",
+      "bytes": 13668,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "samba-crossref",
+      "url": "https://api.crossref.org/works/10.1158/1078-0432.CCR-22-2509",
+      "date": "2026-12-16T14:10:41.360661+00:00",
+      "status": 200,
+      "sha256": "c62ad3e04832db5634168f26bcccd34702008dd9d2caa5413558f393c4faefd3",
+      "bytes": 30580,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "samba-doi",
+      "url": "https://doi.org/10.1158/1078-0432.CCR-22-2509",
+      "date": "2026-12-16T14:10:41.519946+00:00",
+      "status": 403,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "samba-efetch",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=36288393&retmode=xml",
+      "date": "2026-12-16T14:11:13.830457+00:00",
+      "status": 200,
+      "sha256": "d7326450700515605678683c1c9b6e417c882c148fc15bc891bb7ce925c1dfb3",
+      "bytes": 34475,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "samba-epmc",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:36288393%20AND%20SRC:MED&format=json&resultType=core",
+      "date": "2026-12-16T14:10:41.567326+00:00",
+      "status": "ReadTimeout",
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "samba-errata",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3A%22Examining%20Stripes%20on%20a%20Herd%20of%20Zebras%22%20AND%20%28TITLE%3ACorrection%20OR%20TITLE%3AErratum%20OR%20TITLE%3ACorrigendum%29&format=json",
+      "date": "2026-12-16T14:11:14.337831+00:00",
+      "status": 503,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "samba-family",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmax=100&term=%28ultrarare%20sarcomas%20OR%20ultra-rare%20sarcomas%20OR%20sarcomas%5Bti%5D%29%20AND%20%28SAMBA%20or%20%28Moyers%5Bau%5D%20AND%20Subbiah%5Bau%5D%29%29&retmode=json",
+      "date": "2026-12-16T14:12:33.847852+00:00",
+      "status": 200,
+      "sha256": "78bc92f16f53eda2d680710ffbf356b8908221bd7be170cf66016ad9ca66287b",
+      "bytes": 704,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "samba-figshare-22488492",
+      "url": "https://api.figshare.com/v2/articles/22488492",
+      "date": "2026-12-16T14:11:13.444278+00:00",
+      "status": 200,
+      "sha256": "6c38d04988451be9368bbb51f4174e119307b984c1da121aad265402ddcb039e",
+      "bytes": 9826,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "samba-figshare-30705774",
+      "url": "https://api.figshare.com/v2/articles/30705774",
+      "date": "2026-12-16T14:11:13.691637+00:00",
+      "status": 200,
+      "sha256": "0083c58d6ee918d4441bccc3098e479e259cf795f068e04c20d38a1d5335c6c4",
+      "bytes": 10367,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "samba-figshare-c.6532743",
+      "url": "https://api.figshare.com/v2/collections/6532743",
+      "date": "2026-12-16T14:11:13.598685+00:00",
+      "status": 200,
+      "sha256": "e975ebe794763cc994e1356ba6898fddb1072b9b75ed8d1fd8cdba6d61859968",
+      "bytes": 8392,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "samba-kin",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40681262,32515062,37769119,37643131&retmode=xml",
+      "date": "2026-12-16T14:12:49.257765+00:00",
+      "status": 200,
+      "sha256": "86cd06d09ae6903c2850f487ec07b3edc514b40034774711937653187bcd480e",
+      "bytes": 58935,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "samba-oa",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1158/1078-0432.CCR-22-2509",
+      "date": "2026-12-16T14:11:14.148679+00:00",
+      "status": 200,
+      "sha256": "5225c377cf11eb80316a930c13f5cac7dd15e500b54cd30453454d82bb9522c9",
+      "bytes": 50854,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "samba-pub-correction",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%22Examining%20Stripes%20on%20a%20Herd%20of%20Zebras%22%5BTitle%5D%29%20AND%20%28correction%5BTitle%5D%20OR%20erratum%5BTitle%5D%20OR%20corrigendum%5BTitle%5D%29&retmode=json",
+      "date": "2026-12-16T14:11:39.048150+00:00",
+      "status": 200,
+      "sha256": "ea87572352123ccb82376639c1f3650d8b9a009fab94a3844a5a676ead88cccb",
+      "bytes": 422,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "samba-pubfig",
+      "url": "https://api.figshare.com/v2/articles/30705774/versions",
+      "date": "2026-12-16T14:12:37.528404+00:00",
+      "status": 200,
+      "sha256": "12effc0eae1661087edd6b353576982f2a5dd531f16feb06bee54ff5d6a14164",
+      "bytes": 83,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "samba-pubmed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36288393/",
+      "date": "2026-12-16T14:10:41.087759+00:00",
+      "status": 203,
+      "use": "unavailable evidence"
+    },
+    {
+      "name": "samba-title",
+      "url": "https://api.crossref.org/works?query.title=sarcoma%20matched%20biomarker%20analysis%20102%20ultrarare%20sarcoma%20phase%201&rows=12",
+      "date": "2026-12-16T14:12:34.299825+00:00",
+      "status": 200,
+      "sha256": "01442f780ce2832e80925b9f06c66148f9f3d701d321e5d2f89adb2fa12179db",
+      "bytes": 146555,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "samba-xref-22488492",
+      "url": "https://api.crossref.org/works/10.1158/1078-0432.22488492",
+      "date": "2026-12-16T14:11:13.294497+00:00",
+      "status": 200,
+      "sha256": "68694a56c94741218c7510a1690a48be9fdf336a4e30c73faca6654c24716c2d",
+      "bytes": 6937,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "samba-xref-30705774",
+      "url": "https://api.crossref.org/works/10.1158/1078-0432.30705774",
+      "date": "2026-12-16T14:11:13.639050+00:00",
+      "status": 200,
+      "sha256": "08f132802fa5f8ee0fd581bca7c7916a8fe4a5fa5fa2d795f9276bf64e112e4a",
+      "bytes": 6949,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "samba-xref-c.6532743",
+      "url": "https://api.crossref.org/works/10.1158/1078-0432.c.6532743",
+      "date": "2026-12-16T14:11:13.451840+00:00",
+      "status": 200,
+      "sha256": "1ffe885408358ea39c46acd5d14236ed775f73e6ab99e8f4318c0412be49c22b",
+      "bytes": 8542,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "samba.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9843435.1/PMC9843435.1.pdf",
+      "date": "2026-12-16T14:10:40.813253+00:00",
+      "status": 200,
+      "sha256": "d1d333e488b9a83dd6e2e7cb08135f73eaa88f111fbac659292b7d493ef32e17",
+      "bytes": 2181617,
+      "use": "evaluated"
+    },
+    {
+      "name": "samba1.pdf",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9843435.1/ccr-22-2509_supplementary_tables_s1-s4_suppts1-ts4.pdf",
+      "date": "2026-12-16T14:10:40.935832+00:00",
+      "status": 200,
+      "sha256": "032a50cc04f42ae90c35a737f6a749f7b05cf43574dce9cdd4dfe1122ca22e10",
+      "bytes": 156044,
+      "use": "evaluated"
+    },
+    {
+      "name": "samba101-0",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10150251.1/ccr-22-3629_supplementary_table_s1_suppts1.docx",
+      "date": "2026-12-16T14:13:07.166727+00:00",
+      "status": 200,
+      "sha256": "d54824ba88c914c4e75dd00dc5c01164a95f66cf982273a55f477e86b134ad56",
+      "bytes": 13718,
+      "use": "evaluated"
+    },
+    {
+      "name": "samba101-crossref",
+      "url": "https://api.crossref.org/works/10.1158/1078-0432.CCR-22-3629",
+      "date": "2026-12-16T14:12:49.255585+00:00",
+      "status": 200,
+      "sha256": "dd6f90f439ab01c8fd7abdc383632e1f4f2c0aa8753fa9e6f35acddf71e1b296",
+      "bytes": 29533,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "samba101-drugs",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10150251.1/ccr-22-3629_supplementary_figure_s1_suppfs1.png",
+      "date": "2026-12-16T14:13:52.833144+00:00",
+      "status": 200,
+      "sha256": "3362f9100e6f1b420471d6b5dfa6f860a021be3ab986b66aca426839a023b0fe",
+      "bytes": 26755611,
+      "use": "evaluated"
+    },
+    {
+      "name": "samba101-figshare",
+      "url": "https://api.figshare.com/v2/collections/6600059/articles",
+      "date": "2026-12-16T14:12:49.256794+00:00",
+      "status": 200,
+      "sha256": "0d439567bdc8185a62cc223046dfc06f0327aaa1d788dab01efee2a87d88ba38",
+      "bytes": 2722,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "samba101-oa",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1158/1078-0432.CCR-22-3629",
+      "date": "2026-12-16T14:12:49.256115+00:00",
+      "status": 200,
+      "sha256": "1ff392ee3e05ee8a4fab7fa1c33becce4c948cf07bbecda74ff86b559ba16f63",
+      "bytes": 70365,
+      "use": "metadata or discovery"
+    },
+    {
+      "name": "samba101",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10150251.1/PMC10150251.1.xml",
+      "date": "2026-12-16T14:13:06.251660+00:00",
+      "status": 200,
+      "sha256": "9312aa3f966cfd277b09cb16c171cb9422fc4fe4f399ec9cbed2b1bf2ac65549",
+      "bytes": 138440,
+      "use": "evaluated"
+    }
+  ]
+}

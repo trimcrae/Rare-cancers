@@ -1,0 +1,445 @@
+{
+  "works": [
+    {
+      "doi": "10.1097/PAS.0000000000002138",
+      "pmid": "37921028",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37921028/",
+      "file": "pubmedlinks.xml"
+    },
+    {
+      "doi": "10.1097/PAS.0000000000002444",
+      "pmid": "40629847",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40629847/",
+      "file": "follow.xml"
+    },
+    {
+      "doi": "10.1016/j.modpat.2025.100910",
+      "pmid": "41093146",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41093146/",
+      "file": "follow.xml"
+    },
+    {
+      "doi": "10.1016/j.prp.2024.155634",
+      "pmid": "39383738",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39383738/",
+      "file": "follow.xml"
+    },
+    {
+      "doi": "10.1007/s00432-026-06494-w",
+      "pmid": "42142152",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42142152/",
+      "file": "follow.xml"
+    },
+    {
+      "doi": "10.1101/2025.06.30.25330543",
+      "pmid": "40630595",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40630595/",
+      "file": "follow.xml"
+    },
+    {
+      "doi": "10.1186/s12885-024-13159-9",
+      "pmid": "39567898",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39567898/",
+      "file": "follow.xml"
+    }
+  ],
+  "routes": [
+    {
+      "file": null,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10842611.319/NIHMS1938376-supplement-Suppl__Table_1_.docx",
+      "checked": "2026-12-16T14:09:42+00:00",
+      "failure": "HTTP Error 404: Not Found",
+      "assessment": "unavailable evidence",
+      "finding": "Retrieval failed for this route."
+    },
+    {
+      "file": null,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10842611.319/PMC10842611.319.pdf",
+      "checked": "2026-12-16T14:09:42+00:00",
+      "failure": "HTTP Error 404: Not Found",
+      "assessment": "unavailable evidence",
+      "finding": "Retrieval failed for this route."
+    },
+    {
+      "file": "crossref.json",
+      "url": "https://api.crossref.org/works/10.1097/PAS.0000000000002138",
+      "checked": "2026-12-16T14:09:42+00:00",
+      "status": 200,
+      "sha256": "8d6564e84151ad659f474344e38159b1d1c5ba88a75970ccd98fd6488b63f6fa",
+      "size": 12556,
+      "mime": "application/json",
+      "assessment": "evaluated",
+      "finding": "Original DOI metadata. No linked updates."
+    },
+    {
+      "file": "pubmed.html",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37921028/",
+      "checked": "2026-12-16T14:09:42+00:00",
+      "status": 203,
+      "sha256": "b678fdf2c670d77df13fea29848be7771c1fb1c502511c756fac906124a93159",
+      "size": 5590,
+      "mime": "text/html; charset=utf-8",
+      "assessment": "unavailable evidence",
+      "finding": "HTML access screen. Used efetch instead."
+    },
+    {
+      "file": null,
+      "url": "https://doi.org/10.1097/PAS.0000000000002138",
+      "checked": "2026-12-16T14:09:42+00:00",
+      "failure": "HTTP Error 402: Payment Required",
+      "assessment": "unavailable evidence",
+      "finding": "Retrieval failed for this route."
+    },
+    {
+      "file": "epmc.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A37921028%20AND%20SRC%3AMED&format=json&resultType=core",
+      "checked": "2026-12-16T14:09:43+00:00",
+      "status": 200,
+      "sha256": "9d618e8f7ceab2034af46b4a3b902ffe5793025094d3ff859b934898112a6757",
+      "size": 9104,
+      "mime": "application/json;charset=UTF-8",
+      "assessment": "evaluated",
+      "finding": "Index record. Author manuscript and supplementary file flagged."
+    },
+    {
+      "file": "pubmedlinks.xml",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37921028&retmode=xml",
+      "checked": "2026-12-16T14:09:43+00:00",
+      "status": 200,
+      "sha256": "78afbd3498943165917a68ea0e98ff290766162cb4b19aeb80fb3bef8d95f05b",
+      "size": 16953,
+      "mime": "text/xml; charset=UTF-8",
+      "assessment": "evaluated",
+      "finding": "PubMed article. No comments or correction links."
+    },
+    {
+      "file": "title.json",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3A%22assessment%20of%20the%20utility%20of%20the%20sarcoma%20dna%20methylation%20classifier%22&format=json",
+      "checked": "2026-12-16T14:09:43+00:00",
+      "status": 200,
+      "sha256": "d975a3da094908d52c8b2f9eff52a7ddb4f9f0bac78d6bee173d902dc330db5e",
+      "size": 1151,
+      "mime": "application/json;charset=UTF-8",
+      "assessment": "evaluated",
+      "finding": "One matching title, PMID 37921028."
+    },
+    {
+      "file": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10842611/supplementaryFiles",
+      "checked": "2026-12-16T14:10:10+00:00",
+      "failure": "The read operation timed out",
+      "assessment": "unavailable evidence",
+      "finding": "Retrieval failed for this route."
+    },
+    {
+      "file": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10842611/bin/NIHMS1938376-supplement-Suppl__Table_1_.docx",
+      "checked": "2026-12-16T14:10:10+00:00",
+      "failure": "HTTP Error 404: Not Found",
+      "assessment": "unavailable evidence",
+      "finding": "Retrieval failed for this route."
+    },
+    {
+      "file": null,
+      "url": "https://europepmc.org/articles/PMC10842611?pdf=render",
+      "checked": "2026-12-16T14:10:10+00:00",
+      "failure": "HTTP Error 503: Service Unavailable",
+      "assessment": "unavailable evidence",
+      "finding": "Retrieval failed for this route."
+    },
+    {
+      "file": null,
+      "url": "https://europepmc.org/backend/ptpmcrender.fcgi?accid=PMC10842611&blobtype=pdf",
+      "checked": "2026-12-16T14:10:10+00:00",
+      "failure": "HTTP Error 520: Unknown",
+      "assessment": "unavailable evidence",
+      "finding": "Retrieval failed for this route."
+    },
+    {
+      "file": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10842611/fullTextXML",
+      "checked": "2026-12-16T14:10:11+00:00",
+      "failure": "The read operation timed out",
+      "assessment": "unavailable evidence",
+      "finding": "Retrieval failed for this route."
+    },
+    {
+      "file": "listing.xml",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC10842611.319",
+      "checked": "2026-12-16T14:10:11+00:00",
+      "status": 200,
+      "sha256": "44653391baf17d8395127bea56014704972577a83b71cd550398cb736e689c3a",
+      "size": 1209,
+      "mime": "application/xml",
+      "assessment": "evaluated",
+      "finding": "Only JSON, TXT and XML in the PMC bucket."
+    },
+    {
+      "file": "clinic.xml",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=pubmed&db=gds&id=37921028",
+      "checked": "2026-12-16T14:10:11+00:00",
+      "status": 200,
+      "sha256": "c8167012da3774191a75623d91042ffa6b18a7da55c6c2e74efe871945edbbfd",
+      "size": 306,
+      "mime": "text/xml; charset=UTF-8",
+      "assessment": "evaluated",
+      "finding": "No linked GEO record."
+    },
+    {
+      "file": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/37921028/citations?format=json&pageSize=100",
+      "checked": "2026-12-16T14:10:11+00:00",
+      "failure": "The read operation timed out",
+      "assessment": "unavailable evidence",
+      "finding": "Retrieval failed for this route."
+    },
+    {
+      "file": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/37921028/databaseLinks?format=json",
+      "checked": "2026-12-16T14:10:11+00:00",
+      "failure": "The read operation timed out",
+      "assessment": "unavailable evidence",
+      "finding": "Retrieval failed for this route."
+    },
+    {
+      "file": "dc.json",
+      "url": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1097%2FPAS.0000000000002138%22",
+      "checked": "2026-12-16T14:10:11+00:00",
+      "status": 200,
+      "sha256": "334aebc6ebece141432dbf118ec9d3efcf532a540b14d32d4f59dac12588b46d",
+      "size": 185,
+      "mime": "application/json; charset=utf-8",
+      "assessment": "evaluated",
+      "finding": "No DataCite record linked to DOI."
+    },
+    {
+      "file": "pmcfull.html",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10842611/",
+      "checked": "2026-12-16T14:10:47+00:00",
+      "status": 200,
+      "sha256": "4b3e274bc447268e1117b3d15e5ae1922b8b9ced8d9af801614796c0b9e8d00a",
+      "size": 201478,
+      "mime": "text/html; charset=utf-8",
+      "assessment": "evaluated",
+      "finding": "Same author manuscript. T1 to T3, P10 and SD1 link checked."
+    },
+    {
+      "file": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10842611/supplementaryFiles?includeInlineImage=false",
+      "checked": "2026-12-16T14:10:47+00:00",
+      "failure": "HTTP Error 503: Service Unavailable",
+      "assessment": "unavailable evidence",
+      "finding": "Retrieval failed for this route."
+    },
+    {
+      "file": "pmcfull.pdf",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10842611/pdf/nihms-1938376.pdf",
+      "checked": "2026-12-16T14:10:47+00:00",
+      "status": 200,
+      "sha256": "be3c931ab181b98e4e150e3c04c245e53765f9727e1a7ed66ead81b144467fcb",
+      "size": 1817,
+      "mime": "text/html; charset=utf-8",
+      "assessment": "unavailable evidence",
+      "finding": "PDF preparation HTML only."
+    },
+    {
+      "file": null,
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10842611/bin/NIHMS1938376-supplement-Suppl__Table_1_.docx",
+      "checked": "2026-12-16T14:10:47+00:00",
+      "failure": "HTTP Error 404: Not Found",
+      "assessment": "unavailable evidence",
+      "finding": "Retrieval failed for this route."
+    },
+    {
+      "file": "cross_up.json",
+      "url": "https://api.crossref.org/works?filter=updates%3A10.1097%2FPAS.0000000000002138",
+      "checked": "2026-12-16T14:10:47+00:00",
+      "status": 200,
+      "sha256": "6ec0a900b362c5149fd8a58cf16525b414923941dd1284fb1f8083a4e7d54c97",
+      "size": 187,
+      "mime": "application/json",
+      "assessment": "evaluated",
+      "finding": "Zero Crossref updates."
+    },
+    {
+      "file": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=CITES%3A37921028_MED&format=json&pageSize=100",
+      "checked": "2026-12-16T14:10:47+00:00",
+      "failure": "HTTP Error 503: Service Unavailable",
+      "assessment": "unavailable evidence",
+      "finding": "Retrieval failed for this route."
+    },
+    {
+      "file": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=AUTH%3A%22Miettinen%20M%22%20AND%20%28%22methylation%20classifier%22%20OR%20%22extraskeletal%20myxoid%20chondrosarcoma%22%29&format=json&pageSize=100",
+      "checked": "2026-12-16T14:10:47+00:00",
+      "failure": "HTTP Error 503: Service Unavailable",
+      "assessment": "unavailable evidence",
+      "finding": "Retrieval failed for this route."
+    },
+    {
+      "file": "geo.json",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&term=%22Miettinen%22%5BAuthor%5D%20AND%20sarcoma%20AND%20methylation&retmode=json",
+      "checked": "2026-12-16T14:10:47+00:00",
+      "status": 200,
+      "sha256": "8f66c8adebd989cd0a21dcf5dc23823cfb65f95fe130f4a911f463611ea1231d",
+      "size": 511,
+      "mime": "application/json; charset=UTF-8",
+      "assessment": "evaluated",
+      "finding": "Author search produced a phrase warning. Repeated with all fields."
+    },
+    {
+      "file": "oa.json",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1097/PAS.0000000000002138",
+      "checked": "2026-12-16T14:10:48+00:00",
+      "status": 200,
+      "sha256": "9fa48a5a141e307e943425f2da5d73f5ada5eb596244f8422ca003a1b3c01401",
+      "size": 28001,
+      "mime": "application/json",
+      "assessment": "evaluated",
+      "finding": "Location and status metadata. No other version found."
+    },
+    {
+      "file": "pmcmeta.json",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10842611.319/PMC10842611.319.json",
+      "checked": "2026-12-16T14:10:48+00:00",
+      "status": 200,
+      "sha256": "664d046033ba89b6144116aba662de765e6d2e2fc8c188189b9bfcd13df0aafd",
+      "size": 645,
+      "mime": "binary/octet-stream",
+      "assessment": "evaluated",
+      "finding": "Confirms author manuscript. No retraction flag."
+    },
+    {
+      "file": "pmcSD1.docx",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/10842611/bin/NIHMS1938376-supplement-Suppl__Table_1_.docx",
+      "checked": "2026-12-16T14:11:14+00:00",
+      "status": 200,
+      "sha256": "95a9a75daa707e1bd6335649a50811b8192276a59141552476be145c77209ed5",
+      "size": 21597,
+      "mime": "text/html; charset=utf-8",
+      "assessment": "unavailable evidence",
+      "finding": "Challenge HTML instead of the DOCX."
+    },
+    {
+      "file": "citing.json",
+      "url": "https://api.openalex.org/works?filter=cites:W4388294370&per_page=100&select=id,title,doi,ids,is_retracted,type",
+      "checked": "2026-12-16T14:11:14+00:00",
+      "status": 200,
+      "sha256": "774e2183e593458faa921bf7a26d36354db36519983f38428ad4a08987420155",
+      "size": 22164,
+      "mime": "application/json",
+      "assessment": "evaluated",
+      "finding": "48 citing records. Title screen for corrections and follow-up leads only."
+    },
+    {
+      "file": "geo_author.json",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&term=Miettinen%5BAll%20Fields%5D%20AND%20sarcoma%20AND%20methylation&retmode=json",
+      "checked": "2026-12-16T14:11:14+00:00",
+      "status": 200,
+      "sha256": "04edfc9c3e6fbb062ad57d6cc735c0529c4f7c36b5c9cff626981a8dcb2325fa",
+      "size": 934,
+      "mime": "application/json; charset=UTF-8",
+      "assessment": "evaluated",
+      "finding": "No GEO hits using Miettinen AND sarcoma AND methylation."
+    },
+    {
+      "file": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=CITES%3A37921028_MED&format=json",
+      "checked": "2026-12-16T14:11:14+00:00",
+      "failure": "HTTP Error 503: Service Unavailable",
+      "assessment": "unavailable evidence",
+      "finding": "Retrieval failed for this route."
+    },
+    {
+      "file": "pubmedsearch.json",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=assessment%20of%20the%20utility%20of%20the%20sarcoma%20DNA%20methylation%20classifier%5BTitle%5D&retmode=json",
+      "checked": "2026-12-16T14:11:14+00:00",
+      "status": 200,
+      "sha256": "f7bf4543be852f70e6e5582847f0b4f8e90e0a7058863ec9c512db1a5c3d0b3b",
+      "size": 2133,
+      "mime": "application/json; charset=UTF-8",
+      "assessment": "evaluated",
+      "finding": "One PubMed result, the original report."
+    },
+    {
+      "file": "authors_pubmed.json",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Miettinen%20M%5BAuthor%5D%20AND%20%22methylation%20classifier%22%20AND%20sarcoma&retmode=json",
+      "checked": "2026-12-16T14:11:15+00:00",
+      "status": 200,
+      "sha256": "be6add81371bfccdc87ae439586755a78797374743e0111dfc176d2ee99daed0",
+      "size": 546,
+      "mime": "application/json; charset=UTF-8",
+      "assessment": "evaluated",
+      "finding": "Two PubMed records. Second concerns GIST."
+    },
+    {
+      "file": "follow.xml",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40629847,41093146,39383738,42142152,40630595,39567898&retmode=xml",
+      "checked": "2026-12-16T14:11:37+00:00",
+      "status": 200,
+      "sha256": "27fe5a6eaf15c515c2c506b05faba1ab5d68b6bfdcbbd148358820777d5abd7b",
+      "size": 114124,
+      "mime": "text/xml; charset=UTF-8",
+      "assessment": "evaluated",
+      "finding": "Follow-up metadata and abstracts. No alternate full breakdown identified."
+    },
+    {
+      "file": null,
+      "url": "https://doi.org/10.1016/j.prp.2024.155634",
+      "checked": "2026-12-16T14:11:37+00:00",
+      "failure": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "assessment": "unavailable evidence",
+      "finding": "Retrieval failed for this route."
+    },
+    {
+      "file": null,
+      "url": "https://doi.org/10.61882/smmr.202501.07.04",
+      "checked": "2026-12-16T14:11:37+00:00",
+      "failure": "HTTP Error 403: Forbidden",
+      "assessment": "unavailable evidence",
+      "finding": "Retrieval failed for this route."
+    },
+    {
+      "file": "PMC13179970.xml",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13179970.1/PMC13179970.1.xml",
+      "checked": "2026-12-16T14:11:37+00:00",
+      "status": 200,
+      "sha256": "4a834f02dd9fe63a74cdc24d5b9f82e0979f6b11145d2ae123e8a73d7cba3770",
+      "size": 99825,
+      "mime": "binary/octet-stream",
+      "assessment": "evaluated",
+      "finding": "CR27 cited in Par24 and Par31 about uncertain classification and benign lesions."
+    },
+    {
+      "file": "PMC11577672.xml",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11577672.1/PMC11577672.1.xml",
+      "checked": "2026-12-16T14:11:37+00:00",
+      "status": 200,
+      "sha256": "8984f2e0b98e8170d2aef2320072c546adeaa72332b06e2807cd751048cd0eee",
+      "size": 135785,
+      "mime": "binary/octet-stream",
+      "assessment": "evaluated",
+      "finding": "CR38 paragraph about low specificity for LCH and IMT. No EMC estimate repeated."
+    },
+    {
+      "file": null,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12236892.1/PMC12236892.1.xml",
+      "checked": "2026-12-16T14:11:37+00:00",
+      "failure": "HTTP Error 404: Not Found",
+      "assessment": "unavailable evidence",
+      "finding": "Retrieval failed for this route."
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10842611.319/PMC10842611.319.xml",
+      "file": "PMC10842611.319",
+      "checked": "2026-12-16T13:42:00+00:00",
+      "sha256": "2e40a3e452780f8329b444f5a26f4223546442df884e7ba164c7f5db73e9ff92",
+      "size": 102620,
+      "status": 200,
+      "assessment": "evaluated",
+      "finding": "Primary source reused from verified bodies archive. Three tables and report text checked."
+    }
+  ],
+  "scope": "Status refers to this route and question only. Broader citation content and classifier performance remain pending."
+}
