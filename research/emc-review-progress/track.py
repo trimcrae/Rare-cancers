@@ -1,0 +1,418 @@
+"""Derive report-level progress from dated EMC searches and evidence packets."""
+
+import argparse
+import csv
+import json
+import re
+import shutil
+import tempfile
+from collections import Counter, defaultdict
+from datetime import date
+from pathlib import Path
+from urllib.parse import quote
+
+from workbook import write_workbook
+
+HERE = Path(__file__).resolve().parent
+BASE = "2026-12-16-emc-"
+WEB = "https://github.com/trimcrae/Rare-cancers/blob/main/research/"
+BOOK = "EMC-review-progress.xlsx"
+LEDGER = "progress.csv"
+NAME = re.compile(r"extra[ -]?skeletal myxoid chondrosarcoma", re.IGNORECASE)
+STATES = ("Pending", "Partial", "Fully audited", "Inaccessible", "Excluded")
+
+
+def read(path, *required):
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        if not set(required) <= set(reader.fieldnames or []):
+            raise ValueError(f"Missing columns in {path}")
+        rows = list(reader)
+    for i, r in enumerate(rows, 2):
+        if None in r or None in r.values() or any(not r[k].strip() for k in required):
+            raise ValueError(f"Incomplete row in {path} line {i}")
+    return rows
+
+
+def yes(flag):
+    return "Yes" if flag else "No"
+
+
+def identifier(value):
+    k = value.strip().lower().removeprefix("linked:").removeprefix("doi:")
+    return "pmid:" + k if k.isdecimal() else k
+
+
+def link(row):
+    if row.get("source"):
+        return row["source"]
+    if row.get("pmid"):
+        return "https://pubmed.ncbi.nlm.nih.gov/" + row["pmid"] + "/"
+    if row.get("doi"):
+        return "https://doi.org/" + quote(row["doi"], safe="/")
+    if row.get("pmcid"):
+        return "https://pmc.ncbi.nlm.nih.gov/articles/" + row["pmcid"] + "/"
+    if row["record"].startswith("CTG:NCT"):
+        return (
+            "https://clinicaltrials.gov/study/"
+            + row["record"].split(":")[1]
+            + "?tab=results"
+        )
+    if row.get("openalex"):
+        return "https://openalex.org/" + row["openalex"].split("|")[0]
+    return row.get("url", "")
+
+
+class Catalogue:
+    def __init__(self):
+        self.records = {}
+        self.aliases = {}
+
+    def register(self, r, original=False):
+        key = r["record"]
+        ids = {
+            identifier(v)
+            for v in (
+                key,
+                r.get("doi", ""),
+                r.get("pmcid", ""),
+                r.get("pmid", ""),
+                *r.get("other_doi", "").split("|"),
+            )
+            if v
+        }
+        matches = {self.aliases[v] for v in ids if v in self.aliases}
+        if len(matches) > 1 or (matches and original):
+            raise ValueError(
+                f"Check conflicting identifiers for {key}: {sorted(matches)}"
+            )
+        canonical = next(iter(matches), key)
+        for v in ids:
+            self.aliases[v] = canonical
+        entry = self.records.setdefault(
+            canonical,
+            {"record": canonical, "origin": "Original" if original else "Additional"},
+        )
+        for field in ("title", "year", "source"):
+            if not entry.get(field):
+                entry[field] = link(r) if field == "source" else r.get(field, "")
+        return canonical
+
+    def resolve(self, *values):
+        matches = {
+            self.aliases[identifier(v)] for v in values if identifier(v) in self.aliases
+        }
+        if len(matches) != 1:
+            raise ValueError(
+                f"Register or reconcile {values} in candidates.csv before refreshing."
+            )
+        return matches.pop()
+
+
+def paired_batch(folder, cat):
+    """A new paired assignment needs two recorded votes, not just a roster."""
+    people = defaultdict(list)
+    for row in read(folder / "votes.csv", "reader", "rank", "code"):
+        people[row["rank"]].append(row)
+    roster = read(folder / "roster.csv", "rank", "record")
+    decisions = read(folder / "decisions.csv", "rank", "record", "code_pair")
+    if len(people) != len(roster) or len({r["rank"] for r in roster}) != len(roster):
+        raise ValueError(f"Check votes and roster ranks in {folder}")
+    for r, d in zip(roster, decisions, strict=True):
+        rank = r["rank"]
+        votes = people[rank]
+        if (
+            d["rank"] != rank
+            or r["record"] != d["record"]
+            or len(votes) != 2
+            or len({v["reader"] for v in votes}) != 2
+            or sorted(v["code"] for v in votes) != sorted(d["code_pair"])
+        ):
+            raise ValueError(f"Check pair at {folder} rank {rank}")
+        yield cat.resolve(r["record"])
+
+
+def original_groups(analyses, cat):
+    original = analyses / (BASE + "systematic")
+    for r in read(original / "inventory.csv", "record"):
+        cat.register(r, original=True)
+    named = {k for k, r in cat.records.items() if NAME.search(r["title"])}
+    for r in read(original / "metadata/linked.csv", "pmid"):
+        row = cat.records[cat.resolve(r["pmid"])]
+        if not row["title"]:
+            row["title"] = r["title"]
+    previous = analyses.parent / "literature/emc-census-2026-09-12/manual-records.json"
+    for r in json.loads(previous.read_text())["records"]:
+        if (
+            r["id"] in cat.records
+            and not cat.records[r["id"]]["source"]
+            and not r["id"].startswith("CITED:")
+        ):
+            cat.records[r["id"]]["source"] = r["record_url"]
+    archived = {
+        cat.resolve(r["record"])
+        for r in read(original / "bodies/locations.csv", "record")
+        if r["access"] == "body"
+    }
+    initial = set()
+    paired = set()
+    for file, field in [("decisions", "pmid"), ("titles", "record")]:
+        for r in read(
+            original / "screening" / (file + ".csv"), field, "first", "second"
+        ):
+            k = cat.resolve(r[field])
+            paired.add(k)
+            if r["first"] == r["second"] and r["first"] in ("P", "H"):
+                initial.add(k)
+    table = set()
+    for part in ("tables", "recurrence"):
+        for r in read(
+            analyses / (BASE + part) / "screen/decisions.csv", "record", "code"
+        ):
+            if r["code"] == "P":
+                table.add(cat.resolve(r["record"]))
+    for r in read(
+        analyses / (BASE + "recurrence") / "abstracts/votes.csv",
+        "pmid",
+        "first",
+        "second",
+    ):
+        paired.add(cat.resolve(r["pmid"]))
+    return named, archived, paired, initial, table
+
+
+def collect(folder):
+    analyses = folder.parent / "analyses"
+    cat = Catalogue()
+    named, archived, paired, initial, table = original_groups(analyses, cat)
+    # Some context reports and citing papers predate the common additions format.
+    extra = [
+        analyses / (BASE + "diagnosis") / "additions" / f
+        for f in ("liu.csv", "context.csv")
+    ]
+    packets = sorted(
+        p
+        for p in analyses.glob("20??-??-??-emc-*")
+        if p.name >= BASE
+        and any(
+            (p / f).exists()
+            for f in ("evidence.csv", "screen/roster.csv", "additions/records.csv")
+        )
+    )
+    dates = [date.fromisoformat(p.name[:10]) for p in packets]
+    for p in packets:
+        records = p / "additions/records.csv"
+        if records.is_file():
+            extra.append(records)
+    for path in extra:
+        for r in read(path, "record"):
+            cat.register(r)
+    for r in read(folder / "candidates.csv", "record", "source", "added"):
+        dates.append(date.fromisoformat(r["added"]))
+        cat.register(r)
+    counts = Counter()
+    seen = set()
+    references = {}
+    for p in packets:
+        if (p / "screen/roster.csv").exists():
+            paired.update(paired_batch(p / "screen", cat))
+        file = p / "evidence.csv"
+        if not file.is_file():
+            continue
+        for r in read(file, "record", "report", "id", "source", "section"):
+            if r["id"] in seen:
+                raise ValueError(f"Duplicate check ID {r['id']}")
+            seen.add(r["id"])
+            k = cat.resolve(r["record"], r["report"])
+            counts[k] += 1
+            if not cat.records[k]["source"]:
+                cat.records[k]["source"] = r["source"]
+            path = p / r["section"] / "README.md"
+            references[k] = WEB + quote(
+                (path if path.is_file() else file).relative_to(folder.parent).as_posix()
+            )
+    for k, r in cat.records.items():
+        if r["source"] and not r["source"].startswith(("https://", "http://")):
+            raise ValueError(f"Invalid URL for {k}")
+        r.update(
+            named=yes(
+                k in named or (r["origin"] == "Additional" and NAME.search(r["title"]))
+            ),
+            clinical=yes(k in initial or k in table),
+            initial_clinical=yes(k in initial),
+            clinical_table=yes(k in table),
+            paired=yes(k in paired),
+            archived=yes(k in archived),
+            checks=str(counts[k]),
+            status="Partial" if counts[k] else "Pending",
+            eligibility="Pending",
+            human="Pending",
+            note="",
+            evidence=references.get(k, ""),
+        )
+        if k not in paired:
+            step = "Pair the title and available abstract for screening."
+        elif not r["title"]:
+            step = "Recover the title and verify the record."
+        elif counts[k]:
+            step = "Check remaining sections and document coverage."
+        else:
+            step = "Verify eligibility in the full report and supplements."
+        r["next_step"] = step
+    decided = set()
+    for decision in read(
+        folder / "audits.csv",
+        "record",
+        "date",
+        "status",
+        "eligibility",
+        "human",
+        "checks_at_review",
+        "dossier",
+        "note",
+    ):
+        k = cat.resolve(decision["record"])
+        if k in decided:
+            raise ValueError(f"Conflicting decisions for {k}")
+        decided.add(k)
+        dates.append(date.fromisoformat(decision["date"]))
+        apply_decision(cat.records[k], decision, folder.parent)
+    rows = sorted(
+        cat.records.values(),
+        key=lambda r: (
+            r["origin"] != "Original",
+            r["named"] != "Yes",
+            r["clinical"] != "Yes",
+            int(r["checks"]) > 0,
+            r["record"],
+        ),
+    )
+    return rows, max(dates).isoformat()
+
+
+def apply_decision(row, d, research):
+    """A screening vote or one or more checks cannot automatically close a paper."""
+    key = row["record"]
+    status = d["status"]
+    eligible = d["eligibility"]
+    human = d["human"]
+    if (
+        status not in STATES
+        or eligible not in ("Pending", "Eligible", "Ineligible")
+        or human not in ("Pending", "Verified")
+    ):
+        raise ValueError(f"Unknown disposition for {key}")
+    if (eligible == "Ineligible") != (status == "Excluded"):
+        raise ValueError(f"Check exclusion and eligibility for {key}")
+    if status == "Fully audited" and (
+        eligible != "Eligible" or row["checks"] == "0" or row["paired"] != "Yes"
+    ):
+        raise ValueError(
+            f"Full audit needs screening, eligibility and checks for {key}"
+        )
+    if status == "Pending" and row["checks"] != "0":
+        raise ValueError(f"Already has checks for {key}")
+    if d["checks_at_review"] != row["checks"]:
+        raise ValueError(f"New or changed checks. Revisit the decision for {key}")
+    if status not in ("Fully audited", "Excluded") and not d["next_step"].strip():
+        raise ValueError(f"Open work needs a next step for {key}")
+    file = (research / d["dossier"]).resolve()
+    if (
+        not file.is_relative_to(research.resolve())
+        or not file.is_file()
+        or file.suffix not in {".txt", ".md", ".csv"}
+    ):
+        raise ValueError(f"Missing public report log for {key}")
+    text = file.read_text()
+    if key not in text or (human == "Verified" and "Human verification" not in text):
+        raise ValueError(f"Review evidence missing for {key}")
+    if status == "Fully audited":
+        sections = read(file, "record", "area", "locator", "assessment", "outcome")
+        sections = [s for s in sections if s["record"] == key]
+        if any(
+            s["outcome"] not in {"Checked", "Unresolved", "Not applicable"}
+            for s in sections
+        ):
+            raise ValueError(f"Unfinished or unknown section outcome for {key}")
+        areas = {s["area"] for s in sections}
+        if (
+            not {
+                "text",
+                "tables",
+                "figures",
+                "supplements",
+                "linked sources",
+                "results",
+            }
+            <= areas
+        ):
+            raise ValueError(f"Missing section coverage for {key}")
+    row.update(
+        {k: d[k] for k in ("status", "eligibility", "human", "note", "next_step")}
+    )
+    row["evidence"] = WEB + quote(file.relative_to(research.resolve()).as_posix())
+
+
+def overview(rows, as_of):
+    original = [r for r in rows if r["origin"] == "Original"]
+    paired = sum(r["paired"] == "Yes" for r in original)
+    checked = sum(int(r["checks"]) > 0 for r in rows)
+    counts = Counter(r["status"] for r in rows)
+    return "\n".join(
+        [
+            f"**Review through {as_of}** · {len(rows):,} tracked records across all sources, including contextual comparisons.",
+            "",
+            f"Paired AI screening covers {paired:,} of {len(original):,} original candidates. {len(original) - paired:,} still need paired screening. Across all sources, {checked:,} records have at least one claim check ({sum(int(r['checks']) for r in rows):,} checks).",
+            "",
+            "| Pending | Partial | Fully audited | Inaccessible | Excluded |",
+            "|---:|---:|---:|---:|---:|",
+            "| " + " | ".join(f"{counts[s]:,}" for s in STATES) + " |",
+            "",
+            f"Independent human verification is documented for {sum(r['human'] == 'Verified' for r in rows):,} reports. The number of eligible EMC papers remains open.",
+        ]
+    )
+
+
+def updated_note(path, rows, as_of):
+    start, end = "<!-- coverage:start -->", "<!-- coverage:end -->"
+    prefix, tail = path.read_text().split(start)
+    _, suffix = tail.split(end)
+    return prefix + start + "\n" + overview(rows, as_of) + "\n" + end + suffix
+
+
+def refresh(folder, write=False):
+    rows, as_of = collect(folder)
+    with tempfile.TemporaryDirectory() as temp:
+        out = Path(temp)
+        with (out / LEDGER).open("w", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
+        (out / "README.md").write_text(updated_note(folder / "README.md", rows, as_of))
+        write_workbook(out / BOOK, rows, as_of)
+        changed = [
+            s
+            for s in (LEDGER, BOOK, "README.md")
+            if not (folder / s).exists()
+            or (folder / s).read_bytes() != (out / s).read_bytes()
+        ]
+        if changed and not write:
+            raise ValueError(
+                "Stale tracker. Run track.py --write and review " + ", ".join(changed)
+            )
+        for s in changed:
+            shutil.copyfile(out / s, folder / s)
+    print(overview(rows, as_of))
+    print(
+        "Refreshed " + ", ".join(changed)
+        if changed
+        else "Verified workbook, CSV and progress summary."
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--write", action="store_true", help="Regenerate the three progress views."
+    )
+    refresh(HERE, parser.parse_args().write)

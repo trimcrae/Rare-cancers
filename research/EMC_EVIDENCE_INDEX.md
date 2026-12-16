@@ -14,6 +14,8 @@ audience: [external reviewers, maintainers]
 
 The December 10, 2026 snapshot is extended by the December 12–16 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
 
+**[Live EMC review tracker](emc-review-progress/README.md)** — Audit every eligible EMC paper. Track screening, claim checks, full audits, access barriers, exclusions and independent human review on every run. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
+
 **[December 16 · What do the lung scans show?](analyses/2026-12-16-emc-safety/README.md)** — Five people with EMC appear in a lung surgery study. Its diagram and text disagree on whether everyone had a malignant nodule. The discussion also assigns the benign group’s percentage to malignant nodules. A separate EMC series reports four local recurrences among nine followed, with conflicting time windows. Includes trial, safety, pathology and laboratory checks.
 
 **[December 16 · Which EMC results change when we check the original records?](analyses/2026-12-16-emc-diagnosis/README.md)** — Four of 23 patients had tumors exactly 10 cm across. A comparison of recurrence depends on when radiation was given. A published data link points to salivary gland tumors. The registry results distinguish lung involvement at diagnosis from risk over time. [Source comparisons](analyses/2026-12-16-emc-diagnosis/evidence.csv) · [Questions for human review](analyses/2026-12-16-emc-diagnosis/priorities.csv) · [Next work](analyses/2026-12-16-emc-diagnosis/handoff.txt)
