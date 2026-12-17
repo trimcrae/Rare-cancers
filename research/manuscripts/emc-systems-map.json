@@ -1183,6 +1183,42 @@
           "why_unaffected": "This records that the identity concern was checked, without assigning a disease to the line."
         },
         {
+          "file": "research/analyses/2026-12-17-emc-guidance/toxicities/README.md",
+          "use": "Describe a discrepancy between a review and the original model label, including the registry caution.",
+          "classification": "unaffected",
+          "why_unaffected": "The label comparison holds regardless of the disease assignment and supports no inference in patients."
+        },
+        {
+          "file": "research/analyses/2026-12-17-emc-guidance/toxicities/check.py",
+          "use": "Check the last character of the identifier against the primary publication.",
+          "classification": "unaffected",
+          "why_unaffected": "The comparison needs only the reported spellings."
+        },
+        {
+          "file": "research/analyses/2026-12-17-emc-guidance/toxicities/sources.json",
+          "use": "Archive the public cell registry URL and retrieval hash.",
+          "classification": "unaffected",
+          "why_unaffected": "The receipt establishes provenance only."
+        },
+        {
+          "file": "research/analyses/2026-12-17-emc-guidance/toxicities/checks.csv",
+          "use": "Record the model name as printed in both publications.",
+          "classification": "unaffected",
+          "why_unaffected": "The correction concerns transcription and leaves the diagnosis disputed."
+        },
+        {
+          "file": "research/analyses/2026-12-17-emc-guidance/toxicities/coverage.csv",
+          "use": "Document review of the model row of Table 2.",
+          "classification": "unaffected",
+          "why_unaffected": "The coverage entry explicitly retains uncertainty about classification."
+        },
+        {
+          "file": "research/analyses/2026-12-17-emc-guidance/evidence.csv",
+          "use": "Carry toxicities-39 into the combined comparison table.",
+          "classification": "unaffected",
+          "why_unaffected": "The linked spelling check does not rely on the line representing EMC."
+        },
+        {
           "file": "research/analyses/2026-12-16-emc-systematic/laboratory/README.md",
           "use": "The Higuchi reporting audit identifies the same disputed model in the cell and mouse work and checks which endpoint Figure 7 measured. Retain model-level observations only.",
           "classification": "survives_relabelled",
