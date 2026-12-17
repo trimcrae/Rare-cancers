@@ -1,0 +1,118 @@
+record,area,locator,assessment,outcome
+PMID:35484289,text,"Abstract, Introduction, Discussion and Limitations",Five-way classifier. Malignant differential and characteristic cords discussed. Alternative tumor classes and magnifications remain untested.,Checked
+PMID:35484289,text,"Methods preparation, testing and statistics",NR4A3 break-apart support. Images oversampled in rare classes. Five pathologists read whole slides with clinical context. Chi-square tests omit within-case correlation.,Checked
+PMID:35484289,tables,XML and PDF,Metrics presented as graphics. No standalone table.,Not applicable
+PMID:35484289,figures,Figs 1 and 2,Rebuilt all three matrices. Training plus validation counts give 149130 development images. Test images come from a different hospital.,Checked
+PMID:35484289,figures,Figs 3–5,Combined precision and recall bars agree visually. EMC biopsy recall appears higher than excision. ROC and precision-recall curves nearly reach the upper edge. Heatmap I–J does not validate a mechanism. Missing scores and strata.,Unresolved
+PMID:35484289,results,Pathologists and AI performance,Image-level comparisons support high EMC recall. EfficientNet makes 11 misses and DenseNet nine on the EMC row.,Checked
+PMID:35484289,results,Abstract and Discussion superiority,No separate reader or patient predictions for case-level comparison. Pooled accuracy reflects different material.,Unresolved
+PMID:35484289,linked sources,Introduction ref 11,Abstract supports the fusion family and uncertainty of differentiation. Full source unavailable. PMC4015728 independently supports partner ordering.,Unresolved
+PMID:39899751,text,"Abstract, Methods and Discussion",Retrospective final surgical pathology. A preoperative indeterminate finding differs from a wrong diagnosis. No EMC-specific causal attribution.,Checked
+PMID:39899751,tables,Tables 1–3,"Distinct bases of 439 patients, 235 biopsied, 263 biopsies and 66 indeterminate people. One biopsy-label count difference. Four final EMC remain.",Checked
+PMID:39899751,tables,Tables 4–5,Multivariable predictors and oncologic outcomes aggregate across histologies. Follow-up restriction prevents attributing events.,Checked
+PMID:39899751,figures,Figs 1–3,Examples illustrate diagnostic deferral. Biopsy flow and adverse care pies give grouped categories without EMC assignments.,Checked
+PMID:39899751,figures,Figs 4–5,Survival by preoperative status and proposed decision tree do not give an EMC endpoint.,Checked
+PMID:39899751,results,Prevalence and alterations in care,31 benign plus 35 malignant equal 66. Among those malignant 20 had an alteration. No subtype assignment.,Checked
+PMID:39899751,linked sources,Discussion ref 11,Two-class radiomics comparator includes no EMC. Age and sex associations do not identify the four cases.,Checked
+PMID:43060903,text,Abstract and Methods,23 enrolled and 20 imaged after excision. First five used for practice and final 15 for test. Raw data on request.,Checked
+PMID:43060903,text,Discussion and tissue features,Limited depth and one imaged site. Generic mid-scattering chondrosarcoma description cannot identify the EMC specimen.,Checked
+PMID:43060903,tables,Table 1 and population data,"Histologic categories sum to 20, including three without residual neoplasia. Text gives fewer primary and diagnostic categories.",Checked
+PMID:43060903,tables,Table 2,Observer one specificity differs. Reconstructed common denominators fit 203 ratings. Reason for omitted rating unclear.,Unresolved
+PMID:43060903,figures,Figs 1–2,Tissue comparisons and necrosis examples supply no EMC label.,Checked
+PMID:43060903,figures,Fig 3,Three OCT panels. Caption C is untyped chondrosarcoma. Machine text for A and B refers to retina. No subtype inferred from the images.,Unresolved
+PMID:43060903,results,Diagnostic accuracy and Discussion,Seven readers completed testing. Global rates reproduce with 29 scored items each. No EMC performance extractable.,Checked
+PMID:43060903,linked sources,Methods ref 37 and Discussion refs 34–35,Breast feasibility and other sarcoma imaging comparisons give no identification of the EMC panel or phase.,Checked
+PMID:23318907,text,"Introduction, Study population and Discussion",EMC listed as a myxoid MRI mimic. Selected controls with adequate imaging. Authors acknowledge no repeat pathology confirmation.,Checked
+PMID:23318907,text,Data collection and analysis,Three readers evaluated the same exams. Association and interval analyses compare MFS against all controls.,Checked
+PMID:23318907,tables,Tables 1 and 2,All 13 comparator types reconstructed. The EMC row agrees with absence statement. All three reader totals agree.,Checked
+PMID:23318907,tables,Table 3,Recalculated specificity and exact intervals. Abstract uses aggregate counts.,Checked
+PMID:23318907,figures,Figs 1–3 and 6,"MFS examples. Images illustrate extensions and interpretation, without any EMC diagnosis.",Checked
+PMID:23318907,figures,Figs 4–5,"Malignant fibrous histiocytoma and myxoid liposarcoma examples, neither labeled as EMC.",Checked
+PMID:23318907,results,"Results, Discussion and Conclusion",No reported tail across five EMC. Reader C locations sum to five positive controls. The two acral and three histiocytoma readings account for all five.,Checked
+PMID:23318907,linked sources,Forward comparisons in passages.csv,Tail descriptions or general MRI context. No transfer of the reader C denominator identified in those passages.,Checked
+PMID:28708850,text,Abstract and Study subjects,Samsung series selected for MRI including diffusion and pathologic confirmation before analysis. Two of 17 malignant cases named.,Checked
+PMID:28708850,text,Data analyses and Discussion,Thresholds from pooled binary classification. No subtype-level performance supplied.,Checked
+PMID:28708850,tables,Tables 1–3,"MRI, feature definitions and binary summaries. No patient-level histology mapping.",Checked
+PMID:28708850,tables,Tables 4–5,Six AUC comparisons recomputed at stored precision and with rounding. Pairwise tests address features in all subjects.,Checked
+PMID:28708850,figures,Figs 1–3,Workflow and schwannoma and myxoid liposarcoma examples. No EMC image identified.,Checked
+PMID:28708850,figures,Fig 4,Contrast has highest AUC. Graph shows the binary task.,Checked
+PMID:28708850,supplements,S1 Dataset first sheet,"40 distinct entries, sex and malignancy counts reproduced. No specific diagnosis column.",Checked
+PMID:28708850,results,Population and ROC analyses,"Contrast threshold misses one malignancy, limiting possible EMC misses to one. No identification of that observation.",Checked
+PMID:28708850,linked sources,Later nomogram Methods ref 26 and Table 2,All 40 subjects reported overlapping. Two training and one validation ESMC there. Exact assignments unresolved.,Checked
+PMID:31416421,text,Abstract and Background,Malignant entity list and broad marker assertion include EMC.,Checked
+PMID:31416421,text,Methods patients and histopathology,Only myxoma and myxofibrosarcoma eligible after excision.,Checked
+PMID:31416421,tables,Table 1,29 and 27 cover 56 participants.,Checked
+PMID:31416421,figures,Figs 1–3,"Feature workflow, signal comparison and ROC address the two eligible diagnoses.",Checked
+PMID:31416421,figures,Figs 4–6,"Grade plots, heatmap and importance provide no additional EMC group.",Checked
+PMID:31416421,supplements,Additional file 1,Radiomic feature definitions. No EMC cases.,Checked
+PMID:31416421,results,"Results, Discussion and Conclusion",Classification findings do not measure molecular diagnosis or EMC.,Checked
+PMID:31416421,linked sources,Background refs 1–8,Ref 1 abstract lacks marker detail. Remaining citations focus on other tumor types. PMC3371325 and FISH abstract checked. Universal differentiation unresolved.,Unresolved
+PMID:40657459,text,Summary and Methods,Resections with a myxoid component selected. Core biopsies and relapse excluded. H&E and available stains reviewed.,Checked
+PMID:40657459,text,Discussion and Conclusion,High-grade MFS differential includes EMC. No individual grade or outcome mapping.,Checked
+PMID:40657459,tables,XML and PDF,Counts given in prose only.,Not applicable
+PMID:40657459,figures,Figs 1–4 and 6,Other classes and mimics. No additional panel labeled EMC.,Checked
+PMID:40657459,figures,Fig 5A–D,B cords and C rhabdoid appearance with stain inset agree with morphology description. A chondroma and D myoepithelial carcinoma are comparators.,Checked
+PMID:40657459,results,Results morphology and grading,Three EMC listed. Malignant entries exceed stated series by one. Cannot determine whether there was overlap or a count error.,Checked
+PMID:40657459,linked sources,Discussion ref 15,Yasuda discussion supports diagnostic overlap with MFS. That case used cytogenetics and lacked rhabdoid cells. PMC3371325 shows overlapping stains.,Checked
+PMID:36995546,text,Methods and gold standard,Scheduled and unplanned or margin-positive contexts. Outcome combines residual and recurrent disease. Prior diffusion-01 through 19 retained.,Checked
+PMID:36995546,text,Discussion tissue composition,Component-based grouping may span multiple named diagnoses. Frequency checked separately from lesion exclusions.,Checked
+PMID:36995546,tables,Tables 1–2,Image assessment and initial sites. Four explicitly labeled EMC. Pelvic extraskeletal chondrosarcoma separate.,Checked
+PMID:36995546,tables,Table 3,Two thigh patients under the combined endpoint. Neither time nor mechanism linked.,Checked
+PMID:36995546,figures,Figs 1–4,Other histologies including liposarcoma false positive. No individual EMC assignments.,Checked
+PMID:36995546,figures,Figs 5–8,"Artifacts, ADC limitations, benign mimics and agreement plot do not identify EMC observations.",Checked
+PMID:36995546,results,Results and Discussion,Patient composition count and lesion-level ADC restrictions have distinct units. No EMC-specific ADC or recurrence rate derived.,Checked
+PMID:36995546,linked sources,"Discussion refs 14, 18, 26 and 27",General matrix and diffusion rationale. It cannot identify the composition or ADC of the individual EMC lesions here.,Checked
+PMID:38849448,text,"Abstract, Study design and clinical collection","Pre-treatment MRI in a surgical series with nested untreated RNA sample. Retain prior hucohorts, huvalidation and radverify checks.",Checked
+PMID:38849448,text,Methods pipelines and Discussion,Representation learning and downstream survival models use different partitions. No separate EMC validation.,Checked
+PMID:38849448,tables,Table 1,All four RNA-profiled EMC must fall within the training set if partitions are as labeled.,Checked
+PMID:38849448,tables,Tables 2–4,Clusters and survival models aggregate histologies. No independent EMC risk estimate.,Checked
+PMID:38849448,figures,Figs 1–3,"Study flow, survival and expression panels do not identify individual EMC trajectories.",Checked
+PMID:38849448,figures,Figs 4–5,Leiomyosarcoma and dedifferentiated liposarcoma examples and workflow. No EMC illustration.,Checked
+PMID:38849448,supplements,Supplementary tables and reporting summary PDFs,No explicit EMC row found in PDF text. Prior checks of mixed estimates retained.,Checked
+PMID:38849448,results,"Clustering, prognosis and complementarity","Of six cases, two lack paired RNA. No allocation to risk groups by EMC identified.",Checked
+PMID:38849448,linked sources,Methods histology and ref 1,WHO reference supplies classification context. Earlier hucohorts-40 flags its DOI. No individual fusion results.,Checked
+PMID:24726063,text,"Abstract, Samples and Results","Heidelberg archive, pathology review and two promoter hotspots. Eight EMC in the sample list.",Checked
+PMID:24726063,text,Discussion and Conclusion,Absence repeated in diagnostic discussion. Limited sample and locus coverage preclude universal exclusion.,Checked
+PMID:24726063,tables,Table 1,"Eight wild type. Allele columns indicate 33 and three, including one C250T synovial.",Checked
+PMID:24726063,tables,Tables 2–3,MLS clinical comparisons and separate cell lines do not supply an EMC observation.,Checked
+PMID:24726063,figures,Fig 1,Promoter schematic and example traces. No linkage to individual EMC diagnoses.,Checked
+PMID:24726063,supplements,Additional file S1,Eight EMCS rows verified. No fusion column. More keyed observations than reported analysis.,Checked
+PMID:24726063,supplements,S2 and S3 sheets,Fusion information pertains to MLS and the third sheet concerns cell lines. No additional EMC.,Checked
+PMID:24726063,results,Tissue vs cell lines,Eight negative samples confirmed. Mixed allele totals disagree with prose. No inclusion of the three mutated cell lines.,Checked
+PMID:24726063,linked sources,"Telomere review Table 1 refs 49, 53 and 194",Eight plus one in Saito Table I plus three in Killela Table 1 footnote confirm the 12 reported observations.,Checked
+PMID:37058010,text,"Methods, study population and Discussion",Biopsy-confirmed early-phase population. Multiple trial entries possible. Named EMC in no prior systemic therapy subgroup. Retain phase and smart checks.,Checked
+PMID:37058010,tables,Table 1 including footnote a,Four generic extraskeletal cases cannot all be assigned to EMC. Prior-line percentages checked separately.,Checked
+PMID:37058010,tables,Table 2,Adjusted PFS analyses have no separate EMC effect.,Checked
+PMID:37058010,figures,Figs 1–2,Enrollment flow and matched benefit chart give no secure linkage to the named treatment-naive entrant.,Checked
+PMID:37058010,figures,Figs 3–4,"Survival panels compare treatment groups, without EMC-specific risk sets.",Checked
+PMID:37058010,supplements,Table S1 and Fig S1,Subgroup outcomes and histologic distribution cannot establish an individual treatment response.,Checked
+PMID:37058010,results,Outcomes and Discussion,Treatment-naive pooled PFS and survival agree across text passages. No individual matched status.,Checked
+PMID:37058010,linked sources,Discussion ref 22 and later conventional chondrosarcoma citation,French comparison previously tested in phase-22 through 24. No added EMC case from this comparison or downstream passage.,Checked
+PMID:36741731,text,"Background, Methods and Discussion",GENIE v12 public cohort with disease group assignment. Molecular target survey does not demonstrate therapy benefit.,Checked
+PMID:36741731,tables,Tables 1–2,Bone cohort counts compared with NTRK section. Prior phase-27 through 30 retained.,Checked
+PMID:36741731,tables,Tables 3–5,Other candidate genomic findings grouped by cohort. No linkage to EMC.,Checked
+PMID:36741731,figures,Figs 1–4,Histology distributions with small groups aggregated. Bone pie cannot verify EMC classification.,Checked
+PMID:36741731,figures,Fig 5,Mutation count distributions provide no EMC fusion validation.,Checked
+PMID:36741731,supplements,Table 1 DOCX supplementary tables 1–3,"Overlapping memberships and sample-level counts. Separate 16 EMC sample entry, without patient and fusion crosswalk.",Checked
+PMID:36741731,results,Section 4.2.1,One explicit EMC in four bone cohort positives. Individual gene and specimen type underdetermined. STS subtype sum exceeds patient count.,Checked
+PMID:36741731,results,"Other mutations, fusions and amplifications",Generic chondrosarcoma labels cannot be attributed to the NTRK-positive EMC or provide additional EMC cases.,Checked
+PMID:36741731,linked sources,Data availability and GENIE version,No patient-level GENIE export verified. Confirm histology and sample mapping before using prevalence.,Unresolved
+PMID:36995546,linked sources,"Discussion refs 18 and 26, Europe PMC reciprocal links","PMIDs 25148158 and 25208274 link to the same notice of redundant publication, PMID 25763749. Avoid counting two independent reviews of diffusion behavior. No EMC correction identified.",Checked
+PMID:35484289,supplements,XML inventory and end matter,No separate supplement listed in the archived article.,Not applicable
+PMID:35484289,linked sources,Europe PMC core and citations on 17 December,No linked correction identified in the returned metadata. Selected citation comparisons in passages.csv. Forward retrieval incomplete.,Checked
+PMID:39899751,supplements,XML inventory and end matter,No separate supplement listed in the archived article.,Not applicable
+PMID:39899751,linked sources,Europe PMC core and citations on 17 December,No linked correction identified in the returned metadata. Selected citation comparisons in passages.csv. Forward retrieval incomplete.,Checked
+PMID:43060903,supplements,XML inventory and end matter,No separate supplement listed in the archived article.,Not applicable
+PMID:43060903,linked sources,Europe PMC core and citations on 17 December,No linked correction identified in the returned metadata. Selected citation comparisons in passages.csv. Forward retrieval incomplete.,Checked
+PMID:23318907,supplements,XML inventory and end matter,No separate supplement listed in the archived article.,Not applicable
+PMID:23318907,linked sources,Europe PMC core and citations on 17 December,No linked correction identified in the returned metadata. Selected citation comparisons in passages.csv. Forward retrieval incomplete.,Checked
+PMID:28708850,linked sources,Europe PMC core and citations on 17 December,No linked correction identified in the returned metadata. Selected citation comparisons in passages.csv. Forward retrieval incomplete.,Checked
+PMID:31416421,linked sources,Europe PMC core and citations on 17 December,No linked correction identified in the returned metadata. Selected citation comparisons in passages.csv. Forward retrieval incomplete.,Checked
+PMID:40657459,supplements,XML inventory and end matter,No separate supplement listed in the archived article.,Not applicable
+PMID:40657459,linked sources,Europe PMC core and citations on 17 December,No linked correction identified in the returned metadata. Selected citation comparisons in passages.csv. Forward retrieval incomplete.,Checked
+PMID:36995546,supplements,XML inventory and end matter,No separate supplement listed in the archived article.,Not applicable
+PMID:36995546,linked sources,Europe PMC core and citations on 17 December,No linked correction identified in the returned metadata. Selected citation comparisons in passages.csv. Forward retrieval incomplete.,Checked
+PMID:38849448,linked sources,Europe PMC core and citations on 17 December,No linked correction identified in the returned metadata. Selected citation comparisons in passages.csv. Forward retrieval incomplete.,Checked
+PMID:24726063,linked sources,Europe PMC core and citations on 17 December,No linked correction identified in the returned metadata. Selected citation comparisons in passages.csv. Forward retrieval incomplete.,Checked
+PMID:37058010,linked sources,Europe PMC core and citations on 17 December,No linked correction identified in the returned metadata. Selected citation comparisons in passages.csv. Forward retrieval incomplete.,Checked
+PMID:36741731,linked sources,Europe PMC core and citations on 17 December,No linked correction identified in the returned metadata. Selected citation comparisons in passages.csv. Forward retrieval incomplete.,Checked
