@@ -1153,6 +1153,36 @@
           "why_unaffected": "Archived URLs and hashes do not assert a disease identity."
         },
         {
+          "file": "research/analyses/2026-12-17-emc-sunitinib/risksets/README.md",
+          "use": "Check the proposed future validation model against the cell registry and the published translocation finding.",
+          "classification": "unaffected",
+          "why_unaffected": "The survival reconstruction uses patient data. The cell identity question concerns a suggestion for future work only."
+        },
+        {
+          "file": "research/analyses/2026-12-17-emc-sunitinib/risksets/check.py",
+          "use": "Verify that the disputed name occurs in the source article and replay public source checks.",
+          "classification": "unaffected",
+          "why_unaffected": "The string and provenance checks do not require the model to represent EMC."
+        },
+        {
+          "file": "research/analyses/2026-12-17-emc-sunitinib/risksets/sources.json",
+          "use": "Record the public model registry URLs and retrieval details.",
+          "classification": "unaffected",
+          "why_unaffected": "Source metadata do not establish disease identity."
+        },
+        {
+          "file": "research/analyses/2026-12-17-emc-sunitinib/risksets/checks.csv",
+          "use": "Compare the proposal in the discussion with public evidence of disputed identity.",
+          "classification": "unaffected",
+          "why_unaffected": "The comparison records the uncertainty. No clinical claim is based on this line."
+        },
+        {
+          "file": "research/analyses/2026-12-17-emc-sunitinib/risksets/coverage.csv",
+          "use": "Track review of sources about the proposed cell model.",
+          "classification": "unaffected",
+          "why_unaffected": "This records that the identity concern was checked, without assigning a disease to the line."
+        },
+        {
           "file": "research/analyses/2026-12-16-emc-systematic/laboratory/README.md",
           "use": "The Higuchi reporting audit identifies the same disputed model in the cell and mouse work and checks which endpoint Figure 7 measured. Retain model-level observations only.",
           "classification": "survives_relabelled",
