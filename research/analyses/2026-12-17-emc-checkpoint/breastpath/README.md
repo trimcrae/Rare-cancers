@@ -1,0 +1,49 @@
+---
+id: DOC-EMC-CHECKPOINT-BREASTPATH-20261217
+title: Which breast tumors and outcomes actually belong in the EMC evidence?
+kind: memo
+status: live
+date: 2026-12-17
+last_verified: 2026-12-17
+purpose: Reconcile diagnoses, treatment histories and follow-up in breast case reports and reviews.
+scope: Five reports describing breast EMC and a linked Spanish-language review of broader breast chondrosarcoma.
+audience: [external reviewers, maintainers]
+---
+
+# Which patients and outcomes do the breast tables describe?
+
+**The one positive lymph node entry in the 2022 review comes from a patient with metaplastic carcinoma.** That patient had a real lymph node metastasis. Using it to estimate the risk of lymph node spread in primary mammary extraskeletal myxoid chondrosarcoma (EMC) would change the disease being studied. Other patients received different levels of node assessment. Their reports cannot establish zero risk either.
+
+The [correction table](checks.csv) includes supporting and inconclusive results. This is an AI reading of the six public reports through the dated protocol cutoff. Human verification is pending. No individual treatment recommendation, incidence or error rate follows.
+
+## The changed clinical interpretation
+
+| Where to check | What the public evidence supports | What to keep separate |
+| --- | --- | --- |
+| [Sharma, Table I, rows 13–14, refs 16–17](https://pmc.ncbi.nlm.nih.gov/articles/PMC9248243/) | [Bhosale, Case Report](https://pmc.ncbi.nlm.nih.gov/articles/PMC3042019/) identifies metaplastic carcinoma with one involved and four uninvolved axillary nodes. [De Padua](https://pubmed.ncbi.nlm.nih.gov/19136810/) names mesenchymal chondrosarcoma. | The [2018 Cong review](https://e-century.us/files/ijcem/11/4/ijcem0032535.pdf) already included both in Table 1 rows 11–12. Group the repeated entry once. Retain both papers for differential diagnosis. |
+| Sharma Ia and Ib rows 18–21 | [Rao](https://pubmed.ncbi.nlm.nih.gov/11917595/) identifies a chest-wall tumor presenting as a breast lump. The treatment half moves Rao to the last position. Cong rows 16–18 preserve patient and outcome together. | Matching by printed row number would wrongly give Rao the lung and skin events. Follow [the author and age links](rows.csv). The two Beltaos cases still need direct full-text verification of their timelines. |
+| [Sela Bayardo, Caso clínico, last paragraph](https://www.elsevier.es/es-revista-revista-senologia-patologia-mamaria-131-articulo-condrosarcoma-mixoide-extraesqueletico-reporte-caso-S0214158219300222) | The Spanish report explicitly diagnoses low-grade extraskeletal myxoid disease with clear margins. One year after surgery the CT findings were “compatibles con metástasis pulmonares y óseas”, meaning suspected spread to lung and bone. | The abstract's early relapse does not specify a local event. Figures 1–2 show initial imaging. The 56-year-old with a right-sided lesion differs from the left-sided mesenchymal case of the same age. No matching row in either later table. Eligibility rules for those tables are unclear. No metastatic biopsy or fusion result supplied. |
+| Sharma Ib rows 3, 4, 6 and Discussion | [Militello, last case paragraph](https://pmc.ncbi.nlm.nih.gov/articles/PMC5389100/) documents 12 months against the 24 in Sharma. [Farahat, Case and Figs 1–4](https://pmc.ncbi.nlm.nih.gov/articles/PMC5137636/) documents conservation in addition to [Pasta's quadrantectomy](https://pmc.ncbi.nlm.nih.gov/articles/PMC4315059/). | Across the 21 entries, 19 operations explicitly include mastectomy. Surgery followed by disease-free observation does not measure chemotherapy response. A new dated update could extend follow-up. |
+| Sharma Ib row 10 and [Badyal, Discussion](https://pmc.ncbi.nlm.nih.gov/articles/PMC3477404/) | Badyal explicitly describes subsequent local radiation. Its field is unavailable in Sharma. Restoring that field increases affirmative radiation entries from six to seven. | This counts affirmative fields in a mixed case list. Delivery and follow-up remain uncertain for some entries. The Bhosale chemotherapy plan is especially important. |
+| [Santiago-Sanabria, pp45–49](https://www.scielo.org.mx/pdf/facmed/v69n2/2448-4865-facmed-69-02-39.pdf) | [Table 1 reconstruction](spanish.csv) reproduces all five published stage counts. The pulmonary case has radiotherapy marked No. Three of six earlier entries marked Yes lack follow-up. Pasta reports two and a half years, consistent with Table 1 but shorter than 36 months on p49. | No radiation benefit estimate is recoverable. The 22 entries concern a broader disease category. The present stage II case is consistent with the staging grid. |
+
+## Cross-checks that change the result
+
+**Stage.** Compare the printed inequalities on p49 with [NCI PDQ Tables 1 and 7](https://www.cancer.gov/types/soft-tissue-sarcoma/hp/adult-soft-tissue-treatment-pdq) for trunk and extremity soft-tissue sarcoma. Exact diameters of 5, 10 and 15 cm belong in T1, T2 and T3. Apply those boundaries only as an internal check under the authors' stated framework. If the printed sizes and grades apply at presentation and nodes and distant sites are negative, four row assignments diverge. Rows 6 and 13 land exactly on boundaries. Rows 10 and 14 differ even away from the boundaries, with starred grades of uncertain derivation. Four other grades are unavailable and the timing of metastasis for row 3 needs confirmation. The replay leaves these five rows out of the stage comparison. This is insufficient evidence to restage a patient.
+
+**What changes with the measurement.** In Sharma, the 20 reported sizes sum to 196.8 cm. The two entries at 5 and 15 correspond to the first dimensions in Cong. [Beltaos' abstract](https://pubmed.ncbi.nlm.nih.gov/433839/) supplies maxima of 5.5 and 25. Replacing just those two makes the range agree and changes the mean from 9.84 to 10.365 cm. Neither method recovers 10.1 cm. Different clinical, imaging and specimen dimensions can all be accurate. There is no basis here for estimating growth between examinations.
+
+**Chemotherapy.** Cong p4322 ref 32 reproduces the [2013 Italian study](https://pmc.ncbi.nlm.nih.gov/articles/PMC3879193/) including the eight-month median progression-free survival and the 2–10 month range. The passage gives no independent time data. Its four partial responses, three stable and three progressive cases identify ten evaluable patients among eleven treated. Preserve the original analysis question about censoring at surgery. Earlier observation time still counts. No publisher determination is inferred. [Citing passages](passages.csv) separate repetition, changed wording, contextual citations and index-only leads. The earlier [Lubana comparison](../../2026-12-17-emc-guidance/dosecheck/checks.csv) remains the source for the contradictory metastatic breast labels.
+
+## How this was checked
+
+The [plan](plan.txt) preceded retrieval. [Coverage](coverage.csv) lists the examined text, case results, figures, table panels, supplements and linked claims. The visual checks compare figures and captions without independent radiological, molecular or pathology adjudication. The searchable [receipt register](sources.json) includes exact retrieval links, times, hashes and failed routes. Only files bearing relevant evidence contribute to the findings. An HTTP success can still be a landing page.
+
+- The three PMC publications were checked using article XML, PDF, figure assets and package lists. The Cong article is in English in the journal, pp4317–4323, under article number IJCEM0032535. The two Spanish reports were read in Spanish using publisher HTML and linked figures for 2019 and SciELO HTML and PDF for 2026. The latter alternates DOI years in its footers. The [2026 registration](https://doi.org/10.22201/fm.24484865e.2026.69.2.05) resolves. The 2025 variant returned a Crossref 404.
+- No supplemental result was identified. Crossref update queries for five registered works returned zero. The PubMed XML batch contained no linked notices for the three PMC cases. For Cong the issue and article were checked without a confirmed DOI. This is a bounded search for public notices. Absence of a notice does not confirm a finding.
+- Cases link by report, sex, age, side and treatment where available. The 2018 list maps to 18 earlier entries in Sharma. The Spanish review maps to 19 Sharma entries and adds Amadu, Agrawal and its own patient. The 2019 Spanish report requires separate eligibility review. ND and NA remain unavailable. In spanish.csv the two-month value is time to metastasis for row 3, not total survival. Asterisks preserve printed grade annotations. A zero or blank crosswalk field denotes no match.
+- Full sources for all historical comparisons were unavailable. The Beltaos, Rao and interferon assessments use abstracts. Older tumor labels cannot resolve present-day subtype. [Rakha's series](https://pubmed.ncbi.nlm.nih.gov/23084962/) emphasizes the competing carcinoma interpretation. The registry entry matching the number in Militello ref 11 supplies a generic journal label only. Its tentative DOI needs a title-page check.
+
+Run `python -B check.py` in this folder. This reruns the arithmetic, crosswalk checks and coverage constraints with the standard library. With the matching receipt files named by key, `python -B check.py /path/to/raw` also uses lxml and pdftotext to verify hashes and original table, text and citation anchors. Both modes passed on 17 December 2026. No private correspondence or unpublished data were used.
+
+**Next human checks.** Compare the last four Sharma rows in each half with the age-linked Beltaos cases in Cong and the original 1979 pages. Verify whether Santiago Table 1 grades were reconstructed and when the metastatic stage was assigned. Independent review of the Spanish case should retain the distinction between CT suspicion and confirmed metastasis.
