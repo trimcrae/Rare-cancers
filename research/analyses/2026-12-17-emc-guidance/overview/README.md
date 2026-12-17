@@ -28,6 +28,14 @@ The [journal copy at Leiden](https://scholarlypublications.universiteitleiden.nl
 
 Even ignoring early stopping the chance of at least four of twenty is only 89.29%. Conditioning on reaching stage two gives 90.87%. The larger-stratum calculation reproduces the stated 87% power. The 6.2 percentage point difference concerns the planned design, without changing a single response count. A distinct unpublished design or amendment could change interpretation. Verify the protocol and statistical plan before proposing a correction.
 
+### A bound that does not depend on the stopping rule
+
+The [typeset article, p. 2450](https://deepblue.lib.umich.edu/bitstream/handle/2027.42/108104/cncr28728.pdf?sequence=1#page=3) specifies 20 patients, 5% versus 30% response probabilities, and one-sided alpha of 1.5%. Under those assumptions and independent binary responses, the [Neyman–Pearson bound](https://stat135.berkeley.edu/fall-2026/Modules/19-LikelihoodNPLemma.html) is **88.41% power**, even allowing any stopping or decision rule, all 20 outcomes, and randomization. A stopping rule can be evaluated on a full sequence by ignoring the outcomes after it would have stopped.
+
+For a binomial total B from 20 observations, the likelihood ratio increases with B. Reject for B ≥ 5 and for a fraction f of B = 4, where f = (0.015 − P₀(B ≥ 5)) / P₀(B = 4) = 0.9323563891. Then P₁(B ≥ 5) + f × P₁(B = 4) = 0.8840910499. Allowing 1.55% false-positive probability to cover rounding still gives a bound of 88.90%.
+
+An alternative stopping threshold alone therefore cannot reconcile the printed power and false-positive rate under this model. Before proposing a correction, compare the original protocol's denominator, response model, and error convention with the printed assumptions. This is about planned power, not observed response or trial conduct; independent human verification remains pending.
+
 ## What else changes
 
 * The journal copy now resolves one access gap from the [earlier follow-up](../../2026-12-15-emc-followup/r1507/README.md). It retains the same counts under the same labels in Table 1. That rules out a conversion artifact in PMC. It cannot restore a crosswalk of reviewed diagnoses. The [32% stable claim](../../2026-12-13-emc-audit/r1507/README.md) remains unresolved. Keep the earlier sensitivity checks, including discrepancies in other histologies.
