@@ -1,10 +1,13 @@
 """Reopen the reader workbook and exercise a hypothetical next packet in isolation."""
 
 import csv
+import hashlib
+import json
 import tempfile
 from pathlib import Path
 
 import openpyxl
+from batch import challenge, compare, sample
 from track import (
     BOOK,
     HERE,
@@ -164,13 +167,28 @@ def exercise(root):
     assert cat.register({"record": "another-key", "doi": "example"}) == k
     cat.register({"record": "other"})
     require_failure(lambda: cat.register({"record": "other", "doi": "example"}))
-    (root / "roster.csv").write_text("rank,record\n1,sample\n")
-    (root / "decisions.csv").write_text("rank,record,code_pair\n1,sample,PU\n")
+    roster = root / "roster.csv"
+    roster.write_text(
+        "rank,record,title,abstract,origin\n1,sample,Title,yes,collector\n"
+    )
+    decisions = root / "decisions.csv"
+    decisions.write_text(
+        "rank,record,code_pair,material_pair,route,rationale\n1,sample,PU,N?,retrieve,Check full text\n"
+    )
     votes = root / "votes.csv"
-    votes.write_text("rank,reader,code\n1,A,P\n1,A,U\n")
-    require_failure(lambda: list(paired_batch(root, cat)))
-    votes.write_text("rank,reader,code\n1,A,P\n1,B,U\n")
+    header = "rank,reader,code,material\n"
+    for second in ("1,a,U,?", "1,collector,U,?", "1,B,U,N", "1,B,X,?", "2,B,U,?", ""):
+        votes.write_text(header + "1,A,P,N\n" + second)
+        require_failure(lambda: list(paired_batch(root, cat)))
+    votes.write_text(header + "1,A,P,N\n1,B,U,?\n")
     assert list(paired_batch(root, cat)) == [k]
+    with votes.open("a") as f:
+        f.write("2,C,P,N\n2,D,U,?\n")
+    with roster.open("a") as f:
+        f.write("2,example,Title,yes,collector\n")
+    with decisions.open("a") as f:
+        f.write("2,example,PU,N?,retrieve,Check full text\n")
+    require_failure(lambda: list(paired_batch(root, cat)))
     row = {"record": k, "checks": "1", "paired": "Yes"}
     d = {
         "status": "Fully audited",
@@ -201,7 +219,104 @@ def exercise(root):
     )
 
 
+def check_challenge(root):
+    """Synthetic screens include a shared miss, a material-only split and a title-only case."""
+    folder = root / "screen"
+    folder.mkdir()
+    raw = root / "rows.jsonl"
+    roster = ["rank,record,title,abstract,language,origin,digest"]
+    decisions = ["rank,record,code_pair,material_pair,route,rationale"]
+    votes = ["reader,rank,code,material"]
+    rows, new = [], {}
+    for i, abstract in enumerate(["EMC", "Unknown", ""] + ["Other"] * 11, 1):
+        k = "key" + str(i)
+        material = "?" if i == 2 else "N"
+        digest = hashlib.sha256(f"{i}. Same title\n{abstract}\n".encode()).hexdigest()
+        roster.append(
+            f"{i},{k},Same title,{'yes' if abstract else 'no'},eng,collector,{digest}"
+        )
+        decisions.append(f"{i},{k},PP,N{material},retrieve,Check result")
+        votes.extend([f"A,{i},P,N", f"B,{i},P,{material}"])
+        rows.append(
+            json.dumps({"rank": i, "title": "Same title", "abstract": abstract})
+        )
+        new[k] = {
+            "status": "Pending",
+            "source": "https://example.org/" + k,
+            "named": "No",
+            "checks": "0",
+        }
+    for name, lines in (("votes", votes), ("roster", roster), ("decisions", decisions)):
+        (folder / (name + ".csv")).write_text("\n".join(lines) + "\n")
+    raw.write_text("\n".join(rows))
+    (root / "evidence.csv").write_text(
+        "record,id,source,locator,status,stream\n"
+        "key1,a1,https://example.org/key1,Fig 1,compatible,primary\n"
+        "key1,a2,https://example.org/key1,Table 1,conditional,primary\n"
+    )
+    new["key1"]["checks"] = "2"
+    new["key4"]["status"] = "Excluded"
+    tasks, flags = challenge(root, {}, new, raw)
+    screens = {t["rank"] for t in tasks if t["task"] == "screen"}
+    assert {"1", "2", "3"} <= screens and len(screens) == 5
+    assert (
+        flags["material_disagreements"] == 1 and flags.get("type_disagreements", 0) == 0
+    )
+    assert {t["id"] for t in tasks if t["task"] == "check"} == {"a1", "a2"}
+    assert any(t["task"] == "report" and t["record"] == "key4" for t in tasks)
+    assert all(
+        set(t)
+        <= {"task", "record", "rank", "file", "digest", "locator", "id", "source"}
+        for t in tasks
+    )
+    assert tasks == challenge(root, {}, new, raw)[0]
+    assert challenge(root, {}, new)[1]["screens_to_check"] == 14
+    assert sample(list(new)) == sample(list(reversed(new)))
+    for bad in (
+        rows[:-1],
+        rows + [rows[0]],
+        [rows[0].replace("EMC", "Other"), *rows[1:]],
+    ):
+        raw.write_text("\n".join(bad))
+        require_failure(lambda: challenge(root, {}, new, raw))
+    require_failure(lambda: challenge(root, {}, dict(new, extra=new["key1"])))
+    require_failure(
+        lambda: challenge(root, {}, dict(new, key1=dict(new["key1"], checks="1")))
+    )
+    roster_path = folder / "roster.csv"
+    original = roster_path.read_text()
+    roster_path.write_text(original.replace("origin", "unattributed"))
+    require_failure(lambda: challenge(root, {}, new))
+    roster_path.write_text(original)
+    (folder / "reread.csv").write_text(
+        roster[0] + "\n15,old,Recovered,yes,jpn,collector,prior\n"
+    )
+    (folder / "additional_votes.csv").write_text(votes[0] + "\nA,15,P,Y\nB,15,P,?\n")
+    (folder / "updates.csv").write_text(
+        decisions[0] + "\n15,old,PP,Y?,retrieve,Verify language\n"
+    )
+    existing = {"old": dict(new["key2"], paired="Yes")}
+    expanded = dict(new, **existing)
+    repeat_tasks, repeat_counts = challenge(root, existing, expanded)
+    assert repeat_counts["material_disagreements"] == 2
+    assert any(t["record"] == "old" for t in repeat_tasks)
+    require_failure(lambda: challenge(root, {}, new))
+    require_failure(lambda: compare(existing, dict(new, old=new["key2"])))
+    prior = {"a": {"status": "Fully audited"}, "b": {"status": "Partial"}}
+    after = {"a": prior["b"], "b": prior["a"]}
+    movement = compare(prior, after)
+    assert (
+        movement["net_full"] == 0
+        and movement["from_partial"] == movement["left_full"] == 1
+    )
+    require_failure(lambda: compare(prior, {}))
+    print(
+        "Verified masked review assignments, missed signals, input digests and reopened records."
+    )
+
+
 if __name__ == "__main__":
     check_book()
     with tempfile.TemporaryDirectory() as tmp:
         exercise(Path(tmp))
+        check_challenge(Path(tmp))

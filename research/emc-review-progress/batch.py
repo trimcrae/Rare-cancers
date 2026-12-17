@@ -1,0 +1,307 @@
+"""Compare review checkpoints and prepare a blinded source list for a separate AI reader."""
+
+import argparse
+import csv
+import hashlib
+import io
+import json
+import re
+import subprocess
+from collections import Counter
+from pathlib import Path
+
+from track import HERE, LEDGER, STATES, read, screen_pairs
+
+ROOT = HERE.parents[1]
+REL = (HERE / LEDGER).relative_to(ROOT).as_posix()
+FULL = "Fully audited"
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT, encoding="utf-8")
+
+
+def index(rows):
+    result = {}
+    for r in rows:
+        key = r["record"]
+        if not key or key in result or r["status"] not in STATES:
+            raise ValueError(f"Check progress row for {key}")
+        result[key] = r
+    return result
+
+
+def snapshot(ref):
+    commit = git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").strip()
+    return index(csv.DictReader(io.StringIO(git("show", f"{commit}:{REL}"))))
+
+
+def compare(old, new):
+    lost = old.keys() - new.keys()
+    if lost:
+        raise ValueError(f"Reconcile removed or renamed IDs first: {sorted(lost)}")
+    if any(
+        v.get("paired") == "Yes" and new[k].get("paired") != "Yes"
+        for k, v in old.items()
+    ):
+        raise ValueError("A previously paired screen lost its reading")
+    transitions = Counter(
+        (old.get(k, {}).get("status", "New"), r["status"]) for k, r in new.items()
+    )
+    gained = sum(v for (a, b), v in transitions.items() if a != FULL and b == FULL)
+    reopened = sum(v for (a, b), v in transitions.items() if a == FULL and b != FULL)
+    return {
+        "added": len(new) - len(old),
+        "completed": gained,
+        "from_partial": transitions["Partial", FULL],
+        "left_full": reopened,
+        "net_full": gained - reopened,
+        "new_exclusions": sum(
+            v for (a, b), v in transitions.items() if a != b and b == "Excluded"
+        ),
+        "partial_now": sum(r["status"] == "Partial" for r in new.values()),
+    }
+
+
+def history(n, ref):
+    ref = git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").strip()
+    commits = git(
+        "log", "--first-parent", "--format=%H", "-n", str(n + 1), ref, "--", REL
+    ).splitlines()
+    if len(commits) != n + 1:
+        raise ValueError("Insufficient ledger history for requested comparison")
+    baseline = snapshot(commits[-1])
+    for commit in reversed(commits[:-1]):
+        current = snapshot(commit)
+        yield {"revision": commit[:10], **compare(baseline, current)}
+        baseline = current
+
+
+def order(key):
+    return hashlib.sha256(("emc-qc-v1|" + key).encode()).digest()
+
+
+def sample(keys):
+    """Take a reproducible tenth rounded up, independent of row order and reader."""
+    return set(sorted(keys, key=order)[: (len(keys) + 9) // 10])
+
+
+# Positive prompts for a stronger reader, never grounds to discard a record.
+SIGNAL = re.compile(
+    r"chondrosarcom|chondrosarkom|\b(?:EMC|EMCS|NR4A3|EWSR1|SMARCB1|INI1)\b"
+    r"|myxoid|soft[\W_]*tissue (?:sarcoma|tumou?r|neoplasm)|\bSTS\b|basket trial|\bNCT\d{8}\b"
+    r"|软骨肉瘤|軟骨肉腫|хондросарком",
+    re.IGNORECASE,
+)
+
+
+def reader_text(path, pairs):
+    """Bind both readers' common public text to this roster. No text goes to Git."""
+    if path is None:
+        return {}
+    roster = {r["rank"]: r for r, _ in pairs}
+    result = {}
+    with path.open(encoding="utf-8") as f:
+        for line in f:
+            row = json.loads(line)
+            rank = str(row["rank"])
+            if rank in result or rank not in roster:
+                raise ValueError(f"Unknown or repeated rank {rank}")
+            r = roster[rank]
+            title, abstract = row["title"], row["abstract"]
+            if (
+                not isinstance(abstract, str)
+                or title != r["title"]
+                or bool(abstract.strip()) != (r["abstract"] == "yes")
+            ):
+                raise ValueError(f"Check reader text at rank {rank}")
+            block = f"{rank}. {title}\n{abstract}\n"
+            if hashlib.sha256(block.encode()).hexdigest() != r.get("digest"):
+                raise ValueError(f"Check input digest at rank {rank}")
+            result[rank] = block
+    if result.keys() != roster.keys():
+        raise ValueError("Incomplete reader inputs")
+    return result
+
+
+def challenge(packet, old, new, inputs=None):
+    """For a single modern packet after tracker validation, before committing it."""
+    compare(old, new)
+    added = new.keys() - old.keys()
+    pairs = (
+        list(screen_pairs(packet / "screen"))
+        if (packet / "screen/roster.csv").exists()
+        else []
+    )
+    keys = [r["record"] for r, _ in pairs]
+    recovered = {
+        r["record"]
+        for r, _ in pairs
+        if r["record"] in old
+        and not old[r["record"]].get("title")
+        and new[r["record"]].get("title") == r["title"]
+    }
+    if len(set(keys)) != len(keys) or set(keys) != added | recovered:
+        raise ValueError("Reconcile the new canonical IDs against the paired roster")
+    folder = packet / "screen"
+    if any(
+        (folder / f).exists()
+        for f in ("reread.csv", "additional_votes.csv", "updates.csv")
+    ):
+        extra = list(screen_pairs(folder, repeat=True))
+        extra_keys = {r["record"] for r, _ in extra}
+        if len(extra_keys) != len(extra) or not extra_keys <= old.keys() - recovered:
+            raise ValueError("Repeat screens must identify distinct earlier records")
+        pairs.extend(extra)
+    if len({r["rank"] for r, _ in pairs}) != len(pairs):
+        raise ValueError("Repeated screening rank")
+    if any(not r.get("origin", "").strip() for r, _ in pairs):
+        raise ValueError("Record the contributor for each screening assignment")
+    texts = reader_text(inputs, pairs)
+    flags = Counter()
+    review = []
+    routine = set()
+    for r, d in pairs:
+        code, material = d["code_pair"], d["material_pair"]
+        if code[0] != code[1]:
+            flags["type_disagreements"] += 1
+        if material[0] != material[1]:
+            flags["material_disagreements"] += 1
+        if r["abstract"] == "no":
+            flags["title_only"] += 1
+        if (
+            r["record"] in added
+            and r["rank"] in texts
+            and not SIGNAL.search(texts[r["rank"]])
+            and r["abstract"] == "yes"
+            and r.get("language", "").casefold() in {"en", "eng"}
+            and material == "NN"
+            and code[0] == code[1]
+            and code[0] not in "UC"
+            and new[r["record"]]["named"] != "Yes"
+        ):
+            routine.add(r["record"])
+    flags["routine_screens"] = len(routine)
+    controls = sample(routine)
+    flags["routine_screens_sampled"] = len(controls)
+    for r, _ in pairs:
+        k = r["record"]
+        if k not in routine or k in controls:
+            review.append(
+                {
+                    "task": "screen",
+                    "record": k,
+                    "rank": r["rank"],
+                    "source": new[k]["source"],
+                    "file": r.get("file", ""),
+                    "digest": r.get("digest", ""),
+                }
+            )
+    flags["screens_to_check"] = len(review)
+    evidence = read(
+        packet / "evidence.csv", "record", "id", "source", "locator", "status", "stream"
+    )
+    ids = {r["id"] for r in evidence}
+    # Fail closed on a partial packet, stale tracker or mixed baseline.
+    delta = {
+        k: int(r["checks"]) - int(old.get(k, {}).get("checks", 0))
+        for k, r in new.items()
+    }
+    if len(ids) != len(evidence) or Counter(r["record"] for r in evidence) != {
+        k: v for k, v in delta.items() if v
+    }:
+        raise ValueError("Reconcile the claim ledger with the tracker change")
+    clean = {r["id"] for r in evidence if r["status"] == "compatible"}
+    controls = sample(clean)
+    flags["compatible_sampled"] = len(controls)
+    for r in evidence:
+        flags["checks_" + r["stream"]] += 1
+        if r["id"] not in clean or r["id"] in controls:
+            review.append(
+                {
+                    "task": "check",
+                    "record": r["record"],
+                    "id": r["id"],
+                    "source": r["source"],
+                    "locator": r["locator"],
+                }
+            )
+    # Mix exclusions with routine completions so the decision is hidden.
+    changed = {k for k, v in new.items() if v["status"] != old.get(k, {}).get("status")}
+    excluded = {k for k in changed if new[k]["status"] == "Excluded"}
+    completed = sample({k for k in changed if new[k]["status"] == FULL})
+    flags["completion_sampled"] = len(completed)
+    for k in excluded | completed:
+        review.append({"task": "report", "record": k, "source": new[k]["source"]})
+    if any(not r["source"].strip().startswith(("https://", "http://")) for r in review):
+        raise ValueError("Provide source links for every independent check")
+    # Keep locators from the same paper together so it needs to be opened once.
+    flags["distinct_records_to_check"] = len({r["record"] for r in review})
+    return sorted(
+        review, key=lambda r: (order(r["record"]), order(r["task"] + r.get("id", "")))
+    ), dict(flags)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--base",
+        default="HEAD",
+        help="Earlier tracker revision, default HEAD before commit",
+    )
+    parser.add_argument(
+        "--history",
+        type=int,
+        help="Compare this many ledger changes through base instead",
+    )
+    parser.add_argument(
+        "--packet", type=Path, help="Single new research directory for this checkpoint"
+    )
+    parser.add_argument(
+        "--blind",
+        type=Path,
+        help="Create a new JSONL file for a reader outside the repo",
+    )
+    parser.add_argument(
+        "--inputs",
+        type=Path,
+        help="Reader JSONL with rank, title and abstract. Without it all new screens are sent for review.",
+    )
+    args = parser.parse_args()
+    if args.history is not None:
+        if args.history < 1 or args.packet or args.blind or args.inputs:
+            parser.error("Use --history with a positive count and no packet or output")
+        reports = list(history(args.history, args.base))
+        print(
+            json.dumps(
+                {
+                    "checkpoints": reports,
+                    "mean_net_full": sum(r["net_full"] for r in reports) / len(reports),
+                },
+                indent=2,
+            )
+        )
+        return
+    old, new = snapshot(args.base), index(read(HERE / LEDGER, "record", "status"))
+    summary = compare(old, new)
+    if args.packet:
+        from track import collect
+
+        if index(collect(HERE)[0]) != new:
+            raise ValueError("Refresh progress.csv before making assignments")
+        tasks, flags = challenge(args.packet, old, new, args.inputs)
+        summary.update(flags)
+        summary["tasks"] = len(tasks)
+        if args.blind:
+            if args.blind.resolve().is_relative_to(ROOT):
+                parser.error("Keep blind assignments in external scratch storage")
+            with args.blind.open("x", encoding="utf-8") as f:
+                for r in tasks:
+                    print(json.dumps(r, ensure_ascii=False), file=f)
+    elif args.blind or args.inputs:
+        parser.error("Specify the new --packet for a blind assignment")
+    print(json.dumps(summary, indent=2))
+
+
+if __name__ == "__main__":
+    main()

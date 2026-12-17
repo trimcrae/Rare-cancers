@@ -109,27 +109,65 @@ class Catalogue:
         return matches.pop()
 
 
-def paired_batch(folder, cat):
-    """A new paired assignment needs two recorded votes, not just a roster."""
+def screen_pairs(folder, *, repeat=False):
+    """Check the two independent reader IDs and preserve vote order and uncertainty."""
+    roster_file, vote_file, decision_file = (
+        ("reread.csv", "additional_votes.csv", "updates.csv")
+        if repeat
+        else ("roster.csv", "votes.csv", "decisions.csv")
+    )
     people = defaultdict(list)
-    for row in read(folder / "votes.csv", "reader", "rank", "code"):
+    for row in read(folder / vote_file, "reader", "rank", "code", "material"):
         people[row["rank"]].append(row)
-    roster = read(folder / "roster.csv", "rank", "record")
-    decisions = read(folder / "decisions.csv", "rank", "record", "code_pair")
-    if len(people) != len(roster) or len({r["rank"] for r in roster}) != len(roster):
+    roster = read(folder / roster_file, "rank", "record", "abstract", "title")
+    decisions = read(
+        folder / decision_file,
+        "rank",
+        "record",
+        "code_pair",
+        "material_pair",
+        "route",
+        "rationale",
+    )
+    if len(people) != len(roster) or set(people) != {r["rank"] for r in roster}:
         raise ValueError(f"Check votes and roster ranks in {folder}")
     for r, d in zip(roster, decisions, strict=True):
         rank = r["rank"]
         votes = people[rank]
+        readers = {v["reader"].strip().casefold() for v in votes}
         if (
             d["rank"] != rank
             or r["record"] != d["record"]
+            or r["abstract"] not in ("yes", "no")
             or len(votes) != 2
-            or len({v["reader"] for v in votes}) != 2
-            or sorted(v["code"] for v in votes) != sorted(d["code_pair"])
+            or len(readers) != 2
+            or (
+                "origin" in r
+                and (
+                    not r["origin"].strip() or r["origin"].strip().casefold() in readers
+                )
+            )
+            or any(
+                v["code"] not in set("PSHLCUD") or v["material"] not in set("Y?NM")
+                for v in votes
+            )
+            or any(
+                "".join(v[k] for v in votes) != d[k + "_pair"]
+                for k in ("code", "material")
+            )
         ):
             raise ValueError(f"Check pair at {folder} rank {rank}")
-        yield cat.resolve(r["record"])
+        yield r, d
+
+
+def paired_batch(folder, cat):
+    seen = set()
+    for r, _ in screen_pairs(folder):
+        key = cat.resolve(r["record"])
+        if key in seen:
+            raise ValueError(f"Repeated record in {folder}: {key}")
+        seen.add(key)
+        yield key
 
 
 def original_groups(analyses, cat):
