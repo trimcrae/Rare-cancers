@@ -15,26 +15,26 @@ audience: [maintainers, external reviewers]
 [Download the Excel tracker](EMC-review-progress.xlsx) · [Filter the records on GitHub](progress.csv) · [Review protocol and amendments](../analyses/2026-12-16-emc-systematic/protocol.md) · [Evidence index](../EMC_EVIDENCE_INDEX.md)
 
 <!-- coverage:start -->
-**4.30% of known records resolved by AI** · 221 fully audited + 50 excluded = 271 of 6,309. 6,038 remain open.
+**4.98% of known records resolved by AI** · 262 fully audited + 54 excluded = 316 of 6,348. 6,032 remain open.
 
-**Review through 2026-12-17** · 6,309 tracked records across all sources, including contextual comparisons.
+**Review through 2026-12-17** · 6,348 tracked records across all sources, including contextual comparisons.
 
-Paired AI screening covers 2,930 of 2,930 original candidates. 0 still need paired screening. Across all sources, 523 records have at least one claim check (5,737 checks).
+Paired AI screening covers 2,930 of 2,930 original candidates. 0 still need paired screening. Across all sources, 548 records have at least one claim check (6,056 checks).
 
 | Pending | Partial | Fully audited | Inaccessible | Excluded |
 |---:|---:|---:|---:|---:|
-| 5,749 | 287 | 221 | 2 | 50 |
+| 5,763 | 267 | 262 | 2 | 54 |
 
-Of 287 partial records, 130 have one check and 49 have at least ten. By eligibility, 42 are eligible and 245 await a decision. The two breakdowns overlap.
+Of 267 partial records, 122 have one check and 39 have at least ten. By eligibility, 40 are eligible and 227 await a decision. The two breakdowns overlap.
 
 Checks labelled as conflicting statements include repeat comparisons and contextual studies. They do not count independent errors.
 
 | Current report status | Records with checks | Claim checks | Checks flagging a conflict |
 |---|---:|---:|---:|
-| Partial | 287 | 1,564 | 317 |
-| Fully audited | 221 | 4,074 | 715 |
+| Partial | 267 | 1,352 | 261 |
+| Fully audited | 262 | 4,594 | 818 |
 | Inaccessible | 1 | 1 | 0 |
-| Excluded | 14 | 98 | 20 |
+| Excluded | 18 | 109 | 23 |
 
 Independent human verification is documented for 0 reports. The number of eligible EMC papers remains open.
 <!-- coverage:end -->
@@ -72,6 +72,8 @@ python -B research/emc-review-progress/verify.py
 Inspect the change in counts and remaining work. Include the refreshed workbook, [CSV](progress.csv) and summary in the research checkpoint. Use the normal repository checks and verify remote integration. Refresh the shared copy from the verified workbook and give readers the stable tracker link. Do not edit generated counts or the workbook by hand. If nothing changed, avoid an empty checkpoint.
 
 ## Efficient review with independent checks
+
+**Provisional lower-cost screening is suspended as of [the intervals checkpoint](../analyses/2026-12-17-emc-intervals/screen/README.md).** Both provisional readers missed mixed-cohort signals. One returned the same classification for 36 consecutive papers, including clinical trials. Two fresh strong readers repeated the entire batch and screened the late leads. A separate strong reader challenged all 39. Use two independent strong readers for routing until a separate validated trial justifies resuming. Retain caching, source-linked calculations and independent challenge. This supersedes the reader allocation in item 2 below.
 
 **17 December 2026 workflow change, after the [reconciliation checkpoint](../analyses/2026-12-17-emc-reconciliation/README.md).** The question is whether lower-cost preparation frees time for more complete audits while preserving the decisions a careful reader would make. Keep the dated protocol, evidence standards and human review requirements. Historical screens and scientific decisions stay frozen. The pilot affects allocation of AI work.
 
