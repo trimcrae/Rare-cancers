@@ -15,25 +15,25 @@ audience: [maintainers, external reviewers]
 [Download the Excel tracker](EMC-review-progress.xlsx) · [Filter the records on GitHub](progress.csv) · [Review protocol and amendments](../analyses/2026-12-16-emc-systematic/protocol.md) · [Evidence index](../EMC_EVIDENCE_INDEX.md)
 
 <!-- coverage:start -->
-**0.91% of known records resolved by AI** · 25 fully audited + 6 excluded = 31 of 3,425. 3,394 remain open.
+**1.15% of known records resolved by AI** · 31 fully audited + 9 excluded = 40 of 3,491. 3,451 remain open.
 
-**Review through 2026-12-17** · 3,425 tracked records across all sources, including contextual comparisons.
+**Review through 2026-12-17** · 3,491 tracked records across all sources, including contextual comparisons.
 
-Paired AI screening covers 2,734 of 2,930 original candidates. 196 still need paired screening. Across all sources, 320 records have at least one claim check (2,444 checks).
+Paired AI screening covers 2,930 of 2,930 original candidates. 0 still need paired screening. Across all sources, 333 records have at least one claim check (2,675 checks).
 
 | Pending | Partial | Fully audited | Inaccessible | Excluded |
 |---:|---:|---:|---:|---:|
-| 3,104 | 290 | 25 | 0 | 6 |
+| 3,156 | 295 | 31 | 0 | 9 |
 
-Of 290 partial records, 129 have one check and 58 have at least ten. By eligibility, 27 are eligible and 263 await a decision. The two breakdowns overlap.
+Of 295 partial records, 130 have one check and 57 have at least ten. By eligibility, 31 are eligible and 264 await a decision. The two breakdowns overlap.
 
 Checks labelled as conflicting statements include repeat comparisons and contextual studies. They do not count independent errors.
 
 | Current report status | Records with checks | Claim checks | Checks flagging a conflict |
 |---|---:|---:|---:|
-| Partial | 290 | 1,659 | 393 |
-| Fully audited | 25 | 741 | 113 |
-| Excluded | 5 | 44 | 3 |
+| Partial | 295 | 1,646 | 387 |
+| Fully audited | 31 | 983 | 148 |
+| Excluded | 7 | 46 | 3 |
 
 Independent human verification is documented for 0 reports. The number of eligible EMC papers remains open.
 <!-- coverage:end -->
