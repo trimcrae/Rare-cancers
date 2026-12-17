@@ -1,0 +1,55 @@
+Pre-unmasking read. Independent result on public Shi sources, 2026-12-17.
+In blind.csv, group 1 is mesenchymal, group 2 myxoid. Each block in
+published order. Binary negatives are complements when only a positive
+row is listed. The first 12 comparisons are Table 1. The remaining 15
+are S1 in the linked Word file. No earlier audit material inspected yet.
+
+In blind-results.txt, pub is printed chi-square, counts and p are Pearson on
+counts without correction and exact is the probability-ordered conditional
+test enumerating all fixed-margin tables. Rounded % and actual % use Pearson
+on rounded and fractional percentages, substituting the displayed 3.04
+visual and 33.33 CT iso percentages and taking binary complements. Yates is
+only meaningful for 2x2. I used SciPy and separate integer enumeration.
+S1 explicitly says Pearson. I found no key for the symbols on the Table 1
+web rendering.
+
+All 15 S1 chi-square entries match treating rounded percentages as case
+counts (even using [33,33,0,17] on the CT density myxoid side). None match
+Pearson on the printed counts. Seven S1 statistics exceed even the number
+of observations. The CT iso cell 3/6 needs 50%, not 33.33.
+T2 remains below .001 both ways on actual counts. CSF is below .001 by
+Pearson but .00214 by exact. Of the other purportedly small results in
+S1 only lobation and MRI feature meet .05 on exact counts and space
+effect straddles .05 depending on test. These are fragile selected
+descriptions, with no validation or control for multiplicity. T2 and CSF
+look most worth checking in the underlying reports.
+
+Table 1 appears mixed. Gender and recurrence agree with count Pearson.
+Metastasis pairs the Yates statistic with Fisher p. Sore throat is compatible
+with Yates. Every starred symptom comparison matches rounded percentages.
+14/46 visual is 30.43%, not 3.04%. Together with myxoid 4/19 it reverses
+the apparent direction based on the displayed percentages. Its chi-square
+reproduces using 3 vs 21 per 100, exact count p=.55.
+
+Key result. The row marked # for location has 55.550. Pearson on counts
+gives 21.907 and probability-ordered exact count p=.001573. The rounded
+percentage table [51,15,6,12,1,7,7] vs [20,5,0,30,20,15,10] gives 52.875
+Pearson. But converting its hypergeometric mass q to a chi-square-like
+statistic by normalizing to the leading Gaussian density at the expected
+table gives 55.55038, matching. For two rows of totals a,b and k columns
+of totals c_j, N=a+b, use -2 ln q - ln((2 pi ab/N²)^(k-1) prod(c_j)/N).
+A rigorous upper bound for the exact p on rounded percentages is 3.43e-9
+from q times the product of (1+c_j) for columns except the largest.
+This probe was exploratory after finding no direct Pearson, likelihood
+ratio or Cressie-Read match. A formula match cannot identify the authors'
+specific software, intent or methods. Location also cites main [39] on
+both sides in the ventricular/pineal row. The reference appears to be
+Scott's single case. Check and consider a sensitivity excluding it from
+the mesenchymal side. The myxoid gender references are complete in
+the female line. Inspect overlaps and the cited case descriptions.
+S1 [17] and main [64] appear to concern a cholesterol granuloma. Check
+adjacent papers and actual contents. The T2 iso/hyper mesenchymal line
+links eight references for seven counts. Multiple cases per reference can
+explain the reverse pattern. All these possible source issues need work.
+No clinical practice guidance follows from this partial record.
+Frozen before unmasking at 2026-12-17 18:34:41 UTC.

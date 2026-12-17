@@ -12,6 +12,10 @@ audience: [external reviewers, maintainers]
 
 # What changes when we use the reported patient counts?
 
+## Correction to this assessment on 17 December 2026
+
+The [follow-up extraction](../../2026-12-17-emc-comparisons/images/README.md) supersedes checks cranialaudit-13 and cranialaudit-15 in the frozen tables. The location statistic 55.550 can be reproduced on rounded percentages. The actual analysis method remains uncertain. We also misread reference 77. Withdraw our earlier male and behavior-change attribution. The remaining site question is distinct. This is a correction to our review.
+
 ## Two diagnoses, different denominators
 
 In [Shi et al.](https://pubmed.ncbi.nlm.nih.gov/40668466/) **IEMC means mesenchymal**. The second column, IEMYC, is myxoid. The authors describe 82 and 20 prior cases respectively, plus three new cases. Do not use the literature totals as denominators for every feature. The full main article remains open, but its [clinical table](https://link.springer.com/article/10.1007/s10072-025-08362-w/tables/1), three figures and the complete [supplementary table](https://static-content.springer.com/esm/art%3A10.1007%2Fs10072-025-08362-w/MediaObjects/10072_2025_8362_MOESM1_ESM.docx) allow a direct test.
@@ -31,7 +35,7 @@ In S1, **all 15** Pearson statistics and their reported P values reproduce to di
 
 ## Reused cases and diagnostic boundaries
 
-[Overlap](overlap.csv) aligns Shi's 20 prior myxoid references with 18 in S1 and all 16 earlier rows in [Wang et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12750061/). Match by author and bibliographic identity, keeping local ref numbers. Scott's [one ventricular case](https://pubmed.ncbi.nlm.nih.gov/1249620/) appears on both sides of the location comparison. Check the missing or displaced citation. [González-Lois](https://pubmed.ncbi.nlm.nih.gov/12181708/) supports seizures and recurrence but conflicts with Shi's sex and site labels. Link the earlier [attribution problem](../../2026-12-16-emc-diagnosis/evidence.csv) without inferring a transmission path. Hong, ref 39 in Wang, is an additional report absent from both lists. Recover eligibility before counting patients.
+[Overlap](overlap.csv) aligns Shi's 20 prior myxoid references with 18 in S1 and all 16 earlier rows in [Wang et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12750061/). Match by author and bibliographic identity, keeping local ref numbers. Scott's [one ventricular case](https://pubmed.ncbi.nlm.nih.gov/1249620/) appears on both sides of the location comparison. Check the missing or displaced citation. [González-Lois](https://pubmed.ncbi.nlm.nih.gov/12181708/) supports seizures and recurrence but differs from Shi's temporal location. Sex agrees. Link the earlier [attribution problem](../../2026-12-16-emc-diagnosis/evidence.csv) without inferring a transmission path. Hong, ref 39 in Wang, is an additional report absent from both lists. Recover eligibility before counting patients.
 
 Wang's dose descriptions concern two target volumes. Its discussion generalizes beyond a short follow-up without genetic confirmation. The [Velz comparator](https://pubmed.ncbi.nlm.nih.gov/29924341/) raises the possibility of distinct tumors. [A spinal case](https://pmc.ncbi.nlm.nih.gov/articles/PMC4274445/) points to ref 8 for a test figure best supported by ref 14. See [prior checks](../../2026-12-16-emc-safety/evidence.csv). The [sphenoid report](https://pmc.ncbi.nlm.nih.gov/articles/PMC3505352/) accurately summarizes two EMC assay comparisons but describes a bone patient. Retain only its secondary evidence here.
 

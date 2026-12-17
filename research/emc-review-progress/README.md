@@ -15,24 +15,24 @@ audience: [maintainers, external reviewers]
 [Download the Excel tracker](EMC-review-progress.xlsx) · [Filter the records on GitHub](progress.csv) · [Review protocol and amendments](../analyses/2026-12-16-emc-systematic/protocol.md) · [Evidence index](../EMC_EVIDENCE_INDEX.md)
 
 <!-- coverage:start -->
-**3.48% of known records resolved by AI** · 165 fully audited + 35 excluded = 200 of 5,747. 5,547 remain open.
+**4.04% of known records resolved by AI** · 190 fully audited + 48 excluded = 238 of 5,890. 5,652 remain open.
 
-**Review through 2026-12-17** · 5,747 tracked records across all sources, including contextual comparisons.
+**Review through 2026-12-17** · 5,890 tracked records across all sources, including contextual comparisons.
 
-Paired AI screening covers 2,930 of 2,930 original candidates. 0 still need paired screening. Across all sources, 466 records have at least one claim check (5,109 checks).
+Paired AI screening covers 2,930 of 2,930 original candidates. 0 still need paired screening. Across all sources, 500 records have at least one claim check (5,409 checks).
 
 | Pending | Partial | Fully audited | Inaccessible | Excluded |
 |---:|---:|---:|---:|---:|
-| 5,257 | 288 | 165 | 2 | 35 |
+| 5,353 | 297 | 190 | 2 | 48 |
 
-Of 288 partial records, 123 have one check and 57 have at least ten. By eligibility, 37 are eligible and 251 await a decision. The two breakdowns overlap.
+Of 297 partial records, 130 have one check and 58 have at least ten. By eligibility, 40 are eligible and 257 await a decision. The two breakdowns overlap.
 
 Checks labelled as conflicting statements include repeat comparisons and contextual studies. They do not count independent errors.
 
 | Current report status | Records with checks | Claim checks | Checks flagging a conflict |
 |---|---:|---:|---:|
-| Partial | 288 | 1,651 | 341 |
-| Fully audited | 165 | 3,367 | 580 |
+| Partial | 297 | 1,689 | 345 |
+| Fully audited | 190 | 3,629 | 633 |
 | Inaccessible | 1 | 1 | 0 |
 | Excluded | 12 | 90 | 20 |
 
