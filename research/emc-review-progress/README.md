@@ -15,26 +15,26 @@ audience: [maintainers, external reviewers]
 [Download the Excel tracker](EMC-review-progress.xlsx) · [Filter the records on GitHub](progress.csv) · [Review protocol and amendments](../analyses/2026-12-16-emc-systematic/protocol.md) · [Evidence index](../EMC_EVIDENCE_INDEX.md)
 
 <!-- coverage:start -->
-**1.55% of known records resolved by AI** · 45 fully audited + 12 excluded = 57 of 3,675. 3,618 remain open.
+**1.85% of known records resolved by AI** · 53 fully audited + 18 excluded = 71 of 3,835. 3,764 remain open.
 
-**Review through 2026-12-17** · 3,675 tracked records across all sources, including contextual comparisons.
+**Review through 2026-12-17** · 3,835 tracked records across all sources, including contextual comparisons.
 
-Paired AI screening covers 2,930 of 2,930 original candidates. 0 still need paired screening. Across all sources, 354 records have at least one claim check (3,157 checks).
+Paired AI screening covers 2,930 of 2,930 original candidates. 0 still need paired screening. Across all sources, 365 records have at least one claim check (3,422 checks).
 
 | Pending | Partial | Fully audited | Inaccessible | Excluded |
 |---:|---:|---:|---:|---:|
-| 3,316 | 300 | 45 | 2 | 12 |
+| 3,463 | 299 | 53 | 2 | 18 |
 
-Of 300 partial records, 131 have one check and 57 have at least ten. By eligibility, 34 are eligible and 266 await a decision. The two breakdowns overlap.
+Of 299 partial records, 130 have one check and 59 have at least ten. By eligibility, 35 are eligible and 264 await a decision. The two breakdowns overlap.
 
 Checks labelled as conflicting statements include repeat comparisons and contextual studies. They do not count independent errors.
 
 | Current report status | Records with checks | Claim checks | Checks flagging a conflict |
 |---|---:|---:|---:|
-| Partial | 300 | 1,677 | 386 |
-| Fully audited | 45 | 1,430 | 203 |
+| Partial | 299 | 1,706 | 387 |
+| Fully audited | 53 | 1,625 | 234 |
 | Inaccessible | 1 | 1 | 0 |
-| Excluded | 8 | 49 | 4 |
+| Excluded | 12 | 90 | 20 |
 
 Independent human verification is documented for 0 reports. The number of eligible EMC papers remains open.
 <!-- coverage:end -->
