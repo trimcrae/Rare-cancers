@@ -210,6 +210,17 @@ def collect(folder):
     for r in read(folder / "candidates.csv", "record", "source", "added"):
         dates.append(date.fromisoformat(r["added"]))
         cat.register(r)
+    for p in packets:
+        amendments = p / "additions" / "titles.csv"
+        if amendments.is_file():
+            for change in read(
+                amendments, "record", "prior", "title", "source", "reason"
+            ):
+                entry = cat.records[cat.resolve(change["record"])]
+                if entry["title"] != change["prior"] or not all(change.values()):
+                    raise ValueError("Check title amendment " + change["record"])
+                entry["title"] = change["title"]
+    conflicts = Counter()
     counts = Counter()
     seen = set()
     references = {}
@@ -225,6 +236,8 @@ def collect(folder):
             seen.add(r["id"])
             k = cat.resolve(r["record"], r["report"])
             counts[k] += 1
+            if r["status"] == "conflict_as_printed":
+                conflicts[k] += 1
             if not cat.records[k]["source"]:
                 cat.records[k]["source"] = r["source"]
             path = p / r["section"] / "README.md"
@@ -244,6 +257,7 @@ def collect(folder):
             paired=yes(k in paired),
             archived=yes(k in archived),
             checks=str(counts[k]),
+            conflicts=str(conflicts[k]),
             status="Partial" if counts[k] else "Pending",
             eligibility="Pending",
             human="Pending",
@@ -358,8 +372,15 @@ def overview(rows, as_of):
     paired = sum(r["paired"] == "Yes" for r in original)
     checked = sum(int(r["checks"]) > 0 for r in rows)
     counts = Counter(r["status"] for r in rows)
+    resolved = counts["Fully audited"] + counts["Excluded"]
+    partial = [r for r in rows if r["status"] == "Partial"]
+    one = sum(int(r["checks"]) == 1 for r in partial)
+    deep = sum(int(r["checks"]) >= 10 for r in partial)
+    confirmed = sum(r["eligibility"] == "Eligible" for r in partial)
     return "\n".join(
         [
+            f"**{resolved / len(rows):.2%} of known records resolved by AI** · {counts['Fully audited']:,} fully audited + {counts['Excluded']:,} excluded = {resolved:,} of {len(rows):,}. {len(rows) - resolved:,} remain open.",
+            "",
             f"**Review through {as_of}** · {len(rows):,} tracked records across all sources, including contextual comparisons.",
             "",
             f"Paired AI screening covers {paired:,} of {len(original):,} original candidates. {len(original) - paired:,} still need paired screening. Across all sources, {checked:,} records have at least one claim check ({sum(int(r['checks']) for r in rows):,} checks).",
@@ -367,6 +388,18 @@ def overview(rows, as_of):
             "| Pending | Partial | Fully audited | Inaccessible | Excluded |",
             "|---:|---:|---:|---:|---:|",
             "| " + " | ".join(f"{counts[s]:,}" for s in STATES) + " |",
+            "",
+            f"Of {len(partial):,} partial records, {one:,} have one check and {deep:,} have at least ten. By eligibility, {confirmed:,} are eligible and {len(partial) - confirmed:,} await a decision. The two breakdowns overlap.",
+            "",
+            "Checks labelled as conflicting statements include repeat comparisons and contextual studies. They do not count independent errors.",
+            "",
+            "| Current report status | Records with checks | Claim checks | Checks flagging a conflict |",
+            "|---|---:|---:|---:|",
+            *(
+                f"| {s} | {len(g):,} | {sum(int(r['checks']) for r in g):,} | {sum(int(r['conflicts']) for r in g):,} |"
+                for s in STATES
+                if (g := [r for r in rows if r["status"] == s and int(r["checks"])])
+            ),
             "",
             f"Independent human verification is documented for {sum(r['human'] == 'Verified' for r in rows):,} reports. The number of eligible EMC papers remains open.",
         ]

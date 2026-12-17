@@ -17,6 +17,7 @@ COLUMNS = (
     ("human", "Human review", 16),
     ("paired", "Paired screen", 15),
     ("checks", "Checks", 12),
+    ("conflicts", "Conflict checks", 14),
     ("any_check", "Any check", 14),
     ("evidence", "Evidence", 14),
     ("next_step", "Next step", 42),
@@ -90,6 +91,203 @@ def _sheet(book, fmt, sheet, title, note, widths, headers):
     return view
 
 
+def _progress(book, fmt, rows, original, added, as_of):
+    sheet = _sheet(
+        book,
+        fmt,
+        "Progress",
+        f"EMC review    /    Known records resolved    /    {as_of}",
+        "Each record counts once. A completed AI audit or a documented exclusion resolves it. New discoveries can lower the percentage. The time required varies by report.",
+        [33, 17, 17, 17, 66],
+        ["Measure", "Original", "Additional", "All sources", "Meaning"],
+    )
+
+    def counts(index, label, predicate, description):
+        values = [sum(predicate(r) for r in group) for group in (original, added, rows)]
+        sheet.set_row(index, 44)
+        sheet.write_string(index, 0, label, fmt["text", index % 2])
+        sheet.write_row(index, 1, values, fmt["count"])
+        sheet.write_string(index, 4, description, fmt["text", index % 2])
+
+    sheet.set_row(3, 55)
+    sheet.write_string(3, 0, "Resolved by AI", fmt["Fully audited"])
+    percent = book.add_format(
+        {
+            "bg_color": "#D3F0E7",
+            "bold": True,
+            "font_size": 17,
+            "font_color": "#005448",
+            "align": "center",
+            "valign": "vcenter",
+            "num_format": "0.00%",
+        }
+    )
+    for j, g in enumerate((original, added, rows), 1):
+        if g:
+            sheet.write_number(
+                3,
+                j,
+                sum(r["status"] in ("Fully audited", "Excluded") for r in g) / len(g),
+                percent,
+            )
+    sheet.write_string(
+        3,
+        4,
+        "Use All sources for the headline. Divide resolved records by all tracked records. Human verification is separate.",
+        fmt["note"],
+    )
+    counts(
+        4,
+        "Resolved records",
+        lambda r: r["status"] in ("Fully audited", "Excluded"),
+        "Fully audited plus excluded. An inaccessible source stays open.",
+    )
+    counts(
+        5,
+        "All tracked records",
+        lambda r: True,
+        "Every registered candidate, including controls and distinct publication versions. Duplicate identifiers are reconciled.",
+    )
+    counts(
+        6,
+        "Still open",
+        lambda r: r["status"] not in ("Fully audited", "Excluded"),
+        "Pending, partial or inaccessible. A title screen or a single claim check leaves the record open.",
+    )
+    counts(
+        7,
+        "Fully audited",
+        lambda r: r["status"] == "Fully audited",
+        "All applicable sections, results and associated materials assessed. Unresolved interpretations remain visible.",
+    )
+    counts(
+        8,
+        "Excluded",
+        lambda r: r["status"] == "Excluded",
+        "Documented decision after checking the full scope. No exclusion by title alone.",
+    )
+    counts(
+        9,
+        "Eligible and unfinished",
+        lambda r: r["eligibility"] == "Eligible" and r["status"] != "Fully audited",
+        "These reports need further work. Others may become eligible as screening continues.",
+    )
+    counts(
+        10,
+        "Eligibility still pending",
+        lambda r: r["eligibility"] == "Pending",
+        "The total needing full audits is unknown. Eligibility and audit coverage are separate decisions.",
+    )
+    counts(
+        11,
+        "Screened by two AI readers",
+        lambda r: r["paired"] == "Yes",
+        "An early step covering titles and available abstracts. It can include both open and resolved records.",
+    )
+    counts(
+        12,
+        "Human verification",
+        lambda r: r["human"] == "Verified",
+        "Independent human review must be documented. This count may overlap other rows.",
+    )
+    sheet.merge_range(
+        "A15:E15",
+        "The Overview tab contains screening and claim checks. The two record tabs list evidence and remaining tasks for individual reports.",
+        fmt["note"],
+    )
+    sheet.set_row(14, 36)
+    sheet.write_row(
+        16,
+        0,
+        [
+            "Current status",
+            "Records with checks",
+            "Claim checks",
+            "Conflict checks",
+            "What these counts include",
+        ],
+        fmt["head"],
+    )
+    sheet.set_row(16, 36)
+    rows_checked = [r for r in rows if int(r["checks"])]
+    for i, (s, detail) in enumerate(
+        [
+            (
+                "Fully audited",
+                "Reports with documented coverage of all applicable material.",
+            ),
+            (
+                "Partial",
+                "Includes single-claim checks and incomplete full-report audits.",
+            ),
+            ("Excluded", "These checks concern contextual studies or eligibility."),
+            (
+                "Inaccessible",
+                "Retain earlier checks if access to the remaining material is blocked.",
+            ),
+            ("Total", "Count each checked record once under its current status."),
+        ],
+        17,
+    ):
+        g = [r for r in rows_checked if s == "Total" or r["status"] == s]
+        sheet.set_row(i, 33)
+        sheet.write_string(i, 0, s, fmt["text", i % 2])
+        sheet.write_row(
+            i,
+            1,
+            [
+                len(g),
+                sum(int(r["checks"]) for r in g),
+                sum(int(r["conflicts"]) for r in g),
+            ],
+            fmt["count"],
+        )
+        sheet.write_string(i, 4, detail, fmt["text", i % 2])
+    sheet.merge_range(
+        "A23:E23",
+        "A conflict check identifies statements that disagree as printed. Multiple checks may concern the same issue, versions or citation. No count here measures distinct errors or the percentage of papers containing errors.",
+        fmt["note"],
+    )
+    sheet.set_row(22, 41)
+    sheet.write_row(
+        23,
+        0,
+        [
+            "Inside partial audits",
+            "Original",
+            "Additional",
+            "All sources",
+            "Depth and eligibility overlap",
+        ],
+        fmt["head"],
+    )
+    sheet.set_row(23, 32)
+    counts(
+        24,
+        "One check recorded",
+        lambda r: r["status"] == "Partial" and int(r["checks"]) == 1,
+        "Often a source lookup. One claim can be checked without beginning a full audit.",
+    )
+    counts(
+        25,
+        "Eligibility pending",
+        lambda r: r["status"] == "Partial" and r["eligibility"] == "Pending",
+        "A source has been checked, but its place in the review still needs a decision.",
+    )
+    counts(
+        27,
+        "At least ten checks",
+        lambda r: r["status"] == "Partial" and int(r["checks"]) >= 10,
+        "This identifies reports with substantial earlier work. Completion still requires a review of all applicable material.",
+    )
+    counts(
+        26,
+        "Eligible and unfinished",
+        lambda r: r["status"] == "Partial" and r["eligibility"] == "Eligible",
+        "These reports need full coverage. Their remaining work is listed by record.",
+    )
+
+
 def _overview(book, fmt, rows, original, added, as_of):
     sheet = _sheet(
         book,
@@ -115,7 +313,7 @@ def _overview(book, fmt, rows, original, added, as_of):
     total = sum(int(r["checks"]) for r in checked)
     metrics = [
         (
-            "Paired screening records",
+            "Original screening only",
             paired,
             len(original),
             f"Two AI screening assignments on available metadata, including title-only records. {len(original) - paired:,} original records still need paired screening.",
@@ -239,7 +437,7 @@ def _records(book, fmt, name, rows, note):
     for i, row in enumerate(rows, 3):
         lines = 2
         for col, (key, _, width) in enumerate(COLUMNS):
-            if key == "checks":
+            if key in ("checks", "conflicts"):
                 sheet.write_number(i, col, int(row[key]), fmt["short", i % 2])
                 continue
             if key in ("source", "evidence"):
@@ -297,6 +495,7 @@ def write_workbook(path, rows, as_of):
             }
         )
         fmt = _formats(book)
+        _progress(book, fmt, rows, original, added, as_of)
         _overview(book, fmt, rows, original, added, as_of)
         _records(
             book,

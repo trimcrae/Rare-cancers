@@ -4,7 +4,7 @@ title: How far has the EMC literature review progressed?
 kind: memo
 status: live
 date: 2026-12-16
-last_verified: 2026-12-16
+last_verified: 2026-12-17
 purpose: Track every candidate from discovery through full audit with independent human review recorded separately.
 scope: The original EMC systematic search and subsequent registered reports, including contextual comparisons.
 audience: [maintainers, external reviewers]
@@ -15,13 +15,25 @@ audience: [maintainers, external reviewers]
 [Download the Excel tracker](EMC-review-progress.xlsx) · [Filter the records on GitHub](progress.csv) · [Review protocol and amendments](../analyses/2026-12-16-emc-systematic/protocol.md) · [Evidence index](../EMC_EVIDENCE_INDEX.md)
 
 <!-- coverage:start -->
-**Review through 2026-12-16** · 3,247 tracked records across all sources, including contextual comparisons.
+**0.59% of known records resolved by AI** · 17 fully audited + 3 excluded = 20 of 3,383. 3,363 remain open.
 
-Paired AI screening covers 2,403 of 2,930 original candidates. 527 still need paired screening. Across all sources, 280 records have at least one claim check (2,033 checks).
+**Review through 2026-12-17** · 3,383 tracked records across all sources, including contextual comparisons.
+
+Paired AI screening covers 2,570 of 2,930 original candidates. 360 still need paired screening. Across all sources, 306 records have at least one claim check (2,230 checks).
 
 | Pending | Partial | Fully audited | Inaccessible | Excluded |
 |---:|---:|---:|---:|---:|
-| 2,967 | 265 | 14 | 0 | 1 |
+| 3,077 | 286 | 17 | 0 | 3 |
+
+Of 286 partial records, 129 have one check and 64 have at least ten. By eligibility, 28 are eligible and 258 await a decision. The two breakdowns overlap.
+
+Checks labelled as conflicting statements include repeat comparisons and contextual studies. They do not count independent errors.
+
+| Current report status | Records with checks | Claim checks | Checks flagging a conflict |
+|---|---:|---:|---:|
+| Partial | 286 | 1,768 | 418 |
+| Fully audited | 17 | 420 | 53 |
+| Excluded | 3 | 42 | 3 |
 
 Independent human verification is documented for 0 reports. The number of eligible EMC papers remains open.
 <!-- coverage:end -->
@@ -38,7 +50,9 @@ The goal is a full audit of every identifiable eligible paper on extraskeletal m
 | Inaccessible | A documented retrieval barrier blocks the audit. Record what was tried and a concrete reopening route. Missing XML alone cannot establish this. |
 | Excluded | A documented ineligibility decision under all protocol amendments with a reason. AI screening votes alone cannot exclude a report. |
 
-**Reading the workbook.** The first six comparisons preserve the initial benchmarks. The clinical group combines matching primary or hybrid votes from the original PubMed and title-only screens with clinical leads from the two table checks. The title filter includes the English disease name with optional space or hyphen after “extra”, including plurals and adjoining non-English text. These overlapping groups are planning aids. Archived text refers to the initial PMC XML collection only. Paired screens count assignments on available metadata, including six missing titles. Table inspection and repeated votes do not add new paired metadata screens. No percentage shown estimates the fraction of all eligible reports fully audited.
+**What counts as done?** The first tab divides full AI audits plus documented exclusions by all currently tracked records. Pending, partial and inaccessible records stay open. Reopened decisions and new discoveries can reduce the percentage. Each bibliographic record has the same weight even though a short exclusion takes less work than a large cohort audit. This measures progress through known records. The final eligible denominator and remaining time are unknown. Human verification is separate.
+
+**Reading the workbook.** On the Overview tab the first six comparisons preserve the initial benchmarks. The clinical group combines matching primary or hybrid votes from the original PubMed and title-only screens with clinical leads from the two table checks. The title filter includes the English disease name with optional space or hyphen after “extra”, including plurals and adjoining non-English text. These overlapping groups are planning aids. Archived text refers to the initial PMC XML collection only. Paired screens count assignments on available metadata, including six missing titles. Table inspection and repeated votes do not add new paired metadata screens. No percentage shown estimates the fraction of all eligible reports fully audited.
 
 ## Refresh on each recurring run
 

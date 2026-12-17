@@ -4,7 +4,7 @@ title: EMC research evidence index
 kind: memo
 status: live
 date: 2026-12-13
-last_verified: 2026-12-16
+last_verified: 2026-12-17
 purpose: Connect research decisions to public data, analyses and limitations.
 scope: Dated entries across the EMC program. Older entries retain their original verification scope.
 audience: [external reviewers, maintainers]
@@ -12,9 +12,11 @@ audience: [external reviewers, maintainers]
 
 # EMC research evidence index
 
-The December 10, 2026 snapshot is extended by the December 12–16 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
+The December 10, 2026 snapshot is extended by the December 12–17 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
 
 **[Live EMC review tracker](emc-review-progress/README.md)** — Audit every eligible EMC paper. Track screening, claim checks, full audits, access barriers, exclusions and independent human review on every run. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
+
+**[December 17 · How many people responded to sunitinib?](analyses/2026-12-17-emc-transfer/README.md)** — The original series describes six partial responses in ten people. A later passage invites a different reading. The [backlog review](analyses/2026-12-17-emc-transfer/backlog/README.md) distinguishes targeted checks from full audits. [Source comparisons](analyses/2026-12-17-emc-transfer/evidence.csv) · [Next checks](analyses/2026-12-17-emc-transfer/handoff.txt)
 
 **[December 16 · What do we know about radiation for 41 people with EMC?](analyses/2026-12-16-emc-landmarks/README.md)** — The graph shows 17 relapses or deaths without an arm breakdown. Two different exclusion totals need verification. Separate checks cover a disease mix-up, postoperative complications and public expression profiles. Fourteen full AI audits await human verification. [Next checks](analyses/2026-12-16-emc-landmarks/handoff.txt).
 

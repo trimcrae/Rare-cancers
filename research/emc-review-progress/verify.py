@@ -57,7 +57,7 @@ def check_book():
                 assert cell.data_type != "f"
                 if key == "any_check":
                     assert cell.value == ("Yes" if int(r["checks"]) else "No")
-                elif key == "checks":
+                elif key in ("checks", "conflicts"):
                     assert cell.value == int(r[key])
                 elif key in ("source", "evidence"):
                     url = cell.hyperlink
@@ -69,6 +69,68 @@ def check_book():
                     assert target == r[key], (r["record"], key, target)
                 else:
                     assert (cell.value or "") == r[key], (r["record"], key)
+    assert book.sheetnames[0] == "Progress"
+    progress = book["Progress"]
+    for column, group in enumerate((original, added, rows), 2):
+        audited = sum(r["status"] == "Fully audited" for r in group)
+        excluded = sum(r["status"] == "Excluded" for r in group)
+        remaining = sum(
+            r["status"] in ("Pending", "Partial", "Inaccessible") for r in group
+        )
+        assert [progress.cell(i, column).value for i in range(5, 10)] == [
+            audited + excluded,
+            len(group),
+            remaining,
+            audited,
+            excluded,
+        ]
+        if group:
+            assert (
+                abs(progress.cell(4, column).value - (1 - remaining / len(group)))
+                < 1e-12
+            )
+        assert (
+            progress.cell(10, column).value + progress.cell(11, column).value
+            == remaining
+        )
+        assert progress.cell(12, column).value == sum(
+            r["paired"] == "Yes" for r in group
+        )
+        assert progress.cell(13, column).value == sum(
+            r["human"] == "Verified" for r in group
+        )
+        partial = [r for r in group if r["status"] == "Partial"]
+        assert [progress.cell(i, column).value for i in (25, 26, 27)] == [
+            sum(int(r["checks"]) == 1 for r in partial),
+            sum(r["eligibility"] == "Pending" for r in partial),
+            sum(r["eligibility"] == "Eligible" for r in partial),
+        ]
+        assert progress.cell(28, column).value == sum(
+            int(r["checks"]) >= 10 for r in partial
+        )
+        assert progress.cell(26, column).value + progress.cell(27, column).value == len(
+            partial
+        )
+    for i, state in enumerate(
+        ["Fully audited", "Partial", "Excluded", "Inaccessible", "Total"], 18
+    ):
+        g = [
+            r
+            for r in rows
+            if int(r["checks"]) and (state == "Total" or r["status"] == state)
+        ]
+        assert [progress.cell(i, c).value for c in range(1, 5)] == [
+            state,
+            len(g),
+            sum(int(r["checks"]) for r in g),
+            sum(int(r["conflicts"]) for r in g),
+        ]
+    for c in (2, 3, 4):
+        assert (
+            sum(progress.cell(i, c).value for i in range(18, 22))
+            == progress.cell(22, c).value
+        )
+    assert all(0 <= int(r["conflicts"]) <= int(r["checks"]) for r in rows)
     summary = book["Overview"]
     for i, status in enumerate(STATES, 12):
         assert summary.cell(i, 1).value == status
