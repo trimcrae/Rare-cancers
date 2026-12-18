@@ -17,15 +17,15 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Assigned records | Fully audited by AI | Full audit coverage | Flagged records | Of those, fully audited | Full text on hand | Open with text | Provisional assignments |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 615 | 326 | 53.01% | 182 | 154 | 363 | 37 | 404 |
-| Tier 2 | 105 | 21 | 20.00% | 10 | 6 | 31 | 10 | 64 |
+| Tier 1 | 615 | 326 | 53.01% | 182 | 154 | 367 | 41 | 404 |
+| Tier 2 | 105 | 21 | 20.00% | 10 | 6 | 34 | 13 | 64 |
 | Tier 3 | 5,750 | 117 | 2.03% | 33 | 30 | 2,561 | 2,444 | 5,647 |
-| Tiers 1 + 2 | 720 | 347 | 48.19% | 192 | 160 | 394 | 47 | 468 |
-| All candidates | 6,830 | 464 | 6.79% | 225 | 190 | 3,044 | 2,537 | 6,408 |
+| Tiers 1 + 2 | 720 | 347 | 48.19% | 192 | 160 | 401 | 54 | 468 |
+| All candidates | 6,830 | 464 | 6.79% | 225 | 190 | 3,051 | 2,544 | 6,408 |
 
-**47 of 373 unfinished priority records have documented full text.** Figures, supplements or cited sources may still be missing. Unconfirmed records may have public copies.
+**54 of 373 unfinished priority records have documented full text.** Figures, supplements or cited sources may still be missing. Unconfirmed records may have public copies.
 
-Full text on hand includes 2,902 records with file or archive receipts and 142 documented only by full audit dossiers. The count covers complete report versions, including standalone abstracts and registries.
+Full text on hand includes 2,909 records with file or archive receipts and 142 documented only by full audit dossiers. The count covers complete report versions, including standalone abstracts and registries.
 
 **225 records with provisional flags** across the inventory, including 190 fully audited and 35 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
 
@@ -142,7 +142,7 @@ python -B research/emc-review-progress/batch.py
 
 Inspect the change in counts and remaining work. Include the refreshed workbook, [CSV](progress.csv) and summary in the research checkpoint. Use the normal repository checks and verify remote integration. Refresh the shared copy from the verified workbook and give readers the stable tracker link. Do not edit generated counts or the workbook by hand. If nothing changed, avoid an empty checkpoint.
 
-The final command compares the working ledger with HEAD before a commit. For a committed comparison use --base with the prior revision. The first tier baseline has no previous tier counts. History skips this one schema migration only when all pre-existing record values match.
+The final command compares the working ledger with HEAD before a commit. For a committed comparison use --base with the prior revision. The first tier baseline has no previous tier counts. History skips column rollouts only when all pre-existing record values match. A separate, manual source inventory update can carry the Git trailer `EMC-Checkpoint: source-maintenance` only outside a research run. History checks that only text availability fields changed in the ledger. Keep all scheduled runs including zero completions.
 
 ## Efficient review with independent checks
 
@@ -155,9 +155,12 @@ POOL=/workspace/scratch/emc-source-pool
 python -B research/emc-review-progress/verify_retrieval.py
 python -B research/emc-review-progress/retrieve.py --cache "$POOL" --online
 python -B research/emc-review-progress/public_copies.py --cache "$POOL" --online
+python -B research/emc-review-progress/alternatives.py --cache "$POOL" --online
 ```
 
 Use [public_copies.py](public_copies.py) for the remaining reports. It looks up known DOIs in the [bioRxiv and medRxiv publication links](https://api.biorxiv.org/) for the relevant years. [Semantic Scholar](https://www.semanticscholar.org/product/api) supplies open-copy links and arXiv IDs. For explicitly open-licensed file links, check the [Internet Archive](https://archive.org/wayback/available) for a public preservation copy. Keep preprints and manuscripts as version leads until compared with the final paper. An empty DOI lookup leaves open the possibility of an unlinked copy. A rate limit defers remaining work on that service. Check `public_routes.csv` for requests, deferrals and records that need another identifier.
+
+On a rate limit, stop requests to that host and carry the affected records to independent services immediately. Run [alternatives.py](alternatives.py) even if Semantic Scholar is unavailable. It reuses cached locations, checks DOI batches with [OpenAIRE](https://api.openaire.eu/), [HAL](https://api.archives-ouvertes.fr/docs/search) and [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/), and checks title searches against PMIDs where a DOI is missing. If neither identifier exists, an exact normalized title and year can suggest a lead for manual verification. Keep these leads separate from identifier matches. Look for archived versions of known free files, including legacy journal issue paths. Review `alternative_checks.csv` for unmatched identifiers, deferrals and service failures. Check `alternative_links.csv` for appropriate public sources before adding URLs to `curated.csv` and rerunning the single downloader. Check for overlap with existing public routes and saved dossiers. A metadata match, archived link or HTTP success alone earns no text credit.
 
 Use these routes before calling a paper inaccessible. Check the publisher, issue and society sites, [PMC's approved services](https://pmc.ncbi.nlm.nih.gov/tools/openftlist/), Europe PMC, OpenAlex and open-access indexes, institutional repositories, author pages and national collections. Check the original-language title, translated titles, author, year, journal and pages when an identifier fails. Follow arXiv IDs or search by title when relevant, observing [API limits](https://info.arxiv.org/help/api/tou.html). Use [preprint APIs](https://api.biorxiv.org/) and public manuscript repositories for biomedical reports. Reuse prior checks, respect host rules and log coverage gaps. Use only legitimately public copies. Keep credentials, payment, private contacts and author requests outside this process.
 
@@ -208,6 +211,16 @@ The first retrieval-only pilot checked four Crossref and three OpenAlex entries.
 | [Angelucci et al., 2023](https://web.archive.org/web/20250624033213id_/https://www.jclinmedcasereports.com/articles/OJCMCR-2159.pdf) | The eight-page report matches volume 9, issue 40, article 2159. This closes the main-text gap in the [earlier assessment](../analyses/2026-12-18-emc-versions/response/coverage.csv). | Resume this partial review first. Reconstruct the treatment sequence, imaging and pathology definitions before interpreting the response. |
 
 The wider pass began after finding Sameen, with 328 priority records lacking documented text. Of those, 100 had a DOI and a year from 2013 onwards, including 74 from 2019 onwards. Querying both applicable publication-link indexes returned 99 empty bioRxiv results, one service error and 74 empty medRxiv results. These queries overlap and cannot establish absence from the servers. Semantic Scholar returned a rate limit after 54 successful lookups and 21 unmatched identifiers. Another 18 had previous receipts, 165 were deferred, and 69 records needed other identifiers or title searches. Resume the deferred group in a later pass. The [source receipts](text_receipts.csv) preserve the versions that actually supplied text. The working queues and request logs remain in scratch.
+
+### 18 December 2026 · public source recovery
+
+One Semantic Scholar request hit a rate limit and 165 were deferred. The independent pass covered all 166. For 136 DOIs, Crossref matched 132, OpenAIRE 131 and HAL one, with overlap. For 30 title queries, 28 matched by PMID. In all, 160 had at least one identifier match. **Five** yielded newly verified journal texts. The [file receipts](text_receipts.csv) give URLs, digests, byte counts and page ranges.
+
+- Tier 1. Check the case course and imaging in [Ibrahim](https://pubmed.ncbi.nlm.nih.gov/25550031/). Use the HAL journal copy for [Ngo](https://pubmed.ncbi.nlm.nih.gov/35932215/) to check the clinical course and the cited TGF experiment.
+- Tier 2. Archived Cancer Research issue PDFs cover [TAF2N/TEC](https://pubmed.ncbi.nlm.nih.gov/10537274/), [TCF12/TEC](https://pubmed.ncbi.nlm.nih.gov/11156374/) and [Six3/NOR-1](https://pubmed.ncbi.nlm.nih.gov/12543801/). Reconcile sample identities, experiments and accession evidence against the articles.
+- Two other records already had saved sources. The [French radiation study](../analyses/2026-12-16-emc-landmarks/french/sources.json) has a journal copy. A separate HAL manuscript earns no additional credit. Figure E1 and Tables E1–E2 remain open. The [GEIS CTIS record](../analyses/2026-12-18-emc-versions/geis/sources.json) and 23 attachment hashes were verified. It counts once as a registry source. Compare remaining protocol versions.
+
+This was source inventory work only. These receipts supersede earlier requests to find those main texts. They leave audit decisions, scientific checks and outstanding supplements unchanged.
 
 ## Sources and boundaries
 

@@ -115,10 +115,25 @@ def tier_changes(old, new):
     }
 
 
+def source_maintenance(commit, old, new):
+    """Only explicitly tagged non-run access updates with identical review fields."""
+    tag = git(
+        "log", "-1", "--format=%(trailers:key=EMC-Checkpoint,valueonly)", commit
+    ).strip()
+    if tag != "source-maintenance" or old.keys() != new.keys():
+        return False
+    fields = {"text_on_hand", "text_basis", "text_link"}
+    return all(
+        old[k].keys() == new[k].keys()
+        and all(old[k][field] == new[k][field] for field in old[k].keys() - fields)
+        for k in old
+    )
+
+
 def history(n, ref):
     ref = git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").strip()
     commits = git(
-        "log", "--first-parent", "--format=%H", "-n", str(n + 4), ref, "--", REL
+        "log", "--first-parent", "--format=%H", "-n", str(n + 8), ref, "--", REL
     ).splitlines()
     if len(commits) < n + 1:
         raise ValueError("Insufficient ledger history for requested comparison")
@@ -139,7 +154,7 @@ def history(n, ref):
                 for f, v in row.items()
             )
         )
-        if not migration:
+        if not migration and not source_maintenance(commit, baseline, current):
             results.append({"revision": commit[:10], **compare(baseline, current)})
         current = baseline
         if len(results) == n:

@@ -4,6 +4,7 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
+import alternatives as alt
 import retrieve as v
 from public_copies import (
     archive_batch,
@@ -99,7 +100,69 @@ def check_routes():
     )
 
 
+def check_independent_routes():
+    values = ["10.1002/a,b(2)<a:b>+x", "10.1234/another"]
+    for service in ("Crossref", "OpenAIRE", "HAL"):
+        assert alt.unpack(alt.queries(service, values)) == (service, values)
+    title = "日本語 & EMC"
+    assert alt.unpack(alt.queries("title", [title])) == ("title", [title])
+    assert (
+        alt.title_key("Case report of EMC.", "1999")
+        == alt.title_key("CASE REPORT OF EMC", "1999")
+        != alt.title_key("Case report of EMC", "2000")
+    )
+    assert not alt.title_key("EMC", "2020")
+    assert not alt.title_key("A case report of EMC", "")
+    wanted = {s: dict.fromkeys([title] if s == "title" else values) for s in alt.LIMITS}
+    with tempfile.TemporaryDirectory() as root:
+        cache = v.Cache(Path(root))
+
+        def answer(address, *args, **kwargs):
+            reply = {"status": "429" if address.startswith(alt.OPENAIRE) else "200"}
+            cache.refs[address] = reply
+            return reply
+
+        with patch.object(cache, "get", side_effect=answer) as request:
+            alt.request_index(cache, wanted, True)
+            assert [alt.unpack(call.args[0])[0] for call in request.call_args_list] == [
+                "OpenAIRE",
+                "HAL",
+                "Crossref",
+            ]
+            request.reset_mock()
+            alt.request_index(
+                cache,
+                {s: {values[0]: None} if s != "title" else {} for s in wanted},
+                True,
+            )
+            request.assert_not_called()
+    obj = {
+        "pid": {"@classid": "pmid", "$": "123"},
+        "children": {
+            "instance": [
+                {
+                    "url": {"$": "https://example.org/file.pdf"},
+                    "accessright": {"@classid": "OPEN"},
+                },
+                {
+                    "url": {"$": "https://example.org/closed.pdf"},
+                    "accessright": {"@classid": "CLOSED"},
+                },
+            ]
+        },
+    }
+    data = {
+        "response": {
+            "results": {"result": {"metadata": {"oaf:entity": {"oaf:result": obj}}}}
+        }
+    }
+    assert list(alt.extract("title", data)) == [
+        (["123"], ["https://example.org/file.pdf"])
+    ]
+
+
 def check():
+    check_independent_routes()
     check_routes()
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
