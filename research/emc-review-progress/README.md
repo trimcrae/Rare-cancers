@@ -17,35 +17,35 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Assigned records | Fully audited by AI | Full audit coverage | Flagged records | Of those, fully audited | Provisional assignments |
 |---|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 606 | 299 | 49.34% | 160 | 145 | 454 |
-| Tier 2 | 113 | 18 | 15.93% | 9 | 6 | 81 |
-| Tier 3 | 5,749 | 117 | 2.04% | 33 | 30 | 5,648 |
-| Tiers 1 + 2 | 719 | 317 | 44.09% | 169 | 151 | 535 |
+| Tier 1 | 609 | 304 | 49.92% | 170 | 147 | 438 |
+| Tier 2 | 111 | 18 | 16.22% | 9 | 6 | 79 |
+| Tier 3 | 5,750 | 117 | 2.03% | 33 | 30 | 5,648 |
+| Tiers 1 + 2 | 720 | 322 | 44.72% | 179 | 153 | 517 |
 
-**202 records with provisional flags** across the inventory, including 181 fully audited and 21 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
+**212 records with provisional flags** across the inventory, including 183 fully audited and 29 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
 
-Tier 3 targeted or full coverage is 176/5,749 (3.06%). Outside these tiers, 294 records await routing (0 fully audited) and 67 are excluded.
+Tier 3 targeted or full coverage is 177/5,750 (3.08%). Outside these tiers, 294 records await routing (0 fully audited) and 67 are excluded.
 
 These are work assignments. Tiers 1 and 2 require full review. A provisional assignment can change after source review. Tier 3 only needs targeted verification unless escalated.
 
-**All tracked candidates** · 434 of 6,829 fully audited by AI (6.36%). 501 records have a full audit or documented exclusion. 6,328 have neither.
+**All tracked candidates** · 439 of 6,831 fully audited by AI (6.43%). 506 records have a full audit or documented exclusion. 6,325 have neither.
 
-**Review through 2026-12-18** · 6,829 tracked records across all sources, including contextual comparisons.
+**Review through 2026-12-18** · 6,831 tracked records across all sources, including contextual comparisons.
 
-Paired AI screening covers 2,929 of 2,929 canonical original records. 0 still need paired screening. Across all sources, 851 records have at least one claim check (7,869 checks).
+Paired AI screening covers 2,929 of 2,929 canonical original records. 0 still need paired screening. Across all sources, 866 records have at least one claim check (8,085 checks).
 
 | Pending | Partial | Fully audited | Inaccessible | Excluded |
 |---:|---:|---:|---:|---:|
-| 5,929 | 392 | 434 | 7 | 67 |
+| 5,914 | 402 | 439 | 9 | 67 |
 
-Of 392 partial records, 175 have one check and 40 have at least ten. By eligibility, 103 are eligible and 289 await a decision. The two breakdowns overlap.
+Of 402 partial records, 171 have one check and 48 have at least ten. By eligibility, 114 are eligible and 288 await a decision. The two breakdowns overlap.
 
 Checks labelled as conflicting statements include repeat comparisons and contextual studies. They do not count independent errors.
 
 | Current report status | Records with checks | Claim checks | Checks flagging a conflict |
 |---|---:|---:|---:|
-| Partial | 390 | 1,648 | 260 |
-| Fully audited | 434 | 6,099 | 1,062 |
+| Partial | 400 | 1,796 | 280 |
+| Fully audited | 439 | 6,167 | 1,071 |
 | Inaccessible | 2 | 2 | 0 |
 | Excluded | 25 | 120 | 23 |
 
@@ -80,6 +80,8 @@ Keep mixed context, downstream repetitions, uncertain claims and public correcti
 - [Routing rules](tiers.py) use these leads, existing clinical screens, evidence domains, publication dates and citation ranks. Put plausible clinical cases in the full-audit queue for confirmation. Check whether diagnostic-only cases have patient outcomes. Test mixed reports for actual EMC first. Peripheral sources stay visible even when the screen looks negative. The default for an uncertain identity or important positive screening signal is to resolve scope. All automatic assignments are provisional. Never infer eligibility, irrelevance or an error from these labels.
 - [Tier reviews](tier_reviews.csv) hold one current source-based decision per stable record. Add the date, tier, reason, public URL, locator and current claim count. Reviewed means an AI checked the assignment against source evidence or a documented audit. Human verification remains separate. Record a change and its rationale in the dated checkpoint. Use targeted Yes only after documenting all relevant EMC checks and their independent challenge in the linked evidence, with a reopening condition. The tracker requires a current claim count for that credit. Keep a targeted-only record Partial. Reassess on any new evidence and clear stale overrides or exclusions.
 - Each run first finish outstanding priority audits, then cover uncertain records, clinical and research leads and targeted checks. Confirm provisional assignments as originals become available. Save new scope decisions with the checks, surface unknowns and avoid choosing on suspicion of error. Report tier changes apart from new full audits. The builder rejects repeated decision keys after alias resolution.
+
+[Packet 31](../analyses/2026-12-18-emc-focus/README.md) begins the priority queue at d11da29dc3. Five completions and one additional Tier 1 safety assessment leave 398 of 720 priority records unfinished at this checkpoint. Two clinical histories moved from Tier 2 to Tier 1. The additional Tier 3 safety source is a targeted check. Ten records newly carry flags. Nineteen new groups and two formerly downstream-only groups enter the count. The citation snapshot is unchanged. Until synthesis, finish existing Tier 1 and 2 records first and add only clinically consequential leads. Hold incidental leads for the multilingual search update before combining results.
 
 ## Citation and date snapshot
 
