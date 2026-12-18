@@ -4,7 +4,7 @@ import argparse
 import hashlib
 import json
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 from unittest.mock import patch
@@ -80,12 +80,54 @@ def boundaries():
         raise AssertionError("Duplicate citation identifiers accepted")
 
 
+def check_flags(root, cat):
+    """Rebuild the record-to-problem relation directly from dated evidence."""
+    expected = defaultdict(set)
+    full_roots, all_roots = set(), set()
+    for path in (root.parent / "analyses").glob("20??-??-??-emc-*/evidence.csv"):
+        if path.parent.name < track.BASE:
+            continue
+        for check in track.read(path):
+            if (
+                check["id"] in track.WITHDRAWN
+                or check["status"] != "conflict_as_printed"
+            ):
+                continue
+            record = cat.resolve(check["record"], check["report"])
+            row = cat.records[record]
+            if (
+                check["stream"] in {"primary", "secondary"}
+                and row["eligibility"] == "Eligible"
+            ):
+                expected[record].add(check["root"])
+                all_roots.add(check["root"])
+                if row["status"] == "Fully audited":
+                    full_roots.add(check["root"])
+    assert {key for key, r in cat.records.items() if r["flagged"] == "Yes"} == set(
+        expected
+    )
+    for key, r in cat.records.items():
+        ids = r["flag_roots"].split("|") if r["flag_roots"] else []
+        assert ids == sorted(expected.get(key, set()))
+    print(
+        "Flagged records",
+        len(expected),
+        "distinct roots",
+        len(all_roots),
+        "in full audits",
+        len(full_roots),
+        "other roots",
+        len(all_roots - full_roots),
+    )
+
+
 def verify(root, raw=None):
     boundaries()
     cat = track.Catalogue()
     with patch.object(track, "Catalogue", return_value=cat):
         rows, _ = track.collect(root)
     assert rows == track.read(root / track.LEDGER)
+    check_flags(root, cat)
     assert len(rows) == len({x["record"] for x in rows})
     scopes = {
         cat.resolve(s["record"])

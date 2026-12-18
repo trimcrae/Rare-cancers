@@ -4,6 +4,7 @@ from datetime import datetime
 from textwrap import wrap
 
 import xlsxwriter
+from tiers import flag_counts
 
 INK = "#17384F"
 TEAL = "#07695F"
@@ -14,6 +15,7 @@ COLUMNS = (
     ("title", "Title", 58),
     ("tier", "Tier", 17),
     ("status", "Audit status", 18),
+    ("flagged", "Flagged record", 15),
     ("eligibility", "Eligibility", 16),
     ("tier_review", "Tier review", 17),
     ("tier_basis", "Tier basis", 44),
@@ -25,6 +27,7 @@ COLUMNS = (
     ("paired", "Paired screen", 15),
     ("checks", "Checks", 12),
     ("conflicts", "Conflict checks", 14),
+    ("flag_roots", "Flagged problem IDs", 38),
     ("any_check", "Any check", 14),
     ("evidence", "Evidence", 14),
     ("next_step", "Next step", 42),
@@ -96,7 +99,7 @@ def _sheet(book, fmt, sheet, title, note, widths, headers):
     view.set_row(1, 43)
     view.set_row(2, 37)
     # Restrict the heading to the first viewport even on wide record sheets.
-    end = min(len(widths) - 1, 5)
+    end = len(widths) - 1 if sheet == "Tiers" else min(len(widths) - 1, 5)
     view.merge_range(0, 0, 0, end, title, fmt["banner"])
     view.merge_range(1, 0, 1, end, note, fmt["note"])
     for j, (width, header) in enumerate(zip(widths, headers, strict=True)):
@@ -106,19 +109,22 @@ def _sheet(book, fmt, sheet, title, note, widths, headers):
 
 
 def _tiers(book, fmt, rows, as_of):
+    flagged, flagged_full = flag_counts(rows)
     sheet = _sheet(
         book,
         fmt,
         "Tiers",
         f"EMC literature review    /    Audit coverage by tier    /    {as_of}",
-        "The full audit rate divides completed AI audits by all records in each tier. Provisional assignments guide review and do not establish eligibility. Human verification is separate.",
-        [26, 14, 17, 19, 17, 48],
+        f"Across all tiers and unassigned records, {flagged:,} eligible records have at least one provisional AI flag. Of those, {flagged_full:,} have full audits and {flagged - flagged_full:,} have incomplete audits. Each record counts once. Human verification is separate.",
+        [22, 13, 16, 17, 16, 18, 20, 43],
         [
             "Review tier",
             "Records",
             "Fully audited",
             "% fully audited",
-            "Provisional",
+            "Flagged records",
+            "Of those, fully audited",
+            "Provisional assignments",
             "Review plan",
         ],
     )
@@ -132,7 +138,7 @@ def _tiers(book, fmt, rows, as_of):
     ):
         raise ValueError("Check tier assignments and exclusions")
 
-    def coverage(i, label, size, count, extra, detail, rate):
+    def coverage(i, label, size, count, extra, detail, rate, flags=None):
         total = rate == "total_rate"
         text = fmt["total"] if total else fmt["text", i % 2]
         number = fmt["total_count" if total else "count"]
@@ -140,8 +146,12 @@ def _tiers(book, fmt, rows, as_of):
         sheet.write_string(i, 0, label, text)
         sheet.write_row(i, 1, [size, count], number)
         sheet.write(i, 3, count / size if size else "—", fmt[rate])
-        sheet.write_number(i, 4, extra, number)
-        sheet.write_string(i, 5, detail, text)
+        if flags is None:
+            sheet.write_number(i, 4, extra, number)
+            sheet.merge_range(i, 5, i, 7, detail, text)
+        else:
+            sheet.write_row(i, 4, [*flags, extra], number)
+            sheet.write_string(i, 7, detail, text)
 
     for i, (label, group, detail) in enumerate(
         [
@@ -164,6 +174,7 @@ def _tiers(book, fmt, rows, as_of):
             sum(r["tier_review"] == "Provisional" for r in group),
             detail,
             "total_rate" if label == "Tiers 1 + 2" else "full_rate",
+            flag_counts(group),
         )
 
     sheet.set_row(8, 34)
@@ -176,10 +187,10 @@ def _tiers(book, fmt, rows, as_of):
             "Covered",
             "% covered",
             "Outstanding",
-            "What counts as coverage",
         ],
         fmt["head"],
     )
+    sheet.merge_range("F9:H9", "What counts as coverage", fmt["head"])
     targeted = groups["Tier 3"]
     covered = sum(
         r["targeted"] == "Yes" or r["status"] == "Fully audited" for r in targeted
@@ -196,7 +207,7 @@ def _tiers(book, fmt, rows, as_of):
 
     sheet.set_row(11, 30)
     sheet.write_row(11, 0, ["Inventory", "Records"], fmt["head"])
-    sheet.merge_range("C12:F12", "How the totals relate", fmt["head"])
+    sheet.merge_range("C12:H12", "How the totals relate", fmt["head"])
     for i, (label, size, detail) in enumerate(
         [
             (
@@ -220,11 +231,11 @@ def _tiers(book, fmt, rows, as_of):
         sheet.set_row(i, 35)
         sheet.write_string(i, 0, label, fmt["text", i % 2])
         sheet.write_number(i, 1, size, fmt["count"])
-        sheet.merge_range(i, 2, i, 5, detail, fmt["text", i % 2])
+        sheet.merge_range(i, 2, i, 7, detail, fmt["text", i % 2])
     sheet.set_row(16, 40)
     sheet.merge_range(
-        "A17:F17",
-        "Filter Original inventory and Additional records by Tier, Tier review and Audit status. See Tier basis for the reason. Blank citation counts or ranks mean the value is unknown.",
+        "A17:H17",
+        "Filter Flagged record to Yes in the record lists. Flags cover active discrepancies in primary and secondary reporting. A blank can mean the record is still unchecked. Provisional assignments can change as we review the sources.",
         fmt["note"],
     )
 
@@ -600,7 +611,14 @@ def _records(book, fmt, name, rows, note):
             else:
                 value = row[key]
             style = fmt["short", i % 2]
-            if key in ("record", "title", "tier_basis", "next_step", "note"):
+            if key in (
+                "record",
+                "title",
+                "tier_basis",
+                "next_step",
+                "note",
+                "flag_roots",
+            ):
                 style = fmt["text", i % 2]
                 lines = max(
                     lines,

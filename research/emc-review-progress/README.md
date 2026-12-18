@@ -15,12 +15,14 @@ audience: [maintainers, external reviewers]
 [Download the Excel tracker](EMC-review-progress.xlsx) · [Filter the records on GitHub](progress.csv) · [Review protocol and amendments](../analyses/2026-12-16-emc-systematic/protocol.md) · [Evidence index](../EMC_EVIDENCE_INDEX.md)
 
 <!-- coverage:start -->
-| Review tier | Assigned records | Fully audited by AI | Full audit coverage | Provisional assignments |
-|---|---:|---:|---:|---:|
-| Tier 1 | 529 | 211 | 39.89% | 520 |
-| Tier 2 | 99 | 5 | 5.05% | 94 |
-| Tier 3 | 5,389 | 111 | 2.06% | 5,383 |
-| Tiers 1 + 2 | 628 | 216 | 34.39% | 614 |
+| Review tier | Assigned records | Fully audited by AI | Full audit coverage | Flagged records | Of those, fully audited | Provisional assignments |
+|---|---:|---:|---:|---:|---:|---:|
+| Tier 1 | 529 | 211 | 39.89% | 133 | 121 | 520 |
+| Tier 2 | 99 | 5 | 5.05% | 4 | 3 | 94 |
+| Tier 3 | 5,389 | 111 | 2.06% | 31 | 29 | 5,383 |
+| Tiers 1 + 2 | 628 | 216 | 34.39% | 137 | 124 | 614 |
+
+**168 records with provisional flags** across the inventory, including 153 fully audited and 15 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
 
 Tier 3 targeted or full coverage is 111/5,389 (2.06%). Outside these tiers, 316 records await routing (0 fully audited) and 57 are excluded.
 
@@ -63,6 +65,12 @@ The unit is one canonical report record, including registries, abstracts, versio
 | Fully audited | An eligible report has paired screening, claim checks and a documented review of all applicable sections and linked sources. A completed review can still identify unresolvable claims. Record human verification separately. |
 | Inaccessible | A documented retrieval barrier blocks the audit. Record what was tried and a concrete reopening route. Missing XML alone cannot establish this. |
 | Excluded | A documented ineligibility decision under all protocol amendments with a reason. AI screening votes alone cannot exclude a report. |
+
+**What counts as a flagged record?** Count each canonical report once if it is currently Eligible and has at least one active `conflict_as_printed` check in the primary or secondary stream. Include findings during partial review. The adjacent column shows how many flagged records also have a full audit. An AI flag indicates a discrepancy awaiting human review. It gives no estimate of the fraction of the literature containing errors.
+
+Filter **Flagged record** to **Yes** in the workbook. A blank means no qualifying flag is recorded. The CSV fields are `flagged` and `flag_roots`. The latter lists distinct problem IDs separated by a vertical bar. Search the dated evidence files for these IDs to inspect the comparisons. One report can have several problems, and several reports can share one problem. Count active IDs across records only once when reporting problem groups.
+
+Keep mixed context, downstream repetitions, uncertain claims and public correction notices separate. The raw Conflict checks column retains the historical comparisons. When a flag is withdrawn, link the original check to its replacement in `WITHDRAWN` in [track.py](track.py) and verify the original and replacement together. The [corrected reading of reference 77](../analyses/2026-12-17-emc-comparisons/images/README.md) supersedes `cranialaudit-15`. A withdrawal leaves other active flags on the same record intact.
 
 **What counts as done?** Full audit coverage divides records marked Fully audited by every assigned record in the group, including provisional assignments and inaccessible papers. The combined rate uses the pooled numerator and denominator for Tiers 1 and 2. Tier 3 has a separate measure counting either a full audit or documented targeted verification once. A single check cannot earn automatic credit. Unassigned records await routing. Exclusions contribute only to the older Progress tab's separate inventory resolution measure. Earlier full audits keep their status even in Tier 3.
 
@@ -125,7 +133,7 @@ The first command compares the worktree ledger with HEAD. Supply `--base REV` to
 
 Save the independent reading, source locator, discrepancies, resolution and any repeat work in the dated packet. Assignment alone supplies no verification. If a consequential miss emerges, suspend the affected shortcut, have stronger readers recheck its entire affected batch and any dependent claims, then rerun the tracker and checks. Preserve unresolved work as open. An AI challenge never qualifies as independent human review.
 
-**Evaluation.** The pre-change baseline through `f6890a4c89` is 18, 32, 30, 25 and 31 net new full audits over five tracker changes, mean 27.2. Reproduce with `python -B research/emc-review-progress/batch.py --base f6890a4c89 --history 5`. The history command counts tracker-changing commits. Reconcile them to actual scheduled runs, including runs without a checkpoint. Net full audits subtract records leaving that status. Exclusions, new leads and extra claim checks are separate. Record run time, roles, case mix, coverage, reversals, missed signals and rework. Compare like tasks and include independent review costs. Use real usage or billing information privately when available. Without it, report work and time only. Reassess after five runs, sooner on any material problem.
+**Evaluation.** The pre-change baseline through `f6890a4c89` is 18, 32, 30, 25 and 31 net new full audits over five tracker changes, mean 27.2. Reproduce with `python -B research/emc-review-progress/batch.py --base f6890a4c89 --history 5`. The history command counts tracker-changing commits. It skips the tier and flag column additions when all prior fields and records are unchanged. Reconcile them to actual scheduled runs, including runs without a checkpoint. Net full audits subtract records leaving that status. Exclusions, new leads and extra claim checks are separate. Record run time, roles, case mix, coverage, reversals, missed signals and rework. Compare like tasks and include independent review costs. Use real usage or billing information privately when available. Without it, report work and time only. Reassess after five runs, sooner on any material problem.
 
 **Replay check.** On the 419 [reconciliation screens](../analyses/2026-12-17-emc-reconciliation/screen/README.md), material differed on 42 records and report type on 36. Only seven overlapped. Checking both fields exposes 35 disagreements a type-only check would miss. These votes were already in the dated packet. With the original digest-matched inputs, the pilot sent 331 screens for additional checks, including 10 of the 98 routine agreements. The other 88 remain on the ledger under the usual full-text requirements. This measures the review assignment, without estimating time or money saved. No disposition changed.
 

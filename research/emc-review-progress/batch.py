@@ -97,7 +97,7 @@ def tier_changes(old, new):
 def history(n, ref):
     ref = git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").strip()
     commits = git(
-        "log", "--first-parent", "--format=%H", "-n", str(n + 2), ref, "--", REL
+        "log", "--first-parent", "--format=%H", "-n", str(n + 3), ref, "--", REL
     ).splitlines()
     if len(commits) < n + 1:
         raise ValueError("Insufficient ledger history for requested comparison")
@@ -105,10 +105,12 @@ def history(n, ref):
     results = []
     for commit, previous in itertools.pairwise(commits):
         baseline = snapshot(previous)
-        # Skip the one schema migration only when every existing field is identical.
+        # Neither the tier nor the flag column rollout represents an audit run.
+        added_columns = (
+            next(iter(current.values())).keys() - next(iter(baseline.values())).keys()
+        )
         migration = (
-            "tier" in next(iter(current.values()))
-            and "tier" not in next(iter(baseline.values()))
+            bool({"tier", "flagged"} & added_columns)
             and current.keys() == baseline.keys()
             and all(
                 current[k].get(f) == v

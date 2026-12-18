@@ -224,20 +224,30 @@ def assign(folder, cat, direct, signals):
     return at
 
 
+def flag_counts(rows):
+    """Count canonical records once regardless of the number of flagged findings."""
+    flagged = [r for r in rows if r["flagged"] == "Yes"]
+    return len(flagged), sum(r["status"] == "Fully audited" for r in flagged)
+
+
 def summary(rows):
     groups = {t: [r for r in rows if r["tier"] == t] for t in TIERS}
     groups["Tiers 1 + 2"] = groups["Tier 1"] + groups["Tier 2"]
     totals = Counter(r["tier"] for r in rows)
     lines = [
-        "| Review tier | Assigned records | Fully audited by AI | Full audit coverage | Provisional assignments |",
-        "|---|---:|---:|---:|---:|",
+        "| Review tier | Assigned records | Fully audited by AI | Full audit coverage | Flagged records | Of those, fully audited | Provisional assignments |",
+        "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for key, group in groups.items():
         n = len(group)
         full = sum(r["status"] == "Fully audited" for r in group)
         pct = f"{full / n:.2%}" if n else "—"
         pending = sum(r["tier_review"] == "Provisional" for r in group)
-        lines.append(f"| {key} | {n:,} | {full:,} | {pct} | {pending:,} |")
+        flagged, flagged_full = flag_counts(group)
+        lines.append(
+            f"| {key} | {n:,} | {full:,} | {pct} | {flagged:,} | {flagged_full:,} | {pending:,} |"
+        )
+    flagged, flagged_full = flag_counts(rows)
     g = groups["Tier 3"]
     covered = sum(r["status"] == "Fully audited" or r["targeted"] == "Yes" for r in g)
     ratio = f"{covered / len(g):.2%}" if g else "—"
@@ -247,6 +257,8 @@ def summary(rows):
     return "\n".join(
         [
             *lines,
+            "",
+            f"**{flagged:,} records with provisional flags** across the inventory, including {flagged_full:,} fully audited and {flagged - flagged_full:,} with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.",
             "",
             f"Tier 3 targeted or full coverage is {covered:,}/{len(g):,} ({ratio}). Outside these tiers, {totals['Unassigned']:,} records await routing ({extra:,} fully audited) and {totals['Excluded']:,} are excluded.",
             "",

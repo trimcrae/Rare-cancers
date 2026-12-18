@@ -220,6 +220,28 @@ def original_groups(analyses, cat):
     return named, archived, paired, initial, table
 
 
+# The original packet stays frozen. See 2026-12-17-emc-comparisons/images.
+# Map each withdrawn conflict check to the public recheck that superseded it.
+WITHDRAWN = {"cranialaudit-15": "shiimages-04"}
+
+
+def active_flag(check):
+    return (
+        check["status"] == "conflict_as_printed"
+        and check["stream"] in ("primary", "secondary")
+        and check["id"] not in WITHDRAWN
+    )
+
+
+def attach_flags(row, roots):
+    # Apply eligibility only after the current decisions and aliases are resolved.
+    active = sorted(set(roots)) if row["eligibility"] == "Eligible" else []
+    if any(not key.strip() or "|" in key for key in active):
+        raise ValueError("Invalid flag root for " + row["record"])
+    row["flagged"] = "Yes" if active else ""
+    row["flag_roots"] = "|".join(active)
+
+
 def collect(folder):
     analyses = folder.parent / "analyses"
     cat = Catalogue()
@@ -262,6 +284,7 @@ def collect(folder):
     direct = set()
     signals = {}
     conflicts = Counter()
+    flag_roots = defaultdict(set)
     counts = Counter()
     seen = set()
     references = {}
@@ -276,7 +299,17 @@ def collect(folder):
         file = p / "evidence.csv"
         if not file.is_file():
             continue
-        for r in read(file, "record", "report", "id", "source", "section"):
+        for r in read(
+            file,
+            "record",
+            "report",
+            "id",
+            "source",
+            "section",
+            "status",
+            "stream",
+            "root",
+        ):
             if r["id"] in seen:
                 raise ValueError(f"Duplicate check ID {r['id']}")
             seen.add(r["id"])
@@ -286,6 +319,8 @@ def collect(folder):
                 direct.add(k)
             if r["status"] == "conflict_as_printed":
                 conflicts[k] += 1
+            if active_flag(r):
+                flag_roots[k].add(r["root"])
             if not cat.records[k]["source"]:
                 cat.records[k]["source"] = r["source"]
             path = p / r["section"] / "README.md"
@@ -340,6 +375,10 @@ def collect(folder):
         dates.append(date.fromisoformat(decision["date"]))
         apply_decision(cat.records[k], decision, folder.parent)
     dates.append(assign(folder, cat, direct, signals))
+    if not (set(WITHDRAWN) | set(WITHDRAWN.values())) <= seen:
+        raise ValueError("Missing withdrawn conflict or its recheck")
+    for k, row in cat.records.items():
+        attach_flags(row, flag_roots[k])
     rows = sorted(
         cat.records.values(),
         key=lambda r: (

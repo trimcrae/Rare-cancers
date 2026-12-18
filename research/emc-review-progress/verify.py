@@ -15,7 +15,9 @@ from track import (
     LEDGER,
     STATES,
     Catalogue,
+    active_flag,
     apply_decision,
+    attach_flags,
     collect,
     paired_batch,
     read,
@@ -53,7 +55,12 @@ def check_tiers(sheet, rows):
         assert sheet.cell(i, 2).value == len(group)
         assert sheet.cell(i, 3).value == audited
         check_rate(i, audited, len(group))
-        assert sheet.cell(i, 5).value == sum(
+        flagged = [r for r in group if r["flagged"] == "Yes"]
+        assert sheet.cell(i, 5).value == len(flagged)
+        assert sheet.cell(i, 6).value == sum(
+            r["status"] == "Fully audited" for r in flagged
+        )
+        assert sheet.cell(i, 7).value == sum(
             r["tier_review"] == "Provisional" for r in group
         )
     tier3 = [r for r in rows if r["tier"] == "Tier 3"]
@@ -286,6 +293,26 @@ def exercise(root):
     )
 
 
+def exercise_flags():
+    check = {"id": "a", "stream": "primary", "status": "conflict_as_printed"}
+    assert active_flag(check) and active_flag(dict(check, stream="secondary"))
+    for change in (
+        {"id": "cranialaudit-15"},
+        {"status": "unresolved"},
+        {"status": "compatible"},
+        {"stream": "downstream"},
+        {"stream": "mixed_context"},
+    ):
+        assert not active_flag(check | change)
+    example = {"record": "a", "eligibility": "Eligible"}
+    attach_flags(example, ["x", "y", "x"])
+    assert example["flagged"] == "Yes" and example["flag_roots"] == "x|y"
+    for eligibility in ("Pending", "Ineligible"):
+        example["eligibility"] = eligibility
+        attach_flags(example, {"x"})
+        assert example["flagged"] == example["flag_roots"] == ""
+
+
 def exercise_tiers(root):
     """Include an empty tier, overlapping coverage and a targeted-only record."""
     row = dict.fromkeys((key for key, _, _ in COLUMNS), "")
@@ -311,10 +338,20 @@ def exercise_tiers(root):
     ]
     for i, r in enumerate(examples):
         r["record"] = f"example-{i}"
+    for i in (0, 1, 4):
+        examples[i].update(
+            eligibility="Eligible",
+            flagged="Yes",
+            flag_roots="x|y",
+            checks="2",
+            conflicts="2",
+        )
     path = root / BOOK
     write_workbook(path, examples, "2026-12-18")
     book = openpyxl.load_workbook(path)
     check_tiers(book["Tiers"], examples)
+    assert book["Tiers"]["E7"].value == 2 and book["Tiers"]["F7"].value == 1
+    assert book["Tiers"]["E6"].value == 1 and book["Tiers"]["F6"].value == 0
     assert book["Tiers"]["D6"].value == 0.5
     assert book["Tiers"]["D10"].value == 0.75
     assert book["Progress"]["D4"].value == 0.5
@@ -434,6 +471,7 @@ def check_challenge(root):
 
 if __name__ == "__main__":
     check_book()
+    exercise_flags()
     with tempfile.TemporaryDirectory() as tmp:
         exercise(Path(tmp))
         exercise_tiers(Path(tmp))
