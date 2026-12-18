@@ -12,9 +12,11 @@ audience: [external reviewers, maintainers]
 
 # EMC research evidence index
 
-The December 10, 2026 snapshot is extended by the December 12–17 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
+The December 10, 2026 snapshot is extended by the December 12–18 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
 
 **[Live EMC review tracker](emc-review-progress/README.md)** — Under [amendment 3](analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-3--18-december-2026-0112-utc), fully audit clinical evidence and priority research. Verify peripheral reports at the relevant passages and escalate consequential findings. Track provisional tiers, coverage and unresolved assignments on every run. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
+
+**[December 18 · Treatment, surgery, diagnostic evidence and citations](analyses/2026-12-18-emc-antigens/README.md)** — 46 further full AI audits under the tiered protocol. Includes the radiation response threshold, late recurrence, stable disease and pooled safety denominators. [Comparisons](analyses/2026-12-18-emc-antigens/evidence.csv) · [Independent verification questions](analyses/2026-12-18-emc-antigens/priorities.csv) · [Handoff](analyses/2026-12-18-emc-antigens/handoff.txt)
 
 **December 18 · Tiered review handoff.** Start with the Full audit list and [tier decisions](emc-review-progress/tier_reviews.csv). Continue incomplete clinical audits, verify mixed cases and assign unclear leads alongside priority research. Keep prior work. Use the [last evidence packet](analyses/2026-12-17-emc-denominators/handoff.txt) for open scientific questions. This change assigns work without adding clinical claims or full audits.
 

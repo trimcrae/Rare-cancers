@@ -17,37 +17,37 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Assigned records | Fully audited by AI | Full audit coverage | Flagged records | Of those, fully audited | Provisional assignments |
 |---|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 529 | 211 | 39.89% | 133 | 121 | 520 |
-| Tier 2 | 99 | 5 | 5.05% | 4 | 3 | 94 |
-| Tier 3 | 5,389 | 111 | 2.06% | 31 | 29 | 5,383 |
-| Tiers 1 + 2 | 628 | 216 | 34.39% | 137 | 124 | 614 |
+| Tier 1 | 574 | 245 | 42.68% | 137 | 125 | 513 |
+| Tier 2 | 114 | 12 | 10.53% | 6 | 4 | 93 |
+| Tier 3 | 5,601 | 116 | 2.07% | 32 | 30 | 5,576 |
+| Tiers 1 + 2 | 688 | 257 | 37.35% | 143 | 129 | 606 |
 
-**168 records with provisional flags** across the inventory, including 153 fully audited and 15 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
+**175 records with provisional flags** across the inventory, including 159 fully audited and 16 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
 
-Tier 3 targeted or full coverage is 111/5,389 (2.06%). Outside these tiers, 316 records await routing (0 fully audited) and 57 are excluded.
+Tier 3 targeted or full coverage is 116/5,601 (2.07%). Outside these tiers, 299 records await routing (0 fully audited) and 67 are excluded.
 
 These are work assignments. Tiers 1 and 2 require full review. A provisional assignment can change after source review. Tier 3 only needs targeted verification unless escalated.
 
-**All tracked candidates** · 327 of 6,390 fully audited by AI (5.12%). 384 records have a full audit or documented exclusion. 6,006 have neither.
+**All tracked candidates** · 373 of 6,655 fully audited by AI (5.60%). 440 records have a full audit or documented exclusion. 6,215 have neither.
 
-**Review through 2026-12-18** · 6,390 tracked records across all sources, including contextual comparisons.
+**Review through 2026-12-18** · 6,655 tracked records across all sources, including contextual comparisons.
 
-Paired AI screening covers 2,930 of 2,930 original candidates. 0 still need paired screening. Across all sources, 621 records have at least one claim check (6,442 checks).
+Paired AI screening covers 2,930 of 2,930 original candidates. 0 still need paired screening. Across all sources, 691 records have at least one claim check (6,784 checks).
 
 | Pending | Partial | Fully audited | Inaccessible | Excluded |
 |---:|---:|---:|---:|---:|
-| 5,732 | 272 | 327 | 2 | 57 |
+| 5,919 | 294 | 373 | 2 | 67 |
 
-Of 272 partial records, 116 have one check and 39 have at least ten. By eligibility, 59 are eligible and 213 await a decision. The two breakdowns overlap.
+Of 294 partial records, 116 have one check and 41 have at least ten. By eligibility, 80 are eligible and 214 await a decision. The two breakdowns overlap.
 
 Checks labelled as conflicting statements include repeat comparisons and contextual studies. They do not count independent errors.
 
 | Current report status | Records with checks | Claim checks | Checks flagging a conflict |
 |---|---:|---:|---:|
-| Partial | 272 | 1,385 | 250 |
-| Fully audited | 327 | 4,941 | 887 |
+| Partial | 292 | 1,446 | 258 |
+| Fully audited | 373 | 5,217 | 947 |
 | Inaccessible | 1 | 1 | 0 |
-| Excluded | 21 | 115 | 23 |
+| Excluded | 25 | 120 | 23 |
 
 Independent human verification is documented for 0 reports. The number of eligible EMC papers remains open.
 <!-- coverage:end -->
