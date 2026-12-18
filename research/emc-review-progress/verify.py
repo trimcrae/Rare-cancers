@@ -13,6 +13,7 @@ from track import (
     BOOK,
     HERE,
     LEDGER,
+    NAME,
     STATES,
     Catalogue,
     active_flag,
@@ -94,6 +95,10 @@ def check_original_alias():
         x["record"] for x in read(analyses / "2026-12-16-emc-systematic/inventory.csv")
     }
     assert set(cat.records) == (frozen - aliases.keys()) | set(aliases.values())
+    advance, issue = "10.1038/sj.modpathol.3800036", "PMID:14657948"
+    assert {advance, issue} <= frozen and aliases[advance] == issue
+    assert advance not in cat.records and issue in named & paired & initial
+    assert cat.resolve(advance) == cat.resolve("10.1038/modpathol.3800036") == issue
     assert meeting in named & paired and meeting not in frozen
     assert cat.resolve(catalog) == cat.resolve(meeting[4:]) == meeting
     assert cat.records[meeting]["origin"] == "Original"
@@ -124,8 +129,17 @@ def check_book():
         [r for r in rows if r["origin"] == label]
         for label in ("Original", "Additional")
     ]
-    assert len(original) == 2929 and len(original) + len(added) == len(rows)
-    assert sum(r["named"] == "Yes" for r in original) == 480
+    # Keep the source census fixed. Compare each canonical ID after reviewed merges.
+    frozen = read(HERE.parent / "analyses/2026-12-16-emc-systematic/inventory.csv")
+    aliases = original_aliases(HERE)
+    source = {r["record"] for r in frozen}
+    named = {r["record"] for r in frozen if NAME.search(r["title"])}
+    assert len(frozen) == len(source) == 2930 and len(named) == 481
+    assert {r["record"] for r in original} == {aliases.get(k, k) for k in source}
+    assert len(original) + len(added) == len(rows)
+    assert {r["record"] for r in original if r["named"] == "Yes"} == {
+        aliases.get(k, k) for k in named
+    }
     assert sum(r["clinical"] == "Yes" for r in original) == 629
     assert sum(r["paired"] == "Yes" for r in original) >= 2121
     assert sum(int(r["checks"]) for r in rows) >= 1479

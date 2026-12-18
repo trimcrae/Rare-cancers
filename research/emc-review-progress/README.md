@@ -17,35 +17,35 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Assigned records | Fully audited by AI | Full audit coverage | Flagged records | Of those, fully audited | Provisional assignments |
 |---|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 614 | 323 | 52.61% | 180 | 152 | 406 |
-| Tier 2 | 106 | 19 | 17.92% | 10 | 6 | 66 |
+| Tier 1 | 615 | 326 | 53.01% | 182 | 154 | 404 |
+| Tier 2 | 105 | 21 | 20.00% | 10 | 6 | 64 |
 | Tier 3 | 5,750 | 117 | 2.03% | 33 | 30 | 5,647 |
-| Tiers 1 + 2 | 720 | 342 | 47.50% | 190 | 158 | 472 |
+| Tiers 1 + 2 | 720 | 347 | 48.19% | 192 | 160 | 468 |
 
-**223 records with provisional flags** across the inventory, including 188 fully audited and 35 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
+**225 records with provisional flags** across the inventory, including 190 fully audited and 35 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
 
-Tier 3 targeted or full coverage is 178/5,750 (3.10%). Outside these tiers, 294 records await routing (0 fully audited) and 67 are excluded.
+Tier 3 targeted or full coverage is 178/5,750 (3.10%). Outside these tiers, 293 records await routing (0 fully audited) and 67 are excluded.
 
 These are work assignments. Tiers 1 and 2 require full review. A provisional assignment can change after source review. Tier 3 only needs targeted verification unless escalated.
 
-**All tracked candidates** · 459 of 6,831 fully audited by AI (6.72%). 526 records have a full audit or documented exclusion. 6,305 have neither.
+**All tracked candidates** · 464 of 6,830 fully audited by AI (6.79%). 531 records have a full audit or documented exclusion. 6,299 have neither.
 
-**Review through 2026-12-18** · 6,831 tracked records across all sources, including contextual comparisons.
+**Review through 2026-12-18** · 6,830 tracked records across all sources, including contextual comparisons.
 
-Paired AI screening covers 2,929 of 2,929 canonical original records. 0 still need paired screening. Across all sources, 910 records have at least one claim check (8,683 checks).
+Paired AI screening covers 2,928 of 2,928 canonical original records. 0 still need paired screening. Across all sources, 914 records have at least one claim check (8,805 checks).
 
 | Pending | Partial | Fully audited | Inaccessible | Excluded |
 |---:|---:|---:|---:|---:|
-| 5,854 | 426 | 459 | 25 | 67 |
+| 5,850 | 425 | 464 | 24 | 67 |
 
-Of 426 partial records, 170 have one check and 59 have at least ten. By eligibility, 138 are eligible and 288 await a decision. The two breakdowns overlap.
+Of 425 partial records, 171 have one check and 60 have at least ten. By eligibility, 137 are eligible and 288 await a decision. The two breakdowns overlap.
 
 Checks labelled as conflicting statements include repeat comparisons and contextual studies. They do not count independent errors.
 
 | Current report status | Records with checks | Claim checks | Checks flagging a conflict |
 |---|---:|---:|---:|
-| Partial | 424 | 2,118 | 310 |
-| Fully audited | 459 | 6,443 | 1,096 |
+| Partial | 423 | 2,122 | 313 |
+| Fully audited | 464 | 6,561 | 1,101 |
 | Inaccessible | 2 | 2 | 0 |
 | Excluded | 25 | 120 | 23 |
 
@@ -80,6 +80,8 @@ Keep mixed context, downstream repetitions, uncertain claims and public correcti
 - [Routing rules](tiers.py) use these leads, existing clinical screens, evidence domains, publication dates and citation ranks. Put plausible clinical cases in the full-audit queue for confirmation. Check whether diagnostic-only cases have patient outcomes. Test mixed reports for actual EMC first. Peripheral sources stay visible even when the screen looks negative. The default for an uncertain identity or important positive screening signal is to resolve scope. All automatic assignments are provisional. Never infer eligibility, irrelevance or an error from these labels.
 - [Tier reviews](tier_reviews.csv) hold one current source-based decision per stable record. Add the date, tier, reason, public URL, locator and current claim count. Reviewed means an AI checked the assignment against source evidence or a documented audit. Human verification remains separate. Record a change and its rationale in the dated checkpoint. Use targeted Yes only after documenting all relevant EMC checks and their independent challenge in the linked evidence, with a reopening condition. The tracker requires a current claim count for that credit. Keep a targeted-only record Partial. Reassess on any new evidence and clear stale overrides or exclusions.
 - Each run first finish outstanding priority audits, then cover uncertain records, clinical and research leads and targeted checks. Confirm provisional assignments as originals become available. Save new scope decisions with the checks, surface unknowns and avoid choosing on suspicion of error. Report tier changes apart from new full audits. The builder rejects repeated decision keys after alias resolution.
+
+[Packet 36](../analyses/2026-12-18-emc-source-recovery/README.md) adds three Tier 1 and two Tier 2 full audits. One existing meeting report entered Tier 1 to check probable case overlap. Two registrations of one Tier 2 article now share a record. The priority backlog fell from 378 to 373. Three newly flagged comparisons come from two papers. The focused pool remains 557 with 495 citation counts and no ranking refresh.
 
 [Packet 35](../analyses/2026-12-18-emc-completion-pilot/README.md) stages all 386 starting priority records and closes eight full audits. Seven Tier 1 and one Tier 2 completion leave 378 open. There were no additions, moves or exclusions. [File availability](../analyses/2026-12-18-emc-completion-pilot/intake.csv) and [source gaps](../analyses/2026-12-18-emc-completion-pilot/access.csv) are separate from audit coverage.
 
@@ -147,6 +149,7 @@ The default offline run (omit `--online`) verifies saved copies and rebuilds the
 
 - Filter `queue.csv` by prior status, then join `routes.csv` on the exact record. Each `object` is the SHA-256 filename in `objects/`. Inspect the file itself before calling it a complete original. A landing page can contain the article, payment instructions or an unrelated redirect. A PDF can be a preview, meeting programme or another version. The tracker’s historical Archived field still describes the initial PMC collection.
 - Preserve all versions in `receipts.jsonl`. Supply reviewed public links in scratch `curated.csv` (record, url, route) and attachment links in `supplements.csv` (record, url). Use the exact published version link for a changed original. For a documented same-URL revision, use a separate version cache and retain the original. Recheck failures only with a new lead. Inspect size, storage and access limits. Keep material gaps open. Store individual pages of large meeting volumes with the original file hash, page and extracted hash.
+- After retrieval, compare the pool with the [packet 36 file receipts](../analyses/2026-12-18-emc-source-recovery/routes.csv) using `python -B research/analyses/2026-12-18-emc-source-recovery/compare_pool.py "$POOL" "$SCRATCH/pool-change.csv"` with a new scratch output. The comparison retains unchanged reports and lists prior blockers alongside tracker instructions. Review any later checkpoint decisions too. New bytes may be a landing page. Reuse unchanged files when a new linked source answers a different question. For the next checkpoint move this comparison forward to its latest verified receipts.
 - Verify coverage, linked sources and prior decisions before allocating work. Keep a ready list and a separate list of blockers with concrete retrieval leads. Group shared journals, studies and references. Give each paper to one original reader, then use the independent checks below. Refill from the ready list. Keep hard clinical work moving. Aim for 32–35 ready reports in up to five groups to sustain 25 net new priority completions if roughly three quarters can close. This is a planning assumption. Never substitute a quota for review.
 - Compare actual net priority completions against the starting queue, separating moves, exclusions and additions. Record missing originals, supplementary gaps, partial work, challenge outcomes and the reason for any shortfall. Include zero-output runs when evaluating five runs. Use measured usage only. Keep the historical 27.2 all-tier benchmark distinct.
 
