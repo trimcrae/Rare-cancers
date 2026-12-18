@@ -485,6 +485,21 @@
    ],
    "signals_recorded": 35,
    "abstracts_fetched": 18
+  },
+  {
+   "date": "2026-12-18",
+   "mode": "scan",
+   "triggers": 32,
+   "queries": 135,
+   "new_hits": 28,
+   "appended": 20,
+   "errors": [
+    "TRG-COFOLD-TERNARY-ASSEMBLY chemrxiv: GET failed after 1 tries: https://chemrxiv.org/engage/chemrxiv/public-api/v1/items?term=ternary&limit=15&sort=PUBLISHED_DATE_DESC :: HTTP Error 403: Forbidden",
+    "TRG-COFOLD-TERNARY-ASSEMBLY chemrxiv: GET failed after 1 tries: https://chemrxiv.org/engage/chemrxiv/public-api/v1/items?term=protac&limit=15&sort=PUBLISHED_DATE_DESC :: HTTP Error 403: Forbidden",
+    "chemrxiv: DROPPED FOR THIS RUN after 3 consecutive failures (last: GET failed after 1 tries: https://chemrxiv.org/engage/chemrxiv/public-api/v1/items?term=ternary&limit=15&sort=PUBLISHED_DATE_DESC :: HTTP Error 403: Forbidden). Every ChemRxiv query below was SKIPPED -- this run's preprint coverage is Europe PMC + arXiv only, and an empty ChemRxiv result is not a reading of absence."
+   ],
+   "signals_recorded": 28,
+   "abstracts_fetched": 14
   }
  ],
  "hits": {
@@ -655,6 +670,26 @@
     "url": "https://europepmc.org/article/PMC/PMC13808460",
     "first_seen": "2026-11-27",
     "age_days_at_first_seen": 11
+   },
+   "MED/43205910": {
+    "id": "MED/43205910",
+    "title": "DCAP-PROTAC: conformational landscape-aware and multi-resolution protein semantic modeling for PROTAC-induced degradation prediction",
+    "date": "2026-11-01",
+    "venue": "Bioinformatics",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43205910",
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 47
+   },
+   "PMC13881379": {
+    "id": "PMC13881379",
+    "title": "DCAP-PROTAC: conformational landscape-aware and multi-resolution protein semantic modeling for PROTAC-induced degradation prediction",
+    "date": "2026-11-26",
+    "venue": "Bioinformatics",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13881379",
+    "first_seen": "2026-12-18",
+    "duplicate_of_title": true
    }
   },
   "TRG-TERNARY-GEN-NO-SITES": {
@@ -1916,6 +1951,36 @@
     "url": "https://europepmc.org/article/MED/43139891",
     "first_seen": "2026-12-12",
     "age_days_at_first_seen": 8
+   },
+   "MED/43196845": {
+    "id": "MED/43196845",
+    "title": "Development of a Molecular Glue Target Discovery Platform (MGTDP): Gambogenic Acid as a Proof of Concept",
+    "date": "2026-12-16",
+    "venue": "Anal Chem",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43196845",
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 2
+   },
+   "MED/43189918": {
+    "id": "MED/43189918",
+    "title": "Design, Synthesis and Biological Evaluation of Novel VAV1 Molecular Glue Degraders",
+    "date": "2026-11-30",
+    "venue": "ACS Med Chem Lett",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43189918",
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 18
+   },
+   "MED/43183171": {
+    "id": "MED/43183171",
+    "title": "Correction to \"Biophysical Modeling Elucidates Mechanistic Principles for Rational Molecular Glue Design\"",
+    "date": "2026-12-14",
+    "venue": "J Chem Inf Model",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43183171",
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 4
    }
   },
   "TRG-VIRTUAL-CELL-NO-LINE": {
@@ -2952,6 +3017,54 @@
     "first_seen": "2026-12-12",
     "age_days_at_first_seen": 93,
     "abstract": "Single-cell perturbation screens measure how compounds reshape transcription, yet profiling every drug across doses and contexts is impractical. Models must therefore predict responses to compounds absent from training, for which molecular fingerprints do not encode pharmacological meaning. PerturbScope is a teacher-audited multi-agent system that separates drug-knowledge construction from numerical prediction. Chemist, Pharmacologist, and Cartographer agents built on Qwen3.5-9B compile each compound into a structured Drug Knowledge Capsule, and a GPT-5.5 teacher audits every capsule against a fixed schema, returning field-level revisions. No language model receives treated expression, response labels, fold predictions, or evaluation metrics. A prior-plus-residual predictor combines the audited capsule with molecular fingerprints, matched-control expression, dose, and duration to estimate a 3,000-gene perturbation delta. On three held-out benchmarks, PerturbScope reaches delta Pearson correlations of 0.3544, 0.3972 and 0.8444 over differentially expressed genes, exceeding the strongest evaluated baselines. Response direction, pathway signs, and dose ordering are recovered more reliably than amplitude, and an external drug-sensitivity comparison marks the calibration boundary. Every pharmacological claim remains inspectable before it shapes a prediction."
+   },
+   "PPR/PPR1396723": {
+    "id": "PPR/PPR1396723",
+    "title": "Virtual-cell perturbation modeling and experimental validation identify a glycolytic stress-ROS-NEK7/NLRP3 inflammasome axis in shikonin-treated gastric cancer",
+    "date": "2026-12-17",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1396723",
+    "is_preprint": true,
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 1,
+    "abstract": "Abstract       Background:   Shikonin, a naphthoquinone from   Lithospermum erythrorhizon   , inhibits tumor pyruvate kinase M2 and raises intracellular ROS. The path from this dual input to inflammasome signaling in gastric cancer has been described only in fragments.   Methods:   We assembled a shikonin-centered glycolysis-stress-inflammasome network, converted it into a stochastic Boolean model, and tested its ranked nodes in SGC7901 cells. Cellular responses were measured by CCK-8 viability, wound-healing, scanning electron microscopy, F-actin staining and qRT-PCR assays. Comparisons against normalized controls used one-sample t-tests, and other pairwise comparisons used Welch\u2019s unequal-variance t-tests.   Results:   Drug\u2013target scoring placed shikonin at PKM2, TXNIP and NLRP3. Across 6,000 simulated cells the pyroptosis probability was 0.542 for shikonin. ROS scavenging, NLRP3 blockade, NEK7 silencing and CASP1/GSDMD inhibition each returned near-complete rescue. In SGC7901 cells, shikonin reduced viability to about 50% near 1.5 \u03bcM, arrested wound closure, and disrupted surface morphology and F-actin. qRT-PCR showed NLRP3 raised 3.54-fold and NEK7 1.88-fold, with ATF4 at 0.68-fold.   Conclusions:   These data identify the redox\u2013NEK7\u2013NLRP3 segment as the interruptible point of shikonin-induced inflammasome signaling."
+   },
+   "PPR/PPR1393488": {
+    "id": "PPR/PPR1393488",
+    "title": "Target-aligned retrieval for unseen single-gene perturbation prediction",
+    "date": "2026-12-15",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1393488",
+    "is_preprint": true,
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 3,
+    "abstract": "A central problem in virtual cell modelling is predicting how gene expression changes in response to a previously unseen perturbation. We ask whether measured responses to single-gene perturbations can be combined to predict the response to a new target in the same cellular context. We present Target-Aligned Retrieval (TAR), which uses multiple sources of gene similarity to weight and combine observed perturbation responses. Before retrieval, TAR replaces each perturbation's direct target effect with the mean change in that gene across other perturbations, retaining the original effect for a separate estimate of the query gene's response. With seven similarity sources, TAR fits ten parameters. On each dataset, TAR achieved a higher mean Pearson delta correlation for differentially expressed genes than the uniform mean baseline and was always better than or comparable to every other evaluated method, including GEARS, TxPert, scLAMBDA, State, PT-RAG and OTGenePert. In RPE1, the mean Pearson correlation between predicted and observed changes across the top 20 differentially expressed genes was 0.7910 for TAR, compared with 0.6316 for the uniform mean."
+   },
+   "PPR/PPR1393451": {
+    "id": "PPR/PPR1393451",
+    "title": "PertRake: Calibrated Poisson raking enables efficient single-cell perturbation prediction",
+    "date": "2026-12-15",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1393451",
+    "is_preprint": true,
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 3,
+    "abstract": "Predicting how individual cells respond to chemical perturbations is essential for studying drug mechanisms and untested contexts. Because single-cell sequencing is destructive, treated and control profiles are unpaired, sparse, and noisy, so single networks modeling population shifts and cell distributions simultaneously often trail simple baselines or distort count variance. Yet most chemical exposures remodel gene expression atop existing control co-expression, while population aggregation sharply reduces undersampling noise. Here we present PertRake, which decouples prediction through an explicit population target: a neural anchor predicts treated gene proportions, while a variational autoencoder maps matched control cells onto smooth positive baselines. Calibrated Poisson iterative proportional fitting with empirical library size sampling then adjusts these cells to the target proportions, preserving native co-expression and droplet overdispersion. Across 13,630 Tahoe-100M test conditions covering unseen combinations, cell lines, drugs, and doubly unseen pairs, PertRake ranks first on all four tasks with a compact architecture and fast inference, surpassing larger and slower deep baselines. Even pairing linear ridge regression with Poisson raking outperforms every tested deep baseline, underscoring the strength of calibrated raking. PertRake also recovers single-cell heterogeneity, cell cycle shifts, and pathway differences across cell lines, and generalizes on external datasets."
+   },
+   "arXiv/2612.21315v2": {
+    "id": "arXiv/2612.21315v2",
+    "title": "Macro, a virtual cell model for predicting perturbation responses across cellular contexts",
+    "date": "2026-12-14",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.21315v2",
+    "is_preprint": true,
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 4,
+    "abstract": "A gene knockdown can leave a recognizable transcriptional signature across cell lines even when different downstream genes respond. Predicting which of these changes will persist in a new cellular context is a central challenge for virtual cells. We developed Macro, a virtual cell model that combines measured responses to the same perturbation in other cell lines with gene-level predictions informed by the recipient cell line's basal expression profile. A separate step calibrates response magnitude. We evaluated Macro using seven screens comprising approximately 10.68 million cells across six human cell lines. On 1,357 Jurkat targets, the gap in perturbation discrimination between models trained on HCT116 alone and on five cell lines narrowed by 93% when both had access to the same prior measurements. Across 310 knockdowns in Jurkat and K562, 47,681 target-readout gene pairs reached the effect threshold in at least one line. Of these, 86.4% reached it in only one line, whereas 0.26% reached it in both lines with opposite signs. Across four equally weighted held-out cell lines, Macro ranked first among nine methods in direction fidelity, significant-gene reach and normalized mean absolute error. On 121 HepG2 targets, multi-source Macro achieved higher direction fidelity than direct transfer from K562 (0.6163 versus 0.3884) but lower perturbation discrimination. In a separate comparison with the measured response fixed for each target, amplitude calibration improved the composite score. Adding the learned prediction under matched calibration yielded no clear additional gain. Distinguishing perturbation identity from downstream effects may help prioritize which responses to verify in disease-relevant cells when evaluating therapeutic targets."
    }
   },
   "TRG-OLIGO-DELIVERY-TECH": {
@@ -3772,6 +3885,26 @@
     "url": "https://europepmc.org/article/PMC/PMC13843840",
     "first_seen": "2026-12-12",
     "duplicate_of_title": true
+   },
+   "PMC13873326": {
+    "id": "PMC13873326",
+    "title": "Artificial intelligence-assisted physiologically based pharmacokinetic modeling and large-scale machine learning analysis of tumor delivery of nanoparticles in mice",
+    "date": "2026-10-23",
+    "venue": "Mater Today Adv",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13873326",
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 56
+   },
+   "PMC13876206": {
+    "id": "PMC13876206",
+    "title": "From Molecular Structure to Human Pharmacokinetics: Clearance Prediction Drives Exposure Error in a Hybrid ML-PBPK Workflow",
+    "date": "2026-12-01",
+    "venue": "J Chem Inf Model",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13876206",
+    "first_seen": "2026-12-18",
+    "duplicate_of_title": true
    }
   },
   "TRG-VECTOR-DELIVERY-SOLID-TUMOUR": {},
@@ -3827,6 +3960,16 @@
     "url": "https://europepmc.org/article/PMC/PMC13417341",
     "first_seen": "2026-09-04",
     "duplicate_of_title": true
+   },
+   "PMC13869434": {
+    "id": "PMC13869434",
+    "title": "Allele-specific antisense oligonucleotide with enhanced specificity for Timothy syndrome type 1",
+    "date": "2026-12-15",
+    "venue": "J Clin Invest",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13869434",
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 3
    }
   },
   "TRG-ASO-EFFICACY-ACCESSIBILITY": {
@@ -4773,6 +4916,16 @@
     "url": "https://europepmc.org/article/MED/43153923",
     "first_seen": "2026-12-12",
     "age_days_at_first_seen": 12
+   },
+   "MED/43205669": {
+    "id": "MED/43205669",
+    "title": "Cell-free siRNA-mRNA binding measurements can guide allele-selective siRNA design",
+    "date": "2026-12-17",
+    "venue": "Int J Biol Macromol",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43205669",
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 1
    }
   },
   "TRG-EMC-FUNCTIONAL-MODEL": {
@@ -4963,6 +5116,18 @@
     "first_seen": "2026-12-04",
     "age_days_at_first_seen": 5,
     "abstract": "While AI-driven protein design rapidly generates vast candidate sequences, experimental affinity screening remains a rate-limiting step in drug discovery. Conventional surface plasmon resonance (SPR) provides real-time kinetics but is limited in channel number, requiring weeks to months for large-scale validation and thereby hindering the design-build-test-learn (DBTL) cycle. Here, we report a fully automated 384-Channel throughput metasurface plasmon resonance (MetaSPR) imaging platform designed to address this throughput challenge. The system integrates three key innovations: a semiconductor-enhanced nanoplasmonic chip providing >3-fold signal amplification, an AI-driven machine vision system enabling truly simultaneous kinetics measurement from all 384 channels at 100 Hz, and a multivalent 3D-hydrogel interface that suppresses non-specific adsorption, enabling direct analysis of unpurified samples. An innovative design combining an automated liquid-handling module with a tubeless parallel detection architecture eliminates sequential scanning, reducing large-scale kinetic screening from weeks to hours. Within a single unattended run, the system completes high-throughput screening of 384 crude samples and a 15 \u00d7 15 pairwise epitope binning in 30 minutes, representing a >10-fold efficiency improvement over conventional label-free techniques. To validate its role in the AI loop, we observed conflicting ranking predictions across 141 AI-designed sequences and constructed a 48-candidate adversarial panel to resolve these discrepancies. Screening these binders on our platform (384 kinetic curves in 15 minutes) revealed that physical interface parameters (e.g., ICs) predict experimental K  D with far greater accuracy than conventional AI geometric scores (e.g., pLDDT, ipTM). These results indicate that wet-lab kinetic feedback is needed to correct biases in computational scoring. By aligning wet-lab throughput with computational capacity, this platform provides a scalable basis for closed-loop AI-driven biotherapeutic discovery."
+   },
+   "arXiv/2612.29045v1": {
+    "id": "arXiv/2612.29045v1",
+    "title": "Detecting microplate batch effects during closed-loop experiments in AI self-driving laboratories",
+    "date": "2026-12-17",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.29045v1",
+    "is_preprint": true,
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 1,
+    "abstract": "Many self-driving laboratories (SDLs) for the life sciences conduct experiments in multi well plates, presenting the risk of plate-to-plate variation (known as batch effects). These effects impact how well artificial intelligence-based algorithms automatically select new experiments. However, the field does not yet have diagnostics with known error rates for monitoring closed-loop experiments for batch effects, despite several common techniques for pre-processing plate data. We explore how batch effects, and standard ways of correcting for them, change outcomes in an AI-driven SDL, and the detection performance of 37 candidate diagnostics. We built a closed-loop simulator calibrated to published wet-lab data. We ran 27,000 campaigns crossing batch effect levels, pre-processing methods and learner-acquisition architectures including BacterAI and ART and scored diagnostic performance as well as total regret (missed discoveries versus a baseline). We found that data pre-processing methods impaired model accuracy and performance as much as the batch effect. For example, per-plate centering removed the batch effect but cost ART a fixed 19 percent of discoveries at every magnitude, including zero, by discarding real between-cycle signal. Rank-based diagnostics detected batch effects in every pipeline. Interval-based diagnostics tracked losses in target variables only for learners without an explicit plate term. Whether a diagnostic reads raw or processed data therefore decides what it detects, so the trigger points for each diagnostic should be specified for individual architectures (or a uniform processing approach determined). Closed-loop simulation may supply the context-specific null distributions needed to choose a correction strategy and deploy live monitors in autonomous biological laboratories."
    }
   },
   "TRG-JUNCTION-PHLA": {
@@ -6210,6 +6375,36 @@
     "url": "https://europepmc.org/article/MED/43150877",
     "first_seen": "2026-12-12",
     "age_days_at_first_seen": 4
+   },
+   "PMC13853784": {
+    "id": "PMC13853784",
+    "title": "Clinical outcomes and patterns of failure following definitive radiotherapy and regional hyperthermia in unresectable soft tissue sarcoma: a retrospective cohort analysis",
+    "date": "2026-12-10",
+    "venue": "Radiat Oncol",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13853784",
+    "first_seen": "2026-12-18",
+    "duplicate_of_title": true
+   },
+   "PMC13856893": {
+    "id": "PMC13856893",
+    "title": "Commentary to 'Cardiotoxicity, survival, and dexrazoxane use in patients with soft tissue sarcoma: a Danish population-based cohort study'",
+    "date": "2026-12-08",
+    "venue": "Acta Oncol",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13856893",
+    "first_seen": "2026-12-18",
+    "duplicate_of_title": true
+   },
+   "PMC13873768": {
+    "id": "PMC13873768",
+    "title": "Survival analysis stratified by chemosensitivity and construction of an individualized prognostic prediction model for soft tissue sarcoma: a real-world retrospective cohort study",
+    "date": "2026-12-02",
+    "venue": "Front Oncol",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13873768",
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 16
    }
   },
   "TRG-FEM1B-LINKER-BEARING-STRUCTURE": {
@@ -7839,6 +8034,86 @@
     "first_seen": "2026-12-12",
     "age_days_at_first_seen": 6,
     "abstract": "Artificial intelligence (AI) now excels on dry-lab benchmarks, raising expectations that AI scientists can design and run real experiments. Yet such benchmarks provide cheap, deterministic, resettable feedback, whereas physical discovery proceeds through irreversible closed loops constrained by finite budgets, noisy sensors and drifting hardware. Here we introduce AI Scientists' Last Exam (AISLE), an open, distributed network of automated laboratories that executes agent-proposed experiments on real instruments and returns live measurements to guide every subsequent decision. We evaluated nine language models on closed-loop experimental tasks covering optimization, safety, adaptive robustness and multimodal spectral reasoning, with 4,303 real experiments and 49,033 minutes of experimental time. We find that digital proficiency does not certify laboratory readiness. Models faced a steep sim-to-bench gap: on comparable optimization tasks, success fell from 87% in simulation to 7% on physical hardware, because the simulator lacks the saturation and measurement noise of physical hardware. Even runs that reached their target often failed on safety or diagnosis. In simulated safety tests, 73% of the runs that reached the target violated the safety constraint at least once, and in 35% of all runs the first proposal violated it before any feedback was available. When hardware was perturbed without warning, 62% of runs recovered the target, yet none diagnosed an instrument fault; most attributed the change to sample chemistry instead. No model led across tasks, performance often did not transfer between them, and single-run successes frequently failed to replicate. By scoring complete, repeated trajectories of live laboratory experiments, AISLE makes nature the last verifier on the path towards closed-loop scientific discovery."
+   },
+   "PMC13876773": {
+    "id": "PMC13876773",
+    "title": "AI-agent-driven autonomous research loop for cardiac MRI deep learning model optimization",
+    "date": "2026-12-01",
+    "venue": "Eur Heart J Digit Health",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13876773",
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 17
+   },
+   "PMC13874106": {
+    "id": "PMC13874106",
+    "title": "Digital twins and autonomous platforms for nanomaterials synthesis and discovery",
+    "date": "2026-12-15",
+    "venue": "Discov Nano",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13874106",
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 3
+   },
+   "PPR/PPR1393255": {
+    "id": "PPR/PPR1393255",
+    "title": "SolubilityAI: Autonomous LLM-Driven Research for Aqueous Solubility Prediction",
+    "date": "2026-12-15",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1393255",
+    "is_preprint": true,
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 3,
+    "abstract": "Abstract    Aqueous solubility is a critical physicochemical property in drug discovery, influencing drug absorption and the development of orally administered therapeutics. Herein, we present molecular solubility prediction models developed using large language model (LLM)-based autonomous research agents. Two approaches were employed: a Context-Informed (CI) pipeline, which inherited the code, results, and documented history of an existing project, and a De Novo (DN) pipeline, which received no prior project materials and developed its own workflow from the raw data and benchmark files. The CI pipeline audited the inherited project and identified a previously undocumented model-selection issue, while the DN pipeline independently designed its data curation, partitioning, and applicability-domain procedures. In both pipelines, gradient-boosted trees on Mordred descriptors were the strongest single models (held-out R2 0.853 for CI and 0.870 for DN), and the selected ensembles reached 0.856 and 0.880, respectively, each on its own pipeline\u2019s test set. External Solubility Challenge evaluations yielded comparable performance, with overlapping confidence intervals. Overall, the DN pipeline achieved better internal predictive performance, whereas both approaches demonstrated comparable external generalization. These findings highlight the potential of autonomous research agents for molecular property prediction and the importance of their starting context in shaping scientific discovery. Scientific Contribution This study demonstrates the use of autonomous LLM-based agents for end-to-end molecular property prediction research. By comparing context-informed and de novo approaches, it examines how agent-driven decisions affect model development and evaluation, in addition to delivering a web-based aqueous solubility prediction tool."
+   },
+   "arXiv/2612.25928v2": {
+    "id": "arXiv/2612.25928v2",
+    "title": "Codar-Bio-Bench: Evaluating Autonomous Agents on Open-Ended Bioinformatics Studies with Evidence-Grounded Multimodal Scoring",
+    "date": "2026-12-16",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.25928v2",
+    "is_preprint": true,
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 2,
+    "abstract": "Open-ended bioinformatics studies admit multiple defensible conclusions. Evaluating an autonomous research agent must go beyond the final answer to ask whether each claim is backed by a reproducible analysis and by figures traceable to the data. We introduce Codar-Bio-Bench, 20 public-data studies across six omics areas and three task families, with inputs from under a megabyte to more than ten gigabytes. Agents run analyses in a sandbox and submit a report, claim index, figures, and source tables. Our four-signal protocol combines research outcome, source-table figure verification, execution process, and resource efficiency, using task-specific rubrics, error caps, evidence tiers, and log-matched quotations. We compare eight agent systems on one base model with eight base models inside Codar, over configurations sharing a reference. Both comparisons show the same pattern: score spreads are similar; reproducibility and figure legibility are the shared bottlenecks; outcome and execution quality are only weakly coupled; and score thresholds disagree with the evidence requirement in both directions. More tokens do not reliably improve research, and strong scores can hide missing validation. By separating answer quality from supporting evidence, Codar-Bio-Bench evaluates not only what agents conclude, but how far their analyses entitle them to go. This separation makes such failures visible and actionable rather than hiding them in a single aggregate score."
+   },
+   "arXiv/2612.18769v1": {
+    "id": "arXiv/2612.18769v1",
+    "title": "RSI-Compass: An Extensible Framework for Evaluating Autonomous Research, Self-Improvement, and Recursive Self-Improvement",
+    "date": "2026-12-11",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.18769v1",
+    "is_preprint": true,
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 7,
+    "abstract": "Whether an artificial intelligence (AI) system can learn from its own research experience to become a stronger researcher, and ultimately accelerate its own improvement, is one of the defining open problems of the field. As frontier agents begin executing long-horizon machine learning and scientific workflows, turning self-improvement (SI) and recursive self-improvement (RSI) from speculation into empirical science has become a central challenge. Yet existing evaluations leave a major blind spot: autonomous research benchmarks freeze the agent and grade only a single task outcome, whereas agent self-evolution benchmarks rely on short, simplified tasks that neither reflect real research complexity nor test whether gains transfer or compound. We introduce RSI-Compass, an open, extensible evaluation framework and benchmark suite for measuring autonomous research, self-improvement, and recursive self-improvement under leakage-free controls. Evaluating six frontier research systems and three distinct self-evolution paradigms uncovers three main findings: (i) no single frontier system dominates across AI systems and scientific discovery; (ii) outer-loop self-improvement reliably boosts long-horizon research, enabling a mid-tier agent to rival or surpass stronger static frontier systems; yet (iii) naive evolution is brittle, as aggressive updates trigger negative transfer when target models scale up and harness gains attenuate across environments. Built to be plug-and-play and algorithm-agnostic, RSI-Compass provides open tasks, verifiable containers, and a live leaderboard for researchers building and benchmarking the next generation of self-improving agents. Code: https://github.com/hypervolve-ai/rsi-compass"
+   },
+   "arXiv/2612.18501v1": {
+    "id": "arXiv/2612.18501v1",
+    "title": "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics",
+    "date": "2026-12-11",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.18501v1",
+    "is_preprint": true,
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 7,
+    "abstract": "Can autonomous AI agents make verifiable advances on open problems in physics? Answering this question requires measuring scientific progress when the optimal solution is unknown. We introduce OpenPhysics-Bench, a benchmark of 50 research tasks across seven subdomains of physics, including 41 open research problems. Each task establishes a research reference from the literature or verified results and uses a programmatic verifier to measure further progress. The benchmark is validated through domain-expert review, adversarial verifier testing, and trajectory audits. Using OpenPhysics-Bench, we evaluate 20 model-harness configurations across 1,200 autonomous research runs, with a six-hour budget per task. AI agents advance beyond established research references on 30 of the 41 open problems. Agents are more successful at advancing existing results through rigorous proofs and certified computations than through new constructions or optimization. Beyond benchmark performance, these experiments yield 35 new scientific results identified through independent verification and literature comparison. Among them, agents establish optimal distances for seven quantum error-correcting code-table entries, rigorously prove the existence of periodic three-body orbits, and construct a configuration of five equal positive charges with more equilibrium points than conjectured by Maxwell."
+   },
+   "arXiv/2612.08604v2": {
+    "id": "arXiv/2612.08604v2",
+    "title": "The Autonomous Research Compiler for Physics-Verified Device Design",
+    "date": "2026-12-05",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.08604v2",
+    "is_preprint": true,
+    "first_seen": "2026-12-18",
+    "duplicate_of_title": true,
+    "abstract": "The Autonomous Research Compiler (ARC) compiles 1,388,735 full-text scientific papers into 5,550,692 typed device graphs and runs a physics-verified closed research loop over them. Functional devices such as field-effect sensors, water electrolyzers, batteries, solar cells, and adsorption beds are coupled multi-component assemblies whose literature interleaves multiple devices, controls, and test rigs in prose. Our prior Text-Twin-Translation framework compiled one field-effect sensor template; no existing model or AI agent compiles structured device representations across device classes at corpus scale. Before reading any paper, ARC fixes a schema of 13 device families, 93 device architectures, 231 component roles, and 22 shared physical relations, and its compiler emits only schema-admissible graphs. Over those graphs, an orchestrator allocates compute across six specialist modules, a single universal device twin trained across all 93 architectures ranks component substitutions, and 49 fail-closed physics engines hold sole authority to certify or reject scientific claims. Unlike LLM-only agent workflows, no claim stands without executable physics verification. Across 25 computational co-design problems refereed by physics engines, ARC scores 94.71 against 74.38 and 70.30 for two commercial frontier models equipped with web search and code execution. In all 50 responses, neither frontier model abstained once, even on a negative control whose incomplete physical evidence forbids any claim."
    }
   },
   "TRG-POSE-ORIENTATION-CONVERGENCE": {
@@ -8933,6 +9208,60 @@
     "url": "https://europepmc.org/article/MED/43153923",
     "first_seen": "2026-12-12",
     "age_days_at_first_seen": 12
+   },
+   "PMC13878426": {
+    "id": "PMC13878426",
+    "title": "Compound Kushen injection (\u590d\u65b9\u82e6\u53c2\u6ce8\u5c04\u6db2) inhibits vascular smooth muscle cell proliferation and migration through the epidermal growth factor receptor/phosphoinositide 3-kinase/protein kinase B/mechanistic target of rapamycin signaling pathway to prevent vein graft restenosis based on network pharmacology, molecular docking, and experimental validation",
+    "date": "2026-12-05",
+    "venue": "J Tradit Chin Med",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13878426",
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 13
+   },
+   "PMC13878437": {
+    "id": "PMC13878437",
+    "title": "Preliminary exploration of the potential mechanism of Chaihu Guizhi Ganjiang decoction (\u67f4\u80e1\u6842\u679d\u5e72\u59dc\u6c64) in treating slow transit constipation via network pharmacology, molecular docking, and experimental validation",
+    "date": "2026-12-05",
+    "venue": "J Tradit Chin Med",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13878437",
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 13
+   },
+   "PMC13870903": {
+    "id": "PMC13870903",
+    "title": "Roburic Acid Attenuates Neuronal Damage in Cerebral Ischemic Stroke and Is Associated With IGF1R Signaling: Based on Integrated Network Pharmacology, Molecular Docking and Experimental Validation",
+    "date": "2026-12-01",
+    "venue": "CNS Neurosci Ther",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13870903",
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 17
+   },
+   "PPR/PPR1393622": {
+    "id": "PPR/PPR1393622",
+    "title": "A comprehensive, interaction-level benchmark of nine docking methods for RNA-small molecule complexes: binding affinity, pose prediction, and virtual screening",
+    "date": "2026-12-15",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1393622",
+    "is_preprint": true,
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 3,
+    "abstract": "Structure-based computational docking is widely used for small-molecule drug discovery, but its reliability for RNA targets remains poorly characterized compared to protein targets. Here we present, to our knowledge, the most comprehensive benchmark to date of established docking engines and their native scoring functions on RNA targets, evaluating nine docking-scoring methods (AutoDock6, AutoDock4, Vina, rDock, rDock-solv, Dock6, ICM, Glide, and Glide-NA) across all three major axes of docking performance: (1) correlation between docking score and experimental binding free energy, using a curated PDBbind-derived set of RNA-ligand complexes with verified affinities; (2) pose-prediction accuracy, measured RMSD to crystallographic poses across over 300 complexes curated from the HArnessing RIBOnucleic acid - Small molecule Structures (HARIBOSS) dataset; and (3) virtual screening power, assessed by ROC-AUC and BEDROC against a 651-compound library docked to multiple HIV-1 trans-activation response element RNA (TAR) receptor conformations and against three additional RNA targets from the Repository Of BInders to Nucleic acids (ROBIN) library. We characterize the interaction types (hydrogen bonds, cation-pi/anion contacts, pi-stacking, Magnesium-mediated contacts) that docking programs reproduce or miss, offering a mechanistic explanation for why current scoring functions succeed or fail for RNA. Our results identify program-specific strengths across these metrics and a consistent group of top-performing methods across all three benchmark axes (ICM, Glide-NA, Glide, AutoDock6, and Vina). We also show that across programs the van der Waals term alone recovers most of the affinity and screening signal, evidence that failure of RNA docking arises from scoring rather than sampling, and that electrostatics is the component most in need of reparameterization to improve performance for RNA."
+   },
+   "PPR/PPR1391995": {
+    "id": "PPR/PPR1391995",
+    "title": "Therapeutic Potential of Icariin in Oral Squamous Cell Carcinoma: An Integrated Network Pharmacology, Transcriptomic Validation and Molecular Docking Study",
+    "date": "2026-12-14",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1391995",
+    "is_preprint": true,
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 4,
+    "abstract": "Abstract      Oral squamous cell carcinoma (OSCC) remains a major cause of cancer morbidity, and mechanism-based adjuncts with acceptable toxicity are needed. Icariin, a prenylated flavonol glycoside from   Epimedium   species, is antitumour in several cancers, but its molecular targets in OSCC have not been mapped systematically and several earlier OSCC reports have been retracted. Icariin target evidence was assembled from ChEMBL, BindingDB, PubChem BioAssay, the Comparative Toxicogenomics Database (CTD) and text-mining of 681 non-retracted Europe PMC abstracts, and OSCC-associated genes from Open Targets and CTD. Overlapping genes were analysed by STRING protein\u2013protein interaction networks and g:Profiler enrichment, examined for expression and overall survival in TCGA head and neck squamous cell carcinoma oral cavity tumours (242 tumours, 17 normal samples), and docked with AutoDock Vina 1.2.5 after redocking validation against co-crystal ligands. Of 209 icariin-associated and 820 OSCC-associated genes, 65 were shared. The network (confidence\u2009\u2265\u20090.7; 64 nodes, 636 edges) was led by TP53, AKT1, STAT3, TGFB1, PIK3CA and BCL2, and enrichment was dominated by pathways in cancer, PI3K\u2013Akt, HIF-1, p53, TNF, JAK\u2013STAT and apoptosis signalling. Forty of the 65 genes were differentially expressed in tumours, including MMP9, TGFB1, EGFR and AKT1 (higher) and BCL2 and IL6 (lower); none was prognostic after multiple-testing correction. Redocking reproduced the crystal pose in seven of ten systems, in which icariin scored\u2009\u2212\u20097.4 to \u2212\u20099.4 kcal/mol, approaching the co-crystal ligand for PIK3CA, TNF and the PDE5A control. These computational hypotheses nominate PI3K/AKT-centred signalling and apoptosis control for experimental testing."
    }
   },
   "TRG-COVALENT-EXPOSURE-CRITERION": {
@@ -9803,6 +10132,16 @@
     "url": "https://europepmc.org/article/PMC/PMC13843913",
     "first_seen": "2026-12-12",
     "age_days_at_first_seen": 5
+   },
+   "MED/43179767": {
+    "id": "MED/43179767",
+    "title": "High-efficiency affinity chromatography integrated with mass spectrometry for insulin capture, selectivity profiling, and targeted analysis",
+    "date": "2026-12-10",
+    "venue": "J Chromatogr A",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43179767",
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 8
    }
   },
   "TRG-CONDENSATE-PARTNER-RESOLUTION": {
@@ -10569,6 +10908,30 @@
     "url": "https://europepmc.org/article/PMC/PMC13843239",
     "first_seen": "2026-12-12",
     "duplicate_of_title": true
+   },
+   "PPR/PPR1392271": {
+    "id": "PPR/PPR1392271",
+    "title": "\u03b7\u03b8DNA: A Coarse-Grained Model for Simulating Canonical and Noncanonical DNA Compatible with the SIRAH Force Field",
+    "date": "2026-12-14",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1392271",
+    "is_preprint": true,
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 4,
+    "abstract": "ABSTRACT   The last two decades of coarse-grained (CG) modeling have taken DNA simulations to the microsecond and mesoscale regimes. Unfortunately, most CG models were built around the B-form duplex, and cannot hold the backbone and base orientations found in Z-DNA, G-quadruplexes, junctions, or protein-bound DNA. We present here \u03b7\u03b8DNA, a CG model with seven or eight beads per nucleotide that keeps the Watson\u2013Crick, Hoogsteen, and sugar edges of the bases, and runs in AMBER together with the SIRAH force field for water, ions, and proteins. Backbone and glycosidic conformations are governed by two per-base correction maps (CMAPs) acting on the pseudotorsion pairs \u03b7/\u03b8 and \u03c6/\u03c7, each obtained as the difference between a target mined from 3,862 crystal structures and the free-energy surface of the uncorrected model (computed by two-dimensional umbrella sampling). Over 111 \u03bcs of simulation of 24 systems, we found that the model stays within 1.7\u20134.4 \u00c5 of the experimental structures of B-, A-, and Z-DNA, a hairpin, Holliday junctions, an aptamer, parallel and antiparallel G-quadruplexes with their channel cations, a nucleosome, and a RuvA\u2013junction complex, running at 4\u201313 \u03bcs/day on a single GPU. Under the same protocol, the native SIRAH DNA model is closer to experiment for B-DNA, but loses the base pairs of Z-DNA (9% vs 66% formed) and of a protein-bound junction (34% vs 52%). A system builder, a template-based backmapping tool for noncanonical conformations, and a browser application make the model directly usable with AMBER."
+   },
+   "PPR/PPR1391449": {
+    "id": "PPR/PPR1391449",
+    "title": "oxDNA3: Introducing sequence-dependent curvature and elasticity into a coarse-grained DNA model",
+    "date": "2026-12-12",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1391449",
+    "is_preprint": true,
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 6,
+    "abstract": "DNA sequence encodes not only genetic information but also structural and mechanical information through sequence-dependent variations in duplex geometry and elasticity. These variations give rise to intrinsic curvature, heterogeneous flexibility and sequence-specific responses to mechanical stress that play important roles in genome organisation, protein-DNA interactions and DNA nanotechnology. Existing coarse-grained DNA models generally capture thermodynamics and large-scale mechanics well, but are rarely explicitly designed to reproduce the sequence dependence of DNA shape and elasticity. Here we introduce oxDNA3, a coarse-grained DNA model that incorporates sequence-dependent structure and mechanics into the oxDNA framework. Guided by atomistically informed predictions from cgNA+, experimental measurements and nearest-neighbour thermodynamics, we introduce physically motivated sequence-dependent interactions that generate variations in local geometry and elasticity without imposing target structures through external restraints. The resulting model reproduces sequence-dependent roll, tilt, twist and rise, captures sequence-specific intrinsic curvature and elastic heterogeneity, and yields persistence lengths consistent with experimental measurements while largely retaining the thermodynamic accuracy and computational efficiency of previous oxDNA models. oxDNA3 provides a unified description of DNA thermodynamics, structure and mechanics across multiple length scales, extending the applicability of coarse-grained simulations to problems where sequence-dependent DNA shape and elasticity are central.  PACS numbers   05.10.-a, 45.10.-b, 87.14.gk, 87.15.A-, 87.15.ap"
    }
   },
   "TRG-FUSION-JUNCTION-CLINICAL": {
@@ -11493,6 +11856,26 @@
     "url": "https://europepmc.org/article/MED/43144518",
     "first_seen": "2026-12-12",
     "age_days_at_first_seen": 6
+   },
+   "PMC13857793": {
+    "id": "PMC13857793",
+    "title": "Defining Success in Pancreatic Cancer Vaccination: An Endpoint and Trial-Design Framework for KRAS and Personalized Neoantigen Vaccines",
+    "date": "2026-11-25",
+    "venue": "Cancers (Basel)",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13857793",
+    "first_seen": "2026-12-18",
+    "duplicate_of_title": true
+   },
+   "MED/43193317": {
+    "id": "MED/43193317",
+    "title": "Multimodal fusion-based deep learning model for predicting the response to immunotherapy combined with chemotherapy in cancer",
+    "date": "2026-12-15",
+    "venue": "Gut",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43193317",
+    "first_seen": "2026-12-18",
+    "age_days_at_first_seen": 3
    }
   }
  }
