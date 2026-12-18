@@ -83,11 +83,22 @@ def check_original_alias():
     alias = "10.1097/00006123-199208000-00021"
     key = "PMID:1513440"
     aliases = original_aliases(HERE)
-    assert aliases == {alias: key}
+    assert aliases[alias] == key
+    catalog = "W7241408515"
+    meeting = "DOI:10.1302/1358-992x.2020.11.005"
+    assert aliases[catalog] == meeting
     analyses = HERE.parent / "analyses"
     cat = Catalogue()
     named, _, paired, initial, _ = original_groups(analyses, cat, aliases)
-    assert len(cat.records) + len(aliases) == 2930
+    frozen = {
+        x["record"] for x in read(analyses / "2026-12-16-emc-systematic/inventory.csv")
+    }
+    assert set(cat.records) == (frozen - aliases.keys()) | set(aliases.values())
+    assert meeting in named & paired and meeting not in frozen
+    assert cat.resolve(catalog) == cat.resolve(meeting[4:]) == meeting
+    assert cat.records[meeting]["origin"] == "Original"
+    require_failure(lambda: original_groups(analyses, Catalogue(), {alias: meeting}))
+    require_failure(lambda: original_groups(analyses, Catalogue(), {meeting: key}))
     assert alias not in cat.records and key in named & paired & initial
     for value in (alias, key, "1513440", "doi:10.1227/00006123-199208000-00021"):
         assert cat.resolve(value) == key

@@ -17,35 +17,35 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Assigned records | Fully audited by AI | Full audit coverage | Flagged records | Of those, fully audited | Provisional assignments |
 |---|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 609 | 304 | 49.92% | 170 | 147 | 438 |
-| Tier 2 | 111 | 18 | 16.22% | 9 | 6 | 79 |
-| Tier 3 | 5,750 | 117 | 2.03% | 33 | 30 | 5,648 |
-| Tiers 1 + 2 | 720 | 322 | 44.72% | 179 | 153 | 517 |
+| Tier 1 | 609 | 309 | 50.74% | 175 | 147 | 424 |
+| Tier 2 | 109 | 18 | 16.51% | 10 | 6 | 77 |
+| Tier 3 | 5,751 | 117 | 2.03% | 33 | 30 | 5,648 |
+| Tiers 1 + 2 | 718 | 327 | 45.54% | 185 | 153 | 501 |
 
-**212 records with provisional flags** across the inventory, including 183 fully audited and 29 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
+**218 records with provisional flags** across the inventory, including 183 fully audited and 35 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
 
-Tier 3 targeted or full coverage is 177/5,750 (3.08%). Outside these tiers, 294 records await routing (0 fully audited) and 67 are excluded.
+Tier 3 targeted or full coverage is 178/5,751 (3.10%). Outside these tiers, 294 records await routing (0 fully audited) and 67 are excluded.
 
 These are work assignments. Tiers 1 and 2 require full review. A provisional assignment can change after source review. Tier 3 only needs targeted verification unless escalated.
 
-**All tracked candidates** · 439 of 6,831 fully audited by AI (6.43%). 506 records have a full audit or documented exclusion. 6,325 have neither.
+**All tracked candidates** · 444 of 6,830 fully audited by AI (6.50%). 511 records have a full audit or documented exclusion. 6,319 have neither.
 
-**Review through 2026-12-18** · 6,831 tracked records across all sources, including contextual comparisons.
+**Review through 2026-12-18** · 6,830 tracked records across all sources, including contextual comparisons.
 
-Paired AI screening covers 2,929 of 2,929 canonical original records. 0 still need paired screening. Across all sources, 866 records have at least one claim check (8,085 checks).
+Paired AI screening covers 2,929 of 2,929 canonical original records. 0 still need paired screening. Across all sources, 883 records have at least one claim check (8,280 checks).
 
 | Pending | Partial | Fully audited | Inaccessible | Excluded |
 |---:|---:|---:|---:|---:|
-| 5,914 | 402 | 439 | 9 | 67 |
+| 5,888 | 414 | 444 | 17 | 67 |
 
-Of 402 partial records, 171 have one check and 48 have at least ten. By eligibility, 114 are eligible and 288 await a decision. The two breakdowns overlap.
+Of 414 partial records, 170 have one check and 54 have at least ten. By eligibility, 126 are eligible and 288 await a decision. The two breakdowns overlap.
 
 Checks labelled as conflicting statements include repeat comparisons and contextual studies. They do not count independent errors.
 
 | Current report status | Records with checks | Claim checks | Checks flagging a conflict |
 |---|---:|---:|---:|
-| Partial | 400 | 1,796 | 280 |
-| Fully audited | 439 | 6,167 | 1,071 |
+| Partial | 412 | 1,934 | 290 |
+| Fully audited | 444 | 6,224 | 1,075 |
 | Inaccessible | 2 | 2 | 0 |
 | Excluded | 25 | 120 | 23 |
 
@@ -80,6 +80,8 @@ Keep mixed context, downstream repetitions, uncertain claims and public correcti
 - [Routing rules](tiers.py) use these leads, existing clinical screens, evidence domains, publication dates and citation ranks. Put plausible clinical cases in the full-audit queue for confirmation. Check whether diagnostic-only cases have patient outcomes. Test mixed reports for actual EMC first. Peripheral sources stay visible even when the screen looks negative. The default for an uncertain identity or important positive screening signal is to resolve scope. All automatic assignments are provisional. Never infer eligibility, irrelevance or an error from these labels.
 - [Tier reviews](tier_reviews.csv) hold one current source-based decision per stable record. Add the date, tier, reason, public URL, locator and current claim count. Reviewed means an AI checked the assignment against source evidence or a documented audit. Human verification remains separate. Record a change and its rationale in the dated checkpoint. Use targeted Yes only after documenting all relevant EMC checks and their independent challenge in the linked evidence, with a reopening condition. The tracker requires a current claim count for that credit. Keep a targeted-only record Partial. Reassess on any new evidence and clear stale overrides or exclusions.
 - Each run first finish outstanding priority audits, then cover uncertain records, clinical and research leads and targeted checks. Confirm provisional assignments as originals become available. Save new scope decisions with the checks, surface unknowns and avoid choosing on suspicion of error. Report tier changes apart from new full audits. The builder rejects repeated decision keys after alias resolution.
+
+[Packet 32](../analyses/2026-12-18-emc-followup/README.md) checks existing priority records. Five full audits, one trial moved to context and one catalogue merge leave 391 of 718 priority records unfinished. Two treatment histories moved from Tier 2 to Tier 1. Six newly flagged records add seven groups to the count, including one existing rounding flag now eligible. Citation coverage is 495 of 557 focused records after the merge. No search refresh.
 
 [Packet 31](../analyses/2026-12-18-emc-focus/README.md) begins the priority queue at d11da29dc3. Five completions and one additional Tier 1 safety assessment leave 398 of 720 priority records unfinished at this checkpoint. Two clinical histories moved from Tier 2 to Tier 1. The additional Tier 3 safety source is a targeted check. Ten records newly carry flags. Nineteen new groups and two formerly downstream-only groups enter the count. The citation snapshot is unchanged. Until synthesis, finish existing Tier 1 and 2 records first and add only clinically consequential leads. Hold incidental leads for the multilingual search update before combining results.
 
@@ -155,4 +157,4 @@ Save the independent reading, source locator, discrepancies, resolution and any 
 
 This [tracking decision](plan.txt) follows the six December 16 research packets. The first tracker also includes the diagnosis packet's [context](../analyses/2026-12-16-emc-diagnosis/additions/context.csv) and [citing reports](../analyses/2026-12-16-emc-diagnosis/additions/liu.csv). Six records in candidates.csv reconcile four earlier linked keys and two [forward citations](../analyses/2026-12-16-emc-safety/margin/passages.csv). Run `python -B identifiers.py /path/to/receipts` in this directory on the three external files named by key in [sources.json](sources.json) to replay those metadata lookups. Candidate lists can include an abstract, later report, linked notice or contextual control. Other citation lists remain discovery leads until reconciled. Further searches and report-level decisions are needed before estimating coverage of the full literature.
 
-**Original inventory reconciliation.** The 2,930 frozen rows represent 2,929 reports after [one reviewed alias](original_aliases.csv). The two falx citations resolve to PMID:1513440. Keep the original votes and count each positive screening group once per report. The title group now contains 480 reports and the clinical group retains 629. The batch comparison reports the merge separately from new records. Only merge an unchecked Pending duplicate into a retained key after confirming identity and reconciling the tier leads.
+**Original inventory reconciliation.** The 2,930 frozen rows represent 2,929 reports after the [reviewed falx merge](original_aliases.csv). The original EORS catalogue entry now resolves to its already tracked meeting DOI. This removes a duplicate across inventories and keeps the original screen under the DOI. The two falx citations resolve to PMID:1513440. Keep the original votes and count each positive screening group once per report. The title group now contains 480 reports and the clinical group retains 629. The batch comparison reports the merge separately from new records. Only merge an unchecked Pending duplicate into a retained key after confirming identity and reconciling the tier leads.

@@ -196,8 +196,32 @@ def original_groups(analyses, cat, aliases):
     for r in read(original / "inventory.csv", "record"):
         cat.register(r, original=True)
     # Validate all original identifiers separately before applying reviewed merges.
-    if not (aliases.keys() | set(aliases.values())) <= cat.records.keys():
-        raise ValueError("Original alias decisions must name exact inventory keys")
+    if not aliases.keys() <= cat.records.keys():
+        raise ValueError("Original aliases must start at frozen inventory keys")
+    # A reviewed original can also identify a report already registered later
+    # with a DOI. Keep the DOI and project the original screen onto it.
+    external = set(aliases.values()) - cat.records.keys()
+    if external:
+        for row in read(
+            analyses.parent / "emc-review-progress" / "candidates.csv",
+            "record",
+            "source",
+            "added",
+        ):
+            if row["record"] in external:
+                cat.register(row, original=True)
+        for alias, key in aliases.items():
+            if key in external and (
+                key not in cat.records
+                or any(
+                    not cat.records[key][field]
+                    or cat.records[key][field] != cat.records[alias][field]
+                    for field in ("year", "title")
+                )
+            ):
+                raise ValueError(
+                    f"Verify registered target, title and year for {alias}"
+                )
     named = {
         aliases.get(k, k) for k, r in cat.records.items() if NAME.search(r["title"])
     }
