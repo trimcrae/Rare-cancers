@@ -17,15 +17,15 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Assigned records | Fully audited by AI | Full audit coverage | Flagged records | Of those, fully audited | Full text on hand | Open with text | Provisional assignments |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 615 | 326 | 53.01% | 182 | 154 | 367 | 41 | 404 |
-| Tier 2 | 105 | 21 | 20.00% | 10 | 6 | 34 | 13 | 64 |
+| Tier 1 | 615 | 326 | 53.01% | 182 | 154 | 386 | 60 | 404 |
+| Tier 2 | 105 | 21 | 20.00% | 10 | 6 | 41 | 20 | 64 |
 | Tier 3 | 5,750 | 117 | 2.03% | 33 | 30 | 2,561 | 2,444 | 5,647 |
-| Tiers 1 + 2 | 720 | 347 | 48.19% | 192 | 160 | 401 | 54 | 468 |
-| All candidates | 6,830 | 464 | 6.79% | 225 | 190 | 3,051 | 2,544 | 6,408 |
+| Tiers 1 + 2 | 720 | 347 | 48.19% | 192 | 160 | 427 | 80 | 468 |
+| All candidates | 6,830 | 464 | 6.79% | 225 | 190 | 3,077 | 2,570 | 6,408 |
 
-**54 of 373 unfinished priority records have documented full text.** Figures, supplements or cited sources may still be missing. Unconfirmed records may have public copies.
+**80 of 373 unfinished priority records have documented full text.** Figures, supplements or cited sources may still be missing. Unconfirmed records may have public copies.
 
-Full text on hand includes 2,909 records with file or archive receipts and 142 documented only by full audit dossiers. The count covers complete report versions, including standalone abstracts and registries.
+Full text on hand includes 2,935 records with file or archive receipts and 142 documented only by full audit dossiers. The count covers complete report versions, including standalone abstracts and registries.
 
 **225 records with provisional flags** across the inventory, including 190 fully audited and 35 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
 
@@ -221,6 +221,18 @@ One Semantic Scholar request hit a rate limit and 165 were deferred. The indepen
 - Two other records already had saved sources. The [French radiation study](../analyses/2026-12-16-emc-landmarks/french/sources.json) has a journal copy. A separate HAL manuscript earns no additional credit. Figure E1 and Tables E1–E2 remain open. The [GEIS CTIS record](../analyses/2026-12-18-emc-versions/geis/sources.json) and 23 attachment hashes were verified. It counts once as a registry source. Compare remaining protocol versions.
 
 This was source inventory work only. These receipts supersede earlier requests to find those main texts. They leave audit decisions, scientific checks and outstanding supplements unchanged.
+
+### 18 December 2026 · OpenAlex file recovery
+
+Of 319 unresolved priority texts, 251 had a PMID or DOI for the [PMC ID Converter](https://pmc.ncbi.nlm.nih.gov/tools/id-converter-api/). No PMCID was returned for the 183 PMIDs and 228 DOIs checked, including overlap. The other 68 had neither identifier. This only describes the tested identifiers and date.
+
+The [OpenAlex API](https://api.openalex.org/) can also identify files hosted by OpenAlex. For known work IDs, request `id,has_content,content_urls` on the works endpoint in batches. Check remaining DOI and PMID matches against titles and versions. There were 27 PDF links from 275 work IDs and two additional matches via other identifiers. Reuse these files by SHA-256 in the source pool. If new candidates arise, use only the free allowance, check remaining capacity before requesting content, keep authentication out of URLs and logs, and honor Retry-After. An initial rate limit paused retrieval. Slower requests and waiting for the specified interval allowed the batch to finish.
+
+All 29 PDFs were retrieved into the private source pool. AI readers checked the report identity, version, page range and end matter. Filter [text receipts](text_receipts.csv) for `content.openalex.org` to find the 26 matching main texts in this checkpoint (19 Tier 1, seven Tier 2). These include 22 journal reports or letters, three complete meeting abstracts and one v1 preprint, each for its own record only. The Gao letter has advance pagination. Recheck the issue at synthesis.
+
+Three [held files](openalex_held.csv) remain unconfirmed. The preview needs a released issue comparison, the abstract needs the actual case report and the line-numbered manuscript needs a journal comparison. This pass changed no audit or scientific decision and established no independent human verification.
+
+Start the next clinical batch with the [42-case Japanese study](https://pubmed.ncbi.nlm.nih.gov/12599237/) and the [SEER analysis](https://pubmed.ncbi.nlm.nih.gov/35144048/). Compare the full and subgroup denominators, time origins, risk sets and endpoints against the survival displays. Retrieve the linked supplements for [Huang](https://doi.org/10.1016/j.modpat.2023.100161) and [Dulken](https://doi.org/10.1016/j.modpat.2024.100464) before closing their audits.
 
 ## Sources and boundaries
 
