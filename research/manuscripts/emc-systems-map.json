@@ -1129,6 +1129,30 @@
       ],
       "read_by": [
         {
+          "file": "research/analyses/2026-12-18-emc-precision/handoff.txt",
+          "use": "Require model authentication before interpreting radiation findings.",
+          "classification": "unaffected",
+          "why_unaffected": "The task remains open under any tissue assignment."
+        },
+        {
+          "file": "research/analyses/2026-12-18-emc-precision/radiation/README.md",
+          "use": "Restrict the exposure and staining comparisons to the reported model.",
+          "classification": "survives_relabelled",
+          "correction_marker": "The HEMC-SS label remains uncertain and SW1353 is a separate comparator."
+        },
+        {
+          "file": "research/analyses/2026-12-18-emc-precision/radiation/check.py",
+          "use": "Verify a source label and the structure of the experimental report.",
+          "classification": "unaffected",
+          "why_unaffected": "The code checks what the article calls the material. It makes no disease assignment."
+        },
+        {
+          "file": "research/analyses/2026-12-18-emc-precision/radiation/sources.json",
+          "use": "Identify the source used to check the reported model.",
+          "classification": "unaffected",
+          "why_unaffected": "The accession is provenance only. It does not validate a tumor diagnosis."
+        },
+        {
           "file": "research/analyses/2026-12-17-emc-registry/handoff.txt",
           "use": "Require source checks on the two French theses during the next review.",
           "classification": "unaffected",
