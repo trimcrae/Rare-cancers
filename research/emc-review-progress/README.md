@@ -17,40 +17,40 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Assigned records | Fully audited by AI | Full audit coverage | Flagged records | Of those, fully audited | Full text on hand | Open with text | Provisional assignments |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 615 | 326 | 53.01% | 182 | 154 | 386 | 60 | 404 |
-| Tier 2 | 105 | 21 | 20.00% | 10 | 6 | 41 | 20 | 64 |
+| Tier 1 | 623 | 347 | 55.70% | 200 | 165 | 394 | 47 | 388 |
+| Tier 2 | 97 | 22 | 22.68% | 11 | 6 | 33 | 11 | 58 |
 | Tier 3 | 5,750 | 117 | 2.03% | 33 | 30 | 2,561 | 2,444 | 5,647 |
-| Tiers 1 + 2 | 720 | 347 | 48.19% | 192 | 160 | 427 | 80 | 468 |
-| All candidates | 6,830 | 464 | 6.79% | 225 | 190 | 3,077 | 2,570 | 6,408 |
+| Tiers 1 + 2 | 720 | 369 | 51.25% | 211 | 171 | 427 | 58 | 446 |
+| All candidates | 6,830 | 486 | 7.12% | 244 | 201 | 3,077 | 2,548 | 6,386 |
 
-**80 of 373 unfinished priority records have documented full text.** Figures, supplements or cited sources may still be missing. Unconfirmed records may have public copies.
+**58 of 351 unfinished priority records have documented full text.** Figures, supplements or cited sources may still be missing. Unconfirmed records may have public copies.
 
 Full text on hand includes 2,935 records with file or archive receipts and 142 documented only by full audit dossiers. The count covers complete report versions, including standalone abstracts and registries.
 
-**225 records with provisional flags** across the inventory, including 190 fully audited and 35 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
+**244 records with provisional flags** across the inventory, including 201 fully audited and 43 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
 
 Tier 3 targeted or full coverage is 178/5,750 (3.10%). Outside these tiers, 293 records await routing (0 fully audited) and 67 are excluded.
 
 These are work assignments. Tiers 1 and 2 require full review. A provisional assignment can change after source review. Tier 3 only needs targeted verification unless escalated.
 
-**All tracked candidates** · 464 of 6,830 fully audited by AI (6.79%). 531 records have a full audit or documented exclusion. 6,299 have neither.
+**All tracked candidates** · 486 of 6,830 fully audited by AI (7.12%). 553 records have a full audit or documented exclusion. 6,277 have neither.
 
 **Review through 2026-12-18** · 6,830 tracked records across all sources, including contextual comparisons.
 
-Paired AI screening covers 2,928 of 2,928 canonical original records. 0 still need paired screening. Across all sources, 914 records have at least one claim check (8,805 checks).
+Paired AI screening covers 2,928 of 2,928 canonical original records. 0 still need paired screening. Across all sources, 935 records have at least one claim check (9,407 checks).
 
 | Pending | Partial | Fully audited | Inaccessible | Excluded |
 |---:|---:|---:|---:|---:|
-| 5,850 | 425 | 464 | 24 | 67 |
+| 5,832 | 424 | 486 | 21 | 67 |
 
-Of 425 partial records, 171 have one check and 60 have at least ten. By eligibility, 137 are eligible and 288 await a decision. The two breakdowns overlap.
+Of 424 partial records, 170 have one check and 71 have at least ten. By eligibility, 138 are eligible and 286 await a decision. The two breakdowns overlap.
 
 Checks labelled as conflicting statements include repeat comparisons and contextual studies. They do not count independent errors.
 
 | Current report status | Records with checks | Claim checks | Checks flagging a conflict |
 |---|---:|---:|---:|
-| Partial | 423 | 2,122 | 313 |
-| Fully audited | 464 | 6,561 | 1,101 |
+| Partial | 422 | 2,350 | 336 |
+| Fully audited | 486 | 6,935 | 1,139 |
 | Inaccessible | 2 | 2 | 0 |
 | Excluded | 25 | 120 | 23 |
 
@@ -91,6 +91,8 @@ Keep mixed context, downstream repetitions, uncertain claims and public correcti
 - [Routing rules](tiers.py) use these leads, existing clinical screens, evidence domains, publication dates and citation ranks. Put plausible clinical cases in the full-audit queue for confirmation. Check whether diagnostic-only cases have patient outcomes. Test mixed reports for actual EMC first. Peripheral sources stay visible even when the screen looks negative. The default for an uncertain identity or important positive screening signal is to resolve scope. All automatic assignments are provisional. Never infer eligibility, irrelevance or an error from these labels.
 - [Tier reviews](tier_reviews.csv) hold one current source-based decision per stable record. Add the date, tier, reason, public URL, locator and current claim count. Reviewed means an AI checked the assignment against source evidence or a documented audit. Human verification remains separate. Record a change and its rationale in the dated checkpoint. Use targeted Yes only after documenting all relevant EMC checks and their independent challenge in the linked evidence, with a reopening condition. The tracker requires a current claim count for that credit. Keep a targeted-only record Partial. Reassess on any new evidence and clear stale overrides or exclusions.
 - Each run first finish outstanding priority audits, then cover uncertain records, clinical and research leads and targeted checks. Confirm provisional assignments as originals become available. Save new scope decisions with the checks, surface unknowns and avoid choosing on suspicion of error. Report tier changes apart from new full audits. The builder rejects repeated decision keys after alias resolution.
+
+[Packet 37](../analyses/2026-12-18-emc-recovered/README.md) closes 22 existing priority records including eight earlier partials. Eight Tier 2 records moved to Tier 1. The 351 remaining priorities include 58 with a documented main text, all partial. Check the [missing evidence by paper](../analyses/2026-12-18-emc-recovered/gaps.csv) before repeating any original read. Independent checks separated the 1998 grade survival and metastatic endpoints, and identified an abstract mean that cannot be explained by the median calculation.
 
 [Packet 36](../analyses/2026-12-18-emc-source-recovery/README.md) adds three Tier 1 and two Tier 2 full audits. One existing meeting report entered Tier 1 to check probable case overlap. Two registrations of one Tier 2 article now share a record. The priority backlog fell from 378 to 373. Three newly flagged comparisons come from two papers. The focused pool remains 557 with 495 citation counts and no ranking refresh.
 
@@ -170,7 +172,7 @@ The default offline run (omit `--online`) verifies saved copies and rebuilds the
 
 - Filter `queue.csv` by prior status, then join `routes.csv` on the exact record. Each `object` is the SHA-256 filename in `objects/`. Inspect the file itself before calling it a complete original. A landing page can contain the article, payment instructions or an unrelated redirect. A PDF can be a preview, meeting programme or another version. The tracker’s historical Archived field still describes the initial PMC collection.
 - Preserve all versions in `receipts.jsonl`. Supply reviewed public links in scratch `curated.csv` (record, url, route) and attachment links in `supplements.csv` (record, url). Use the exact published version link for a changed original. For a documented same-URL revision, use a separate version cache and retain the original. Recheck failures only with a new lead. Inspect size, storage and access limits. Keep material gaps open. Store individual pages of large meeting volumes with the original file hash, page and extracted hash.
-- After retrieval, compare the pool with the [packet 36 file receipts](../analyses/2026-12-18-emc-source-recovery/routes.csv) using `python -B research/analyses/2026-12-18-emc-source-recovery/compare_pool.py "$POOL" "$SCRATCH/pool-change.csv"` with a new scratch output. The comparison retains unchanged reports and lists prior blockers alongside tracker instructions. Review any later checkpoint decisions too. New bytes may be a landing page. Reuse unchanged files when a new linked source answers a different question. For the next checkpoint move this comparison forward to its latest verified receipts.
+- After retrieval, compare the pool with the [packet 37 file receipts](../analyses/2026-12-18-emc-recovered/routes.csv) using `python -B research/analyses/2026-12-18-emc-recovered/compare_pool.py "$POOL" "$SCRATCH/pool-change.csv"` with a new scratch output. The comparison retains unchanged reports and lists prior blockers alongside tracker instructions. Review any later checkpoint decisions too. New bytes may be a landing page. Reuse unchanged files when a new linked source answers a different question. For the next checkpoint move this comparison forward to its latest verified receipts.
 - Verify coverage, linked sources and prior decisions before allocating work. Keep a ready list and a separate list of blockers with concrete retrieval leads. Group shared journals, studies and references. Give each paper to one original reader, then use the independent checks below. Refill from the ready list. Keep hard clinical work moving. Aim for 32–35 ready reports in up to five groups to sustain 25 net new priority completions if roughly three quarters can close. This is a planning assumption. Never substitute a quota for review.
 - Compare actual net priority completions against the starting queue, separating moves, exclusions and additions. Record missing originals, supplementary gaps, partial work, challenge outcomes and the reason for any shortfall. Include zero-output runs when evaluating five runs. Use measured usage only. Keep the historical 27.2 all-tier benchmark distinct.
 
@@ -206,9 +208,9 @@ The first retrieval-only pilot checked four Crossref and three OpenAlex entries.
 
 | Public source | What worked | Next check |
 |---|---|---|
-| [Shukla et al., 2019](https://web.archive.org/web/20240910015215id_/https://www.ijmbs.info/index.php/ijmbs/article/download/382/284) | The latest snapshot displayed a waiting page. An earlier capture at the journal's www host contains the DOI and pages 80–83. | Verify case details and the basis for the prognosis statement. |
-| [Sameen et al., 2022](https://web.archive.org/web/20241118115557id_/https://www.editorialmanager.in/index.php/ijhi/article/download/521/570) | A saved journal PDF supplies the DOI and pages 15–19 including the figures and bibliography. | Check clinical follow-up and the review's cited cases. |
-| [Angelucci et al., 2023](https://web.archive.org/web/20250624033213id_/https://www.jclinmedcasereports.com/articles/OJCMCR-2159.pdf) | The eight-page report matches volume 9, issue 40, article 2159. This closes the main-text gap in the [earlier assessment](../analyses/2026-12-18-emc-versions/response/coverage.csv). | Resume this partial review first. Reconstruct the treatment sequence, imaging and pathology definitions before interpreting the response. |
+| [Shukla et al., 2019](https://web.archive.org/web/20240910015215id_/https://www.ijmbs.info/index.php/ijmbs/article/download/382/284) | The latest snapshot displayed a waiting page. An earlier capture at the journal's www host contains the DOI and pages 80–83. | See packet 37, report 35, for the clinical course and limitations. |
+| [Sameen et al., 2022](https://web.archive.org/web/20241118115557id_/https://www.editorialmanager.in/index.php/ijhi/article/download/521/570) | A saved journal PDF supplies the DOI and pages 15–19 including the figures and bibliography. | See packet 37, report 36, for the hand case and references. |
+| [Angelucci et al., 2023](https://web.archive.org/web/20250624033213id_/https://www.jclinmedcasereports.com/articles/OJCMCR-2159.pdf) | The eight-page report matches volume 9, issue 40, article 2159. This closes the main-text gap in the [earlier assessment](../analyses/2026-12-18-emc-versions/response/coverage.csv). | See packet 37, report 37. Keep pathology and imaging response separate. |
 
 The wider pass began after finding Sameen, with 328 priority records lacking documented text. Of those, 100 had a DOI and a year from 2013 onwards, including 74 from 2019 onwards. Querying both applicable publication-link indexes returned 99 empty bioRxiv results, one service error and 74 empty medRxiv results. These queries overlap and cannot establish absence from the servers. Semantic Scholar returned a rate limit after 54 successful lookups and 21 unmatched identifiers. Another 18 had previous receipts, 165 were deferred, and 69 records needed other identifiers or title searches. Resume the deferred group in a later pass. The [source receipts](text_receipts.csv) preserve the versions that actually supplied text. The working queues and request logs remain in scratch.
 
@@ -232,7 +234,7 @@ All 29 PDFs were retrieved into the private source pool. AI readers checked the 
 
 Three [held files](openalex_held.csv) remain unconfirmed. The preview needs a released issue comparison, the abstract needs the actual case report and the line-numbered manuscript needs a journal comparison. This pass changed no audit or scientific decision and established no independent human verification.
 
-Start the next clinical batch with the [42-case Japanese study](https://pubmed.ncbi.nlm.nih.gov/12599237/) and the [SEER analysis](https://pubmed.ncbi.nlm.nih.gov/35144048/). Compare the full and subgroup denominators, time origins, risk sets and endpoints against the survival displays. Retrieve the linked supplements for [Huang](https://doi.org/10.1016/j.modpat.2023.100161) and [Dulken](https://doi.org/10.1016/j.modpat.2024.100464) before closing their audits.
+The [new clinical comparisons](../analyses/2026-12-18-emc-recovered/README.md) cover the 42-case Japanese study and SEER analysis. Their remaining needs include original time records and cited estimates. All eight Huang supplements were checked. Dulken S1 remains outstanding. Resume the pediatric pair and remaining clinical review sections using the [specific source gaps](../analyses/2026-12-18-emc-recovered/gaps.csv).
 
 ## Sources and boundaries
 
