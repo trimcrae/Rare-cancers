@@ -171,11 +171,41 @@ def paired_batch(folder, cat):
         yield key
 
 
-def original_groups(analyses, cat):
+def original_aliases(folder):
+    """Only explicit, direct decisions between frozen inventory keys."""
+    aliases = {}
+    for row in read(
+        folder / "original_aliases.csv",
+        "alias",
+        "canonical",
+        "date",
+        "source",
+        "reason",
+    ):
+        date.fromisoformat(row["date"])
+        if row["alias"] in aliases or not row["source"].startswith("https://"):
+            raise ValueError(f"Check original alias decision {row['alias']}")
+        aliases[row["alias"]] = row["canonical"]
+    if aliases.keys() & set(aliases.values()):
+        raise ValueError("Original aliases must point directly to retained records")
+    return aliases
+
+
+def original_groups(analyses, cat, aliases):
     original = analyses / (BASE + "systematic")
     for r in read(original / "inventory.csv", "record"):
         cat.register(r, original=True)
-    named = {k for k, r in cat.records.items() if NAME.search(r["title"])}
+    # Validate all original identifiers separately before applying reviewed merges.
+    if not (aliases.keys() | set(aliases.values())) <= cat.records.keys():
+        raise ValueError("Original alias decisions must name exact inventory keys")
+    named = {
+        aliases.get(k, k) for k, r in cat.records.items() if NAME.search(r["title"])
+    }
+    for key in aliases:
+        del cat.records[key]
+    for value, key in cat.aliases.items():
+        if key in aliases:
+            cat.aliases[value] = aliases[key]
     for r in read(original / "metadata/linked.csv", "pmid"):
         row = cat.records[cat.resolve(r["pmid"])]
         if not row["title"]:
@@ -245,7 +275,9 @@ def attach_flags(row, roots):
 def collect(folder):
     analyses = folder.parent / "analyses"
     cat = Catalogue()
-    named, archived, paired, initial, table = original_groups(analyses, cat)
+    named, archived, paired, initial, table = original_groups(
+        analyses, cat, original_aliases(folder)
+    )
     # Some context reports and citing papers predate the common additions format.
     extra = [
         analyses / (BASE + "diagnosis") / "additions" / f
@@ -473,7 +505,7 @@ def overview(rows, as_of):
             "",
             f"**Review through {as_of}** · {len(rows):,} tracked records across all sources, including contextual comparisons.",
             "",
-            f"Paired AI screening covers {paired:,} of {len(original):,} original candidates. {len(original) - paired:,} still need paired screening. Across all sources, {checked:,} records have at least one claim check ({sum(int(r['checks']) for r in rows):,} checks).",
+            f"Paired AI screening covers {paired:,} of {len(original):,} canonical original records. {len(original) - paired:,} still need paired screening. Across all sources, {checked:,} records have at least one claim check ({sum(int(r['checks']) for r in rows):,} checks).",
             "",
             "| Pending | Partial | Fully audited | Inaccessible | Excluded |",
             "|---:|---:|---:|---:|---:|",

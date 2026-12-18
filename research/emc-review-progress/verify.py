@@ -19,6 +19,8 @@ from track import (
     apply_decision,
     attach_flags,
     collect,
+    original_aliases,
+    original_groups,
     paired_batch,
     read,
 )
@@ -77,6 +79,31 @@ def check_tiers(sheet, rows):
     assert sum(sheet.cell(i, 2).value for i in (4, 5, 6, 13, 14)) == len(rows)
 
 
+def check_original_alias():
+    alias = "10.1097/00006123-199208000-00021"
+    key = "PMID:1513440"
+    aliases = original_aliases(HERE)
+    assert aliases == {alias: key}
+    analyses = HERE.parent / "analyses"
+    cat = Catalogue()
+    named, _, paired, initial, _ = original_groups(analyses, cat, aliases)
+    assert len(cat.records) + len(aliases) == 2930
+    assert alias not in cat.records and key in named & paired & initial
+    for value in (alias, key, "1513440", "doi:10.1227/00006123-199208000-00021"):
+        assert cat.resolve(value) == key
+    require_failure(lambda: original_groups(analyses, Catalogue(), {alias: "unknown"}))
+    pending = {"status": "Pending", "checks": "0", "paired": "Yes", "clinical": "Yes"}
+    old = {alias: pending, key: dict(pending, clinical="No")}
+    current = {key: pending}
+    change = compare(old, current)
+    assert change["merged"] == 1 and change["added"] == change["net_full"] == 0
+    require_failure(lambda: compare(old, {key: old[key]}))
+    require_failure(lambda: compare(old, {alias: pending}))
+    require_failure(
+        lambda: compare({alias: dict(pending, checks="1"), key: pending}, current)
+    )
+
+
 def check_book():
     rows, _ = collect(HERE)
     assert rows == read(HERE / LEDGER)
@@ -86,8 +113,8 @@ def check_book():
         [r for r in rows if r["origin"] == label]
         for label in ("Original", "Additional")
     ]
-    assert len(original) == 2930 and len(original) + len(added) == len(rows)
-    assert sum(r["named"] == "Yes" for r in original) == 481
+    assert len(original) == 2929 and len(original) + len(added) == len(rows)
+    assert sum(r["named"] == "Yes" for r in original) == 480
     assert sum(r["clinical"] == "Yes" for r in original) == 629
     assert sum(r["paired"] == "Yes" for r in original) >= 2121
     assert sum(int(r["checks"]) for r in rows) >= 1479
@@ -368,7 +395,16 @@ def check_challenge(root):
     decisions = ["rank,record,code_pair,material_pair,route,rationale"]
     votes = ["reader,rank,code,material"]
     rows, new = [], {}
-    for i, abstract in enumerate(["EMC", "Unknown", ""] + ["Other"] * 11, 1):
+    for i, abstract in enumerate(
+        [
+            "EMC",
+            "Unknown",
+            "",
+            "First-In-Human Study in Patients with Advanced Malignancies",
+        ]
+        + ["Other"] * 10,
+        1,
+    ):
         k = "key" + str(i)
         material = "?" if i == 2 else "N"
         digest = hashlib.sha256(f"{i}. Same title\n{abstract}\n".encode()).hexdigest()
@@ -398,7 +434,7 @@ def check_challenge(root):
     new["key4"]["status"] = "Excluded"
     tasks, flags = challenge(root, {}, new, raw)
     screens = {t["rank"] for t in tasks if t["task"] == "screen"}
-    assert {"1", "2", "3"} <= screens and len(screens) == 5
+    assert {"1", "2", "3", "4"} <= screens and len(screens) == 5
     assert (
         flags["material_disagreements"] == 1 and flags.get("type_disagreements", 0) == 0
     )
@@ -470,6 +506,7 @@ def check_challenge(root):
 
 
 if __name__ == "__main__":
+    check_original_alias()
     check_book()
     exercise_flags()
     with tempfile.TemporaryDirectory() as tmp:

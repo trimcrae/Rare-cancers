@@ -11,7 +11,7 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
-from track import HERE, LEDGER, STATES, read, screen_pairs
+from track import HERE, LEDGER, STATES, original_aliases, read, screen_pairs
 
 ROOT = HERE.parents[1]
 REL = (HERE / LEDGER).relative_to(ROOT).as_posix()
@@ -39,11 +39,31 @@ def snapshot(ref):
 
 def compare(old, new):
     lost = old.keys() - new.keys()
-    if lost:
-        raise ValueError(f"Reconcile removed or renamed IDs first: {sorted(lost)}")
+    aliases = original_aliases(HERE) if lost else {}
+    for key in sorted(lost):
+        target = aliases.get(key)
+        if (
+            target not in old
+            or target not in new
+            or old[key].get("status") != "Pending"
+            or old[key].get("checks") != "0"
+            or any(
+                old[key].get(field) == "Yes" and new[target].get(field) != "Yes"
+                for field in (
+                    "paired",
+                    "named",
+                    "clinical",
+                    "initial_clinical",
+                    "clinical_table",
+                    "archived",
+                )
+            )
+        ):
+            raise ValueError(f"Reconcile removed or renamed ID first: {key}")
     if any(
         v.get("paired") == "Yes" and new[k].get("paired") != "Yes"
         for k, v in old.items()
+        if k not in lost
     ):
         raise ValueError("A previously paired screen lost its reading")
     transitions = Counter(
@@ -52,7 +72,8 @@ def compare(old, new):
     gained = sum(v for (a, b), v in transitions.items() if a != FULL and b == FULL)
     reopened = sum(v for (a, b), v in transitions.items() if a == FULL and b != FULL)
     return {
-        "added": len(new) - len(old),
+        "added": len(new.keys() - old.keys()),
+        "merged": len(lost),
         "completed": gained,
         "from_partial": transitions["Partial", FULL],
         "left_full": reopened,
@@ -140,6 +161,7 @@ def sample(keys):
 SIGNAL = re.compile(
     r"chondrosarcom|chondrosarkom|\b(?:EMC|EMCS|NR4A3|EWSR1|SMARCB1|INI1)\b"
     r"|myxoid|soft[\W_]*tissue (?:sarcoma|tumou?r|neoplasm)|\bSTS\b|basket trial|\bNCT\d{8}\b"
+    r"|\b(?:solid tumou?rs?|(?:advanced|metastatic|refractory) (?:solid )?malignanc(?:y|ies)|first[- ]in[- ]human|dose[- ]escalation|phase (?:[123]|i{1,3})[ab]? (?:trial|study))\b"
     r"|软骨肉瘤|軟骨肉腫|хондросарком",
     re.IGNORECASE,
 )

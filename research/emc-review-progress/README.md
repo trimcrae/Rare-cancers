@@ -17,35 +17,35 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Assigned records | Fully audited by AI | Full audit coverage | Flagged records | Of those, fully audited | Provisional assignments |
 |---|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 599 | 293 | 48.91% | 156 | 144 | 468 |
+| Tier 1 | 606 | 299 | 49.34% | 160 | 145 | 454 |
 | Tier 2 | 113 | 18 | 15.93% | 9 | 6 | 81 |
-| Tier 3 | 5,739 | 117 | 2.04% | 33 | 30 | 5,654 |
-| Tiers 1 + 2 | 712 | 311 | 43.68% | 165 | 150 | 549 |
+| Tier 3 | 5,749 | 117 | 2.04% | 33 | 30 | 5,648 |
+| Tiers 1 + 2 | 719 | 317 | 44.09% | 169 | 151 | 535 |
 
-**198 records with provisional flags** across the inventory, including 180 fully audited and 18 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
+**202 records with provisional flags** across the inventory, including 181 fully audited and 21 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
 
-Tier 3 targeted or full coverage is 163/5,739 (2.84%). Outside these tiers, 296 records await routing (0 fully audited) and 67 are excluded.
+Tier 3 targeted or full coverage is 176/5,749 (3.06%). Outside these tiers, 294 records await routing (0 fully audited) and 67 are excluded.
 
 These are work assignments. Tiers 1 and 2 require full review. A provisional assignment can change after source review. Tier 3 only needs targeted verification unless escalated.
 
-**All tracked candidates** · 428 of 6,814 fully audited by AI (6.28%). 495 records have a full audit or documented exclusion. 6,319 have neither.
+**All tracked candidates** · 434 of 6,829 fully audited by AI (6.36%). 501 records have a full audit or documented exclusion. 6,328 have neither.
 
-**Review through 2026-12-18** · 6,814 tracked records across all sources, including contextual comparisons.
+**Review through 2026-12-18** · 6,829 tracked records across all sources, including contextual comparisons.
 
-Paired AI screening covers 2,930 of 2,930 original candidates. 0 still need paired screening. Across all sources, 817 records have at least one claim check (7,716 checks).
+Paired AI screening covers 2,929 of 2,929 canonical original records. 0 still need paired screening. Across all sources, 851 records have at least one claim check (7,869 checks).
 
 | Pending | Partial | Fully audited | Inaccessible | Excluded |
 |---:|---:|---:|---:|---:|
-| 5,948 | 364 | 428 | 7 | 67 |
+| 5,929 | 392 | 434 | 7 | 67 |
 
-Of 364 partial records, 158 have one check and 36 have at least ten. By eligibility, 96 are eligible and 268 await a decision. The two breakdowns overlap.
+Of 392 partial records, 175 have one check and 40 have at least ten. By eligibility, 103 are eligible and 289 await a decision. The two breakdowns overlap.
 
 Checks labelled as conflicting statements include repeat comparisons and contextual studies. They do not count independent errors.
 
 | Current report status | Records with checks | Claim checks | Checks flagging a conflict |
 |---|---:|---:|---:|
-| Partial | 362 | 1,555 | 250 |
-| Fully audited | 428 | 6,039 | 1,059 |
+| Partial | 390 | 1,648 | 260 |
+| Fully audited | 434 | 6,099 | 1,062 |
 | Inaccessible | 2 | 2 | 0 |
 | Excluded | 25 | 120 | 23 |
 
@@ -88,6 +88,8 @@ The [18 December 2026 OpenAlex snapshot](citation_counts.csv) mapped 492 of 554 
 [Packet 26](../analyses/2026-12-18-emc-precision/README.md) extends the same-day snapshot to 493 of 556 focused records. The 2022 model study has 18 citations at rank 109. The pazopanib correction lacks a matched count. The jugular case deposit shares its article’s OpenAlex work and has no independent rank. Top 100 membership did not change.
 
 [Packet 27](../analyses/2026-12-18-emc-eligibility/README.md) adds one 1999 pathology case found through a spelling variant. Citation coverage is 494 of 557 focused records. The top 100 still split 59 in Tier 1 and 41 in Tier 2. The article remains inaccessible.
+
+[Packet 30](../analyses/2026-12-18-emc-attribution/README.md) adds six Tier 1 full audits and 13 Tier 3 targeted verifications. Three new problem groups and one earlier group now eligible add four flagged records. After one falx alias and the 1989 Japanese case, 495 of 558 focused leads have citation data. No exact OpenAlex identity emerged for the Japanese case. Leave its count unknown. The current top 100 split remains 59 Tier 1 and 41 Tier 2.
 
 [Packet 29](../analyses/2026-12-18-emc-horizons/README.md) adds 11 full audits and four contextual candidates. Six newly flagged reports add ten discrepancy groups. One additional report repeats a previous discrepancy and one earlier size concern now qualifies through eligibility. Focused ranking coverage is unchanged.
 
@@ -137,6 +139,8 @@ python -B research/emc-review-progress/batch.py --history 5
 
 The first command compares the worktree ledger with HEAD. Supply `--base REV` to choose the prior tracker revision. It expects canonical new IDs, with recovered titles and separately recorded [rereadings](../analyses/2026-12-17-emc-panels/screen/README.md) accounted for. Reconcile omissions, repeat identifiers, stale votes, lost pairings and mismatched digests at source. Older rosters without contributor IDs can still be replayed by the tracker. They cannot establish reader independence with this helper.
 
+**Linked trials require independent review.** Both strong screens missed a trial link on the [cemiplimab abstract](../analyses/2026-12-18-emc-attribution/safety/README.md). Check cited trials, linked registries and their published supplements even when the abstract omits sarcoma. Suspend routine sampling for those leads. Additional trial text signals in batch.py help route cases. Keep the separate check for known links regardless of wording.
+
 **Strong challenge.** Send the assignment file and corresponding original evidence to a fresh reviewer. Group tasks for each source together. Reuse prior independent checks only when the question and evidence match. The file omits votes, interpretations and dispositions. It includes all new exclusions, non-compatible findings, uncertain screens, disagreements, missing abstracts, non-English or unknown language, rereads and potential EMC or mixed-study signals. The language and term checks are deliberately incomplete and only add work. Include other plausible signals and every proposed correction manually if needed. The helper mixes in a reproducible 10% sample, rounded up separately, of remaining routine screens, compatible checks and new completions. The sample uses the lowest SHA-256 values with a fixed prefix and stable IDs. This operational sample tests for shared misses. It cannot establish recall or error frequency.
 
 Save the independent reading, source locator, discrepancies, resolution and any repeat work in the dated packet. Assignment alone supplies no verification. If a consequential miss emerges, suspend the affected shortcut, have stronger readers recheck its entire affected batch and any dependent claims, then rerun the tracker and checks. Preserve unresolved work as open. An AI challenge never qualifies as independent human review.
@@ -148,3 +152,5 @@ Save the independent reading, source locator, discrepancies, resolution and any 
 ## Sources and boundaries
 
 This [tracking decision](plan.txt) follows the six December 16 research packets. The first tracker also includes the diagnosis packet's [context](../analyses/2026-12-16-emc-diagnosis/additions/context.csv) and [citing reports](../analyses/2026-12-16-emc-diagnosis/additions/liu.csv). Six records in candidates.csv reconcile four earlier linked keys and two [forward citations](../analyses/2026-12-16-emc-safety/margin/passages.csv). Run `python -B identifiers.py /path/to/receipts` in this directory on the three external files named by key in [sources.json](sources.json) to replay those metadata lookups. Candidate lists can include an abstract, later report, linked notice or contextual control. Other citation lists remain discovery leads until reconciled. Further searches and report-level decisions are needed before estimating coverage of the full literature.
+
+**Original inventory reconciliation.** The 2,930 frozen rows represent 2,929 reports after [one reviewed alias](original_aliases.csv). The two falx citations resolve to PMID:1513440. Keep the original votes and count each positive screening group once per report. The title group now contains 480 reports and the clinical group retains 629. The batch comparison reports the merge separately from new records. Only merge an unchecked Pending duplicate into a retained key after confirming identity and reconciling the tier leads.
