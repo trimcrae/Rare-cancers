@@ -17,36 +17,36 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Assigned records | Fully audited by AI | Full audit coverage | Flagged records | Of those, fully audited | Provisional assignments |
 |---|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 583 | 268 | 45.97% | 148 | 135 | 493 |
-| Tier 2 | 113 | 14 | 12.39% | 7 | 4 | 86 |
-| Tier 3 | 5,636 | 117 | 2.08% | 33 | 30 | 5,581 |
-| Tiers 1 + 2 | 696 | 282 | 40.52% | 155 | 139 | 579 |
+| Tier 1 | 592 | 279 | 47.13% | 149 | 136 | 489 |
+| Tier 2 | 114 | 16 | 14.04% | 7 | 4 | 86 |
+| Tier 3 | 5,728 | 117 | 2.04% | 33 | 30 | 5,658 |
+| Tiers 1 + 2 | 706 | 295 | 41.78% | 156 | 140 | 575 |
 
-**188 records with provisional flags** across the inventory, including 169 fully audited and 19 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
+**189 records with provisional flags** across the inventory, including 170 fully audited and 19 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
 
-Tier 3 targeted or full coverage is 140/5,636 (2.48%). Outside these tiers, 298 records await routing (0 fully audited) and 67 are excluded.
+Tier 3 targeted or full coverage is 153/5,728 (2.67%). Outside these tiers, 297 records await routing (0 fully audited) and 67 are excluded.
 
 These are work assignments. Tiers 1 and 2 require full review. A provisional assignment can change after source review. Tier 3 only needs targeted verification unless escalated.
 
-**All tracked candidates** · 399 of 6,697 fully audited by AI (5.96%). 466 records have a full audit or documented exclusion. 6,231 have neither.
+**All tracked candidates** · 412 of 6,798 fully audited by AI (6.06%). 479 records have a full audit or documented exclusion. 6,319 have neither.
 
-**Review through 2026-12-18** · 6,697 tracked records across all sources, including contextual comparisons.
+**Review through 2026-12-18** · 6,798 tracked records across all sources, including contextual comparisons.
 
-Paired AI screening covers 2,930 of 2,930 original candidates. 0 still need paired screening. Across all sources, 750 records have at least one claim check (7,169 checks).
+Paired AI screening covers 2,930 of 2,930 original candidates. 0 still need paired screening. Across all sources, 777 records have at least one claim check (7,382 checks).
 
 | Pending | Partial | Fully audited | Inaccessible | Excluded |
 |---:|---:|---:|---:|---:|
-| 5,902 | 327 | 399 | 2 | 67 |
+| 5,976 | 340 | 412 | 3 | 67 |
 
-Of 327 partial records, 132 have one check and 40 have at least ten. By eligibility, 88 are eligible and 239 await a decision. The two breakdowns overlap.
+Of 340 partial records, 145 have one check and 39 have at least ten. By eligibility, 88 are eligible and 252 await a decision. The two breakdowns overlap.
 
 Checks labelled as conflicting statements include repeat comparisons and contextual studies. They do not count independent errors.
 
 | Current report status | Records with checks | Claim checks | Checks flagging a conflict |
 |---|---:|---:|---:|
-| Partial | 325 | 1,520 | 259 |
-| Fully audited | 399 | 5,528 | 984 |
-| Inaccessible | 1 | 1 | 0 |
+| Partial | 338 | 1,529 | 254 |
+| Fully audited | 412 | 5,731 | 1,012 |
+| Inaccessible | 2 | 2 | 0 |
 | Excluded | 25 | 120 | 23 |
 
 Independent human verification is documented for 0 reports. The number of eligible EMC papers remains open.
@@ -86,6 +86,8 @@ Keep mixed context, downstream repetitions, uncertain claims and public correcti
 The [18 December 2026 OpenAlex snapshot](citation_counts.csv) mapped 492 of 554 initial EMC-focused leads using exact work IDs, DOI or PMID. Missing counts on 62 leads remain blank. Rank by descending cited_by_count with a stable ascending record ID for ties. At launch, rank 100 had 20 citations. Rank 101 also had 20 and was independently in Tier 1. Of the initial top 100, 57 also qualified for Tier 1. Count the remaining 43 in Tier 2. These are provisional priorities among mapped reports. Citation counts change and databases omit reports. They measure neither study validity nor clinical importance.
 
 [Packet 26](../analyses/2026-12-18-emc-precision/README.md) extends the same-day snapshot to 493 of 556 focused records. The 2022 model study has 18 citations at rank 109. The pazopanib correction lacks a matched count. The jugular case deposit shares its article’s OpenAlex work and has no independent rank. Top 100 membership did not change.
+
+[Packet 27](../analyses/2026-12-18-emc-eligibility/README.md) adds one 1999 pathology case found through a spelling variant. Citation coverage is 494 of 557 focused records. The top 100 still split 59 in Tier 1 and 41 in Tier 2. The article remains inaccessible.
 
 Use the earliest public version. The recent window runs from 16 December 2021 through 15 December 2026 inclusive. The display uses the earlier available publication year and the indexed date where available. A 2021 year alone cannot settle inclusion. Check online dates at both boundaries, including print dates in 2027. A recent date only gives priority to EMC-focused work.
 
