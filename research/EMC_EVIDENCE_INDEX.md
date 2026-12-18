@@ -4,7 +4,7 @@ title: EMC research evidence index
 kind: memo
 status: live
 date: 2026-12-13
-last_verified: 2026-12-17
+last_verified: 2026-12-18
 purpose: Connect research decisions to public data, analyses and limitations.
 scope: Dated entries across the EMC program. Older entries retain their original verification scope.
 audience: [external reviewers, maintainers]
@@ -14,7 +14,9 @@ audience: [external reviewers, maintainers]
 
 The December 10, 2026 snapshot is extended by the December 12–17 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
 
-**[Live EMC review tracker](emc-review-progress/README.md)** — Audit every eligible EMC paper. Track screening, claim checks, full audits, access barriers, exclusions and independent human review on every run. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
+**[Live EMC review tracker](emc-review-progress/README.md)** — Under [amendment 3](analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-3--18-december-2026-0112-utc), fully audit clinical evidence and priority research. Verify peripheral reports at the relevant passages and escalate consequential findings. Track provisional tiers, coverage and unresolved assignments on every run. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
+
+**December 18 · Tiered review handoff.** Start with the Full audit list and [tier decisions](emc-review-progress/tier_reviews.csv). Continue incomplete clinical audits, verify mixed cases and assign unclear leads alongside priority research. Keep prior work. Use the [last evidence packet](analyses/2026-12-17-emc-denominators/handoff.txt) for open scientific questions. This change assigns work without adding clinical claims or full audits.
 
 **[December 17 · EMC treatment, cardiac monitoring and diagnostic evidence](analyses/2026-12-17-emc-denominators/README.md)** — 65 further full AI audits. European cardiac monitoring guidance, discordant trial figures, NY-ESO-1 attribution, recurrence times and lung nodule counts. [Evidence table](analyses/2026-12-17-emc-denominators/evidence.csv) · [Human verification questions](analyses/2026-12-17-emc-denominators/priorities.csv) · [Handoff](analyses/2026-12-17-emc-denominators/handoff.txt)
 

@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import io
+import itertools
 import json
 import re
 import subprocess
@@ -63,18 +64,65 @@ def compare(old, new):
     }
 
 
+def tier_changes(old, new):
+    """Show pipeline changes apart from the full audit count in compare()."""
+    if not old or "tier" not in next(iter(old.values())):
+        return {"baseline": True}
+    moved = Counter(
+        (old[k]["tier"], new[k]["tier"])
+        for k in old.keys() & new.keys()
+        if old[k]["tier"] != new[k]["tier"]
+    )
+    return {
+        "moves": {a + " to " + b: n for (a, b), n in sorted(moved.items())},
+        "new_records_by_tier": dict(
+            Counter(new[k]["tier"] for k in new.keys() - old.keys())
+        ),
+        "new_full_by_tier": dict(
+            Counter(
+                v["tier"]
+                for k, v in new.items()
+                if old.get(k, {}).get("status") != FULL and v["status"] == FULL
+            )
+        ),
+        "new_targeted_only": sum(
+            v["targeted"] == "Yes"
+            and v["status"] != FULL
+            and old.get(k, {}).get("targeted") != "Yes"
+            for k, v in new.items()
+        ),
+    }
+
+
 def history(n, ref):
     ref = git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").strip()
     commits = git(
-        "log", "--first-parent", "--format=%H", "-n", str(n + 1), ref, "--", REL
+        "log", "--first-parent", "--format=%H", "-n", str(n + 2), ref, "--", REL
     ).splitlines()
-    if len(commits) != n + 1:
+    if len(commits) < n + 1:
         raise ValueError("Insufficient ledger history for requested comparison")
-    baseline = snapshot(commits[-1])
-    for commit in reversed(commits[:-1]):
-        current = snapshot(commit)
-        yield {"revision": commit[:10], **compare(baseline, current)}
-        baseline = current
+    current = snapshot(commits[0])
+    results = []
+    for commit, previous in itertools.pairwise(commits):
+        baseline = snapshot(previous)
+        # Skip the one schema migration only when every existing field is identical.
+        migration = (
+            "tier" in next(iter(current.values()))
+            and "tier" not in next(iter(baseline.values()))
+            and current.keys() == baseline.keys()
+            and all(
+                current[k].get(f) == v
+                for k, row in baseline.items()
+                for f, v in row.items()
+            )
+        )
+        if not migration:
+            results.append({"revision": commit[:10], **compare(baseline, current)})
+        current = baseline
+        if len(results) == n:
+            yield from reversed(results)
+            return
+    raise ValueError("Insufficient research history for requested comparison")
 
 
 def order(key):
@@ -284,6 +332,8 @@ def main():
         return
     old, new = snapshot(args.base), index(read(HERE / LEDGER, "record", "status"))
     summary = compare(old, new)
+    if not args.packet:
+        summary["tier_changes"] = tier_changes(old, new)
     if args.packet:
         from track import collect
 

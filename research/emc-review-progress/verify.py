@@ -3,11 +3,12 @@
 import csv
 import hashlib
 import json
+import shutil
 import tempfile
 from pathlib import Path
 
 import openpyxl
-from batch import challenge, compare, sample
+from batch import challenge, compare, sample, tier_changes
 from track import (
     BOOK,
     HERE,
@@ -19,7 +20,7 @@ from track import (
     paired_batch,
     read,
 )
-from workbook import COLUMNS
+from workbook import COLUMNS, write_workbook
 
 
 def require_failure(action):
@@ -28,6 +29,45 @@ def require_failure(action):
     except ValueError:
         return
     raise AssertionError("Invalid example was accepted")
+
+
+def check_tiers(sheet, rows):
+    def check_rate(i, count, size):
+        cell = sheet.cell(i, 4)
+        assert cell.number_format == "0.00%"
+        if size:
+            assert cell.data_type == "n" and abs(cell.value - count / size) < 1e-12
+        else:
+            assert cell.value == "—"
+
+    for r in rows:
+        assert (r["tier"] == "Excluded") == (r["status"] == "Excluded")
+        assert r["tier_review"] in ("Provisional", "Reviewed", "Excluded")
+        assert r["targeted"] in ("Yes", "No")
+        assert r["recent"] in ("Yes", "No", "Unknown")
+    for i, label in enumerate(("Tier 1", "Tier 2", "Tier 3", "Tiers 1 + 2"), 4):
+        tiers = ("Tier 1", "Tier 2") if i == 7 else (label,)
+        group = [r for r in rows if r["tier"] in tiers]
+        audited = sum(r["status"] == "Fully audited" for r in group)
+        assert sheet.cell(i, 1).value == label
+        assert sheet.cell(i, 2).value == len(group)
+        assert sheet.cell(i, 3).value == audited
+        check_rate(i, audited, len(group))
+        assert sheet.cell(i, 5).value == sum(
+            r["tier_review"] == "Provisional" for r in group
+        )
+    tier3 = [r for r in rows if r["tier"] == "Tier 3"]
+    remaining = sum(
+        r["targeted"] == "No" and r["status"] != "Fully audited" for r in tier3
+    )
+    assert sheet["B10"].value == len(tier3)
+    assert sheet["C10"].value == len(tier3) - remaining
+    check_rate(10, len(tier3) - remaining, len(tier3))
+    assert sheet["E10"].value == remaining
+    assert sheet["B13"].value == sum(r["tier"] == "Unassigned" for r in rows)
+    assert sheet["B14"].value == sum(r["status"] == "Excluded" for r in rows)
+    assert sheet["B15"].value == len(rows)
+    assert sum(sheet.cell(i, 2).value for i in (4, 5, 6, 13, 14)) == len(rows)
 
 
 def check_book():
@@ -48,13 +88,34 @@ def check_book():
     for name, group in [
         ("Original inventory", original),
         ("Additional records", added),
+        (
+            "Full audit list",
+            sorted(
+                [r for r in rows if r["tier"] in ("Tier 1", "Tier 2")],
+                key=lambda r: (
+                    r["tier"],
+                    r["status"] == "Fully audited",
+                    int(r["citation_rank"] or 10**9),
+                    r["record"],
+                ),
+            ),
+        ),
+        (
+            "Citation top 100",
+            sorted(
+                [r for r in rows if r["citation_rank"]],
+                key=lambda r: int(r["citation_rank"]),
+            )[:100],
+        ),
     ]:
         sheet = book[name]
         assert (
             sheet.auto_filter.ref
+            == f"A3:{openpyxl.utils.get_column_letter(len(COLUMNS))}{len(group) + 3}"
             and sheet.freeze_panes
             and sheet.max_row == len(group) + 3
         )
+        assert [cell.value for cell in sheet[3]] == [label for _, label, _ in COLUMNS]
         for cells, r in zip(sheet.iter_rows(min_row=4), group, strict=True):
             for cell, (key, _, _) in zip(cells, COLUMNS, strict=True):
                 assert cell.data_type != "f"
@@ -62,6 +123,8 @@ def check_book():
                     assert cell.value == ("Yes" if int(r["checks"]) else "No")
                 elif key in ("checks", "conflicts"):
                     assert cell.value == int(r[key])
+                elif key in ("citations", "citation_rank"):
+                    assert cell.value == (int(r[key]) if r[key] else None)
                 elif key in ("source", "evidence"):
                     url = cell.hyperlink
                     target = (
@@ -72,7 +135,8 @@ def check_book():
                     assert target == r[key], (r["record"], key, target)
                 else:
                     assert (cell.value or "") == r[key], (r["record"], key)
-    assert book.sheetnames[0] == "Progress"
+    assert book.sheetnames[:2] == ["Tiers", "Progress"]
+    check_tiers(book["Tiers"], rows)
     progress = book["Progress"]
     for column, group in enumerate((original, added, rows), 2):
         audited = sum(r["status"] == "Fully audited" for r in group)
@@ -156,11 +220,14 @@ def check_book():
             (r["paired"] == "Yes" if i == 4 else int(r["checks"]) > 0) for r in group
         )
     print(
-        "Validated workbook links, filters, status totals and every record against the ledgers."
+        "Validated tier coverage, workbook links, filters, status totals and every record against the ledgers."
     )
 
 
 def exercise(root):
+    for pattern in ("tier*.csv", "citation*.csv"):
+        for path in HERE.glob(pattern):
+            shutil.copyfile(path, root / path.name)
     cat = Catalogue()
     k = cat.register({"record": "sample", "doi": "example"})
     assert cat.resolve("linked:EXAMPLE") == k
@@ -217,6 +284,42 @@ def exercise(root):
     print(
         "Verified alias handling, separate votes and safeguards for completion, access, exclusion and human review."
     )
+
+
+def exercise_tiers(root):
+    """Include an empty tier, overlapping coverage and a targeted-only record."""
+    row = dict.fromkeys((key for key, _, _ in COLUMNS), "")
+    row.update(
+        origin="Original",
+        checks="1",
+        conflicts="0",
+        recent="Unknown",
+        tier_review="Reviewed",
+        tier="Tier 3",
+        status="Partial",
+        targeted="No",
+    )
+    examples = [
+        dict(row, tier="Tier 1", status="Fully audited"),
+        dict(row, tier="Tier 1", tier_review="Provisional"),
+        dict(row, status="Fully audited", targeted="Yes"),
+        dict(row, status="Fully audited"),
+        dict(row, targeted="Yes"),
+        row,
+        dict(row, tier="Unassigned", tier_review="Provisional"),
+        dict(row, tier="Excluded", status="Excluded", tier_review="Excluded"),
+    ]
+    for i, r in enumerate(examples):
+        r["record"] = f"example-{i}"
+    path = root / BOOK
+    write_workbook(path, examples, "2026-12-18")
+    book = openpyxl.load_workbook(path)
+    check_tiers(book["Tiers"], examples)
+    assert book["Tiers"]["D6"].value == 0.5
+    assert book["Tiers"]["D10"].value == 0.75
+    assert book["Progress"]["D4"].value == 0.5
+    examples[-1]["tier"] = "Tier 1"
+    require_failure(lambda: write_workbook(path, examples, "2026-12-18"))
 
 
 def check_challenge(root):
@@ -310,6 +413,20 @@ def check_challenge(root):
         and movement["from_partial"] == movement["left_full"] == 1
     )
     require_failure(lambda: compare(prior, {}))
+    current = {
+        "a": {"tier": "Tier 1", "status": "Fully audited", "targeted": "No"},
+        "b": {"tier": "Tier 3", "status": "Partial", "targeted": "Yes"},
+    }
+    before = {
+        "a": dict(current["a"], tier="Tier 2"),
+        "b": dict(current["b"], targeted="No"),
+    }
+    assert tier_changes(before, current) == {
+        "moves": {"Tier 2 to Tier 1": 1},
+        "new_records_by_tier": {},
+        "new_full_by_tier": {},
+        "new_targeted_only": 1,
+    }
     print(
         "Verified masked review assignments, missed signals, input digests and reopened records."
     )
@@ -319,4 +436,5 @@ if __name__ == "__main__":
     check_book()
     with tempfile.TemporaryDirectory() as tmp:
         exercise(Path(tmp))
+        exercise_tiers(Path(tmp))
         check_challenge(Path(tmp))

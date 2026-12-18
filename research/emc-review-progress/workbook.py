@@ -12,8 +12,15 @@ COLUMNS = (
     ("source", "Source", 13),
     ("year", "Year", 11),
     ("title", "Title", 58),
+    ("tier", "Tier", 17),
     ("status", "Audit status", 18),
     ("eligibility", "Eligibility", 16),
+    ("tier_review", "Tier review", 17),
+    ("tier_basis", "Tier basis", 44),
+    ("targeted", "Targeted verification", 18),
+    ("citations", "Citations", 15),
+    ("citation_rank", "Citation rank", 15),
+    ("recent", "Recent", 14),
     ("human", "Human review", 16),
     ("paired", "Paired screen", 15),
     ("checks", "Checks", 12),
@@ -45,6 +52,8 @@ def _formats(book):
         )
 
     centered = {"align": "center", "bold": True}
+    total = {"bg_color": INK, "font_color": "white", **centered}
+    rate = {"num_format": "0.00%", "font_size": 15, **centered}
     formats = {
         "banner": style(
             bg_color=INK, bold=True, font_color="white", font_size=16, indent=1
@@ -54,6 +63,11 @@ def _formats(book):
         "url": style(underline=True, font_color=TEAL, align="center"),
         "count": style(num_format="#,##0", font_size=12, **centered),
         "share": style(num_format="0.0%", font_size=13, font_color=TEAL, **centered),
+        "full_rate": style(bg_color="#D3F0E7", font_color="#005448", **rate),
+        "target_rate": style(bg_color="#DCEBF9", font_color="#19476D", **rate),
+        "total": style(bg_color=INK, font_color="white", bold=True, indent=1),
+        "total_count": style(num_format="#,##0", font_size=12, **total),
+        "total_rate": style(num_format="0.00%", font_size=15, **total),
     }
     for i, bg in enumerate(("#FFFFFF", "#F3F7F9")):
         formats["text", i] = style(bg_color=bg, indent=1)
@@ -73,7 +87,7 @@ def _sheet(book, fmt, sheet, title, note, widths, headers):
     view = book.add_worksheet(sheet)
     view.hide_gridlines(2)
     view.set_zoom(85)
-    view.set_tab_color(INK if sheet == "Overview" else TEAL)
+    view.set_tab_color(INK if sheet == "Tiers" else TEAL)
     view.set_landscape()
     view.fit_to_pages(1, 0)
     view.repeat_rows(0, 2)
@@ -89,6 +103,130 @@ def _sheet(book, fmt, sheet, title, note, widths, headers):
         view.set_column(j, j, width)
         view.write_string(2, j, header, fmt["head"])
     return view
+
+
+def _tiers(book, fmt, rows, as_of):
+    sheet = _sheet(
+        book,
+        fmt,
+        "Tiers",
+        f"EMC literature review    /    Audit coverage by tier    /    {as_of}",
+        "The full audit rate divides completed AI audits by all records in each tier. Provisional assignments guide review and do not establish eligibility. Human verification is separate.",
+        [26, 14, 17, 19, 17, 48],
+        [
+            "Review tier",
+            "Records",
+            "Fully audited",
+            "% fully audited",
+            "Provisional",
+            "Review plan",
+        ],
+    )
+    sheet.fit_to_pages(1, 1)
+    groups = {
+        name: [r for r in rows if r["tier"] == name]
+        for name in ("Tier 1", "Tier 2", "Tier 3", "Unassigned", "Excluded")
+    }
+    if sum(map(len, groups.values())) != len(rows) or any(
+        (r["tier"] == "Excluded") != (r["status"] == "Excluded") for r in rows
+    ):
+        raise ValueError("Check tier assignments and exclusions")
+
+    def coverage(i, label, size, count, extra, detail, rate):
+        total = rate == "total_rate"
+        text = fmt["total"] if total else fmt["text", i % 2]
+        number = fmt["total_count" if total else "count"]
+        sheet.set_row(i, 41)
+        sheet.write_string(i, 0, label, text)
+        sheet.write_row(i, 1, [size, count], number)
+        sheet.write(i, 3, count / size if size else "—", fmt[rate])
+        sheet.write_number(i, 4, extra, number)
+        sheet.write_string(i, 5, detail, text)
+
+    for i, (label, group, detail) in enumerate(
+        [
+            ("Tier 1", groups["Tier 1"], "Mandatory full audit of clinical reports."),
+            ("Tier 2", groups["Tier 2"], "Full audit of priority reports."),
+            ("Tier 3", groups["Tier 3"], "Targeted verification unless escalated."),
+            (
+                "Tiers 1 + 2",
+                groups["Tier 1"] + groups["Tier 2"],
+                "Combined full audit rate for both priority tiers. Each record counts once.",
+            ),
+        ],
+        3,
+    ):
+        coverage(
+            i,
+            label,
+            len(group),
+            sum(r["status"] == "Fully audited" for r in group),
+            sum(r["tier_review"] == "Provisional" for r in group),
+            detail,
+            "total_rate" if label == "Tiers 1 + 2" else "full_rate",
+        )
+
+    sheet.set_row(8, 34)
+    sheet.write_row(
+        8,
+        0,
+        [
+            "Tier 3 target",
+            "Records",
+            "Covered",
+            "% covered",
+            "Outstanding",
+            "What counts as coverage",
+        ],
+        fmt["head"],
+    )
+    targeted = groups["Tier 3"]
+    covered = sum(
+        r["targeted"] == "Yes" or r["status"] == "Fully audited" for r in targeted
+    )
+    coverage(
+        9,
+        "Targeted verification",
+        len(targeted),
+        covered,
+        len(targeted) - covered,
+        "A targeted verification or a full audit covers the record. Count each record once.",
+        "target_rate",
+    )
+
+    sheet.set_row(11, 30)
+    sheet.write_row(11, 0, ["Inventory", "Records"], fmt["head"])
+    sheet.merge_range("C12:F12", "How the totals relate", fmt["head"])
+    for i, (label, size, detail) in enumerate(
+        [
+            (
+                "Unassigned",
+                len(groups["Unassigned"]),
+                "Awaiting a tier assignment. These records fall outside all three tier denominators.",
+            ),
+            (
+                "Excluded",
+                len(groups["Excluded"]),
+                "Exclusions count toward resolution on Progress. They earn no audit or verification credit.",
+            ),
+            (
+                "All tracked records",
+                len(rows),
+                "The three tiers plus unassigned and excluded records. New records and revised assignments can change coverage.",
+            ),
+        ],
+        12,
+    ):
+        sheet.set_row(i, 35)
+        sheet.write_string(i, 0, label, fmt["text", i % 2])
+        sheet.write_number(i, 1, size, fmt["count"])
+        sheet.merge_range(i, 2, i, 5, detail, fmt["text", i % 2])
+    sheet.set_row(16, 40)
+    sheet.merge_range(
+        "A17:F17",
+        "Filter Original inventory and Additional records by Tier, Tier review and Audit status. See Tier basis for the reason. Blank citation counts or ranks mean the value is unknown.",
+        fmt["note"],
+    )
 
 
 def _progress(book, fmt, rows, original, added, as_of):
@@ -133,7 +271,7 @@ def _progress(book, fmt, rows, original, added, as_of):
     sheet.write_string(
         3,
         4,
-        "Use All sources for the headline. Divide resolved records by all tracked records. Human verification is separate.",
+        "Resolution includes exclusions. See Tiers for full audit rates and targeted verification.",
         fmt["note"],
     )
     counts(
@@ -170,7 +308,7 @@ def _progress(book, fmt, rows, original, added, as_of):
         9,
         "Eligible and unfinished",
         lambda r: r["eligibility"] == "Eligible" and r["status"] != "Fully audited",
-        "These reports need further work. Others may become eligible as screening continues.",
+        "These reports lack a full audit. Check the tier to see which work is required.",
     )
     counts(
         10,
@@ -284,7 +422,7 @@ def _progress(book, fmt, rows, original, added, as_of):
         26,
         "Eligible and unfinished",
         lambda r: r["status"] == "Partial" and r["eligibility"] == "Eligible",
-        "These reports need full coverage. Their remaining work is listed by record.",
+        "See each record for the review tier and remaining work.",
     )
 
 
@@ -294,7 +432,7 @@ def _overview(book, fmt, rows, original, added, as_of):
         fmt,
         "Overview",
         f"EMC literature review    /    {as_of}",
-        "The goal is to audit every eligible EMC paper. These groups overlap. A check can address just one statement. The total number of eligible papers remains open.",
+        "These screening and claim checks overlap. A check can address just one statement. See Tiers for full audit rates and targeted verification. The total number of eligible papers remains open.",
         [33, 15, 15, 15, 65],
         [
             "Screening and checks",
@@ -437,8 +575,9 @@ def _records(book, fmt, name, rows, note):
     for i, row in enumerate(rows, 3):
         lines = 2
         for col, (key, _, width) in enumerate(COLUMNS):
-            if key in ("checks", "conflicts"):
-                sheet.write_number(i, col, int(row[key]), fmt["short", i % 2])
+            if key in ("checks", "conflicts", "citations", "citation_rank"):
+                if row[key]:
+                    sheet.write_number(i, col, int(row[key]), fmt["short", i % 2])
                 continue
             if key in ("source", "evidence"):
                 if row[key]:
@@ -461,7 +600,7 @@ def _records(book, fmt, name, rows, note):
             else:
                 value = row[key]
             style = fmt["short", i % 2]
-            if key in ("record", "title", "next_step", "note"):
+            if key in ("record", "title", "tier_basis", "next_step", "note"):
                 style = fmt["text", i % 2]
                 lines = max(
                     lines,
@@ -470,7 +609,7 @@ def _records(book, fmt, name, rows, note):
                         for line in value.splitlines()
                     ),
                 )
-            elif key in ("status", "human"):
+            elif key in ("tier", "status", "human"):
                 style = fmt.get(value, style)
             if value:
                 sheet.write_string(i, col, value, style)
@@ -495,8 +634,36 @@ def write_workbook(path, rows, as_of):
             }
         )
         fmt = _formats(book)
+        _tiers(book, fmt, rows, as_of)
         _progress(book, fmt, rows, original, added, as_of)
         _overview(book, fmt, rows, original, added, as_of)
+        priorities = sorted(
+            (r for r in rows if r["tier"] in ("Tier 1", "Tier 2")),
+            key=lambda r: (
+                r["tier"],
+                r["status"] == "Fully audited",
+                int(r["citation_rank"] or 10**9),
+                r["record"],
+            ),
+        )
+        _records(
+            book,
+            fmt,
+            "Full audit list",
+            priorities,
+            "Tiers 1 and 2 together. Open items appear first within each tier. Filter by status or tier review. This list repeats inventory records.",
+        )
+        ranked = sorted(
+            (r for r in rows if r["citation_rank"] and int(r["citation_rank"]) <= 100),
+            key=lambda r: int(r["citation_rank"]),
+        )
+        _records(
+            book,
+            fmt,
+            "Citation top 100",
+            ranked,
+            "Provisional OpenAlex ranking among matched EMC-focused reports. Ties use the stable record ID. Tier 1 takes precedence. Citation counts do not establish quality.",
+        )
         _records(
             book,
             fmt,

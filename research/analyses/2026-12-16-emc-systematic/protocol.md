@@ -4,7 +4,7 @@ title: How to verify a result in an EMC paper
 kind: memo
 status: live
 date: 2026-12-16
-last_verified: 2026-12-16
+last_verified: 2026-12-18
 purpose: Define eligibility, tests, decisions and synthesis before reviewing the new record set.
 scope: Dated working protocol for a systematic review of reporting accuracy in human EMC literature.
 audience: [external reviewers, maintainers]
@@ -58,3 +58,16 @@ Extend the inventory to errors in **any EMC scholarly paper**. Keep patient-faci
 This expansion followed the clinical screen, checks of external datasets in the prognostic study and a finding that lab articles can also make consequential clinical statements. It was informed by these observations. Apply the same dates, public evidence and challenge rules. Check disease and sample identity, accession and sample mappings, comparator choice, independence of observations, methods versus figures and captions, units, scales, statistical reporting and agreement with deposited data. Preserve valid analyses and unrecoverable outcomes. Experimental effects must remain distinct from patient benefit. Keep research-only work out of clinical denominators. The original search is a starting set. Extend retrieval through disease aliases, datasets and study families before claiming coverage. Apply the new eligibility rules prospectively and revisit all earlier decisions.
 
 The first original laboratory report selected for calibration was the first matched L proposal with a PMC ID in the PubMed order, rank 77. Its clinical background was already known to require checking. The external comparator checks in the biomarker study also inform the research stream. Neither can estimate error frequency.
+
+
+## Scope amendment 3 · 18 December 2026, 01:12 UTC
+
+This amendment follows 327 full AI audits. It changes the depth of future review to concentrate effort on clinical evidence. The original search, votes, decisions, complete audits, research stream and 15 December 2026 publication cutoff remain intact. The change was made after seeing results. Report that timing in any synthesis.
+
+1. **Tier 1 requires full review.** Include all reports of EMC treatment outcomes, metastases, recurrence, survival or prognosis, all EMC trials and retrospective cohorts, clinical guidelines addressing EMC, major EMC reviews and evidence supporting clinical recommendations, in any language or year through cutoff. A mixed study reporting applicable data qualifies even if EMC appears only in a table, figure, supplement or a later diagnostic revision. Check every applicable result. Keep trial eligibility, actual treatment and individual outcomes distinct.
+2. **Tier 2 has priority for full review.** Include the 100 most cited identifiable EMC-focused reports in the recorded citation snapshot, EMC-specific work first published in the five years through cutoff (16 December 2021 to 15 December 2026 inclusive), and foundational diagnostic, pathology and molecular studies. Examples include work establishing tumor identity, defining a recurrent fusion or validating a diagnostic test. Check borderline online dates and uncertain identities. Count Tier 1 overlaps once in Tier 1 and retain their citation ranks.
+3. **Tier 3 requires targeted verification.** This includes incidental mixed studies, peripheral or general research, secondary uses of flagged findings and other contextual leads. Locate the relevant text, tables, figures, supplements and original citations. Check whether there are EMC participants, results, clinically relevant statements or source errors. Record the exact claim or absence of attributable data, supporting and contrary evidence, any unknowns and a reopening condition. Escalate consequential findings immediately. Use Tier 1 for clinical results or recommendations and Tier 2 for foundational research. Keep incomplete work open. Check a source in full when needed to resolve scope or significance.
+
+Use the highest applicable priority. Follow all direct leads including negative studies, contradictory findings and non-English reports. Account for genuinely unclear cases separately. A search hit, a missing citation count, or a provisional tier cannot justify an exclusion. Scope review, scientific eligibility, completed full audits, targeted verification and independent human verification are distinct. Keep the original full-audit standard and the requirement to evaluate every relevant public EMC observation for a clinical or manuscript claim. Trace forwarded errors to the root and preserve reversals.
+
+The [tracker](../../emc-review-progress/README.md) records the routing rules, decisions and citation snapshot. Freeze the work list and resolve outstanding eligibility, overlaps, dates, evidence gaps and human review before describing coverage in a manuscript. Report the three work streams separately. Do not estimate literature-wide error rates from targeted checks or selected full audits.

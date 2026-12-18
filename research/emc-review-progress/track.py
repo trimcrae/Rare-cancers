@@ -11,6 +11,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 
+from tiers import DIRECT, assign, summary
 from workbook import write_workbook
 
 HERE = Path(__file__).resolve().parent
@@ -258,6 +259,8 @@ def collect(folder):
                 if entry["title"] != change["prior"] or not all(change.values()):
                     raise ValueError("Check title amendment " + change["record"])
                 entry["title"] = change["title"]
+    direct = set()
+    signals = {}
     conflicts = Counter()
     counts = Counter()
     seen = set()
@@ -265,6 +268,11 @@ def collect(folder):
     for p in packets:
         if (p / "screen/roster.csv").exists():
             paired.update(paired_batch(p / "screen", cat))
+            for repeat in (False, True):
+                if repeat and not (p / "screen/updates.csv").exists():
+                    continue
+                for r, decision in screen_pairs(p / "screen", repeat=repeat):
+                    signals[cat.resolve(r["record"])] = decision["material_pair"]
         file = p / "evidence.csv"
         if not file.is_file():
             continue
@@ -274,6 +282,8 @@ def collect(folder):
             seen.add(r["id"])
             k = cat.resolve(r["record"], r["report"])
             counts[k] += 1
+            if r.get("stream") == "primary" and DIRECT.search(r.get("domain", "")):
+                direct.add(k)
             if r["status"] == "conflict_as_printed":
                 conflicts[k] += 1
             if not cat.records[k]["source"]:
@@ -329,6 +339,7 @@ def collect(folder):
         decided.add(k)
         dates.append(date.fromisoformat(decision["date"]))
         apply_decision(cat.records[k], decision, folder.parent)
+    dates.append(assign(folder, cat, direct, signals))
     rows = sorted(
         cat.records.values(),
         key=lambda r: (
@@ -417,7 +428,9 @@ def overview(rows, as_of):
     confirmed = sum(r["eligibility"] == "Eligible" for r in partial)
     return "\n".join(
         [
-            f"**{resolved / len(rows):.2%} of known records resolved by AI** · {counts['Fully audited']:,} fully audited + {counts['Excluded']:,} excluded = {resolved:,} of {len(rows):,}. {len(rows) - resolved:,} remain open.",
+            summary(rows),
+            "",
+            f"**All tracked candidates** · {counts['Fully audited']:,} of {len(rows):,} fully audited by AI ({counts['Fully audited'] / len(rows):.2%}). {resolved:,} records have a full audit or documented exclusion. {len(rows) - resolved:,} have neither.",
             "",
             f"**Review through {as_of}** · {len(rows):,} tracked records across all sources, including contextual comparisons.",
             "",

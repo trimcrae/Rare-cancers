@@ -4,20 +4,31 @@ title: How far has the EMC literature review progressed?
 kind: memo
 status: live
 date: 2026-12-16
-last_verified: 2026-12-17
+last_verified: 2026-12-18
 purpose: Track every candidate from discovery through full audit with independent human review recorded separately.
 scope: The original EMC systematic search and subsequent registered reports, including contextual comparisons.
 audience: [maintainers, external reviewers]
 ---
 
-# Audit every eligible EMC paper
+# EMC review progress by priority
 
 [Download the Excel tracker](EMC-review-progress.xlsx) · [Filter the records on GitHub](progress.csv) · [Review protocol and amendments](../analyses/2026-12-16-emc-systematic/protocol.md) · [Evidence index](../EMC_EVIDENCE_INDEX.md)
 
 <!-- coverage:start -->
-**6.01% of known records resolved by AI** · 327 fully audited + 57 excluded = 384 of 6,390. 6,006 remain open.
+| Review tier | Assigned records | Fully audited by AI | Full audit coverage | Provisional assignments |
+|---|---:|---:|---:|---:|
+| Tier 1 | 529 | 211 | 39.89% | 520 |
+| Tier 2 | 99 | 5 | 5.05% | 94 |
+| Tier 3 | 5,389 | 111 | 2.06% | 5,383 |
+| Tiers 1 + 2 | 628 | 216 | 34.39% | 614 |
 
-**Review through 2026-12-17** · 6,390 tracked records across all sources, including contextual comparisons.
+Tier 3 targeted or full coverage is 111/5,389 (2.06%). Outside these tiers, 316 records await routing (0 fully audited) and 57 are excluded.
+
+These are work assignments. Tiers 1 and 2 require full review. A provisional assignment can change after source review. Tier 3 only needs targeted verification unless escalated.
+
+**All tracked candidates** · 327 of 6,390 fully audited by AI (5.12%). 384 records have a full audit or documented exclusion. 6,006 have neither.
+
+**Review through 2026-12-18** · 6,390 tracked records across all sources, including contextual comparisons.
 
 Paired AI screening covers 2,930 of 2,930 original candidates. 0 still need paired screening. Across all sources, 621 records have at least one claim check (6,442 checks).
 
@@ -41,7 +52,9 @@ Independent human verification is documented for 0 reports. The number of eligib
 
 ## What counts as progress?
 
-The goal is a full audit of every identifiable eligible paper on extraskeletal myxoid chondrosarcoma (EMC), in every language and across the clinical, secondary and research streams. Aim to account for every candidate. Keep reports from the same study linked. The protocol cutoff remains 15 December 2026. Tag later material in the dated research packet and keep it separate in any synthesis. New searches can expand the queue. A paper may have no errors. The unit here is a bibliographic record, distinct from a patient, a study or an independent error.
+Under [amendment 3](../analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-3--18-december-2026-0112-utc), account for every candidate in every language. Tier 1 covers clinical results, trials, retrospective cohorts, guidelines, major reviews and evidence behind recommendations. Tier 2 covers highly cited or recent EMC-focused reports and foundational diagnostic, pathology and molecular research. Tier 3 covers mixed, peripheral and citing sources needing specific checks. Escalate clinically consequential results immediately. Retain the 15 December 2026 cutoff and track later evidence separately.
+
+The unit is one canonical report record, including registries, abstracts, versions and other source records. The tracker cannot tell us the final number of eligible papers or independent studies. Keep related records linked. The Tiers tab shows the counts and full audit rates. In the Full audit list tab, filter by tier or status. The Citation top 100 tab shows the ranking before overlap with Tier 1 is removed. Both lists reuse inventory records.
 
 | Audit status | Interpretation |
 |---|---|
@@ -51,7 +64,22 @@ The goal is a full audit of every identifiable eligible paper on extraskeletal m
 | Inaccessible | A documented retrieval barrier blocks the audit. Record what was tried and a concrete reopening route. Missing XML alone cannot establish this. |
 | Excluded | A documented ineligibility decision under all protocol amendments with a reason. AI screening votes alone cannot exclude a report. |
 
-**What counts as done?** The first tab divides full AI audits plus documented exclusions by all currently tracked records. Pending, partial and inaccessible records stay open. Reopened decisions and new discoveries can reduce the percentage. Each bibliographic record has the same weight even though a short exclusion takes less work than a large cohort audit. This measures progress through known records. The final eligible denominator and remaining time are unknown. Human verification is separate.
+**What counts as done?** Full audit coverage divides records marked Fully audited by every assigned record in the group, including provisional assignments and inaccessible papers. The combined rate uses the pooled numerator and denominator for Tiers 1 and 2. Tier 3 has a separate measure counting either a full audit or documented targeted verification once. A single check cannot earn automatic credit. Unassigned records await routing. Exclusions contribute only to the older Progress tab's separate inventory resolution measure. Earlier full audits keep their status even in Tier 3.
+
+## How reports enter a tier
+
+- [Tier leads](tier_scope.csv) store provisional judgments from public metadata and previous evidence. The focus field identifies likely EMC-specific reports, using multilingual titles, historical names and selected fusion literature. A broad comparison, animal model, index entry, dataset or title naming an EMC mimic need not be an EMC-focused paper. For the first pass keep ambiguous names and possible duplicate citations for verification. Reconcile aliases without deleting versions.
+- [Routing rules](tiers.py) use these leads, existing clinical screens, evidence domains, publication dates and citation ranks. Put plausible clinical cases in the full-audit queue for confirmation. Check whether diagnostic-only cases have patient outcomes. Test mixed reports for actual EMC first. Peripheral sources stay visible even when the screen looks negative. The default for an uncertain identity or important positive screening signal is to resolve scope. All automatic assignments are provisional. Never infer eligibility, irrelevance or an error from these labels.
+- [Tier reviews](tier_reviews.csv) hold one current source-based decision per stable record. Add the date, tier, reason, public URL, locator and current claim count. Reviewed means an AI checked the assignment against source evidence or a documented audit. Human verification remains separate. Record a change and its rationale in the dated checkpoint. Use targeted Yes only after documenting all relevant EMC checks and their independent challenge in the linked evidence, with a reopening condition. The tracker requires a current claim count for that credit. Keep a targeted-only record Partial. Reassess on any new evidence and clear stale overrides or exclusions.
+- Each run first finish outstanding priority audits, then cover uncertain records, clinical and research leads and targeted checks. Confirm provisional assignments as originals become available. Save new scope decisions with the checks, surface unknowns and avoid choosing on suspicion of error. Report tier changes apart from new full audits. The builder rejects repeated decision keys after alias resolution.
+
+## Citation and date snapshot
+
+The [18 December 2026 OpenAlex snapshot](citation_counts.csv) mapped 492 of 554 initial EMC-focused leads using exact work IDs, DOI or PMID. Missing counts on 62 leads remain blank. Rank by descending cited_by_count with a stable ascending record ID for ties. At launch, rank 100 had 20 citations. Rank 101 also had 20 and was independently in Tier 1. Of the initial top 100, 57 also qualified for Tier 1. Count the remaining 43 in Tier 2. These are provisional priorities among mapped reports. Citation counts change and databases omit reports. They measure neither study validity nor clinical importance.
+
+Use the earliest public version. The recent window runs from 16 December 2021 through 15 December 2026 inclusive. The display uses the earlier available publication year and the indexed date where available. A 2021 year alone cannot settle inclusion. Check online dates at both boundaries, including print dates in 2027. A recent date only gives priority to EMC-focused work.
+
+The [OpenAlex query receipts](citation_sources.json) include exact public requests, retrieval times and SHA-256 digests. The [original inventory](../analyses/2026-12-16-emc-systematic/inventory.csv) supplies the existing work links. Refresh at synthesis or on important new discoveries. Query OpenAlex works by exact identifiers, check the title and version, record missing links and keep the old snapshot in version history. Save new counts, receipts and date together. Reconcile duplicates and record rank changes. Downloaded API responses stay outside the repository. To verify the original responses locally, supply their directory to verify_tiers.py with --raw, using receipt keys as filenames. Live responses can differ from the archived bytes.
 
 **Reading the workbook.** On the Overview tab the first six comparisons preserve the initial benchmarks. The clinical group combines matching primary or hybrid votes from the original PubMed and title-only screens with clinical leads from the two table checks. The title filter includes the English disease name with optional space or hyphen after “extra”, including plurals and adjoining non-English text. These overlapping groups are planning aids. Archived text refers to the initial PMC XML collection only. Paired screens count assignments on available metadata, including six missing titles. Table inspection and repeated votes do not add new paired metadata screens. No percentage shown estimates the fraction of all eligible reports fully audited.
 
@@ -67,9 +95,13 @@ The goal is a full audit of every identifiable eligible paper on extraskeletal m
 python -B research/emc-review-progress/track.py --write
 python -B research/emc-review-progress/track.py
 python -B research/emc-review-progress/verify.py
+python -B research/emc-review-progress/verify_tiers.py
+python -B research/emc-review-progress/batch.py
 ```
 
 Inspect the change in counts and remaining work. Include the refreshed workbook, [CSV](progress.csv) and summary in the research checkpoint. Use the normal repository checks and verify remote integration. Refresh the shared copy from the verified workbook and give readers the stable tracker link. Do not edit generated counts or the workbook by hand. If nothing changed, avoid an empty checkpoint.
+
+The final command compares the working ledger with HEAD before a commit. For a committed comparison use --base with the prior revision. The first tier baseline has no previous tier counts. History skips this one schema migration only when all pre-existing record values match.
 
 ## Efficient review with independent checks
 
