@@ -4,7 +4,7 @@ from datetime import datetime
 from textwrap import wrap
 
 import xlsxwriter
-from tiers import flag_counts
+from tiers import flag_counts, text_counts
 
 INK = "#17384F"
 TEAL = "#07695F"
@@ -15,6 +15,9 @@ COLUMNS = (
     ("title", "Title", 58),
     ("tier", "Tier", 17),
     ("status", "Audit status", 18),
+    ("text_on_hand", "Full text on hand", 18),
+    ("text_link", "Text link", 13),
+    ("text_basis", "Text evidence", 18),
     ("flagged", "Flagged record", 15),
     ("eligibility", "Eligibility", 16),
     ("tier_review", "Tier review", 17),
@@ -36,7 +39,7 @@ COLUMNS = (
     ("clinical", "Clinical lead", 15),
     ("initial_clinical", "Initial clinical lead", 17),
     ("clinical_table", "Clinical table lead", 17),
-    ("archived", "Archived text", 16),
+    ("archived", "Initial PMC archive", 16),
     ("origin", "Origin", 16),
 )
 
@@ -116,7 +119,7 @@ def _tiers(book, fmt, rows, as_of):
         "Tiers",
         f"EMC literature review    /    Audit coverage by tier    /    {as_of}",
         f"Across all tiers and unassigned records, {flagged:,} eligible records have at least one provisional AI flag. Of those, {flagged_full:,} have full audits and {flagged - flagged_full:,} have incomplete audits. Each record counts once. Human verification is separate.",
-        [22, 13, 16, 17, 16, 18, 20, 43],
+        [21, 12, 15, 17, 15, 18, 19, 17, 15, 35],
         [
             "Review tier",
             "Records",
@@ -125,6 +128,8 @@ def _tiers(book, fmt, rows, as_of):
             "Flagged records",
             "Of those, fully audited",
             "Provisional assignments",
+            "Full text on hand",
+            "Open with text",
             "Review plan",
         ],
     )
@@ -138,7 +143,7 @@ def _tiers(book, fmt, rows, as_of):
     ):
         raise ValueError("Check tier assignments and exclusions")
 
-    def coverage(i, label, size, count, extra, detail, rate, flags=None):
+    def coverage(i, label, size, count, extra, detail, rate, metrics=None):
         total = rate == "total_rate"
         text = fmt["total"] if total else fmt["text", i % 2]
         number = fmt["total_count" if total else "count"]
@@ -146,12 +151,14 @@ def _tiers(book, fmt, rows, as_of):
         sheet.write_string(i, 0, label, text)
         sheet.write_row(i, 1, [size, count], number)
         sheet.write(i, 3, count / size if size else "—", fmt[rate])
-        if flags is None:
+        if metrics is None:
             sheet.write_number(i, 4, extra, number)
-            sheet.merge_range(i, 5, i, 7, detail, text)
+            sheet.merge_range(i, 5, i, 9, detail, text)
         else:
-            sheet.write_row(i, 4, [*flags, extra], number)
-            sheet.write_string(i, 7, detail, text)
+            sheet.write_row(
+                i, 4, [*flag_counts(metrics), extra, *text_counts(metrics)], number
+            )
+            sheet.write_string(i, 9, detail, text)
 
     for i, (label, group, detail) in enumerate(
         [
@@ -161,8 +168,9 @@ def _tiers(book, fmt, rows, as_of):
             (
                 "Tiers 1 + 2",
                 groups["Tier 1"] + groups["Tier 2"],
-                "Combined full audit rate for both priority tiers. Each record counts once.",
+                "Both priority tiers combined.",
             ),
+            ("All candidates", rows, "Includes unassigned and excluded records."),
         ],
         3,
     ):
@@ -174,7 +182,7 @@ def _tiers(book, fmt, rows, as_of):
             sum(r["tier_review"] == "Provisional" for r in group),
             detail,
             "total_rate" if label == "Tiers 1 + 2" else "full_rate",
-            flag_counts(group),
+            group,
         )
 
     sheet.set_row(8, 34)
@@ -190,7 +198,7 @@ def _tiers(book, fmt, rows, as_of):
         ],
         fmt["head"],
     )
-    sheet.merge_range("F9:H9", "What counts as coverage", fmt["head"])
+    sheet.merge_range("F9:J9", "What counts as coverage", fmt["head"])
     targeted = groups["Tier 3"]
     covered = sum(
         r["targeted"] == "Yes" or r["status"] == "Fully audited" for r in targeted
@@ -205,9 +213,10 @@ def _tiers(book, fmt, rows, as_of):
         "target_rate",
     )
 
-    sheet.set_row(11, 30)
+    sheet.set_row(11, 37)
     sheet.write_row(11, 0, ["Inventory", "Records"], fmt["head"])
-    sheet.merge_range("C12:H12", "How the totals relate", fmt["head"])
+    sheet.write_string(11, 2, "Full text on hand", fmt["head"])
+    sheet.merge_range("D12:J12", "How the totals relate", fmt["head"])
     for i, (label, size, detail) in enumerate(
         [
             (
@@ -231,10 +240,19 @@ def _tiers(book, fmt, rows, as_of):
         sheet.set_row(i, 35)
         sheet.write_string(i, 0, label, fmt["text", i % 2])
         sheet.write_number(i, 1, size, fmt["count"])
-        sheet.merge_range(i, 2, i, 7, detail, fmt["text", i % 2])
+        sheet.write_number(i, 2, text_counts(groups.get(label, rows))[0], fmt["count"])
+        sheet.merge_range(i, 3, i, 9, detail, fmt["text", i % 2])
+    sheet.set_row(15, 42)
+    documented = sum(r["text_basis"] == "Audit dossier" for r in rows)
+    linked = sum(bool(r["text_link"]) for r in rows)
+    sheet.merge_range(
+        "A16:J16",
+        f"Full text on hand includes {linked:,} archive or file receipts and {documented:,} records documented only by full audit dossiers. Open with text omits exclusions and completed audits. Figures, supplements or cited articles may still be missing.",
+        fmt["note"],
+    )
     sheet.set_row(16, 40)
     sheet.merge_range(
-        "A17:H17",
+        "A17:J17",
         "Filter Flagged record to Yes in the record lists. Flags cover active discrepancies in primary and secondary reporting. A blank can mean the record is still unchecked. Provisional assignments can change as we review the sources.",
         fmt["note"],
     )
@@ -590,7 +608,7 @@ def _records(book, fmt, name, rows, note):
                 if row[key]:
                     sheet.write_number(i, col, int(row[key]), fmt["short", i % 2])
                 continue
-            if key in ("source", "evidence"):
+            if key in ("source", "evidence", "text_link"):
                 if row[key]:
                     if not row[key].startswith(("https://", "http://")):
                         raise ValueError(
@@ -601,7 +619,7 @@ def _records(book, fmt, name, rows, note):
                         col,
                         row[key],
                         fmt["url"],
-                        "Open" if key == "source" else "Review",
+                        "Review" if key == "evidence" else "Open",
                     )
                     if result:
                         raise ValueError(f"Cannot write {key} for {row['record']}")
@@ -669,7 +687,7 @@ def write_workbook(path, rows, as_of):
             fmt,
             "Full audit list",
             priorities,
-            "Tiers 1 and 2 together. Open items appear first within each tier. Filter by status or tier review. This list repeats inventory records.",
+            "Tiers 1 and 2 together. Filter Full text on hand to Yes and hide Fully audited to find open reports with text. See Evidence for audit dossiers.",
         )
         ranked = sorted(
             (r for r in rows if r["citation_rank"] and int(r["citation_rank"]) <= 100),

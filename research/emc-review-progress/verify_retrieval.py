@@ -5,9 +5,102 @@ from pathlib import Path
 from unittest.mock import patch
 
 import retrieve as v
+from public_copies import (
+    archive_batch,
+    leads,
+    location_key,
+    new_links,
+    query_batch,
+    requests_for,
+)
+
+
+def check_routes():
+    a = "https://api.crossref.org/works/10.5580%2F1ECA"
+    b = "https://api.crossref.org/works/10.5580/1eca"
+    assert location_key(a) == location_key(b)
+    old = {"url": b, "record": "a"}
+    fresh = {"url": "https://example.org/Main.pdf", "record": "a"}
+    assert list(new_links([old, fresh, fresh], {location_key(a)})) == [fresh]
+    page = {
+        "available": True,
+        "status": "200",
+        "url": "http://web.archive.org/web/20240912200245/https://example.org/file.pdf",
+    }
+    result = list(leads("archive", {"archived_snapshots": {"closest": page}}))
+    assert result == [
+        (
+            "archive version lead",
+            "https://web.archive.org/web/20240912200245id_/https://example.org/file.pdf",
+        )
+    ]
+    assert list(leads("archive", {"archived_snapshots": {}})) == []
+    assert location_key("https://example.org/File.pdf") != location_key(
+        "https://example.org/file.pdf"
+    )
+    assert location_key("https://doi.org/10.1234/a") != location_key(
+        "https://doi.org/10.1234/a.2"
+    )
+    with tempfile.TemporaryDirectory() as root:
+        cache = v.Cache(Path(root))
+        with patch.object(
+            v.web, "urlopen", side_effect=AssertionError("repeat request")
+        ):
+            assert (
+                query_batch(cache, [("x", "S2", a)], {location_key(b)}, True)[0][3]
+                == "prior receipt"
+            )
+    with tempfile.TemporaryDirectory() as root:
+        cache = v.Cache(Path(root))
+        for variant, license_id in [(a, "CCBY"), (b, "")]:
+            cache.add(
+                variant,
+                {"status": "200", "api": True},
+                (
+                    '{"paperId":"1","openAccessPdf":{"license":"' + license_id + '"}}'
+                ).encode(),
+            )
+            res = [
+                (
+                    "a",
+                    "S2",
+                    variant,
+                    "200",
+                    "S2 public copy",
+                    "https://example.org/file.pdf",
+                )
+            ]
+            assert bool(list(archive_batch(cache, res))) == bool(license_id)
+    assert {x[1] for x in requests_for("key", "2022", "10.1/abc", "")} == {
+        "S2",
+        "biorxiv",
+        "medrxiv",
+    }
+    assert {x[1] for x in requests_for("key", "2010", "10.1/abc", "")} == {"S2"}
+    assert list(requests_for("key", "2010", "", "")) == []
+    assert list(leads("biorxiv", {"collection": []})) == []
+    assert list(
+        leads("medrxiv", {"collection": [{"preprint_doi": "10.1101/123"}]})
+    ) == [("medrxiv version lead", "https://doi.org/10.1101/123")]
+    assert list(leads("S2", {"openAccessPdf": {"url": ""}})) == []
+    assert (
+        len(
+            list(
+                leads(
+                    "S2",
+                    {
+                        "openAccessPdf": {"url": "https://example.org/file.pdf"},
+                        "externalIds": {"ArXiv": "2011.00001"},
+                    },
+                )
+            )
+        )
+        == 2
+    )
 
 
 def check():
+    check_routes()
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
         cache = v.Cache(base / "pool")

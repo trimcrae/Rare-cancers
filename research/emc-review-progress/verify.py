@@ -24,6 +24,7 @@ from track import (
     original_groups,
     paired_batch,
     read,
+    text_access,
 )
 from workbook import COLUMNS, write_workbook
 
@@ -50,9 +51,18 @@ def check_tiers(sheet, rows):
         assert r["tier_review"] in ("Provisional", "Reviewed", "Excluded")
         assert r["targeted"] in ("Yes", "No")
         assert r["recent"] in ("Yes", "No", "Unknown")
-    for i, label in enumerate(("Tier 1", "Tier 2", "Tier 3", "Tiers 1 + 2"), 4):
+    assert sheet["H3"].value == "Full text on hand"
+    assert sheet["I3"].value == "Open with text"
+    for i, label in enumerate(
+        ("Tier 1", "Tier 2", "Tier 3", "Tiers 1 + 2", "All candidates"), 4
+    ):
         tiers = ("Tier 1", "Tier 2") if i == 7 else (label,)
-        group = [r for r in rows if r["tier"] in tiers]
+        group = rows if i == 8 else [r for r in rows if r["tier"] in tiers]
+        texts = [r for r in group if r["text_on_hand"] == "Yes"]
+        assert sheet.cell(i, 8).value == len(texts)
+        assert sheet.cell(i, 9).value == sum(
+            r["status"] in {"Partial", "Pending", "Inaccessible"} for r in texts
+        )
         audited = sum(r["status"] == "Fully audited" for r in group)
         assert sheet.cell(i, 1).value == label
         assert sheet.cell(i, 2).value == len(group)
@@ -77,6 +87,13 @@ def check_tiers(sheet, rows):
     assert sheet["B13"].value == sum(r["tier"] == "Unassigned" for r in rows)
     assert sheet["B14"].value == sum(r["status"] == "Excluded" for r in rows)
     assert sheet["B15"].value == len(rows)
+    assert (
+        sheet["C15"].value
+        == sheet["H8"].value
+        == sum(sheet.cell(i, 8).value for i in (4, 5, 6))
+        + sheet["C13"].value
+        + sheet["C14"].value
+    )
     assert sum(sheet.cell(i, 2).value for i in (4, 5, 6, 13, 14)) == len(rows)
 
 
@@ -123,6 +140,18 @@ def check_original_alias():
 def check_book():
     rows, _ = collect(HERE)
     assert rows == read(HERE / LEDGER)
+    manual = {x["record"]: x for x in read(HERE / "text_receipts.csv")}
+    assert set(manual) <= {x["record"] for x in rows}
+    for x in rows:
+        documented = (
+            x["archived"] == "Yes"
+            or x["record"] in manual
+            or x["status"] == "Fully audited"
+        )
+        assert x["text_on_hand"] == ("Yes" if documented else "Unconfirmed")
+        assert bool(x["text_basis"]) == documented
+        if x["record"] in manual:
+            assert x["text_link"] == manual[x["record"]]["url"]
     assert len({r["record"] for r in rows}) == len(rows)
     book = openpyxl.load_workbook(HERE / BOOK)
     original, added = [
@@ -184,7 +213,7 @@ def check_book():
                     assert cell.value == int(r[key])
                 elif key in ("citations", "citation_rank"):
                     assert cell.value == (int(r[key]) if r[key] else None)
-                elif key in ("source", "evidence"):
+                elif key in ("source", "evidence", "text_link"):
                     url = cell.hyperlink
                     target = (
                         (url.target + ("#" + url.location if url.location else ""))
@@ -293,6 +322,26 @@ def exercise(root):
     assert cat.register({"record": "another-key", "doi": "example"}) == k
     cat.register({"record": "other"})
     require_failure(lambda: cat.register({"record": "other", "doi": "example"}))
+    for row in cat.records.values():
+        row["status"] = "Pending"
+    receipt = root / "text_receipts.csv"
+    header = "record,url,sha256,bytes,locator\n"
+    line = "sample,https://example.org/main," + "a" * 64 + ",123,pages 1 to 9\n"
+    receipt.write_text(header + line)
+    text_access(root, cat, {})
+    assert (
+        cat.records[k]["text_on_hand"] == "Yes"
+        and cat.records[k]["status"] == "Pending"
+    )
+    assert cat.records["other"]["text_on_hand"] == "Unconfirmed"
+    for invalid in (
+        line.replace("a" * 64, "bad"),
+        line.replace("sample", "unknown"),
+        line.replace(",123,", ",0,"),
+        line + line.replace("sample", "example"),
+    ):
+        receipt.write_text(header + invalid)
+        require_failure(lambda: text_access(root, cat, {}))
     roster = root / "roster.csv"
     roster.write_text(
         "rank,record,title,abstract,origin\n1,sample,Title,yes,collector\n"
@@ -390,6 +439,7 @@ def exercise_tiers(root):
     ]
     for i, r in enumerate(examples):
         r["record"] = f"example-{i}"
+        r["text_on_hand"] = "Yes" if i in {0, 1, 2, 3, 7} else "Unconfirmed"
     for i in (0, 1, 4):
         examples[i].update(
             eligibility="Eligible",

@@ -230,13 +230,21 @@ def flag_counts(rows):
     return len(flagged), sum(r["status"] == "Fully audited" for r in flagged)
 
 
+def text_counts(rows):
+    with_text = [r for r in rows if r["text_on_hand"] == "Yes"]
+    return len(with_text), sum(
+        r["status"] not in ("Fully audited", "Excluded") for r in with_text
+    )
+
+
 def summary(rows):
     groups = {t: [r for r in rows if r["tier"] == t] for t in TIERS}
     groups["Tiers 1 + 2"] = groups["Tier 1"] + groups["Tier 2"]
+    groups["All candidates"] = rows
     totals = Counter(r["tier"] for r in rows)
     lines = [
-        "| Review tier | Assigned records | Fully audited by AI | Full audit coverage | Flagged records | Of those, fully audited | Provisional assignments |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "| Review tier | Assigned records | Fully audited by AI | Full audit coverage | Flagged records | Of those, fully audited | Full text on hand | Open with text | Provisional assignments |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for key, group in groups.items():
         n = len(group)
@@ -244,10 +252,15 @@ def summary(rows):
         pct = f"{full / n:.2%}" if n else "—"
         pending = sum(r["tier_review"] == "Provisional" for r in group)
         flagged, flagged_full = flag_counts(group)
+        texts, available = text_counts(group)
         lines.append(
-            f"| {key} | {n:,} | {full:,} | {pct} | {flagged:,} | {flagged_full:,} | {pending:,} |"
+            f"| {key} | {n:,} | {full:,} | {pct} | {flagged:,} | {flagged_full:,} | {texts:,} | {available:,} | {pending:,} |"
         )
     flagged, flagged_full = flag_counts(rows)
+    priority = groups["Tiers 1 + 2"]
+    remaining = sum(r["status"] != "Fully audited" for r in priority)
+    documented = sum(r["text_basis"] == "Audit dossier" for r in rows)
+    linked = sum(bool(r["text_link"]) for r in rows)
     g = groups["Tier 3"]
     covered = sum(r["status"] == "Fully audited" or r["targeted"] == "Yes" for r in g)
     ratio = f"{covered / len(g):.2%}" if g else "—"
@@ -257,6 +270,10 @@ def summary(rows):
     return "\n".join(
         [
             *lines,
+            "",
+            f"**{text_counts(priority)[1]:,} of {remaining:,} unfinished priority records have documented full text.** Figures, supplements or cited sources may still be missing. Unconfirmed records may have public copies.",
+            "",
+            f"Full text on hand includes {linked:,} records with file or archive receipts and {documented:,} documented only by full audit dossiers. The count covers complete report versions, including standalone abstracts and registries.",
             "",
             f"**{flagged:,} records with provisional flags** across the inventory, including {flagged_full:,} fully audited and {flagged - flagged_full:,} with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.",
             "",

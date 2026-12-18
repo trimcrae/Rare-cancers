@@ -243,8 +243,8 @@ def original_groups(analyses, cat, aliases):
         ):
             cat.records[r["id"]]["source"] = r["record_url"]
     archived = {
-        cat.resolve(r["record"])
-        for r in read(original / "bodies/locations.csv", "record")
+        cat.resolve(r["record"]): r["link"]
+        for r in read(original / "bodies/locations.csv", "record", "access")
         if r["access"] == "body"
     }
     initial = set()
@@ -294,6 +294,37 @@ def attach_flags(row, roots):
         raise ValueError("Invalid flag root for " + row["record"])
     row["flagged"] = "Yes" if active else ""
     row["flag_roots"] = "|".join(active)
+
+
+def text_access(folder, cat, archived):
+    """Carry documented access independently of screening, flags and audit status."""
+    receipts = {}
+    for r in read(
+        folder / "text_receipts.csv", "record", "url", "sha256", "bytes", "locator"
+    ):
+        key = cat.resolve(r["record"])
+        if key in receipts or not re.fullmatch(r"[0-9a-f]{64}", r["sha256"]):
+            raise ValueError(f"Check duplicate or invalid text receipt for {key}")
+        if not r["bytes"].isdecimal() or int(r["bytes"]) < 1:
+            raise ValueError(f"Check receipt size for {key}")
+        if not r["url"].startswith("https://"):
+            raise ValueError(f"Expected a public source URL for {key}")
+        receipts[key] = r["url"]
+    for key, row in cat.records.items():
+        if key in receipts:
+            basis, location = "Source receipt", receipts[key]
+        elif key in archived:
+            basis, location = "PMC archive", archived[key]
+        elif row["status"] == "Fully audited":
+            # The dossier documents access, but might not link to a file directly.
+            basis, location = "Audit dossier", ""
+        else:
+            basis, location = "", ""
+        row.update(
+            text_on_hand="Yes" if basis else "Unconfirmed",
+            text_basis=basis,
+            text_link=location,
+        )
 
 
 def collect(folder):
@@ -435,6 +466,7 @@ def collect(folder):
         raise ValueError("Missing withdrawn conflict or its recheck")
     for k, row in cat.records.items():
         attach_flags(row, flag_roots[k])
+    text_access(folder, cat, archived)
     rows = sorted(
         cat.records.values(),
         key=lambda r: (

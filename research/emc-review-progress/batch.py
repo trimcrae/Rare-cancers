@@ -118,7 +118,7 @@ def tier_changes(old, new):
 def history(n, ref):
     ref = git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").strip()
     commits = git(
-        "log", "--first-parent", "--format=%H", "-n", str(n + 3), ref, "--", REL
+        "log", "--first-parent", "--format=%H", "-n", str(n + 4), ref, "--", REL
     ).splitlines()
     if len(commits) < n + 1:
         raise ValueError("Insufficient ledger history for requested comparison")
@@ -126,12 +126,12 @@ def history(n, ref):
     results = []
     for commit, previous in itertools.pairwise(commits):
         baseline = snapshot(previous)
-        # Neither the tier nor the flag column rollout represents an audit run.
+        # Pure column rollouts are not audit runs. Keep real zero-output runs.
         added_columns = (
             next(iter(current.values())).keys() - next(iter(baseline.values())).keys()
         )
         migration = (
-            bool({"tier", "flagged"} & added_columns)
+            bool({"tier", "flagged", "text_on_hand"} & added_columns)
             and current.keys() == baseline.keys()
             and all(
                 current[k].get(f) == v

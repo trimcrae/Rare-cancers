@@ -15,12 +15,17 @@ audience: [maintainers, external reviewers]
 [Download the Excel tracker](EMC-review-progress.xlsx) · [Filter the records on GitHub](progress.csv) · [Review protocol and amendments](../analyses/2026-12-16-emc-systematic/protocol.md) · [Evidence index](../EMC_EVIDENCE_INDEX.md)
 
 <!-- coverage:start -->
-| Review tier | Assigned records | Fully audited by AI | Full audit coverage | Flagged records | Of those, fully audited | Provisional assignments |
-|---|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 615 | 326 | 53.01% | 182 | 154 | 404 |
-| Tier 2 | 105 | 21 | 20.00% | 10 | 6 | 64 |
-| Tier 3 | 5,750 | 117 | 2.03% | 33 | 30 | 5,647 |
-| Tiers 1 + 2 | 720 | 347 | 48.19% | 192 | 160 | 468 |
+| Review tier | Assigned records | Fully audited by AI | Full audit coverage | Flagged records | Of those, fully audited | Full text on hand | Open with text | Provisional assignments |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Tier 1 | 615 | 326 | 53.01% | 182 | 154 | 363 | 37 | 404 |
+| Tier 2 | 105 | 21 | 20.00% | 10 | 6 | 31 | 10 | 64 |
+| Tier 3 | 5,750 | 117 | 2.03% | 33 | 30 | 2,561 | 2,444 | 5,647 |
+| Tiers 1 + 2 | 720 | 347 | 48.19% | 192 | 160 | 394 | 47 | 468 |
+| All candidates | 6,830 | 464 | 6.79% | 225 | 190 | 3,044 | 2,537 | 6,408 |
+
+**47 of 373 unfinished priority records have documented full text.** Figures, supplements or cited sources may still be missing. Unconfirmed records may have public copies.
+
+Full text on hand includes 2,902 records with file or archive receipts and 142 documented only by full audit dossiers. The count covers complete report versions, including standalone abstracts and registries.
 
 **225 records with provisional flags** across the inventory, including 190 fully audited and 35 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
 
@@ -65,6 +70,12 @@ The unit is one canonical report record, including registries, abstracts, versio
 | Fully audited | An eligible report has paired screening, claim checks and a documented review of all applicable sections and linked sources. A completed review can still identify unresolvable claims. Record human verification separately. |
 | Inaccessible | A documented retrieval barrier blocks the audit. Record what was tried and a concrete reopening route. Missing XML alone cannot establish this. |
 | Excluded | A documented ineligibility decision under all protocol amendments with a reason. AI screening votes alone cannot exclude a report. |
+
+**What counts as full text on hand?** Count the main text of each canonical report once. An article abstract, a catalogue record, a preview, a programme listing or an unverified file cannot establish access to a paper. A complete meeting abstract, registry entry or correction can count for its own record. A preprint never fills the journal article's slot. Keep the publication version and original cutoff separate.
+
+The tracker joins the original [PMC bodies](../analyses/2026-12-16-emc-systematic/bodies/locations.csv) to [later text receipts](text_receipts.csv) and existing full audit dossiers. A dossier alone documents prior access without proving we still have a downloadable file. Filter **Full text on hand** to **Yes** and **Text evidence** to **Source receipt** or **PMC archive** for the file-backed subset. Unconfirmed means we have yet to document access. Open with text counts only pending, partial and inaccessible records with the main text. Check each remaining gap, including supplements, before assigning a full audit.
+
+For each newly verified main text, add one current row with the canonical record, public URL, SHA-256, byte size and exact locator. Keep version history in the source cache. The initial PMC flag stays frozen. Verify identity and version against the original's identifiers, pagination, sections and end matter. Review files manually when coverage is ambiguous. A strong reader resolves uncertain matches. On the machine with the saved files, run `python -B research/emc-review-progress/verify_texts.py --scratch /workspace/scratch` to replay file hashes, XML identities and body checks. The workbook rebuild uses public receipts and requires no local copies. Hold mismatches for review and update the ledger if a match is withdrawn.
 
 **What counts as a flagged record?** Count each canonical report once if it is currently Eligible and has at least one active `conflict_as_printed` check in the primary or secondary stream. Include findings during partial review. The adjacent column shows how many flagged records also have a full audit. An AI flag indicates a discrepancy awaiting human review. It gives no estimate of the fraction of the literature containing errors.
 
@@ -143,7 +154,14 @@ Start with the entire unfinished Tier 1 and Tier 2 queue. Run the [retrieval pas
 POOL=/workspace/scratch/emc-source-pool
 python -B research/emc-review-progress/verify_retrieval.py
 python -B research/emc-review-progress/retrieve.py --cache "$POOL" --online
+python -B research/emc-review-progress/public_copies.py --cache "$POOL" --online
 ```
+
+Use [public_copies.py](public_copies.py) for the remaining reports. It looks up known DOIs in the [bioRxiv and medRxiv publication links](https://api.biorxiv.org/) for the relevant years. [Semantic Scholar](https://www.semanticscholar.org/product/api) supplies open-copy links and arXiv IDs. For explicitly open-licensed file links, check the [Internet Archive](https://archive.org/wayback/available) for a public preservation copy. Keep preprints and manuscripts as version leads until compared with the final paper. An empty DOI lookup leaves open the possibility of an unlinked copy. A rate limit defers remaining work on that service. Check `public_routes.csv` for requests, deferrals and records that need another identifier.
+
+Use these routes before calling a paper inaccessible. Check the publisher, issue and society sites, [PMC's approved services](https://pmc.ncbi.nlm.nih.gov/tools/openftlist/), Europe PMC, OpenAlex and open-access indexes, institutional repositories, author pages and national collections. Check the original-language title, translated titles, author, year, journal and pages when an identifier fails. Follow arXiv IDs or search by title when relevant, observing [API limits](https://info.arxiv.org/help/api/tou.html). Use [preprint APIs](https://api.biorxiv.org/) and public manuscript repositories for biomedical reports. Reuse prior checks, respect host rules and log coverage gaps. Use only legitimately public copies. Keep credentials, payment, private contacts and author requests outside this process.
+
+Use fresh, low-effort gpt-6-luna workers for disjoint batches of link finding and gpt-6.1-terra for harder layouts or fallback. Supply minimal public identifiers, host and prior routes. Workers propose URLs and provenance without reading article bodies, screening, changing files in the cache or making scientific decisions. Skip exhausted routes. Collect proposals in scratch `proposals.csv` (record, url, via). Run the public copies script offline to filter repeats **before** issuing requests. It compares earlier receipts and treats capitalization and percent encoding of DOI paths as equivalent. Inspect `new_links.csv`, move appropriate public file locations to `curated.csv`, and rerun the single Python downloader. Record unsuccessful requests as well as successes. Strong reviewers check every original and decide what counts. Worker count and speed do not measure usage savings.
 
 The default offline run (omit `--online`) verifies saved copies and rebuilds the queue. The online pass requests new locations only. The program joins the tracker to existing PubMed, PMC, DOI and OpenAlex identifiers, reuses batches and checks public locations and publisher PDF links. It does not refresh citation rankings. Inspect the short summary first. The download step requires no model reading of articles. No scientific or tier decision comes from this step.
 
@@ -178,6 +196,18 @@ Save the independent reading, source locator, discrepancies, resolution and any 
 **Evaluation.** The pre-change baseline through `f6890a4c89` is 18, 32, 30, 25 and 31 net new full audits over five tracker changes, mean 27.2. Reproduce with `python -B research/emc-review-progress/batch.py --base f6890a4c89 --history 5`. The history command counts tracker-changing commits. It skips the tier and flag column additions when all prior fields and records are unchanged. Reconcile them to actual scheduled runs, including runs without a checkpoint. Net full audits subtract records leaving that status. Exclusions, new leads and extra claim checks are separate. Record run time, roles, case mix, coverage, reversals, missed signals and rework. Compare like tasks and include independent review costs. Use real usage or billing information privately when available. Without it, report work and time only. Reassess after five runs, sooner on any material problem.
 
 **Replay check.** On the 419 [reconciliation screens](../analyses/2026-12-17-emc-reconciliation/screen/README.md), material differed on 42 records and report type on 36. Only seven overlapped. Checking both fields exposes 35 disagreements a type-only check would miss. These votes were already in the dated packet. With the original digest-matched inputs, the pilot sent 331 screens for additional checks, including 10 of the 98 routine agreements. The other 88 remain on the ledger under the usual full-text requirements. This measures the review assignment, without estimating time or money saved. No disposition changed.
+
+### Public copies recovered on 18 December 2026
+
+The first retrieval-only pilot checked four Crossref and three OpenAlex entries. All responded, but none supplied a new full-text link. Six requests matched earlier queries after normalizing DOI case and encoding. Use the Python check before repeating agent proposals. Two of these seven papers were recovered separately. A wider pass recovered a third. No screening, audit, tier, flag or human decision changed.
+
+| Public source | What worked | Next check |
+|---|---|---|
+| [Shukla et al., 2019](https://web.archive.org/web/20240910015215id_/https://www.ijmbs.info/index.php/ijmbs/article/download/382/284) | The latest snapshot displayed a waiting page. An earlier capture at the journal's www host contains the DOI and pages 80–83. | Verify case details and the basis for the prognosis statement. |
+| [Sameen et al., 2022](https://web.archive.org/web/20241118115557id_/https://www.editorialmanager.in/index.php/ijhi/article/download/521/570) | A saved journal PDF supplies the DOI and pages 15–19 including the figures and bibliography. | Check clinical follow-up and the review's cited cases. |
+| [Angelucci et al., 2023](https://web.archive.org/web/20250624033213id_/https://www.jclinmedcasereports.com/articles/OJCMCR-2159.pdf) | The eight-page report matches volume 9, issue 40, article 2159. This closes the main-text gap in the [earlier assessment](../analyses/2026-12-18-emc-versions/response/coverage.csv). | Resume this partial review first. Reconstruct the treatment sequence, imaging and pathology definitions before interpreting the response. |
+
+The wider pass began after finding Sameen, with 328 priority records lacking documented text. Of those, 100 had a DOI and a year from 2013 onwards, including 74 from 2019 onwards. Querying both applicable publication-link indexes returned 99 empty bioRxiv results, one service error and 74 empty medRxiv results. These queries overlap and cannot establish absence from the servers. Semantic Scholar returned a rate limit after 54 successful lookups and 21 unmatched identifiers. Another 18 had previous receipts, 165 were deferred, and 69 records needed other identifiers or title searches. Resume the deferred group in a later pass. The [source receipts](text_receipts.csv) preserve the versions that actually supplied text. The working queues and request logs remain in scratch.
 
 ## Sources and boundaries
 
