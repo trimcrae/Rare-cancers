@@ -156,11 +156,24 @@ def files(scratch):
                 a["inPMC"] == "N"
                 and a["fullTextUrlList"]["fullTextUrl"][0]["availabilityCode"] == "S"
             )
-    for r in json.loads((HERE / "sources.json").read_text()).values():
+    cited = json.loads((HERE / "cited.json").read_text())
+    assert len(cited) == 3
+    seen = set()
+    for source_id, r in json.loads((HERE / "sources.json").read_text()).items():
         if r["status"] == "200":
             result = json.loads(
                 verify_file(pool / "priority1357/objects" / r["sha256"], r)
             )
+            for x in result.get("resultList", {}).get("result", []):
+                key = "PMID:" + x["id"]
+                item = cited[key]
+                assert item["source_receipt"] == source_id
+                assert item["title"] == x["title"] and item["doi"] == x["doi"]
+                assert (
+                    item["abstract_sha256"]
+                    == hashlib.sha256(x["abstractText"].encode()).hexdigest()
+                )
+                seen.add(key)
             if r["method"] == "S2 deferred":
                 assert not result["openAccessPdf"]["url"] and r["records"] == [
                     "PMID:" + result["externalIds"]["PubMed"]
@@ -211,6 +224,7 @@ def files(scratch):
     print(
         "Verified saved source digests, Swedish S4 and S5 rows, identifiers and access responses."
     )
+    assert seen == set(cited)
 
 
 if __name__ == "__main__":
