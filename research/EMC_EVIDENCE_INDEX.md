@@ -16,6 +16,8 @@ The December 10, 2026 snapshot is extended by the December 12–19 analyses. See
 
 **[Live EMC review tracker](emc-review-progress/README.md)** — [Amendment 6](analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-6--19-december-2026-1242-utc) puts actionable Tier 1 evidence first, then Tier 2. Historical peripheral work is archived. Verified lack of a free copy removes a report from unfinished work. Track these access decisions separately from full audits and audits through available evidence. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
 
+**[December 19 · Chemotherapy response and late wound risk](analyses/2026-12-19-emc-clinical-series/README.md)** — A 2001 series documents responses before a 2003 categorical claim of nonresponse. The cited radiation trial measured wound complications through 120 days. Its primary endpoint cannot establish the risk of a new wound years later. Two Major findings in 26 reports, with one Tier 1 promotion for clinical outcomes.
+
 **[December 19 · Can low PET uptake predict a favorable course?](analyses/2026-12-19-emc-combined-therapy/README.md)** — A recovered figure caption uses a risk estimate for future relapse or spread to reassure about a case with suspected dissemination at diagnosis. The actual outcome is unknown.
 
 **[December 19 · When did bone and lung disease appear?](analyses/2026-12-19-emc-sampling/README.md)** — The four-patient series separates local recurrence from distant disease. One distant bone finding preceded lung detection. Case evidence also distinguishes regression from postoperative follow-up.
