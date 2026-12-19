@@ -16,7 +16,9 @@ The December 10, 2026 snapshot is extended by the December 12–19 analyses. See
 
 **[Live EMC review tracker](emc-review-progress/README.md)** — [Amendment 6](analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-6--19-december-2026-1242-utc) puts actionable Tier 1 evidence first, then Tier 2. Historical peripheral work is archived. Verified lack of a free copy removes a report from unfinished work. Track these access decisions separately from full audits and audits through available evidence. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
 
-**[December 19 · Prognostic markers and pelvic case overlap](analyses/2026-12-19-emc-pelvic-prognosis/README.md)** — Packet 55 bounds how much p53 overlap can explain the crude Ki67 contrast and links two likely accounts of one patient. [Ten access decisions](analyses/2026-12-19-emc-pelvic-prognosis/decisions.csv) preserve the gaps. Next check systemic treatment and imaging reports.
+**[December 19 · MRI findings and later spread](analyses/2026-12-19-emc-response-attribution/README.md)** — Packet 56 tests whether the reported overall association identifies later spread after surgery and distinguishes drug exposure from response duration. [Six access decisions](analyses/2026-12-19-emc-response-attribution/decisions.csv) retain missing information. Next verify the variant series and rare sites.
+
+**[December 19 · Prognostic markers and pelvic case overlap](analyses/2026-12-19-emc-pelvic-prognosis/README.md)** — Packet 55 bounds how much p53 overlap can explain the crude Ki67 contrast and links two likely accounts of one patient. [Ten access decisions](analyses/2026-12-19-emc-pelvic-prognosis/decisions.csv) preserve the gaps.
 
 **[December 19 · Recurrence denominators and lung relapse](analyses/2026-12-19-emc-clinical-denominators/README.md)** — Packet 54 shows how censoring can reconcile postoperative estimates and limits claims of distant benefit from local therapy. [Four partial reviews](analyses/2026-12-19-emc-clinical-denominators/decisions.csv) include two access closures.
 

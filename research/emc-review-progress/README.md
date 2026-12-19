@@ -17,15 +17,15 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 376/691 (54.41%) | 512/691 (74.10%) | 90 | 46 | 466 | 67 | 56 |
+| Tier 1 | 376/691 (54.41%) | 518/691 (74.96%) | 90 | 52 | 466 | 67 | 56 |
 | Tier 2 | 23/103 (22.33%) | 39/103 (37.86%) | 12 | 4 | 35 | 2 | 1 |
-| Tiers 1 + 2 | 399/794 (50.25%) | 551/794 (69.40%) | 102 | 50 | 501 | 69 | 57 |
+| Tiers 1 + 2 | 399/794 (50.25%) | 557/794 (70.15%) | 102 | 56 | 501 | 69 | 57 |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 179 | 0 | 179 | 348 | 2 | 26 | 140 |
+| Tier 1 | 173 | 0 | 173 | 348 | 2 | 26 | 146 |
 | Tier 2 | 64 | 0 | 64 | 22 | 0 | 1 | 16 |
-| Tiers 1 + 2 | 243 | 0 | 243 | 370 | 2 | 27 | 156 |
+| Tiers 1 + 2 | 237 | 0 | 237 | 370 | 2 | 27 | 162 |
 
 | OpenAlex top 100 | Ranked | Full text on hand | Text unconfirmed | Of those, access exhausted | Fully audited |
 |---|---:|---:|---:|---:|---:|
@@ -43,12 +43,14 @@ Blocked describes scientific uncertainty and can overlap either stopping decisio
 
 **AI-only review.** Each Major finding changes a specific interpretation of the evidence. Not major covers all other decisions. Retain uncertainty about underlying data and distinguish laboratory results from clinical outcomes.
 
-Assignments remain provisional for 406 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
+Assignments remain provisional for 405 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
 
 Review through 2026-12-19. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
 
-[Packet 55](../analyses/2026-12-19-emc-pelvic-prognosis/README.md) tests prognostic marker overlap and links a probable shared pelvic case. [Ten access closures](../analyses/2026-12-19-emc-pelvic-prognosis/decisions.csv) leave 243 unfinished. Next check treatment attribution at ranks 129 and 330 and imaging denominators at ranks 227 and 310.
+[Packet 56](../analyses/2026-12-19-emc-response-attribution/README.md) separates metastases present before surgery from later spread and checks two systemic treatment reports. [Six access decisions](../analyses/2026-12-19-emc-response-attribution/decisions.csv) leave 237 unfinished. Next check the variant series at ranks 277 and 312 and the metastatic site reports at 199 and 278.
+
+[Packet 55](../analyses/2026-12-19-emc-pelvic-prognosis/README.md) tests prognostic marker overlap and links a probable shared pelvic case. [Ten access closures](../analyses/2026-12-19-emc-pelvic-prognosis/decisions.csv) leave 243 unfinished.
 
 [Packet 54](../analyses/2026-12-19-emc-clinical-denominators/README.md) reconciles two US survival estimates with recurrence counts and tests a cited local treatment claim. [Two access closures and two open cases](../analyses/2026-12-19-emc-clinical-denominators/decisions.csv) leave 253 unfinished.
 
