@@ -16,6 +16,8 @@ The December 10, 2026 snapshot is extended by the December 12–19 analyses. See
 
 **[Live EMC review tracker](emc-review-progress/README.md)** — [Amendment 6](analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-6--19-december-2026-1242-utc) puts actionable Tier 1 evidence first, then Tier 2. Historical peripheral work is archived. Verified lack of a free copy removes a report from unfinished work. Track these access decisions separately from full audits and audits through available evidence. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
 
+**[December 19 · Shoulder treatment advice and callosal overlap](analyses/2026-12-19-emc-intracranial/README.md)** — The indexed shoulder abstract cannot support ruling out radiation or chemotherapy. Two callosal publications share their Chinese title and two author profiles. Keep one possible case link without assuming patient identity.
+
 **[December 19 · Trial correction, surgery and conference attribution](analyses/2026-12-19-emc-trial-and-posters/README.md)** — The published pazopanib response denominator is 22. The correction text remains unverified. An observed recurrence proportion and a median event time cannot establish a three-year risk.
 
 **[December 19 · Combined treatment and Japanese clinical citations](analyses/2026-12-19-emc-japan-outcomes/README.md)** — The 1997 combination case has no recoverable response measurement. A later 38 Gy regimen belongs to a different patient. A shared article identifier resolved one duplicate.

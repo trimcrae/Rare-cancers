@@ -17,15 +17,15 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 378/691 (54.70%) | 635/691 (91.90%) | 94 | 163 | 472 | 75 | 58 |
+| Tier 1 | 378/691 (54.70%) | 645/691 (93.34%) | 94 | 173 | 472 | 76 | 58 |
 | Tier 2 | 23/102 (22.55%) | 39/102 (38.24%) | 12 | 4 | 35 | 2 | 1 |
-| Tiers 1 + 2 | 401/793 (50.57%) | 674/793 (84.99%) | 106 | 167 | 507 | 77 | 59 |
+| Tiers 1 + 2 | 401/793 (50.57%) | 684/793 (86.25%) | 106 | 177 | 507 | 78 | 59 |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 56 | 0 | 56 | 347 | 3 | 28 | 246 |
+| Tier 1 | 46 | 0 | 46 | 347 | 3 | 28 | 249 |
 | Tier 2 | 63 | 0 | 63 | 22 | 0 | 1 | 16 |
-| Tiers 1 + 2 | 119 | 0 | 119 | 369 | 3 | 29 | 262 |
+| Tiers 1 + 2 | 109 | 0 | 109 | 369 | 3 | 29 | 265 |
 
 | OpenAlex top 100 | Ranked | Full text on hand | Text unconfirmed | Of those, access exhausted | Fully audited |
 |---|---:|---:|---:|---:|---:|
@@ -35,7 +35,7 @@ audience: [maintainers, external reviewers]
 
 | Consequence for EMC | Groups | In a full audit | Partial only | Distinct records | Fully audited records |
 |---|---:|---:|---:|---:|---:|
-| Major | 101 | 77 | 24 | 77 | 59 |
+| Major | 102 | 77 | 25 | 78 | 59 |
 
 **Available evidence exhausted** counts full audits, partial audits through available evidence and separately verified access closures once each. Unfinished work excludes all three. Only full audits count as fully audited.
 
@@ -43,10 +43,12 @@ Blocked describes scientific uncertainty and can overlap either stopping decisio
 
 **AI-only review.** Each Major finding changes a specific interpretation of the evidence. Not major covers all other decisions. Retain uncertainty about underlying data and distinguish laboratory results from clinical outcomes.
 
-Assignments remain provisional for 343 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
+Assignments remain provisional for 342 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
 
 Review through 2026-12-19. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
+
+[Packet 68](../analyses/2026-12-19-emc-intracranial/README.md) identifies one Major conflict in indexed treatment advice. The original pages remain unverified. Ten access decisions leave 109 unfinished priorities. No new full audits.
 
 [Packet 67](../analyses/2026-12-19-emc-trial-and-posters/README.md) distinguishes trial denominators, recurrence timing and possible cohort overlap. The recovered imaging narrative remains partial without plates. Three access decisions and that available-only review leave 119 unfinished priorities.
 
