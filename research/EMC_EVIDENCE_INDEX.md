@@ -16,6 +16,8 @@ The December 10, 2026 snapshot is extended by the December 12–19 analyses. See
 
 **[Live EMC review tracker](emc-review-progress/README.md)** — [Amendment 6](analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-6--19-december-2026-1242-utc) puts actionable Tier 1 evidence first, then Tier 2. Historical peripheral work is archived. Verified lack of a free copy removes a report from unfinished work. Track these access decisions separately from full audits and audits through available evidence. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
 
+**[December 19 · Survival and treatment claims in the 2017 case report](analyses/2026-12-19-emc-asian-reports/README.md)** — A likely upper limit became a point estimate. Four partial responses among ten evaluable advanced EMC patients contradict blanket treatment futility. Routine benefit after surgery remains unproven.
+
 **[December 19 · Clinical overlap and time after resection](analyses/2026-12-19-emc-thoracic/README.md)** — Three probable overlaps warrant withholding added patient counts. Short-term surgical recovery can coexist with later death.
 
 **[December 19 · Shoulder treatment advice and callosal overlap](analyses/2026-12-19-emc-intracranial/README.md)** — The indexed shoulder abstract cannot support ruling out radiation or chemotherapy. Two callosal publications share their Chinese title and two author profiles. Keep one possible case link without assuming patient identity.
