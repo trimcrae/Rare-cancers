@@ -17,15 +17,15 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 377/691 (54.56%) | 538/691 (77.86%) | 91 | 70 | 468 | 71 | 58 |
+| Tier 1 | 377/691 (54.56%) | 557/691 (80.61%) | 91 | 89 | 468 | 71 | 58 |
 | Tier 2 | 23/103 (22.33%) | 39/103 (37.86%) | 12 | 4 | 35 | 2 | 1 |
-| Tiers 1 + 2 | 400/794 (50.38%) | 577/794 (72.67%) | 103 | 74 | 503 | 73 | 59 |
+| Tiers 1 + 2 | 400/794 (50.38%) | 596/794 (75.06%) | 103 | 93 | 503 | 73 | 59 |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 153 | 0 | 153 | 347 | 2 | 28 | 169 |
+| Tier 1 | 134 | 0 | 134 | 347 | 2 | 28 | 190 |
 | Tier 2 | 64 | 0 | 64 | 22 | 0 | 1 | 16 |
-| Tiers 1 + 2 | 217 | 0 | 217 | 369 | 2 | 29 | 185 |
+| Tiers 1 + 2 | 198 | 0 | 198 | 369 | 2 | 29 | 206 |
 
 | OpenAlex top 100 | Ranked | Full text on hand | Text unconfirmed | Of those, access exhausted | Fully audited |
 |---|---:|---:|---:|---:|---:|
@@ -43,10 +43,12 @@ Blocked describes scientific uncertainty and can overlap either stopping decisio
 
 **AI-only review.** Each Major finding changes a specific interpretation of the evidence. Not major covers all other decisions. Retain uncertainty about underlying data and distinguish laboratory results from clinical outcomes.
 
-Assignments remain provisional for 389 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
+Assignments remain provisional for 376 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
 
 Review through 2026-12-19. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
+
+[Packet 61](../analyses/2026-12-19-emc-sampling/README.md) checked 21 Tier 1 records, including the original skeletal disease tables and images. Nineteen access closures leave 198 unfinished priorities. No new full audits or Major findings.
 
 [Packet 60](../analyses/2026-12-19-emc-head-neck/README.md) traced a diagnostic comparison to the original staining results. Wang moves from full to available-only pending material primary panels. Seven independent access closures leave 217 unfinished priorities.
 
