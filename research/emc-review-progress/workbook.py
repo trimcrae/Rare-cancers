@@ -17,6 +17,8 @@ COLUMNS = (
     ("status", "Audit status", 18),
     ("audit_outcome", "Audit outcome", 24),
     ("review_action", "Review action", 24),
+    ("available_exhausted", "Available evidence exhausted", 23),
+    ("available_basis", "Coverage basis", 28),
     ("text_on_hand", "Full text on hand", 18),
     ("text_link", "Text link", 13),
     ("text_basis", "Text evidence", 18),
@@ -51,6 +53,8 @@ DECISIONS = (
     ("tier", "Tier", 12),
     ("audit_outcome", "Audit outcome", 24),
     ("review_action", "Review action", 22),
+    ("available_basis", "Coverage basis", 29),
+    ("available_coverage", "Evidence checked", 65),
     ("gap", "What remains uncertain", 43),
     ("materiality", "Effect on interpretation", 56),
     ("next_step", "Next action or reopening condition", 48),
@@ -143,7 +147,7 @@ def _tiers(book, fmt, rows, as_of):
         "Tiers",
         f"EMC literature review    /    Audit coverage by tier    /    {as_of}",
         f"Across all tiers and unassigned records, {flagged:,} eligible records have at least one provisional AI flag. Of those, {flagged_full:,} have full audits and {flagged - flagged_full:,} have incomplete audits. Each record counts once. Human verification is separate.",
-        [21, 12, 15, 17, 15, 18, 19, 17, 15, 35],
+        [21, 12, 15, 17, 15, 18, 19, 17, 15, 23, 16, 17, 35],
         [
             "Review tier",
             "Records",
@@ -154,9 +158,13 @@ def _tiers(book, fmt, rows, as_of):
             "Provisional assignments",
             "Full text on hand",
             "Open with text",
+            "Available evidence exhausted",
+            "% exhausted",
+            "Additional partials",
             "Review plan",
         ],
     )
+    sheet.set_row(2, 48)
     sheet.fit_to_pages(1, 1)
     groups = {
         name: [r for r in rows if r["tier"] == name]
@@ -182,7 +190,11 @@ def _tiers(book, fmt, rows, as_of):
             sheet.write_row(
                 i, 4, [*flag_counts(metrics), extra, *text_counts(metrics)], number
             )
-            sheet.write_string(i, 9, detail, text)
+            exhausted = sum(r["available_exhausted"] == "Yes" for r in metrics)
+            sheet.write_number(i, 9, exhausted, number)
+            sheet.write(i, 10, exhausted / size if size else "—", fmt[rate])
+            sheet.write_number(i, 11, exhausted - count, number)
+            sheet.write_string(i, 12, detail, text)
 
     for i, (label, group, detail) in enumerate(
         [
@@ -209,6 +221,11 @@ def _tiers(book, fmt, rows, as_of):
             group,
         )
 
+    sheet.merge_range(
+        "K9:M10",
+        "Exhausted includes all full audits plus reviewed partials with no feasible checks left. Material gaps remain open. See Audit decisions for reopening conditions.",
+        fmt["note"],
+    )
     sheet.set_row(8, 34)
     sheet.write_row(
         8,
@@ -717,6 +734,8 @@ def _records(book, fmt, name, rows, note, columns=COLUMNS):
                 "flag_roots",
                 "gap",
                 "materiality",
+                "available_coverage",
+                "available_basis",
                 "review_locator",
                 "challenge",
             ):

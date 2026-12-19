@@ -251,18 +251,20 @@ def summary(rows):
     groups["All candidates"] = rows
     totals = Counter(r["tier"] for r in rows)
     lines = [
-        "| Review tier | Assigned records | Fully audited by AI | Full audit coverage | Flagged records | Of those, fully audited | Full text on hand | Open with text | Provisional assignments |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Review tier | Assigned records | Fully audited by AI | Full audit coverage | Available evidence exhausted | % exhausted | Additional partials | Flagged records | Of those, fully audited | Full text on hand | Open with text | Provisional assignments |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for key, group in groups.items():
         n = len(group)
         full = sum(r["status"] == "Fully audited" for r in group)
         pct = f"{full / n:.2%}" if n else "—"
+        exhausted = sum(r["available_exhausted"] == "Yes" for r in group)
+        share = f"{exhausted / n:.2%}" if n else "—"
         pending = sum(r["tier_review"] == "Provisional" for r in group)
         flagged, flagged_full = flag_counts(group)
         texts, available = text_counts(group)
         lines.append(
-            f"| {key} | {n:,} | {full:,} | {pct} | {flagged:,} | {flagged_full:,} | {texts:,} | {available:,} | {pending:,} |"
+            f"| {key} | {n:,} | {full:,} | {pct} | {exhausted:,} | {share} | {exhausted - full:,} | {flagged:,} | {flagged_full:,} | {texts:,} | {available:,} | {pending:,} |"
         )
     flagged, flagged_full = flag_counts(rows)
     priority = groups["Tiers 1 + 2"]
@@ -288,6 +290,8 @@ def summary(rows):
     return "\n".join(
         [
             *lines,
+            "",
+            "**Available evidence exhausted includes every full audit.** The additional records have explicit coverage and reopening decisions. They remain Partial with material gaps. Open with text includes these records.",
             "",
             "Earlier full audits retain their original grades. The first three outcome columns sum to full AI audits. Blocked is a subset of Partial. Other open records may still need assessment.",
             "",

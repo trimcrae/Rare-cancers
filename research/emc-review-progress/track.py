@@ -391,6 +391,69 @@ def apply_materiality(records, decisions, reviews):
             raise ValueError(f"Missing amendment 4 assessment for {key}")
 
 
+def text_versions(folder, cat):
+    """Use the same canonical archive and subsequent receipt precedence as text_access."""
+    archive = folder.parent / "analyses/2026-12-16-emc-systematic/bodies"
+    hashes = {r["key"]: r["sha256"] for r in read(archive / "sources.csv")}
+    versions = {
+        cat.resolve(r["record"]): hashes[r["key"]]
+        for r in read(archive / "locations.csv")
+        if r["access"] == "body"
+    }
+    versions.update(
+        {
+            cat.resolve(r["record"]): r["sha256"]
+            for r in read(folder / "text_receipts.csv")
+        }
+    )
+    return versions
+
+
+def apply_available(records, decisions, reviews, versions):
+    """Only explicit, current decisions add partial records to this union."""
+    for row in records.values():
+        full = row["status"] == "Fully audited"
+        row.update(
+            available_exhausted=yes(full),
+            available_basis="Fully audited" if full else "",
+            available_coverage="",
+            reopen_on="",
+        )
+    seen = set()
+    for review in reviews:
+        k = review["record"]
+        if k in seen or k not in decisions or k not in records:
+            raise ValueError(
+                f"Duplicate or unlinked available evidence decision for {k}"
+            )
+        seen.add(k)
+        r = records[k]
+        if (
+            r["status"] != "Partial"
+            or r["audit_outcome"] != "Blocked"
+            or r["review_action"] != "Await new evidence"
+            or r["paired"] != "Yes"
+            or r["text_on_hand"] != "Yes"
+            or not r["text_link"]
+            or r["text_link"] != review["text_link"]
+            or versions.get(k) != review["sha256"]
+            or not int(r["checks"])
+            or review["checks_at_review"] != r["checks"]
+            or review["date"] != decisions[k]["date"]
+            or review["date"] < "2026-12-19"
+            or review["reopen_on"] != r["next_step"]
+            or not all(review[f].strip() for f in ("coverage", "reopen_on"))
+            or review["gap"] != r["gap"]
+        ):
+            raise ValueError(f"Reassess available evidence for {k}")
+        r.update(
+            available_exhausted="Yes",
+            available_basis="Audited to available evidence",
+            available_coverage=review["coverage"],
+            reopen_on=review["reopen_on"],
+        )
+
+
 def collect(folder, *, catalogue=None):
     analyses = folder.parent / "analyses"
     cat = Catalogue() if catalogue is None else catalogue
@@ -549,6 +612,22 @@ def collect(folder, *, catalogue=None):
             "materiality",
             "challenge",
         ),
+    )
+    apply_available(
+        cat.records,
+        decided,
+        read(
+            folder / "available.csv",
+            "record",
+            "date",
+            "checks_at_review",
+            "text_link",
+            "coverage",
+            "gap",
+            "reopen_on",
+            "sha256",
+        ),
+        text_versions(folder, cat),
     )
     rows = sorted(
         cat.records.values(),

@@ -89,3 +89,22 @@ The [tracker](../../emc-review-progress/README.md) records the routing rules, de
 A report with accessible work still to do can remain Partial without a terminal decision. Do not turn a missing assessment into a limitation. Both completed outcomes require a report-level decision, paired screening, evidence checks and the six coverage areas in the [tracker](../../emc-review-progress/README.md). Independently challenge proposed limited completions and doubtful judgments. Reopen on contrary evidence, a material new version, or a newly consequential use of a previously peripheral claim. Retain the change history and unresolved claim codes. AI completion does not confer human verification.
 
 Report earlier full audits separately from the two new completion subtypes until reassessed. Show changes due solely to reclassification separately from new audit work. Provide a sensitivity analysis excluding limited completions and disclose which earlier records lack comparable grading. Do not infer error rates or treatment effects from this accounting.
+
+## Scope amendment 5 · 19 December 2026, 01:08 UTC
+
+The investigator approved this stopping and prioritization rule after the [58-record reassessment](../2026-12-19-emc-materiality/README.md). At [1da60c99df](https://github.com/trimcrae/Rare-cancers/commit/1da60c99df) 490 records had full AI audits, 55 unfinished priorities had full texts, 23 of them had feasible checks and 32 awaited evidence. These results informed the change. Preserve amendments 1–4, prior findings, the multilingual inventory, versions, linked cohorts, 15 December cutoff and later evidence stream. Disclose the timing and selection in synthesis.
+
+### Two measures of progress
+
+Use the same provisional denominator of assigned records in each tier and all tracked candidates overall. Show counts and percentages.
+
+1. **Fully audited** retains the earlier full audits and both completion categories in amendment 4. Missing material evidence still prevents a full audit.
+2. **Available evidence exhausted** counts the union of full audits and the separate designation **Audited to available evidence**. Show that additional count separately. A specific version can receive the designation after the original and all feasible applicable results, sections, tables, figures, supplements and supporting comparisons have been checked, yet unavailable material prevents a final judgment. Require documented source coverage, prior attempts, the exact gap and its consequence, an explicit reviewer decision and a concrete reopening condition. Retain Partial, eligibility, flags and separate human review. A case whose diagnosis remains uncertain may count only as an assessed candidate, never as an established EMC observation.
+
+These rates overlap. Do not add them. Neither a missing main text, an exclusion, a targeted check alone, a blocked label nor time spent confers credit. A pending check of available evidence prevents exhaustion. Count prior work reclassified separately from fresh checking. Neither measure estimates the proportion of valid findings or the frequency of errors.
+
+### How to direct effort
+
+Finish feasible checks on the 23 records first. Move directly to other accessible reports, including clinically relevant mixed and Tier 3 papers. Check original results before downstream use. Promote by evidence of clinical relevance under amendment 3. Continue testing claims likely to hold up. Aim to spend roughly 75% of review effort on accessible analyses, 15% on independent challenge and 10% on clinically directed discovery. These are planning weights, not measured costs or quotas. Protect required independent review regardless of allocation.
+
+Spend no routine effort on exhausted routes. Retire these records from active assignments and keep them visible. Reopen only for a specific new lead, such as a released supplement, newly public manuscript, identified version, linked correction, trial disclosure, material change of use or evidence of an overlooked available check. Remove the designation while checking new material. Log what prompted the change. Do not count reopening or restored credit as a second discovery. At synthesis update the full search and review genuine new leads. Preserve unavailable observations and withhold dependent conclusions.

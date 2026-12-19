@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 
 import openpyxl
+from available_queue import actionable
 from batch import challenge, compare, sample, tier_changes
 from track import (
     BOOK,
@@ -17,6 +18,7 @@ from track import (
     STATES,
     Catalogue,
     active_flag,
+    apply_available,
     apply_decision,
     apply_materiality,
     attach_flags,
@@ -69,6 +71,14 @@ def check_tiers(sheet, rows):
         assert sheet.cell(i, 2).value == len(group)
         assert sheet.cell(i, 3).value == audited
         check_rate(i, audited, len(group))
+        all_available = sum(r["available_exhausted"] == "Yes" for r in group)
+        assert sheet.cell(i, 10).value == all_available
+        assert sheet.cell(i, 12).value == all_available - audited
+        assert sheet.cell(i, 11).number_format == "0.00%"
+        if group:
+            assert abs(sheet.cell(i, 11).value - all_available / len(group)) < 1e-12
+        else:
+            assert sheet.cell(i, 11).value == "—"
         flagged = [r for r in group if r["flagged"] == "Yes"]
         assert sheet.cell(i, 5).value == len(flagged)
         assert sheet.cell(i, 6).value == sum(
@@ -477,6 +487,7 @@ def exercise_tiers(root):
     ]
     for i, r in enumerate(examples):
         r["record"] = f"example-{i}"
+        r["available_exhausted"] = "Yes" if r["status"] == "Fully audited" else "No"
         r["text_on_hand"] = "Yes" if i in {0, 1, 2, 3, 7} else "Unconfirmed"
     for i in (0, 1, 4):
         examples[i].update(
@@ -497,6 +508,65 @@ def exercise_tiers(root):
     assert book["Progress"]["D4"].value == 0.5
     examples[-1]["tier"] = "Tier 1"
     require_failure(lambda: write_workbook(path, examples, "2026-12-18"))
+
+
+def exercise_available():
+    item = {
+        "record": "k",
+        "date": "2026-12-19",
+        "checks_at_review": "4",
+        "text_link": "https://example.org/1",
+        "coverage": "Sections and displays",
+        "sha256": "a" * 64,
+        "gap": "Missing attachment",
+        "reopen_on": "Publication of supplement",
+    }
+    partial = {
+        "status": "Partial",
+        "paired": "Yes",
+        "audit_outcome": "Blocked",
+        "review_action": "Await new evidence",
+        "text_on_hand": "Yes",
+        "text_link": item["text_link"],
+        "checks": "4",
+        "next_step": item["reopen_on"],
+        "gap": item["gap"],
+    }
+
+    def run(*items, **updates):
+        rows = {"k": partial | updates, "f": {"status": "Fully audited"}}
+        apply_available(rows, {"k": {"date": item["date"]}}, items, {"k": "a" * 64})
+        assert rows["f"]["available_exhausted"] == "Yes"
+        return rows["k"]["available_exhausted"]
+
+    assert run() == "No" and run(item) == "Yes"
+    require_failure(lambda: run(item, item))
+    for k, v in (
+        ("checks", "5"),
+        ("text_link", "other"),
+        ("text_on_hand", "Unconfirmed"),
+        ("status", "Excluded"),
+        ("status", "Fully audited"),
+        ("paired", "No"),
+        ("review_action", "Check available evidence"),
+        ("next_step", "Check more"),
+        ("gap", "Changed"),
+    ):
+        require_failure(lambda k=k, v=v: run(item, **{k: v}))
+    require_failure(lambda: run(dict(item, sha256="b" * 64)))
+    lead = partial | {
+        "targeted": "No",
+        "available_exhausted": "No",
+        "review_action": "",
+    }
+    assert actionable(lead)
+    assert not actionable(dict(lead, review_action="Await new evidence"))
+    assert not actionable(dict(lead, available_exhausted="Yes"))
+    assert not actionable(dict(lead, targeted="Yes"))
+    assert not actionable(dict(lead, status="Fully audited"))
+    assert not actionable(dict(lead, text_on_hand="Unconfirmed"))
+    require_failure(lambda: run(dict(item, coverage="")))
+    require_failure(lambda: run(dict(item, record="alias")))
 
 
 def exercise_materiality():
@@ -671,6 +741,7 @@ if __name__ == "__main__":
     check_book()
     exercise_flags()
     exercise_materiality()
+    exercise_available()
     with tempfile.TemporaryDirectory() as tmp:
         exercise(Path(tmp))
         exercise_tiers(Path(tmp))

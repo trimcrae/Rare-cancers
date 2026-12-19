@@ -77,7 +77,24 @@ def compare(old, new):
         and old.get(k, {}).get("status") != FULL
         for k, r in new.items()
     )
+
+    def exhausted(rows):
+        return {
+            k
+            for k, r in rows.items()
+            if r.get("available_exhausted") == "Yes" or r["status"] == FULL
+        }
+
+    before, after = exhausted(old), exhausted(new)
+    extras = {k for k in after - before if new[k]["status"] != FULL}
     return {
+        "exhausted_now": len(after),
+        "left_exhausted": len(before - after),
+        "net_exhausted": len(after) - len(before),
+        "additional_partials": len(extras),
+        "of_those_reclassified_without_new_checks": sum(
+            old.get(k, {}).get("checks") == new[k]["checks"] for k in extras
+        ),
         "added": len(new.keys() - old.keys()),
         "merged": len(lost),
         "completed": gained,
@@ -336,7 +353,19 @@ def challenge(packet, old, new, inputs=None):
         and (k in changed or row != old.get(k))
     )
     flags["completion_sampled"] = len(completed)
-    for k in excluded | completed:
+    extra_sample = sample(
+        {
+            k
+            for k, r in new.items()
+            if r.get("available_basis") == "Audited to available evidence"
+            and (
+                old.get(k, {}).get("available_exhausted") != "Yes"
+                or old.get(k, {}).get("checks") != r.get("checks")
+            )
+        }
+    )
+    flags["additional_partials_sampled"] = len(extra_sample)
+    for k in excluded | completed | extra_sample:
         review.append({"task": "report", "record": k, "source": new[k]["source"]})
     if any(not r["source"].strip().startswith(("https://", "http://")) for r in review):
         raise ValueError("Provide source links for every independent check")

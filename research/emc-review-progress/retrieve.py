@@ -37,6 +37,7 @@ def todo(rows):
         r["record"]: r
         for r in rows
         if r["tier"] in PRIORITY
+        and r.get("available_exhausted") != "Yes"
         and r["status"] in {"Pending", "Partial", "Inaccessible"}
     }
 

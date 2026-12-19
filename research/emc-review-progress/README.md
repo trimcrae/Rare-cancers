@@ -15,54 +15,56 @@ audience: [maintainers, external reviewers]
 [Download the Excel tracker](EMC-review-progress.xlsx) · [Filter the records on GitHub](progress.csv) · [Review protocol and amendments](../analyses/2026-12-16-emc-systematic/protocol.md) · [Evidence index](../EMC_EVIDENCE_INDEX.md)
 
 <!-- coverage:start -->
-| Review tier | Assigned records | Fully audited by AI | Full audit coverage | Flagged records | Of those, fully audited | Full text on hand | Open with text | Provisional assignments |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 624 | 350 | 56.09% | 201 | 166 | 395 | 45 | 386 |
-| Tier 2 | 97 | 23 | 23.71% | 11 | 7 | 33 | 10 | 58 |
-| Tier 3 | 5,749 | 117 | 2.04% | 33 | 30 | 2,567 | 2,450 | 5,646 |
-| Tiers 1 + 2 | 721 | 373 | 51.73% | 212 | 173 | 428 | 55 | 444 |
-| All candidates | 6,830 | 490 | 7.17% | 245 | 203 | 3,084 | 2,551 | 6,383 |
+| Review tier | Assigned records | Fully audited by AI | Full audit coverage | Available evidence exhausted | % exhausted | Additional partials | Flagged records | Of those, fully audited | Full text on hand | Open with text | Provisional assignments |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Tier 1 | 627 | 351 | 55.98% | 398 | 63.48% | 47 | 204 | 167 | 398 | 47 | 386 |
+| Tier 2 | 97 | 23 | 23.71% | 33 | 34.02% | 10 | 11 | 7 | 33 | 10 | 58 |
+| Tier 3 | 5,747 | 117 | 2.04% | 117 | 2.04% | 0 | 33 | 30 | 2,565 | 2,448 | 5,644 |
+| Tiers 1 + 2 | 724 | 374 | 51.66% | 431 | 59.53% | 57 | 215 | 174 | 431 | 57 | 444 |
+| All candidates | 6,830 | 491 | 7.19% | 548 | 8.02% | 57 | 248 | 204 | 3,084 | 2,550 | 6,380 |
 
 | Review tier | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|
-| Tier 1 | 348 | 0 | 2 | 45 |
+| Tier 1 | 348 | 0 | 3 | 47 |
 | Tier 2 | 22 | 0 | 1 | 10 |
 | Tier 3 | 117 | 0 | 0 | 0 |
-| Tiers 1 + 2 | 370 | 0 | 3 | 55 |
-| All candidates | 487 | 0 | 3 | 55 |
+| Tiers 1 + 2 | 370 | 0 | 4 | 57 |
+| All candidates | 487 | 0 | 4 | 57 |
+
+**Available evidence exhausted includes every full audit.** The additional records have explicit coverage and reopening decisions. They remain Partial with material gaps. Open with text includes these records.
 
 Earlier full audits retain their original grades. The first three outcome columns sum to full AI audits. Blocked is a subset of Partial. Other open records may still need assessment.
 
-Among reviewed priority records, 23 have work possible now and 32 need a new evidence lead.
+Among reviewed priority records, 0 have work possible now and 57 need a new evidence lead.
 
-**55 of 348 unfinished priority records have documented full text.** Figures, supplements or cited sources may still be missing. Unconfirmed records may have public copies.
+**57 of 350 unfinished priority records have documented full text.** Figures, supplements or cited sources may still be missing. Unconfirmed records may have public copies.
 
 Full text on hand includes 2,942 records with file or archive receipts and 142 documented only by full audit dossiers. The count covers complete report versions, including standalone abstracts and registries.
 
-**245 records with provisional flags** across the inventory, including 203 fully audited and 42 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
+**248 records with provisional flags** across the inventory, including 204 fully audited and 44 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
 
-Tier 3 targeted or full coverage is 179/5,749 (3.11%). Outside these tiers, 293 records await routing (0 fully audited) and 67 are excluded.
+Tier 3 targeted or full coverage is 179/5,747 (3.11%). Outside these tiers, 292 records await routing (0 fully audited) and 67 are excluded.
 
 These are work assignments. Tiers 1 and 2 require full review. A provisional assignment can change after source review. Tier 3 only needs targeted verification unless escalated.
 
-**All tracked candidates** · 490 of 6,830 fully audited by AI (7.17%). 557 records have a full audit or documented exclusion. 6,273 have neither.
+**All tracked candidates** · 491 of 6,830 fully audited by AI (7.19%). 558 records have a full audit or documented exclusion. 6,272 have neither.
 
 **Review through 2026-12-19** · 6,830 tracked records across all sources, including contextual comparisons.
 
-Paired AI screening covers 2,928 of 2,928 canonical original records. 0 still need paired screening. Across all sources, 936 records have at least one claim check (9,637 checks).
+Paired AI screening covers 2,928 of 2,928 canonical original records. 0 still need paired screening. Across all sources, 939 records have at least one claim check (9,786 checks).
 
 | Pending | Partial | Fully audited | Inaccessible | Excluded |
 |---:|---:|---:|---:|---:|
-| 5,831 | 421 | 490 | 21 | 67 |
+| 5,828 | 423 | 491 | 21 | 67 |
 
-Of 421 partial records, 169 have one check and 75 have at least ten. By eligibility, 134 are eligible and 287 await a decision. The two breakdowns overlap.
+Of 423 partial records, 169 have one check and 78 have at least ten. By eligibility, 136 are eligible and 287 await a decision. The two breakdowns overlap.
 
 Checks labelled as conflicting statements include repeat comparisons and contextual studies. They do not count independent errors.
 
 | Current report status | Records with checks | Claim checks | Checks flagging a conflict |
 |---|---:|---:|---:|
-| Partial | 419 | 2,522 | 348 |
-| Fully audited | 490 | 6,993 | 1,143 |
+| Partial | 421 | 2,654 | 361 |
+| Fully audited | 491 | 7,010 | 1,145 |
 | Inaccessible | 2 | 2 | 0 |
 | Excluded | 25 | 120 | 23 |
 
@@ -97,6 +99,16 @@ Keep mixed context, downstream repetitions, uncertain claims and public correcti
 
 **What counts as done?** Full audit coverage divides records marked Fully audited by every assigned record in the group, including provisional assignments and inaccessible papers. The combined rate uses the pooled numerator and denominator for Tiers 1 and 2. Tier 3 has a separate measure counting either a full audit or documented targeted verification once. A single check cannot earn automatic credit. Unassigned records await routing. Exclusions contribute only to the older Progress tab's separate inventory resolution measure. Earlier full audits keep their status even in Tier 3.
 
+## When the available evidence is exhausted
+
+[Amendment 5](../analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-5--19-december-2026-0108-utc) adds a second rate for each group. The denominator stays the same. **Fully audited** requires a full audit. **Available evidence exhausted** includes these audits plus the extra records in [available.csv](available.csv). The last group, **Audited to available evidence**, remains Partial because a material question cannot yet be settled. The two percentages overlap. Use the additional count to see the gap. Neither metric credits a targeted check alone. The broader metric can include a fully investigated candidate whose eligibility is still uncertain.
+
+Only add a decision after reviewing the complete available report and checking every feasible display, result, supplement and necessary source comparison. Record the canonical ID, date and current check count, verified text link and file SHA-256, coverage, exact gap and specific reopening condition. Link the dated dossier with prior attempts and consequences. Match the gap to materiality.csv and the trigger to audits.csv. Require a paired screen, verified main text, Blocked and Await new evidence. These are prerequisites. The reviewer decides whether the evidence is exhausted. Check the workbook's **Audit decisions** tab for coverage, missing evidence and next steps.
+
+On a concrete lead, remove the decision while the new evidence is assessed. Set **Check available evidence**, identify the new task, revisit related checks and record the reason in the dated packet. A changed version, correction, new public attachment, newly relevant use or overlooked available comparison can justify this. Report reclassification, restored credit and genuine new audits separately. Run the independent challenge on a sample of new additional decisions as well as every doubtful judgment.
+
+[Packet 41](../analyses/2026-12-19-emc-available/README.md) finishes the feasible work on 23 priorities and tests three accessible papers outside that group. Preserve the 15 December cutoff and separate later evidence. Defer broad discovery and citation ranking refreshes to synthesis.
+
 ## When to stop looking for a source
 
 [Amendment 4](../analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-4--19-december-2026-0040-utc) governs new decisions. The [first reassessment](../analyses/2026-12-19-emc-materiality/README.md) covers the original 58 priorities with text. Keep historical full audits in the total as **Earlier full audit**. No inference about their outstanding limitations follows from that label.
@@ -119,7 +131,7 @@ Keep pending, inaccessible and excluded separate. A blank outcome gives no new c
 - [Tier leads](tier_scope.csv) store provisional judgments from public metadata and previous evidence. The focus field identifies likely EMC-specific reports, using multilingual titles, historical names and selected fusion literature. A broad comparison, animal model, index entry, dataset or title naming an EMC mimic need not be an EMC-focused paper. For the first pass keep ambiguous names and possible duplicate citations for verification. Reconcile aliases without deleting versions.
 - [Routing rules](tiers.py) use these leads, existing clinical screens, evidence domains, publication dates and citation ranks. Put plausible clinical cases in the full-audit queue for confirmation. Check whether diagnostic-only cases have patient outcomes. Test mixed reports for actual EMC first. Peripheral sources stay visible even when the screen looks negative. The default for an uncertain identity or important positive screening signal is to resolve scope. All automatic assignments are provisional. Never infer eligibility, irrelevance or an error from these labels.
 - [Tier reviews](tier_reviews.csv) hold one current source-based decision per stable record. Add the date, tier, reason, public URL, locator and current claim count. Reviewed means an AI checked the assignment against source evidence or a documented audit. Human verification remains separate. Record a change and its rationale in the dated checkpoint. Use targeted Yes only after documenting all relevant EMC checks and their independent challenge in the linked evidence, with a reopening condition. The tracker requires a current claim count for that credit. Keep a targeted-only record Partial. Reassess on any new evidence and clear stale overrides or exclusions.
-- Each run first finish outstanding priority audits, then cover uncertain records, clinical and research leads and targeted checks. Confirm provisional assignments as originals become available. Save new scope decisions with the checks, surface unknowns and avoid choosing on suspicion of error. Report tier changes apart from new full audits. The builder rejects repeated decision keys after alias resolution.
+- Each run first finish feasible priority work, then cover uncertain records, clinical and research leads and targeted checks. Confirm provisional assignments as originals become available. Save new scope decisions with the checks, surface unknowns and avoid choosing on suspicion of error. Report tier changes apart from new full audits. The builder rejects repeated decision keys after alias resolution.
 
 [Packet 38](../analyses/2026-12-18-emc-linked/README.md) completes Radaelli’s review and adds one original Korean text. One existing mixed cohort moved into Tier 1 because it underlies a clinical recommendation. This keeps the unfinished priority total at 351. The [survival comparison](../analyses/2026-12-18-emc-linked/curves.csv) preserves five-year agreement and ten-year disagreement in metastatic disease. Prioritize [specific open sources](../analyses/2026-12-18-emc-linked/gaps.csv) before assigning new full readings.
 
@@ -180,23 +192,32 @@ The final command compares the working ledger with HEAD before a commit. For a c
 
 ## Efficient review with independent checks
 
+### Assign accessible originals first
+
+Use the [offline work list](available_queue.py) on current main after refreshing the tracker. Choose a fresh scratch directory. The command checks saved public originals against their recorded digests. It writes only local pointers and metadata. A missing file must be reconciled before assigning that record. The output omits full, targeted, excluded and waiting records. It is a list of leads for readers, with no automatic scientific decisions.
+
+```sh
+SCRATCH=$(mktemp -d /workspace/scratch/emc-review-XXXXXXXX)
+python -B research/emc-review-progress/available_queue.py --scratch /workspace/scratch --out "$SCRATCH/active.csv"
+```
+
+**One active paper per reader.** Assign up to five strong readers, keeping independent challenge available. Check feasible priority partials first, then move directly to other accessible evidence. Include mixed cohorts, uncertain leads and Tier 3 clinical passages. Escalate based on actual results. Check the original, tables, images, attachments, corrections, trial linkage and applicable supporting citations. Reuse previous readings. A full text can still lack a material attachment. Log what was checked, the reason to stop and what would enable more work. Refill the slot from active.csv.
+
+Aim for roughly 75% accessible analysis, 15% independent verification and 10% clinically directed discovery. Spend no routine effort retrying exhausted routes. These are planning weights. Report actual usage only if measured. Protect all required challenges and count sound results too.
+
 ### Collect the priority papers before assigning audits
 
-Start with the entire unfinished Tier 1 and Tier 2 queue. Run the [combined retrieval pass](recover.py) before scientific review. Store raw files outside git in the persistent research scratch area. Only one run should write the cache at a time.
+The earlier collection workflow below is reserved for synthesis and concrete new source leads under amendment 5. For routine assignments use [accessible originals](#assign-accessible-originals-first).
+
+Keep the pool outside git. Prefer existing receipts. Use one writer for a new source. Apply the routes below to documented gaps with a new lead. Reserve an online pass across the queue for the synthesis refresh. The [combined recovery command](recover.py) without the online option rebuilds priority handoffs offline. Skip reports awaiting evidence until explicitly reopened.
 
 ```sh
 POOL=/workspace/scratch/emc-source-pool
 python -B research/emc-review-progress/verify_retrieval.py
 python -B research/emc-review-progress/verify_recovery.py
 python -B research/emc-review-progress/verify_archive_routes.py
-python -B research/emc-review-progress/recover.py --cache "$POOL" --online
+python -B research/emc-review-progress/recover.py --cache "$POOL"
 ```
-
-This single command runs [retrieve.py](retrieve.py), [public_copies.py](public_copies.py), [alternatives.py](alternatives.py), [archive_routes.py](archive_routes.py) and the [hosted file checks](hosted.py) in sequence. It locks the shared writer and builds one handoff per open priority with documented text. Omit `--online` to replay without requests. Keep the pool beside the existing scratch archives. Never run the underlying writers concurrently.
-
-**One active paper per reader.** Start with `papers.csv` and its review_action column. Skip unchanged reports awaiting evidence. The lead selects a Tier 1 partial with local text and a feasible remaining check, while retaining Tier 2 capacity. Give an available strong reader only the single JSON file listed under `packet`. Keep one independent challenger available. The packet supplies the digest-checked original, prior dossier, current next step, earlier gaps and matching supporting sources. A local file count measures access only. Check versions, images, tables, supplements and applicable citations against the source. Look up earlier receipts for anything omitted. Start from the current ledger if it supersedes an earlier gap.
-
-Keep that reader on the paper through all feasible sections, results, independent challenge and rework. Hand over another paper only after lead acceptance or an explicit blocker. For a blocker, record the exact outstanding claim, required source and page or table, routes already tried, completed coverage, and what would let review resume. Keep a material blocker open in the tracker. Apply amendment 4 to immaterial gaps and distinguish an unanswered question from an unchecked section. Save the packet digest and disposition in the run log. An unchanged packet and unchanged question do not justify another pass.
 
 **Shared sources.** Maintain [dependencies.csv](dependencies.csv) for outstanding cited papers and supplements. Keep a parent record, precise need, exact source identifier or checked public file URL, and repository evidence locator for each link. Use a separate row per parent. Check proposed identifiers against the cited publication. A single source can serve several papers. Retire resolved needs and preserve prior receipts. No general bibliography expansion. Review `recovery.csv` separately by role. A supporting source never supplies the parent's main text. Verify each new candidate manually, update [text receipts](text_receipts.csv) only for its own matching tracked version, and rebuild the tracker and packets. Inspect `archive_checks.csv` and `archive_links.csv` for selected historical issue, repository and public publisher captures. Check the saved original before following a URL. Prior attempts and unverified links are distinct from file access.
 
@@ -216,7 +237,7 @@ The default offline run (omit `--online`) verifies saved copies and rebuilds the
 - Preserve all versions in `receipts.jsonl`. Supply reviewed public links in scratch `curated.csv` (record, url, route) and attachment links in `supplements.csv` (record, url). Use the exact published version link for a changed original. For a documented same-URL revision, use a separate version cache and retain the original. Recheck failures only with a new lead. Inspect size, storage and access limits. Keep material gaps open. Store individual pages of large meeting volumes with the original file hash, page and extracted hash.
 - After retrieval, compare the pool with the [packet 38 file receipts](../analyses/2026-12-18-emc-linked/routes.csv) using `python -B research/analyses/2026-12-18-emc-linked/compare_pool.py "$POOL" "$SCRATCH/pool-change.csv"` with a new scratch output. The comparison retains unchanged reports and lists prior blockers alongside tracker instructions. Review any later checkpoint decisions too. New bytes may be a landing page. Reuse unchanged files when a new linked source answers a different question. For the next checkpoint move this comparison forward to its latest verified receipts.
 - When a repository page has no direct download URL, use [the offline label check](../analyses/2026-12-18-emc-linked/controls.py) on the pool with a fresh output CSV. Inspect visible public controls on changed pages. For [KCI ART000980062](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART000980062), the Korean full-text button delivered the journal PDF. Match the file receipt separately from the landing page. Reuse the saved file. Skip login, verification and restricted controls. Compare unresolved [source requirements](../analyses/2026-12-18-emc-linked/gaps.csv) before treating any cached text as ready.
-- Keep the bulk retrieval queue separate from assignments. Refill one reader at a time. With five original readers and an independent challenger, keep at most five papers in active original review. Forecast from actual sources and closure history. The 25 net priority completions goal does not change the coverage requirements.
+- Keep the bulk retrieval queue separate from assignments. Refill one reader at a time. With five original readers and an independent challenger, keep at most five papers in active original review. Forecast from actual sources and closure history. Report throughput separately from the two coverage rates. There is no completion quota.
 - Compare actual net priority completions against the starting queue, separating moves, exclusions and additions. Record missing originals, supplementary gaps, partial work, challenge outcomes and the reason for any shortfall. Include zero-output runs when evaluating five runs. Use measured usage only. Keep the historical 27.2 all-tier benchmark distinct.
 
 **Provisional lower-cost screening is suspended as of [the intervals checkpoint](../analyses/2026-12-17-emc-intervals/screen/README.md).** Both provisional readers missed mixed-cohort signals. One returned the same classification for 36 consecutive papers, including clinical trials. Two fresh strong readers repeated the entire batch and screened the late leads. A separate strong reader challenged all 39. Use two independent strong readers for routing until a separate validated trial justifies resuming. Retain caching, source-linked calculations and independent challenge. This supersedes the reader allocation in item 2 below.
@@ -224,7 +245,7 @@ The default offline run (omit `--online`) verifies saved copies and rebuilds the
 **17 December 2026 workflow change, after the [reconciliation checkpoint](../analyses/2026-12-17-emc-reconciliation/README.md).** The question is whether lower-cost preparation frees time for more complete audits while preserving the decisions a careful reader would make. Keep the dated protocol, evidence standards and human review requirements. Historical screens and scientific decisions stay frozen. The pilot affects allocation of AI work.
 
 1. Retrieve each public version once. Keep the URL, date, file digest and exact location. Reuse a verified copy for separate readings and refresh on a version change or new lead. Use Python for deterministic joins, counts and arithmetic. Preserve comparison operators, missing values, units, table headers and footnotes. Escalate uncertain matches, scans, figures and damaged layouts.
-2. Give two fresh independent readers the same ranked titles and available abstracts. Use lower-cost agents for these provisional votes, citation matching, metadata and clearly structured rows. Keep each blind to the other's output. Record distinct reader and contributor IDs. Neither an agent nor a script can drop a candidate from a negative screen. Preserve the stronger reader's original-source audit of every scientific extraction and disposition. Use a separate strong reader to challenge possible corrections, exclusions and ambiguous results.
+2. For genuinely new screens give two fresh independent strong readers the same ranked titles and available abstracts. Lower-cost agents may locate new public URLs only. Keep each blind to the other's output. Record distinct reader and contributor IDs. Neither an agent nor a script can drop a candidate from a negative screen. Preserve the stronger reader's original-source audit of every scientific extraction and disposition. Use a separate strong reader to challenge possible corrections, exclusions and ambiguous results.
 3. For each new screen, keep the existing [roster](../analyses/2026-12-17-emc-reconciliation/screen/roster.csv), votes and decisions formats. Preserve vote order for both report type and material. Include the contributor in `origin` and retain the digest and file key. In scratch storage keep the common input as one JSON object per line with `rank`, `title` and `abstract` (empty string if missing). Compute the SHA-256 digest in the roster from UTF-8 bytes of `f"{rank}. {title}\n{abstract}\n"`. Keep raw text out of the repository. Check source bytes and locators in the dated packet. A digest only tests consistency.
 4. After a first tracker refresh and before integration, run the helper below from the repository root. Set `PACKET` to the single new analysis directory and `SCRATCH` to a private working directory outside the repository. If the common inputs are unavailable, omit `--inputs` to send all screens for independent review. Use a fresh filename for every output.
 

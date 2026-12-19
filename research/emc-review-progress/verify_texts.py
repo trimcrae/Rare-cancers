@@ -47,6 +47,8 @@ def saved_texts(scratch, records=None, objects=None):
     )
     if records is not None:
         receipts = [r for r in receipts if r["record"] in records]
+    if not receipts:
+        return
     pending = {row["sha256"]: row for row in receipts}
     sizes = {int(row["bytes"]) for row in receipts}
     if len(pending) != len(receipts):
