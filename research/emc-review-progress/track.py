@@ -454,6 +454,54 @@ def apply_available(records, decisions, reviews, versions):
         )
 
 
+def apply_access(records, decisions, reviews):
+    """Retire an independently verified access gap without granting a scientific audit."""
+    seen = set()
+    for decision in reviews:
+        k = decision["record"]
+        if k in seen or k not in records or k not in decisions:
+            raise ValueError(f"Duplicate or missing access decision for {k}")
+        seen.add(k)
+        row = records[k]
+        if (
+            row["tier"] not in ("Tier 1", "Tier 2")
+            or decision["tier"] != row["tier"]
+            or row["status"] not in {"Partial", "Inaccessible"}
+            or row["text_on_hand"] != "Unconfirmed"
+            or row["text_link"]
+            or row["available_exhausted"] != "No"
+            or row["review_action"] not in {"", "Await new evidence"}
+            or row["paired"] != "Yes"
+            or decision["decision"] != "Access exhausted"
+            or not decision["challenge"].strip().startswith("Confirmed ")
+            or decision["date"] != decisions[k]["date"]
+            or date.fromisoformat(decision["date"]) < date(2026, 12, 19)
+            or decision["checks_at_review"] != row["checks"]
+            or decision["reopen_on"] != row["next_step"]
+            or decision["reviewer"].strip().casefold()
+            == decision["challenger"].strip().casefold()
+            or not decision["source"].startswith("https://")
+            or not all(v.strip() for v in decision.values())
+        ):
+            raise ValueError(f"Reassess access for {k}")
+        row.update(
+            available_exhausted="Yes",
+            available_basis="Access exhausted",
+            available_coverage=decision["coverage"],
+            reopen_on=decision["reopen_on"],
+            review_action="Await new evidence",
+        )
+        # Retain any separate materiality assessment and its dossier.
+        if not row["review_basis"]:
+            row.update(
+                review_basis="Access review",
+                review_locator=decision["version"],
+                gap=decision["gap"],
+                materiality=decision["public_checks"],
+                challenge=decision["challenge"],
+            )
+
+
 def collect(folder, *, catalogue=None):
     analyses = folder.parent / "analyses"
     cat = Catalogue() if catalogue is None else catalogue
@@ -629,6 +677,27 @@ def collect(folder, *, catalogue=None):
         ),
         text_versions(folder, cat),
     )
+    apply_access(
+        cat.records,
+        decided,
+        read(
+            folder / "access.csv",
+            "record",
+            "date",
+            "tier",
+            "checks_at_review",
+            "version",
+            "source",
+            "public_checks",
+            "coverage",
+            "gap",
+            "decision",
+            "reviewer",
+            "challenger",
+            "challenge",
+            "reopen_on",
+        ),
+    )
     rows = sorted(
         cat.records.values(),
         key=lambda r: (
@@ -709,43 +778,9 @@ def apply_decision(row, d, research):
 
 
 def overview(rows, as_of):
-    original = [r for r in rows if r["origin"] == "Original"]
-    paired = sum(r["paired"] == "Yes" for r in original)
-    checked = sum(int(r["checks"]) > 0 for r in rows)
-    counts = Counter(r["status"] for r in rows)
-    resolved = counts["Fully audited"] + counts["Excluded"]
-    partial = [r for r in rows if r["status"] == "Partial"]
-    one = sum(int(r["checks"]) == 1 for r in partial)
-    deep = sum(int(r["checks"]) >= 10 for r in partial)
-    confirmed = sum(r["eligibility"] == "Eligible" for r in partial)
-    return "\n".join(
-        [
-            summary(rows),
-            "",
-            f"**All tracked candidates** · {counts['Fully audited']:,} of {len(rows):,} fully audited by AI ({counts['Fully audited'] / len(rows):.2%}). {resolved:,} records have a full audit or documented exclusion. {len(rows) - resolved:,} have neither.",
-            "",
-            f"**Review through {as_of}** · {len(rows):,} tracked records across all sources, including contextual comparisons.",
-            "",
-            f"Paired AI screening covers {paired:,} of {len(original):,} canonical original records. {len(original) - paired:,} still need paired screening. Across all sources, {checked:,} records have at least one claim check ({sum(int(r['checks']) for r in rows):,} checks).",
-            "",
-            "| Pending | Partial | Fully audited | Inaccessible | Excluded |",
-            "|---:|---:|---:|---:|---:|",
-            "| " + " | ".join(f"{counts[s]:,}" for s in STATES) + " |",
-            "",
-            f"Of {len(partial):,} partial records, {one:,} have one check and {deep:,} have at least ten. By eligibility, {confirmed:,} are eligible and {len(partial) - confirmed:,} await a decision. The two breakdowns overlap.",
-            "",
-            "Checks labelled as conflicting statements include repeat comparisons and contextual studies. They do not count independent errors.",
-            "",
-            "| Current report status | Records with checks | Claim checks | Checks flagging a conflict |",
-            "|---|---:|---:|---:|",
-            *(
-                f"| {s} | {len(g):,} | {sum(int(r['checks']) for r in g):,} | {sum(int(r['conflicts']) for r in g):,} |"
-                for s in STATES
-                if (g := [r for r in rows if r["status"] == s and int(r["checks"])])
-            ),
-            "",
-            f"Independent human verification is documented for {sum(r['human'] == 'Verified' for r in rows):,} reports. The number of eligible EMC papers remains open.",
-        ]
+    return (
+        summary(rows)
+        + f"\n\nReview through {as_of}. The workbook retains the historical inventory and human verification fields."
     )
 
 

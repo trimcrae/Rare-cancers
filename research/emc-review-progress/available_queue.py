@@ -28,7 +28,8 @@ FIELDS = (
 def actionable(row):
     """Only a work list. No determination of scientific relevance or coverage."""
     return (
-        row["text_on_hand"] == "Yes"
+        row["tier"] in {"Tier 1", "Tier 2"}
+        and row["text_on_hand"] == "Yes"
         and row["status"] in {"Partial", "Pending", "Inaccessible"}
         and row["targeted"] != "Yes"
         and row["available_exhausted"] != "Yes"
@@ -61,7 +62,7 @@ def queue(scratch, output):
 
     def priority(r):
         return (
-            r["tier"] not in {"Tier 1", "Tier 2"},
+            r["tier"] != "Tier 1",
             r["clinical_table"] != "Yes",
             r["clinical"] != "Yes",
             r["status"] != "Partial",
@@ -73,7 +74,7 @@ def queue(scratch, output):
         writer.writeheader()
         writer.writerows(sorted(pointers.values(), key=priority))
     print(
-        "Verified local leads",
+        "Verified actionable priority texts",
         len(pointers),
         dict(Counter(r["tier"] for r in pointers.values())),
     )

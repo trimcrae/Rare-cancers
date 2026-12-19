@@ -86,12 +86,18 @@ def compare(old, new):
         }
 
     before, after = exhausted(old), exhausted(new)
-    extras = {k for k in after - before if new[k]["status"] != FULL}
+    access = {k for k in after if new[k].get("available_basis") == "Access exhausted"}
+    prior_access = {
+        k for k in before if old[k].get("available_basis") == "Access exhausted"
+    }
+    extras = {k for k in after - before - access if new[k]["status"] != FULL}
     return {
         "exhausted_now": len(after),
         "left_exhausted": len(before - after),
         "net_exhausted": len(after) - len(before),
         "additional_partials": len(extras),
+        "new_access_exhausted": len(access - prior_access),
+        "left_access_exhausted": len(prior_access - access),
         "of_those_reclassified_without_new_checks": sum(
             old.get(k, {}).get("checks") == new[k]["checks"] for k in extras
         ),
@@ -365,7 +371,13 @@ def challenge(packet, old, new, inputs=None):
         }
     )
     flags["additional_partials_sampled"] = len(extra_sample)
-    for k in excluded | completed | extra_sample:
+    access = {
+        k
+        for k, r in new.items()
+        if r.get("available_basis") == "Access exhausted" and old.get(k) != r
+    }
+    flags["access_to_check"] = len(access)
+    for k in excluded | completed | extra_sample | access:
         review.append({"task": "report", "record": k, "source": new[k]["source"]})
     if any(not r["source"].strip().startswith(("https://", "http://")) for r in review):
         raise ValueError("Provide source links for every independent check")

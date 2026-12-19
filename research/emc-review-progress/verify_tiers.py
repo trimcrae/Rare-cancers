@@ -109,6 +109,24 @@ def check_flags(root, cat):
     for key, r in cat.records.items():
         ids = r["flag_roots"].split("|") if r["flag_roots"] else []
         assert ids == sorted(expected.get(key, set()))
+    priority = {k for k in expected if cat.records[k]["tier"] in ("Tier 1", "Tier 2")}
+    roots = {root for k in priority for root in expected[k]}
+    audited = {
+        root
+        for k in priority
+        if cat.records[k]["status"] == "Fully audited"
+        for root in expected[k]
+    }
+    print(
+        "Priority flags",
+        len(priority),
+        "roots",
+        len(roots),
+        "in full audits",
+        len(audited),
+        "partial only",
+        len(roots - audited),
+    )
     print(
         "Flagged records",
         len(expected),

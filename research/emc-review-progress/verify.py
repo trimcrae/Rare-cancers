@@ -19,6 +19,7 @@ from track import (
     STATES,
     Catalogue,
     active_flag,
+    apply_access,
     apply_available,
     apply_decision,
     apply_materiality,
@@ -58,15 +59,13 @@ def check_tiers(sheet, rows):
         assert r["recent"] in ("Yes", "No", "Unknown")
     assert sheet["H3"].value == "Full text on hand"
     assert sheet["I3"].value == "Open with text"
-    for i, label in enumerate(
-        ("Tier 1", "Tier 2", "Tier 3", "Tiers 1 + 2", "All candidates"), 4
-    ):
-        tiers = ("Tier 1", "Tier 2") if i == 7 else (label,)
-        group = rows if i == 8 else [r for r in rows if r["tier"] in tiers]
+    for i, label in enumerate(("Tier 1", "Tier 2", "Tiers 1 + 2"), 4):
+        tiers = ("Tier 1", "Tier 2") if i == 6 else (label,)
+        group = [r for r in rows if r["tier"] in tiers]
         texts = [r for r in group if r["text_on_hand"] == "Yes"]
         assert sheet.cell(i, 8).value == len(texts)
         assert sheet.cell(i, 9).value == sum(
-            r["status"] in {"Partial", "Pending", "Inaccessible"} for r in texts
+            r["available_exhausted"] != "Yes" for r in texts
         )
         audited = sum(r["status"] == "Fully audited" for r in group)
         assert sheet.cell(i, 1).value == label
@@ -75,7 +74,21 @@ def check_tiers(sheet, rows):
         check_rate(i, audited, len(group))
         all_available = sum(r["available_exhausted"] == "Yes" for r in group)
         assert sheet.cell(i, 10).value == all_available
-        assert sheet.cell(i, 12).value == all_available - audited
+        access = sum(r.get("available_basis") == "Access exhausted" for r in group)
+        available = sum(
+            r.get("available_basis") == "Audited to available evidence" for r in group
+        )
+        assert sheet.cell(i, 12).value == all_available - audited - access == available
+        outstanding = [r for r in group if r["available_exhausted"] != "Yes"]
+        with_text = sum(r["text_on_hand"] == "Yes" for r in outstanding)
+        assert [sheet.cell(i + 5, j).value for j in range(1, 7)] == [
+            label,
+            len(outstanding),
+            with_text,
+            len(outstanding) - with_text,
+            available,
+            access,
+        ]
         assert sheet.cell(i, 11).number_format == "0.00%"
         if group:
             assert abs(sheet.cell(i, 11).value - all_available / len(group)) < 1e-12
@@ -89,25 +102,11 @@ def check_tiers(sheet, rows):
         assert sheet.cell(i, 7).value == sum(
             r["tier_review"] == "Provisional" for r in group
         )
-    tier3 = [r for r in rows if r["tier"] == "Tier 3"]
-    remaining = sum(
-        r["targeted"] == "No" and r["status"] != "Fully audited" for r in tier3
-    )
-    assert sheet["B10"].value == len(tier3)
-    assert sheet["C10"].value == len(tier3) - remaining
-    check_rate(10, len(tier3) - remaining, len(tier3))
-    assert sheet["E10"].value == remaining
     assert sheet["B13"].value == sum(r["tier"] == "Unassigned" for r in rows)
     assert sheet["B14"].value == sum(r["status"] == "Excluded" for r in rows)
     assert sheet["B15"].value == len(rows)
-    assert (
-        sheet["C15"].value
-        == sheet["H8"].value
-        == sum(sheet.cell(i, 8).value for i in (4, 5, 6))
-        + sheet["C13"].value
-        + sheet["C14"].value
-    )
-    assert sum(sheet.cell(i, 2).value for i in (4, 5, 6, 13, 14)) == len(rows)
+    assert sheet["C15"].value == sum(r["text_on_hand"] == "Yes" for r in rows)
+    assert all(c.value != "Tier 3" for c in sheet["A"])
 
 
 def check_original_alias():
@@ -195,6 +194,7 @@ def check_book():
                 [r for r in rows if r["tier"] in ("Tier 1", "Tier 2")],
                 key=lambda r: (
                     r["tier"],
+                    r["available_exhausted"] == "Yes",
                     r["status"] == "Fully audited",
                     int(r["citation_rank"] or 10**9),
                     r["record"],
@@ -252,11 +252,9 @@ def check_book():
                 assert (cell.value or "") == record[key]
     assert not graded
     sheet = book["Tiers"]
-    for i, name in enumerate(
-        ("Tier 1", "Tier 2", "Tier 3", "Tiers 1 + 2", "All candidates"), 20
-    ):
-        tiers = {"Tier 1", "Tier 2"} if i == 23 else {name}
-        group = rows if i == 24 else [r for r in rows if r["tier"] in tiers]
+    for i, name in enumerate(("Tier 1", "Tier 2", "Tiers 1 + 2"), 20):
+        tiers = {"Tier 1", "Tier 2"} if i == 22 else {name}
+        group = [r for r in rows if r["tier"] in tiers]
         assert sheet.cell(i, 1).value == name
         for j, outcome in enumerate(
             ("Earlier full audit", "Complete", "Complete with limitations", "Blocked"),
@@ -541,13 +539,112 @@ def exercise_tiers(root):
     write_workbook(path, examples, "2026-12-18")
     book = openpyxl.load_workbook(path)
     check_tiers(book["Tiers"], examples)
-    assert book["Tiers"]["E7"].value == 2 and book["Tiers"]["F7"].value == 1
-    assert book["Tiers"]["E6"].value == 1 and book["Tiers"]["F6"].value == 0
+    assert book["Tiers"]["E6"].value == 2 and book["Tiers"]["F6"].value == 1
     assert book["Tiers"]["D6"].value == 0.5
-    assert book["Tiers"]["D10"].value == 0.75
+    assert book["Tiers"]["B11"].value == book["Tiers"]["C11"].value == 1
     assert book["Progress"]["D4"].value == 0.5
+    examples[1].update(
+        status="Inaccessible",
+        text_on_hand="Unconfirmed",
+        available_exhausted="Yes",
+        available_basis="Access exhausted",
+    )
+    write_workbook(path, examples, "2026-12-19")
+    covered = openpyxl.load_workbook(path)["Tiers"]
+    check_tiers(covered, examples)
+    assert covered["B11"].value == 0 and covered["F11"].value == 1
+    assert covered["D6"].value == 0.5 and covered["K6"].value == 1
     examples[-1]["tier"] = "Tier 1"
     require_failure(lambda: write_workbook(path, examples, "2026-12-18"))
+
+
+def exercise_access():
+    from tiers import priority_counts
+
+    row = {
+        "record": "k",
+        "status": "Inaccessible",
+        "tier": "Tier 1",
+        "paired": "Yes",
+        "text_on_hand": "Unconfirmed",
+        "text_link": "",
+        "checks": "0",
+        "review_action": "",
+        "review_basis": "",
+        "available_exhausted": "No",
+        "next_step": "Open copy appears",
+        "source": "https://example.org/x",
+    }
+    item = {
+        "record": "k",
+        "date": "2026-12-19",
+        "tier": "Tier 1",
+        "checks_at_review": "0",
+        "version": "Final",
+        "source": row["source"],
+        "public_checks": "Publisher, OA indexes, repositories and versions",
+        "coverage": "All public metadata reviewed",
+        "gap": "No free copy",
+        "decision": "Access exhausted",
+        "reviewer": "A",
+        "challenger": "B",
+        "challenge": "Confirmed no public copy following the dated comparisons in section 1",
+        "reopen_on": row["next_step"],
+    }
+
+    def apply(*items, **updates):
+        records = {"k": row | updates}
+        apply_access(records, {"k": {"date": item["date"]}}, items)
+        return records["k"]
+
+    assert priority_counts([apply()]) == [1, 0, 1, 0, 0]
+    result = apply(item)
+    assert (
+        result["status"] == "Inaccessible"
+        and result["review_action"] == "Await new evidence"
+    )
+    assert priority_counts([result]) == [0, 0, 0, 0, 1]
+    with tempfile.TemporaryDirectory() as tmp:
+        packet = Path(tmp)
+        (packet / "evidence.csv").write_text("record,id,source,locator,status,stream\n")
+        tasks, flags = challenge(packet, {"k": row}, {"k": result})
+        assert flags["access_to_check"] == 1
+        assert tasks == [{"task": "report", "record": "k", "source": row["source"]}]
+        assert challenge(packet, {"k": result}, {"k": result})[0] == []
+    assert apply(item, status="Partial")["status"] == "Partial"
+    assert (
+        apply(dict(item, tier="Tier 2"), tier="Tier 2")["available_exhausted"] == "Yes"
+    )
+    delta = compare({"k": row}, {"k": result})
+    assert delta["new_access_exhausted"] == delta["net_exhausted"] == 1
+    assert delta["new_audits"] == delta["additional_partials"] == 0
+    assert compare({"k": result}, {"k": row})["left_access_exhausted"] == 1
+    require_failure(lambda: apply(item, item))
+    for k, val in (
+        ("tier", "Tier 3"),
+        ("checks", "1"),
+        ("text_link", "https://example.org/new"),
+        ("text_on_hand", "Yes"),
+        ("paired", "No"),
+        ("status", "Fully audited"),
+        ("status", "Excluded"),
+        ("status", "Pending"),
+        ("review_action", "Check available evidence"),
+        ("available_exhausted", "Yes"),
+        ("next_step", "Other"),
+    ):
+        require_failure(lambda k=k, val=val: apply(item, **{k: val}))
+    for k, val in (
+        ("challenger", "a"),
+        ("public_checks", ""),
+        ("date", "2026-12-20"),
+        ("challenge", ""),
+        ("challenge", "Disputed, author manuscript located"),
+        ("coverage", ""),
+        ("decision", "Blocked"),
+        ("source", "local.pdf"),
+    ):
+        require_failure(lambda k=k, val=val: apply(dict(item, **{k: val})))
 
 
 def exercise_available():
@@ -595,11 +692,15 @@ def exercise_available():
         require_failure(lambda k=k, v=v: run(item, **{k: v}))
     require_failure(lambda: run(dict(item, sha256="b" * 64)))
     lead = partial | {
+        "tier": "Tier 1",
         "targeted": "No",
         "available_exhausted": "No",
         "review_action": "",
     }
     assert actionable(lead)
+    assert actionable(dict(lead, tier="Tier 2"))
+    for tier in ("Tier 3", "Unassigned", "Excluded"):
+        assert not actionable(dict(lead, tier=tier))
     assert not actionable(dict(lead, review_action="Await new evidence"))
     assert not actionable(dict(lead, available_exhausted="Yes"))
     assert not actionable(dict(lead, targeted="Yes"))
@@ -784,6 +885,7 @@ if __name__ == "__main__":
     exercise_flags()
     exercise_components()
     exercise_materiality()
+    exercise_access()
     exercise_available()
     with tempfile.TemporaryDirectory() as tmp:
         exercise(Path(tmp))

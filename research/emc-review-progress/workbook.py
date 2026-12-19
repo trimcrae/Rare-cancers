@@ -4,7 +4,7 @@ from datetime import datetime
 from textwrap import wrap
 
 import xlsxwriter
-from tiers import flag_counts, outcome_counts, text_counts
+from tiers import flag_counts, outcome_counts, priority_counts, text_counts
 
 INK = "#17384F"
 TEAL = "#07695F"
@@ -140,13 +140,15 @@ def _sheet(book, fmt, sheet, title, note, widths, headers):
 
 
 def _tiers(book, fmt, rows, as_of):
-    flagged, flagged_full = flag_counts(rows)
+    flagged, flagged_full = flag_counts(
+        [r for r in rows if r["tier"] in ("Tier 1", "Tier 2")]
+    )
     sheet = _sheet(
         book,
         fmt,
         "Tiers",
         f"EMC literature review    /    Audit coverage by tier    /    {as_of}",
-        f"Across all tiers and unassigned records, {flagged:,} eligible records have at least one provisional AI flag. Of those, {flagged_full:,} have full audits and {flagged - flagged_full:,} have incomplete audits. Each record counts once. Human verification is separate.",
+        f"Across Tiers 1 and 2, {flagged:,} eligible records have at least one provisional AI flag. Of those, {flagged_full:,} have full audits and {flagged - flagged_full:,} have incomplete audits. Each record counts once. Human verification is separate.",
         [21, 12, 15, 17, 15, 18, 19, 17, 15, 23, 16, 17, 35],
         [
             "Review tier",
@@ -160,7 +162,7 @@ def _tiers(book, fmt, rows, as_of):
             "Open with text",
             "Available evidence exhausted",
             "% exhausted",
-            "Additional partials",
+            "Available only",
             "Review plan",
         ],
     )
@@ -175,7 +177,7 @@ def _tiers(book, fmt, rows, as_of):
     ):
         raise ValueError("Check tier assignments and exclusions")
 
-    def coverage(i, label, size, count, extra, detail, rate, metrics=None):
+    def coverage(i, label, size, count, extra, detail, rate, metrics):
         total = rate == "total_rate"
         text = fmt["total"] if total else fmt["text", i % 2]
         number = fmt["total_count" if total else "count"]
@@ -183,30 +185,24 @@ def _tiers(book, fmt, rows, as_of):
         sheet.write_string(i, 0, label, text)
         sheet.write_row(i, 1, [size, count], number)
         sheet.write(i, 3, count / size if size else "—", fmt[rate])
-        if metrics is None:
-            sheet.write_number(i, 4, extra, number)
-            sheet.merge_range(i, 5, i, 9, detail, text)
-        else:
-            sheet.write_row(
-                i, 4, [*flag_counts(metrics), extra, *text_counts(metrics)], number
-            )
-            exhausted = sum(r["available_exhausted"] == "Yes" for r in metrics)
-            sheet.write_number(i, 9, exhausted, number)
-            sheet.write(i, 10, exhausted / size if size else "—", fmt[rate])
-            sheet.write_number(i, 11, exhausted - count, number)
-            sheet.write_string(i, 12, detail, text)
+        sheet.write_row(
+            i, 4, [*flag_counts(metrics), extra, *text_counts(metrics)], number
+        )
+        exhausted = sum(r["available_exhausted"] == "Yes" for r in metrics)
+        sheet.write_number(i, 9, exhausted, number)
+        sheet.write(i, 10, exhausted / size if size else "—", fmt[rate])
+        sheet.write_number(i, 11, priority_counts(metrics)[3], number)
+        sheet.write_string(i, 12, detail, text)
 
     for i, (label, group, detail) in enumerate(
         [
             ("Tier 1", groups["Tier 1"], "Mandatory full audit of clinical reports."),
             ("Tier 2", groups["Tier 2"], "Full audit of priority reports."),
-            ("Tier 3", groups["Tier 3"], "Targeted verification unless escalated."),
             (
                 "Tiers 1 + 2",
                 groups["Tier 1"] + groups["Tier 2"],
                 "Both priority tiers combined.",
             ),
-            ("All candidates", rows, "Includes unassigned and excluded records."),
         ],
         3,
     ):
@@ -221,38 +217,47 @@ def _tiers(book, fmt, rows, as_of):
             group,
         )
 
-    sheet.merge_range(
-        "K9:M10",
-        "Exhausted includes all full audits plus reviewed partials with no feasible checks left. Material gaps remain open. See Audit decisions for reopening conditions.",
-        fmt["note"],
-    )
-    sheet.set_row(8, 34)
+    sheet.set_row(7, 42)
     sheet.write_row(
-        8,
+        7,
         0,
         [
-            "Tier 3 target",
-            "Records",
-            "Covered",
-            "% covered",
-            "Outstanding",
+            "Priority work",
+            "Unfinished",
+            "With text",
+            "Text unconfirmed",
+            "Available only",
+            "Access exhausted",
         ],
         fmt["head"],
     )
-    sheet.merge_range("F9:J9", "What counts as coverage", fmt["head"])
-    targeted = groups["Tier 3"]
-    covered = sum(
-        r["targeted"] == "Yes" or r["status"] == "Fully audited" for r in targeted
-    )
-    coverage(
-        9,
-        "Targeted verification",
-        len(targeted),
-        covered,
-        len(targeted) - covered,
-        "A targeted verification or a full audit covers the record. Count each record once.",
-        "target_rate",
-    )
+    sheet.merge_range("G8:M8", "How to count the remaining work", fmt["head"])
+    for i, (label, group, detail) in enumerate(
+        [
+            (
+                "Tier 1",
+                groups["Tier 1"],
+                "Unfinished includes reports still needing a copy or an access assessment. Work on actionable Tier 1 reports first.",
+            ),
+            (
+                "Tier 2",
+                groups["Tier 2"],
+                "Available only means the accessible material was audited and a material gap remains. Access exhausted means reviewers found no free full text after documented checks.",
+            ),
+            (
+                "Tiers 1 + 2",
+                groups["Tier 1"] + groups["Tier 2"],
+                "Exhausted counts full audits and both stopping decisions once each. Reopen when new evidence appears. A missing file alone earns no credit.",
+            ),
+        ],
+        8,
+    ):
+        sheet.set_row(i, 37)
+        sheet.write_string(i, 0, label, fmt["total"] if i == 10 else fmt["text", i % 2])
+        sheet.write_row(
+            i, 1, priority_counts(group), fmt["total_count" if i == 10 else "count"]
+        )
+        sheet.merge_range(i, 6, i, 12, detail, fmt["text", i % 2])
 
     sheet.set_row(11, 37)
     sheet.write_row(11, 0, ["Inventory", "Records"], fmt["head"])
@@ -263,7 +268,7 @@ def _tiers(book, fmt, rows, as_of):
             (
                 "Unassigned",
                 len(groups["Unassigned"]),
-                "Awaiting a tier assignment. These records fall outside all three tier denominators.",
+                "Unassigned records fall outside the priority counts.",
             ),
             (
                 "Excluded",
@@ -273,7 +278,7 @@ def _tiers(book, fmt, rows, as_of):
             (
                 "All tracked records",
                 len(rows),
-                "The three tiers plus unassigned and excluded records. New records and revised assignments can change coverage.",
+                "Historical inventory including peripheral, unassigned and excluded records.",
             ),
         ],
         12,
@@ -288,7 +293,7 @@ def _tiers(book, fmt, rows, as_of):
     linked = sum(bool(r["text_link"]) for r in rows)
     sheet.merge_range(
         "A16:J16",
-        f"Full text on hand includes {linked:,} archive or file receipts and {documented:,} records documented only by full audit dossiers. Open with text omits exclusions and completed audits. Figures, supplements or cited articles may still be missing.",
+        f"Full text on hand includes {linked:,} archive or file receipts and {documented:,} records documented only by full audit dossiers. Open with text omits all exhausted records. Figures, supplements or cited articles may still be missing.",
         fmt["note"],
     )
     sheet.set_row(16, 40)
@@ -308,7 +313,7 @@ def _tiers(book, fmt, rows, as_of):
             "Complete",
             "Complete with limitations",
             "Blocked",
-            "Can advance now",
+            "Check available evidence",
             "Await new evidence",
         ],
         fmt["head"],
@@ -326,19 +331,9 @@ def _tiers(book, fmt, rows, as_of):
             "Both completion categories count toward full AI coverage.",
         ),
         (
-            "Tier 3",
-            groups["Tier 3"],
-            "Blocked reports are partial and earn no completion credit.",
-        ),
-        (
             "Tiers 1 + 2",
             groups["Tier 1"] + groups["Tier 2"],
-            "Some blocked papers still have other checks available.",
-        ),
-        (
-            "All candidates",
-            rows,
-            "See Audit decisions for the gap, impact and next step.",
+            "Blocked describes a material gap. Use the unfinished count above for remaining work.",
         ),
     ]
     for i, (name, group, note) in enumerate(decisions, 19):
@@ -359,7 +354,7 @@ def _progress(book, fmt, rows, original, added, as_of):
         book,
         fmt,
         "Progress",
-        f"EMC review    /    Known records resolved    /    {as_of}",
+        f"EMC review    /    Inventory history    /    {as_of}",
         "Each record counts once. A completed AI audit or a documented exclusion resolves it. New discoveries can lower the percentage. The time required varies by report.",
         [33, 17, 17, 17, 66],
         ["Measure", "Original", "Additional", "All sources", "Meaning"],
@@ -396,14 +391,14 @@ def _progress(book, fmt, rows, original, added, as_of):
     sheet.write_string(
         3,
         4,
-        "Resolution includes exclusions. See Tiers for full audit rates and targeted verification.",
+        "Resolution includes exclusions. See Tiers for priority coverage and unfinished work.",
         fmt["note"],
     )
     counts(
         4,
         "Resolved records",
         lambda r: r["status"] in ("Fully audited", "Excluded"),
-        "Fully audited plus excluded. An inaccessible source stays open.",
+        "Historical totals include full audits and exclusions. See Tiers for current workload.",
     )
     counts(
         5,
@@ -413,9 +408,9 @@ def _progress(book, fmt, rows, original, added, as_of):
     )
     counts(
         6,
-        "Still open",
+        "Other records",
         lambda r: r["status"] not in ("Fully audited", "Excluded"),
-        "Pending, partial or inaccessible. A title screen or a single claim check leaves the record open.",
+        "Pending, partial or inaccessible, including exhausted records. See Tiers for unfinished work.",
     )
     counts(
         7,
@@ -557,7 +552,7 @@ def _overview(book, fmt, rows, original, added, as_of):
         fmt,
         "Overview",
         f"EMC literature review    /    {as_of}",
-        "These screening and claim checks overlap. A check can address just one statement. See Tiers for full audit rates and targeted verification. The total number of eligible papers remains open.",
+        "These screening and claim checks overlap. A check can address just one statement. See Tiers for priority coverage and unfinished work. The total number of eligible papers remains open.",
         [33, 15, 15, 15, 65],
         [
             "Screening and checks",
@@ -788,7 +783,7 @@ def write_workbook(path, rows, as_of):
             fmt,
             "Audit decisions",
             graded,
-            "Amendment 4 decisions only. A material gap keeps the paper open. Follow Review action before assigning work. Earlier audits remain on the other sheets.",
+            "Audit and access decisions. Use Tiers for unfinished work. Reopen retired reports only on new evidence or material use.",
             DECISIONS,
         )
         _overview(book, fmt, rows, original, added, as_of)
@@ -796,6 +791,7 @@ def write_workbook(path, rows, as_of):
             (r for r in rows if r["tier"] in ("Tier 1", "Tier 2")),
             key=lambda r: (
                 r["tier"],
+                r["available_exhausted"] == "Yes",
                 r["status"] == "Fully audited",
                 int(r["citation_rank"] or 10**9),
                 r["record"],
@@ -806,7 +802,7 @@ def write_workbook(path, rows, as_of):
             fmt,
             "Full audit list",
             priorities,
-            "Tiers 1 and 2 together. Use Review action to identify feasible work and Audit decisions for limitations. A main text alone cannot close an audit.",
+            "Unfinished reports come first within each tier. Filter Available evidence exhausted to No for work remaining. A main text alone cannot close an audit.",
         )
         ranked = sorted(
             (r for r in rows if r["citation_rank"] and int(r["citation_rank"]) <= 100),

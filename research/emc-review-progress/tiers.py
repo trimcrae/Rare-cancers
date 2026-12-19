@@ -233,7 +233,8 @@ def flag_counts(rows):
 def text_counts(rows):
     with_text = [r for r in rows if r["text_on_hand"] == "Yes"]
     return len(with_text), sum(
-        r["status"] not in ("Fully audited", "Excluded") for r in with_text
+        r["available_exhausted"] != "Yes" and r["status"] != "Excluded"
+        for r in with_text
     )
 
 
@@ -245,66 +246,76 @@ def outcome_counts(rows):
     return [counts[k] for k in OUTCOMES]
 
 
+def priority_counts(group):
+    """Split incomplete audits into work remaining and each distinct stopping reason."""
+    incomplete = [r for r in group if r["status"] != "Fully audited"]
+    available = sum(
+        r.get("available_basis") == "Audited to available evidence" for r in incomplete
+    )
+    access = sum(r.get("available_basis") == "Access exhausted" for r in incomplete)
+    unfinished = [r for r in incomplete if r["available_exhausted"] != "Yes"]
+    with_text = [r for r in unfinished if r["text_on_hand"] == "Yes"]
+    if len(unfinished) + available + access != len(incomplete):
+        raise ValueError("Check the coverage basis for each exhausted report")
+    return [
+        len(unfinished),
+        len(with_text),
+        len(unfinished) - len(with_text),
+        available,
+        access,
+    ]
+
+
 def summary(rows):
-    groups = {t: [r for r in rows if r["tier"] == t] for t in TIERS}
-    groups["Tiers 1 + 2"] = groups["Tier 1"] + groups["Tier 2"]
-    groups["All candidates"] = rows
-    totals = Counter(r["tier"] for r in rows)
+    groups = {t: [r for r in rows if r["tier"] == t] for t in ("Tier 1", "Tier 2")}
+    priority = groups["Tiers 1 + 2"] = groups["Tier 1"] + groups["Tier 2"]
+
+    def fraction(count, n):
+        return f"{count:,}/{n:,} ({count / n:.2%})" if n else "0/0 (—)"
+
     lines = [
-        "| Review tier | Assigned records | Fully audited by AI | Full audit coverage | Available evidence exhausted | % exhausted | Additional partials | Flagged records | Of those, fully audited | Full text on hand | Open with text | Provisional assignments |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Flagged records | Of those, fully audited |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for key, group in groups.items():
         n = len(group)
         full = sum(r["status"] == "Fully audited" for r in group)
-        pct = f"{full / n:.2%}" if n else "—"
         exhausted = sum(r["available_exhausted"] == "Yes" for r in group)
-        share = f"{exhausted / n:.2%}" if n else "—"
-        pending = sum(r["tier_review"] == "Provisional" for r in group)
+        _, _, _, available, access = priority_counts(group)
         flagged, flagged_full = flag_counts(group)
-        texts, available = text_counts(group)
+
         lines.append(
-            f"| {key} | {n:,} | {full:,} | {pct} | {exhausted:,} | {share} | {exhausted - full:,} | {flagged:,} | {flagged_full:,} | {texts:,} | {available:,} | {pending:,} |"
+            f"| {key} | {fraction(full, n)} | {fraction(exhausted, n)} | {available:,} | {access:,} | {text_counts(group)[0]:,} | {flagged:,} | {flagged_full:,} |"
         )
-    flagged, flagged_full = flag_counts(rows)
-    priority = groups["Tiers 1 + 2"]
-    remaining = sum(r["status"] != "Fully audited" for r in priority)
-    documented = sum(r["text_basis"] == "Audit dossier" for r in rows)
-    linked = sum(bool(r["text_link"]) for r in rows)
-    g = groups["Tier 3"]
-    covered = sum(r["status"] == "Fully audited" or r["targeted"] == "Yes" for r in g)
-    ratio = f"{covered / len(g):.2%}" if g else "—"
-    extra = sum(
-        r["status"] == "Fully audited" and r["tier"] == "Unassigned" for r in rows
-    )
     lines += [
         "",
-        "| Review tier | Earlier full audits | Complete | Complete with limitations | Blocked |",
-        "|---|---:|---:|---:|---:|",
+        "| Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for key, group in groups.items():
-        lines.append(
-            f"| {key} | " + " | ".join(f"{v:,}" for v in outcome_counts(group)) + " |"
-        )
-    actions = Counter(r.get("review_action") for r in priority)
-    return "\n".join(
-        [
-            *lines,
-            "",
-            "**Available evidence exhausted includes every full audit.** The additional records have explicit coverage and reopening decisions. They remain Partial with material gaps. Open with text includes these records.",
-            "",
-            "Earlier full audits retain their original grades. The first three outcome columns sum to full AI audits. Blocked is a subset of Partial. Other open records may still need assessment.",
-            "",
-            f"Among reviewed priority records, {actions['Check available evidence']:,} have work possible now and {actions['Await new evidence']:,} need a new evidence lead.",
-            "",
-            f"**{text_counts(priority)[1]:,} of {remaining:,} unfinished priority records have documented full text.** Figures, supplements or cited sources may still be missing. Unconfirmed records may have public copies.",
-            "",
-            f"Full text on hand includes {linked:,} records with file or archive receipts and {documented:,} documented only by full audit dossiers. The count covers complete report versions, including standalone abstracts and registries.",
-            "",
-            f"**{flagged:,} records with provisional flags** across the inventory, including {flagged_full:,} fully audited and {flagged - flagged_full:,} with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.",
-            "",
-            f"Tier 3 targeted or full coverage is {covered:,}/{len(g):,} ({ratio}). Outside these tiers, {totals['Unassigned']:,} records await routing ({extra:,} fully audited) and {totals['Excluded']:,} are excluded.",
-            "",
-            "These are work assignments. Tiers 1 and 2 require full review. A provisional assignment can change after source review. Tier 3 only needs targeted verification unless escalated.",
-        ]
-    )
+        values = priority_counts(group)[:3] + outcome_counts(group)
+        lines.append(f"| {key} | " + " | ".join(f"{v:,}" for v in values) + " |")
+    roots = {
+        root
+        for r in priority
+        if r["flagged"] == "Yes"
+        for root in r["flag_roots"].split("|")
+    }
+    audited = {
+        root
+        for r in priority
+        if r["flagged"] == "Yes" and r["status"] == "Fully audited"
+        for root in r["flag_roots"].split("|")
+    }
+    totals = Counter(r["tier"] for r in rows)
+    lines += [
+        "",
+        "**Available evidence exhausted** counts full audits, partial audits through available evidence and separately verified access closures once each. Unfinished work excludes all three. Only full audits count as fully audited.",
+        "",
+        "Blocked describes scientific uncertainty and can overlap either stopping decision. Text unconfirmed means the tracker lacks a verified complete copy. A missing file alone cannot close a record.",
+        "",
+        f"**Provisional problem groups** in Tiers 1 and 2 total {len(roots):,}. Full audits include {len(audited):,}, leaving {len(roots - audited):,} in partial reviews only. AI flags await human verification.",
+        "",
+        f"Assignments remain provisional for {sum(r['tier_review'] == 'Provisional' for r in priority):,} priority records. Outside the priority count, {totals['Unassigned']:,} records remain unassigned and {totals['Excluded']:,} are excluded. The inventory preserves earlier work. No peripheral queue is active.",
+    ]
+    return "\n".join(lines)

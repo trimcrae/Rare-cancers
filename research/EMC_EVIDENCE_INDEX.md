@@ -14,7 +14,7 @@ audience: [external reviewers, maintainers]
 
 The December 10, 2026 snapshot is extended by the December 12–19 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
 
-**[Live EMC review tracker](emc-review-progress/README.md)** — Under [amendment 3](analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-3--18-december-2026-0112-utc), fully audit clinical evidence and priority research. Verify peripheral reports at the relevant passages and escalate consequential findings. Track provisional tiers, coverage and unresolved assignments on every run. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
+**[Live EMC review tracker](emc-review-progress/README.md)** — [Amendment 6](analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-6--19-december-2026-1242-utc) puts actionable Tier 1 evidence first, then Tier 2. Historical peripheral work is archived. Verified lack of a free copy removes a report from unfinished work. Track these access decisions separately from full audits and audits through available evidence. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
 
 **[December 19 · Drug attribution and diagnostic evidence](analyses/2026-12-19-emc-treatment/README.md)** — Six of eight pazopanib-containing regimens met the cited duration threshold in a mixed series. The seventh prolonged stabilization was on ramucirumab. Separate checks of six meeting reports cover lung presentation, surgery, molecular labels and staining denominators.
 
