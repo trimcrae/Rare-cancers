@@ -17,15 +17,15 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 377/691 (54.56%) | 557/691 (80.61%) | 91 | 89 | 468 | 71 | 58 |
+| Tier 1 | 377/691 (54.56%) | 576/691 (83.36%) | 92 | 107 | 469 | 72 | 58 |
 | Tier 2 | 23/103 (22.33%) | 39/103 (37.86%) | 12 | 4 | 35 | 2 | 1 |
-| Tiers 1 + 2 | 400/794 (50.38%) | 596/794 (75.06%) | 103 | 93 | 503 | 73 | 59 |
+| Tiers 1 + 2 | 400/794 (50.38%) | 615/794 (77.46%) | 104 | 111 | 504 | 74 | 59 |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 134 | 0 | 134 | 347 | 2 | 28 | 190 |
+| Tier 1 | 115 | 0 | 115 | 347 | 2 | 28 | 208 |
 | Tier 2 | 64 | 0 | 64 | 22 | 0 | 1 | 16 |
-| Tiers 1 + 2 | 198 | 0 | 198 | 369 | 2 | 29 | 206 |
+| Tiers 1 + 2 | 179 | 0 | 179 | 369 | 2 | 29 | 224 |
 
 | OpenAlex top 100 | Ranked | Full text on hand | Text unconfirmed | Of those, access exhausted | Fully audited |
 |---|---:|---:|---:|---:|---:|
@@ -35,7 +35,7 @@ audience: [maintainers, external reviewers]
 
 | Consequence for EMC | Groups | In a full audit | Partial only | Distinct records | Fully audited records |
 |---|---:|---:|---:|---:|---:|
-| Major | 97 | 77 | 20 | 73 | 59 |
+| Major | 98 | 77 | 21 | 74 | 59 |
 
 **Available evidence exhausted** counts full audits, partial audits through available evidence and separately verified access closures once each. Unfinished work excludes all three. Only full audits count as fully audited.
 
@@ -43,10 +43,12 @@ Blocked describes scientific uncertainty and can overlap either stopping decisio
 
 **AI-only review.** Each Major finding changes a specific interpretation of the evidence. Not major covers all other decisions. Retain uncertainty about underlying data and distinguish laboratory results from clinical outcomes.
 
-Assignments remain provisional for 376 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
+Assignments remain provisional for 366 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
 
 Review through 2026-12-19. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
+
+[Packet 62](../analyses/2026-12-19-emc-combined-therapy/README.md) found one unsupported individual PET prognosis, recovered a Polish journal article and checked 20 Tier 1 reports. Eighteen access decisions and one available-only assessment leave 179 unfinished.
 
 [Packet 61](../analyses/2026-12-19-emc-sampling/README.md) checked 21 Tier 1 records, including the original skeletal disease tables and images. Nineteen access closures leave 198 unfinished priorities. No new full audits or Major findings.
 
@@ -234,6 +236,8 @@ The final command compares the working ledger with HEAD before a commit. For a c
 ## Efficient review with independent checks
 
 ### Retrieve missing priority texts first
+
+Before closing an HTML review, check the original source for caption text and gallery entries alongside visible text. In [packet 62](../analyses/2026-12-19-emc-combined-therapy/README.md), the archived publisher page carried two substantive figure legends in its gallery data. Keep image access and caption access separate.
 
 After refreshing the tracker, build two [offline lists](available_queue.py) in a fresh scratch directory. The verified local file list uses recorded digests. The retrieval list uses the current citation ranks and includes only unfinished priority reports without confirmed text. Neither list changes any scientific decision.
 
