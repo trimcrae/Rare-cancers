@@ -108,7 +108,7 @@ def check_tiers(sheet, rows):
         else:
             assert sheet.cell(i, 11).value == "—"
         impact_totals = []
-        for field in ("major_roots", "potential_roots"):
+        for field in ("major_roots",):
             affected = [r for r in group if r.get(field)]
             complete = [r for r in affected if r["status"] == "Fully audited"]
             for subset in (affected, complete):
@@ -116,22 +116,12 @@ def check_tiers(sheet, rows):
                     len({v for r in subset for v in r[field].split("|")})
                 )
             impact_totals.extend([len(affected), len(complete)])
-        impact_totals.extend(
-            [
-                sum(
-                    bool(r.get("major_roots") and r.get("potential_roots"))
-                    for r in group
-                ),
-                sum(
-                    bool(r.get("major_roots") or r.get("potential_roots"))
-                    for r in group
-                ),
-            ]
-        )
-        assert [sheet.cell(i + 26, col).value for col in range(2, 12)] == impact_totals
+            assert [
+                sheet.cell(i + 26, col).value for col in range(2, 6)
+            ] == impact_totals
         assert sheet.cell(i, 5).value == sum(bool(r.get("major_roots")) for r in group)
         assert sheet.cell(i, 6).value == sum(
-            bool(r.get("potential_roots")) for r in group
+            bool(r.get("major_roots")) and r["status"] == "Fully audited" for r in group
         )
         assert sheet.cell(i, 7).value == sum(
             r["tier_review"] == "Provisional" for r in group
@@ -334,7 +324,7 @@ def check_book():
             r["paired"] == "Yes" for r in group
         )
         assert progress.cell(13, column).value == sum(
-            r["human"] == "Verified" for r in group
+            bool(r.get("major_roots")) for r in group
         )
         partial = [r for r in group if r["status"] == "Partial"]
         assert [progress.cell(i, column).value for i in (25, 26, 27)] == [
@@ -376,7 +366,7 @@ def check_book():
                 r["status"] == status for r in group
             )
     assert summary["D17"].value == len(rows)
-    assert summary["D18"].value == sum(r["human"] == "Verified" for r in rows)
+    assert summary["D18"].value == sum(bool(r.get("major_roots")) for r in rows)
     for i, group in enumerate(
         (
             original,
@@ -450,7 +440,7 @@ def exercise(root):
     d = {
         "status": "Fully audited",
         "eligibility": "Eligible",
-        "human": "Pending",
+        "human": "Not required",
         "checks_at_review": "1",
         "dossier": "log.csv",
         "note": "Example",
@@ -466,7 +456,7 @@ def exercise(root):
         for area in ["tables", "figures", "supplements", "linked sources", "results"]:
             csv.writer(f).writerow([k, area, "p1", "Example", "Checked"])
     apply_decision(row, d, root)
-    assert row["status"] == "Fully audited" and row["human"] == "Pending"
+    assert row["status"] == "Fully audited" and row["human"] == "Not required"
     require_failure(lambda: apply_decision(dict(row, checks="2"), d, root))
     require_failure(lambda: apply_decision(row, dict(d, human="Verified"), root))
     require_failure(lambda: apply_decision(row, dict(d, status="Excluded"), root))
@@ -571,14 +561,13 @@ def exercise_tiers(root):
         )
     examples[0]["major_roots"] = "x"
     examples[1]["major_roots"] = "y"
-    examples[1]["potential_roots"] = "c"
     examples[0]["citation_rank"] = "1"
     examples[1]["citation_rank"] = "100"
     path = root / BOOK
     write_workbook(path, examples, "2026-12-18")
     book = openpyxl.load_workbook(path)
     check_tiers(book["Tiers"], examples)
-    assert book["Tiers"]["E6"].value == 2 and book["Tiers"]["F6"].value == 1
+    assert book["Tiers"]["E6"].value == 2
     assert book["Tiers"]["D6"].value == 0.5
     assert book["Tiers"]["B11"].value == book["Tiers"]["C11"].value == 1
     assert book["Progress"]["D4"].value == 0.5

@@ -10,8 +10,9 @@ MAJOR = "Major"
 POTENTIAL = "Potentially major"
 MINOR = "Minor"
 CLEAR = "No material concern"
-MATERIAL = (MAJOR, POTENTIAL)
-LEVELS = (*MATERIAL, MINOR, CLEAR)
+HISTORICAL_MATERIAL = (MAJOR, POTENTIAL)
+NOT_MAJOR = "Not major"
+LEVELS = (MAJOR, NOT_MAJOR)
 FIELDS = (
     "root",
     "finding",
@@ -105,8 +106,7 @@ def pending(groups, ledger):
 def validate(group, d):
     root = d["root"]
     by_id = {x["id"]: x for x in group}
-    printed = any(x["status"] == "conflict_as_printed" for x in group)
-    choices = (*MATERIAL, MINOR) if printed else (POTENTIAL, CLEAR)
+    choices = LEVELS
     if (
         d["grade"] not in choices
         or d["first_grade"] not in choices
@@ -118,8 +118,8 @@ def validate(group, d):
     ):
         raise ValueError("Incomplete or stale impact decision " + root)
     if (
-        d["grade"] in MATERIAL
-        or d["first_grade"] in MATERIAL
+        d["grade"] == MAJOR
+        or d["first_grade"] == MAJOR
         or any(d[k] for k in ("challenger", "second_grade", "second_reason"))
     ) and (
         d["second_grade"] not in choices
@@ -132,13 +132,11 @@ def validate(group, d):
     if (
         len(ids) != len(set(ids))
         or not set(ids) <= by_id.keys()
-        or bool(ids) != (d["grade"] in MATERIAL)
+        or bool(ids) != (d["grade"] == MAJOR)
     ):
         raise ValueError("Invalid impact support " + root)
-    if d["grade"] == MAJOR and any(
-        by_id[i]["status"] != "conflict_as_printed" for i in ids
-    ):
-        raise ValueError("Major requires a direct printed conflict " + root)
+    if d["grade"] == MAJOR and not any(by_id[i]["direct"] for i in ids):
+        raise ValueError("Major needs direct eligible support " + root)
     return [by_id[i] for i in ids]
 
 
@@ -184,8 +182,7 @@ def attach(records, groups, ledger):
                 )
             )
     for k, row in records.items():
-        for key, level in (("major_roots", MAJOR), ("potential_roots", POTENTIAL)):
-            row[key] = "|".join(sorted(links[k][level]))
+        row["major_roots"] = "|".join(sorted(links[k][MAJOR]))
     return sorted(
         results,
         key=lambda r: (
@@ -240,8 +237,8 @@ def confirm_baseline(folder):
                 and (
                     r["printed"]
                     or r["blind_sample"]
-                    or r["first_grade"] in MATERIAL
-                    or r["grade"] in MATERIAL
+                    or r["first_grade"] in HISTORICAL_MATERIAL
+                    or r["grade"] in HISTORICAL_MATERIAL
                 )
             )
             for r in baseline
@@ -249,6 +246,60 @@ def confirm_baseline(folder):
     ):
         raise ValueError("Incomplete amendment 7 review")
     return baseline
+
+
+BINARY_PACKET = "2026-12-19-emc-binary"
+BINARY_SHA256 = "fbe521f6d1c8bb1b0c0693161047fc6eacabbbbdf1123e440625bb0eaa359417"
+
+
+def confirm_binary(folder):
+    """The 109 starting decisions stay fixed. Active judgments may change on new evidence."""
+    base = folder.parent / "analyses"
+    start = base / BASELINE_PACKET / "comparisons.csv"
+    review = base / BINARY_PACKET / "decisions.csv"
+    if (
+        not review.is_file()
+        or hashlib.sha256(review.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        != BINARY_SHA256
+    ):
+        raise ValueError(
+            "Amendment 8 reassessment missing or changed. Hold all paper work."
+        )
+    with start.open(encoding="utf-8", newline="") as f:
+        initial = {
+            r["finding"]: r["grade"]
+            for r in csv.DictReader(f)
+            if r["headline"] == "Yes"
+        }
+    with review.open(encoding="utf-8", newline="") as f:
+        decisions = list(csv.DictReader(f))
+    if (
+        len(decisions) != 109
+        or len(initial) != 109
+        or {r["finding"]: r["previous"] for r in decisions} != initial
+    ):
+        raise ValueError("Reconcile all original 109 findings")
+    for r in decisions:
+        if (
+            any(r[k] not in LEVELS for k in ("grade", "first_grade", "second_grade"))
+            or any(
+                not r[k].strip()
+                for k in (
+                    "reason",
+                    "reader",
+                    "first_reason",
+                    "challenger",
+                    "second_reason",
+                    "checks",
+                )
+            )
+            or r["reader"].casefold() == r["challenger"].casefold()
+            or bool(r["support"]) != (r["grade"] == MAJOR)
+            or r["support"]
+            and not set(r["support"].split("|")) <= set(r["checks"].split("|"))
+        ):
+            raise ValueError("Incomplete binary adjudication " + r["finding"])
+    return decisions
 
 
 def main():
@@ -273,8 +324,7 @@ def main():
                 "|".join(x["id"] for x in cat.impact_groups.get(root, [])),
             )
     else:
-        for field in ("major_roots", "potential_roots"):
-            print(field, counts(rows, field))
+        print("Major", counts(rows, "major_roots"))
         print(len(cat.impact_groups), "reconciled impact groups")
 
 

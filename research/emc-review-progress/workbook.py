@@ -24,7 +24,6 @@ COLUMNS = (
     ("text_link", "Text link", 13),
     ("text_basis", "Text evidence", 18),
     ("major_roots", "Major groups", 27),
-    ("potential_roots", "Potentially major groups", 27),
     ("flagged", "Printed conflict (raw)", 17),
     ("eligibility", "Eligibility", 16),
     ("tier_review", "Tier review", 17),
@@ -33,7 +32,6 @@ COLUMNS = (
     ("citations", "Citations", 15),
     ("citation_rank", "Citation rank", 15),
     ("recent", "Recent", 14),
-    ("human", "Human review", 16),
     ("paired", "Paired screen", 15),
     ("checks", "Checks", 12),
     ("conflicts", "Conflict checks", 14),
@@ -68,9 +66,7 @@ DECISIONS = (
     ("review_basis", "Decision basis", 20),
     ("challenge", "Independent AI check", 31),
     ("major_roots", "Major groups", 27),
-    ("potential_roots", "Potentially major groups", 27),
     ("flagged", "Printed conflict (raw)", 17),
-    ("human", "Human review", 16),
 )
 
 
@@ -146,13 +142,12 @@ def _sheet(book, fmt, sheet, title, note, widths, headers):
 
 def _tiers(book, fmt, rows, as_of):
     major = impact_counts(rows, "major_roots")
-    potential = impact_counts(rows, "potential_roots")
     sheet = _sheet(
         book,
         fmt,
         "Tiers",
         f"EMC literature review    /    Audit coverage by tier    /    {as_of}",
-        f"{major[0]} Major groups and {potential[0]} Potentially major groups. Columns E and F count affected records separately. Records can occur in both. See Findings for evidence and uncertainty. AI review only.",
+        f"{major[0]} Major findings across {major[2]} reports. Each report counts once in column E. Column F shows how many of those have full audits. Open Findings for the evidence. AI-only review.",
         [21, 12, 15, 17, 15, 18, 19, 17, 15, 23, 16, 17, 35],
         [
             "Review tier",
@@ -160,7 +155,7 @@ def _tiers(book, fmt, rows, as_of):
             "Fully audited",
             "% fully audited",
             "Major records",
-            "Potentially major records",
+            "Of those, fully audited",
             "Provisional assignments",
             "Full text on hand",
             "Open with text",
@@ -194,7 +189,7 @@ def _tiers(book, fmt, rows, as_of):
             4,
             [
                 impact_counts(metrics, "major_roots")[2],
-                impact_counts(metrics, "potential_roots")[2],
+                impact_counts(metrics, "major_roots")[3],
                 extra,
                 *text_counts(metrics),
             ],
@@ -398,33 +393,22 @@ def _tiers(book, fmt, rows, as_of):
             "In full audits",
             "Major records",
             "Of those, fully audited",
-            "Potentially major groups",
-            "In full audits",
-            "Affected records",
-            "Of those, fully audited",
-            "Records at both levels",
-            "Distinct records",
         ],
         fmt["head"],
     )
-    sheet.merge_range("L29:M29", "Interpretation", fmt["head"])
+    sheet.merge_range("F29:M29", "Interpretation", fmt["head"])
     for i, (name, group, _) in enumerate(decisions, 29):
         sheet.set_row(i, 36)
         sheet.write_string(i, 0, name, fmt["total"] if i == 31 else fmt["text", i % 2])
-        overlap = sum(
-            bool(r.get("major_roots") and r.get("potential_roots")) for r in group
-        )
-        first = impact_counts(group, "major_roots")
-        second = impact_counts(group, "potential_roots")
         sheet.write_row(
             i,
             1,
-            [*first, *second, overlap, first[2] + second[2] - overlap],
+            impact_counts(group, "major_roots"),
             fmt["total_count" if i == 31 else "count"],
         )
     sheet.merge_range(
-        "L30:M32",
-        "A group may affect several records. The combined row counts each group once. Potentially major concerns need additional evidence or assumptions.",
+        "F30:M32",
+        "One finding can affect several records. The combined row counts each finding once. A demonstrated inconsistency can change how a result should be used even if no corrected value can be recovered. Findings do not establish patient harm.",
         fmt["note"],
     )
 
@@ -524,9 +508,9 @@ def _progress(book, fmt, rows, original, added, as_of):
     )
     counts(
         12,
-        "Human verification",
-        lambda r: r["human"] == "Verified",
-        "Independent human review must be documented. This count may overlap other rows.",
+        "Records with Major findings",
+        lambda r: bool(r.get("major_roots")),
+        "Distinct eligible priority records supported by at least one Major finding. AI-only assessment.",
     )
     sheet.merge_range(
         "A15:E15",
@@ -719,7 +703,7 @@ def _overview(book, fmt, rows, original, added, as_of):
         ),
         (
             "Fully audited",
-            "A documented review covers the report. Human verification is tracked separately.",
+            "A documented review covers the report. AI-only review.",
         ),
         (
             "Inaccessible",
@@ -734,8 +718,8 @@ def _overview(book, fmt, rows, original, added, as_of):
             "Includes unresolved candidates, linked sources and contextual comparisons.",
         ),
         (
-            "Human review verified",
-            "An independent human check is documented. This row overlaps the report status counts.",
+            "Records with Major findings",
+            "Each affected record counts once regardless of the number of findings.",
         ),
     ]
     for i, (status, detail) in enumerate(statuses, 11):
@@ -743,8 +727,8 @@ def _overview(book, fmt, rows, original, added, as_of):
         for group in (original, added):
             if status == "All tracked records":
                 counts.append(len(group))
-            elif status == "Human review verified":
-                counts.append(sum(r["human"] == "Verified" for r in group))
+            elif status == "Records with Major findings":
+                counts.append(sum(bool(r.get("major_roots")) for r in group))
             else:
                 counts.append(sum(r["status"] == status for r in group))
         sheet.set_row(i, 39)
@@ -798,11 +782,7 @@ def _records(book, fmt, name, rows, note, columns=COLUMNS):
             if key == "any_check":
                 value = "Yes" if int(row["checks"]) else "No"
             else:
-                value = (
-                    row.get(key, "")
-                    if key in ("major_roots", "potential_roots")
-                    else row[key]
-                )
+                value = row.get(key, "") if key == "major_roots" else row[key]
             style = fmt["short", i % 2]
             if key in (
                 "record",
@@ -812,7 +792,6 @@ def _records(book, fmt, name, rows, note, columns=COLUMNS):
                 "note",
                 "flag_roots",
                 "major_roots",
-                "potential_roots",
                 "gap",
                 "materiality",
                 "available_coverage",
@@ -843,7 +822,7 @@ def _findings(book, fmt, impacts):
         (
             "Findings",
             [r for r in impacts if r["headline"] == "Yes"],
-            "Each row links a supporting check. Filter by grade and finding ID. Repeated IDs count once. Potentially major concerns depend on the stated assumptions or missing evidence.",
+            "Each row links a supporting check. Filter by finding ID. Repeated IDs count once. Keep the demonstrated change separate from any unknown replacement value.",
         ),
         (
             "Impact review",
@@ -873,7 +852,7 @@ def _findings(book, fmt, impacts):
             book,
             fmt,
             name,
-            f"EMC    /    {name}    /    AI assessments awaiting human verification",
+            f"EMC    /    {name}    /    AI-only evidence review",
             note,
             [c[2] for c in columns],
             [c[1] for c in columns],
@@ -890,8 +869,8 @@ def _findings(book, fmt, impacts):
                         raise ValueError("Invalid source link for " + r["check"])
                 elif value:
                     style = fmt["text", i % 2]
-                    if key == "grade" and value in ("Major", "Potentially major"):
-                        style = fmt["Blocked" if value == "Major" else "Partial"]
+                    if key == "grade" and value == "Major":
+                        style = fmt["Blocked"]
                     sheet.write_string(i, j, value, style)
                     lines = max(lines, len(wrap(value, int(w * 0.8))))
             sheet.set_row(i, min(407, lines * 17 + 9))

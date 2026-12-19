@@ -62,7 +62,10 @@ def historical():
     assert sum(r["first_grade"] != r["grade"] for r in rows) == 78
     assert (
         sum(
-            any(r[k] in impact.MATERIAL for k in ("first_grade", "second_grade"))
+            any(
+                r[k] in impact.HISTORICAL_MATERIAL
+                for k in ("first_grade", "second_grade")
+            )
             for r in rows
         )
         == 199
@@ -75,7 +78,7 @@ def historical():
     comparisons = track.read(path)
     lookup = {r["root"]: r for r in rows}
     assert {r["root"] for r in comparisons} == {
-        r["root"] for r in rows if r["grade"] in impact.MATERIAL
+        r["root"] for r in rows if r["grade"] in impact.HISTORICAL_MATERIAL
     }
     for r in comparisons:
         d = lookup[r["root"]]
@@ -128,7 +131,7 @@ def check_current():
     support = set()
     for root, d in decisions.items():
         assert {r["id"] for r in cat.impact_groups[root]} == roots[root]
-        if d["grade"] not in impact.MATERIAL:
+        if d["grade"] != impact.MAJOR:
             continue
         for k in d["support"].split("|"):
             record, direct, x = by_check[k]
@@ -140,7 +143,6 @@ def check_current():
     for row in rows:
         for name, level in [
             ("major_roots", "Major"),
-            ("potential_roots", "Potentially major"),
         ]:
             assert row[name] == "|".join(sorted(expected[row["record"], level]))
     assert {r["check"] for r in cat.impacts if r["headline"] == "Yes"} == support
@@ -163,15 +165,25 @@ def check_current():
     ]:
         rejects(impact.validate, group, d | changes)
     rejects(impact.validate, [group[0] | {"test": "changed"}, *group[1:]], d)
-    cond = next(
-        k
-        for k, v in decisions.items()
-        if v["grade"] == impact.POTENTIAL
-        and all(r["status"] == "conditional" for r in cat.impact_groups[k])
+    assert all(
+        "potential_roots" not in r and r["human"] in {"Not required", "Verified"}
+        for r in rows
     )
+    rejects(impact.validate, group, d | {"grade": "Potentially major"})
+    rejects(impact.validate, group, d | {"grade": "Not major"})
     rejects(
-        impact.validate, cat.impact_groups[cond], decisions[cond] | {"grade": "Major"}
+        impact.validate,
+        group,
+        d
+        | {
+            "support": "",
+            "grade": "Not major",
+            "second_grade": "",
+            "second_reason": "",
+            "challenger": "",
+        },
     )
+    rejects(impact.confirm_binary, Path("missing"))
     with tempfile.TemporaryDirectory() as tmp:
         csv = Path(tmp) / "duplicate.csv"
         lines = (HERE / "impact.csv").read_text().splitlines(keepends=True)
@@ -227,38 +239,86 @@ def book_check(cat):
     book.close()
 
 
+def verify_binary():
+    rows = impact.confirm_binary(HERE)
+    previous = track.read(
+        HERE.parent / "analyses" / impact.BASELINE_PACKET / "comparisons.csv"
+    )
+    lookup = defaultdict(set)
+    for x in previous:
+        if x["headline"] == "Yes":
+            lookup[x["finding"]].add(x["check"])
+    for r in rows:
+        assert set(r["checks"].split("|")) == lookup[r["finding"]]
+        assert r["first_grade"] in impact.LEVELS and r["second_grade"] in impact.LEVELS
+    assert sum(r["first_grade"] != r["second_grade"] for r in rows) == 5
+    assert Counter((r["previous"], r["grade"]) for r in rows) == {
+        ("Major", "Major"): 49,
+        ("Major", "Not major"): 1,
+        ("Potentially major", "Major"): 43,
+        ("Potentially major", "Not major"): 16,
+    }
+    return rows
+
+
 def reconcile_start(lookup, cat, rows):
-    """Run in the amendment 7 checkpoint, with the original Git history available."""
-    revision = "14d4c7ac95f85985122437dc9a4b4608395e733f"
+    """Run at amendment 8 with the previous checkpoint in Git history."""
+    revision = "da0cb12490120d1944e7698d0af2d1bdb7d041bd"
     raw = subprocess.check_output(
         ["git", "show", f"{revision}:research/emc-review-progress/progress.csv"],
         cwd=HERE,
     )
     old = list(csv.DictReader(io.StringIO(raw.decode("utf-8"))))
     for first, now in zip(old, rows, strict=True):
-        assert set(now) - set(first) == {"major_roots", "potential_roots"}
-        assert all(now[k] == v for k, v in first.items())
-    decisions = impact.decisions(HERE / "impact.csv")
-    assert decisions.keys() == lookup.keys() == cat.impact_groups.keys()
-    for root, b in lookup.items():
-        for col in ("grade", "finding", "basis_sha256", "first_grade", "second_grade"):
-            assert decisions[root][col] == b[col]
-        for col, status in (
-            ("printed", "conflict_as_printed"),
-            ("conditional", "conditional"),
-        ):
-            ids = sorted(
-                x["id"] for x in cat.impact_groups[root] if x["status"] == status
+        assert set(first) - set(now) == {"potential_roots"}
+        assert all(
+            now[k] == v
+            for k, v in first.items()
+            if k
+            not in (
+                "major_roots",
+                "potential_roots",
+                "human",
+                "next_step",
+                "reopen_on",
+                "materiality",
             )
-            assert "|".join(ids) == b[col]
-    frozen = track.read(
-        HERE.parent / "analyses" / impact.BASELINE_PACKET / "comparisons.csv"
-    )
-    material = [r for r in cat.impacts if r["grade"] in impact.MATERIAL]
-    for before, now in zip(frozen, material, strict=True):
-        assert all(now[k] == v for k, v in before.items())
+        )
+        assert now["human"] == "Not required"
+        if first["next_step"] != now["next_step"]:
+            assert "human" in first["next_step"].lower()
+    decisions = impact.decisions(HERE / "impact.csv")
+    assert lookup.keys() == decisions.keys() == cat.impact_groups.keys()
+    binary = {r["finding"]: r for r in verify_binary()}
+    support = defaultdict(set)
+    for root, d in decisions.items():
+        assert lookup[root]["basis_sha256"] == d["basis_sha256"]
+        if d["finding"] not in binary:
+            assert d["grade"] == impact.NOT_MAJOR
+            continue
+        decision = binary[d["finding"]]
+        assert all(
+            d[k] == decision[k]
+            for k in (
+                "grade",
+                "first_grade",
+                "first_reason",
+                "second_grade",
+                "second_reason",
+                "reader",
+                "challenger",
+                "reason",
+            )
+        )
+        support[d["finding"]].update(x for x in d["support"].split("|") if x)
+    assert support.keys() == binary.keys()
+    for k, ids in support.items():
+        assert "|".join(sorted(ids)) == binary[k]["support"]
+    assert impact.counts(rows, "major_roots") == (92, 75, 68, 57)
+    assert decisions["surgery-pfs"]["grade"] == impact.MAJOR
+    assert decisions["rerecent-41074947-enhancement test"]["grade"] == impact.NOT_MAJOR
     print(
-        "Verified the original reports, every check ID, group, decision and comparison at reassessment."
+        "Verified all 109 paired judgments, supporting comparisons and preserved report coverage."
     )
 
 
@@ -267,16 +327,17 @@ if __name__ == "__main__":
     parser.add_argument(
         "--at-reassessment",
         action="store_true",
-        help="Check exact agreement against the original 19 December checkpoint including all prior report fields",
+        help="Check exact agreement against the amendment 8 checkpoint and preserved coverage at da0cb1249",
     )
     args = parser.parse_args()
     baseline = historical()
+    verify_binary()
     cat, rows = check_current()
     if args.at_reassessment:
         reconcile_start(baseline, cat, rows)
     book_check(cat)
     print("Historical groups", len(baseline), "current", len(cat.impact_groups))
-    for field in ("major_roots", "potential_roots"):
+    for field in ("major_roots",):
         print(
             field,
             "groups / in full audits / records / fully audited",

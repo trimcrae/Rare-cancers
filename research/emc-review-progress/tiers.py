@@ -284,7 +284,7 @@ def summary(rows):
         return f"{count:,}/{n:,} ({count / n:.2%})" if n else "0/0 (—)"
 
     lines = [
-        "| Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings (fully audited) | Records with Potentially major concerns (fully audited) |",
+        "| Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for key, group in groups.items():
@@ -293,10 +293,9 @@ def summary(rows):
         exhausted = sum(r["available_exhausted"] == "Yes" for r in group)
         _, _, _, available, access = priority_counts(group)
         major = counts(group, "major_roots")
-        potential = counts(group, "potential_roots")
 
         lines.append(
-            f"| {key} | {fraction(full, n)} | {fraction(exhausted, n)} | {available:,} | {access:,} | {text_counts(group)[0]:,} | {major[2]:,} ({major[3]:,}) | {potential[2]:,} ({potential[3]:,}) |"
+            f"| {key} | {fraction(full, n)} | {fraction(exhausted, n)} | {available:,} | {access:,} | {text_counts(group)[0]:,} | {major[2]:,} | {major[3]:,} |"
         )
     lines += [
         "",
@@ -320,15 +319,10 @@ def summary(rows):
         "| Consequence for EMC | Groups | In a full audit | Partial only | Distinct records | Fully audited records |",
         "|---|---:|---:|---:|---:|---:|",
     ]
-    for label, field in (
-        ("Major", "major_roots"),
-        ("Potentially major", "potential_roots"),
-    ):
-        n, audited, affected, complete = counts(priority, field)
-        lines.append(
-            f"| {label} | {n} | {audited} | {n - audited} | {affected} | {complete} |"
-        )
-    distinct = sum(bool(r["major_roots"] or r["potential_roots"]) for r in priority)
+    n, audited, affected, complete = counts(priority, "major_roots")
+    lines.append(
+        f"| Major | {n} | {audited} | {n - audited} | {affected} | {complete} |"
+    )
     totals = Counter(r["tier"] for r in rows)
     lines += [
         "",
@@ -336,7 +330,7 @@ def summary(rows):
         "",
         "Blocked describes scientific uncertainty and can overlap either stopping decision. Text unconfirmed means the tracker lacks a verified complete copy. A missing file alone cannot close a record.",
         "",
-        f"**{distinct} distinct priority records** have at least one material finding or concern. A record can appear at both levels. Conditional concerns remain provisional. These AI assessments await independent human verification.",
+        "**AI-only review.** Each Major finding changes a specific interpretation of the evidence. Not major covers all other decisions. Retain uncertainty about underlying data and distinguish laboratory results from clinical outcomes.",
         "",
         f"Assignments remain provisional for {sum(r['tier_review'] == 'Provisional' for r in priority):,} priority records. Outside the priority count, {totals['Unassigned']:,} records remain unassigned and {totals['Excluded']:,} are excluded. The inventory preserves earlier work. No peripheral queue is active.",
     ]

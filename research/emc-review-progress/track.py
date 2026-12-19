@@ -612,7 +612,7 @@ def collect(folder, *, catalogue=None, inventory_only=False):
             conflicts=str(conflicts[k]),
             status="Partial" if counts[k] else "Pending",
             eligibility="Pending",
-            human="Pending",
+            human="Not required",
             note="",
             evidence=references.get(k, ""),
         )
@@ -732,7 +732,7 @@ def apply_decision(row, d, research):
     if (
         status not in STATES
         or eligible not in ("Pending", "Eligible", "Ineligible")
-        or human not in ("Pending", "Verified")
+        or human not in ("Not required", "Verified")
     ):
         raise ValueError(f"Unknown disposition for {key}")
     if (eligible == "Ineligible") != (status == "Excluded"):
@@ -792,7 +792,7 @@ def apply_decision(row, d, research):
 def overview(rows, as_of):
     return (
         summary(rows)
-        + f"\n\nReview through {as_of}. The workbook retains the historical inventory and human verification fields."
+        + f"\n\nReview through {as_of}. Coverage and finding counts use independent AI checks. No human review is required or implied."
     )
 
 
