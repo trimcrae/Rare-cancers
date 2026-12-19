@@ -17,25 +17,25 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 379/690 (54.93%) | 672/690 (97.39%) | 99 | 194 | 478 | 81 | 59 |
-| Tier 2 | 23/102 (22.55%) | 49/102 (48.04%) | 12 | 14 | 35 | 2 | 1 |
-| Tiers 1 + 2 | 402/792 (50.76%) | 721/792 (91.04%) | 111 | 208 | 513 | 83 | 60 |
+| Tier 1 | 379/691 (54.85%) | 673/691 (97.40%) | 99 | 195 | 478 | 81 | 59 |
+| Tier 2 | 23/101 (22.77%) | 66/101 (65.35%) | 12 | 31 | 35 | 3 | 1 |
+| Tiers 1 + 2 | 402/792 (50.76%) | 739/792 (93.31%) | 111 | 226 | 513 | 84 | 60 |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 18 | 0 | 18 | 347 | 3 | 29 | 268 |
-| Tier 2 | 53 | 0 | 53 | 22 | 0 | 1 | 26 |
-| Tiers 1 + 2 | 71 | 0 | 71 | 369 | 3 | 30 | 294 |
+| Tier 1 | 18 | 0 | 18 | 347 | 3 | 29 | 269 |
+| Tier 2 | 35 | 0 | 35 | 22 | 0 | 1 | 43 |
+| Tiers 1 + 2 | 53 | 0 | 53 | 369 | 3 | 30 | 312 |
 
 | OpenAlex top 100 | Ranked | Full text on hand | Text unconfirmed | Of those, access exhausted | Fully audited |
 |---|---:|---:|---:|---:|---:|
-| Tier 1 | 60 | 28 | 32 | 30 | 23 |
-| Tier 2 | 40 | 7 | 33 | 14 | 6 |
-| Tiers 1 + 2 | 100 | 35 | 65 | 44 | 29 |
+| Tier 1 | 61 | 28 | 33 | 31 | 23 |
+| Tier 2 | 39 | 7 | 32 | 31 | 6 |
+| Tiers 1 + 2 | 100 | 35 | 65 | 62 | 29 |
 
 | Consequence for EMC | Groups | In a full audit | Partial only | Distinct records | Fully audited records |
 |---|---:|---:|---:|---:|---:|
-| Major | 108 | 78 | 30 | 83 | 60 |
+| Major | 109 | 78 | 31 | 84 | 60 |
 
 **Available evidence exhausted** counts full audits, partial audits through available evidence and separately verified access closures once each. Unfinished work excludes all three. Only full audits count as fully audited.
 
@@ -43,10 +43,12 @@ Blocked describes scientific uncertainty and can overlap either stopping decisio
 
 **AI-only review.** Each Major finding changes a specific interpretation of the evidence. Not major covers all other decisions. Retain uncertainty about underlying data and distinguish laboratory results from clinical outcomes.
 
-Assignments remain provisional for 318 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
+Assignments remain provisional for 302 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
 
 Review through 2026-12-19. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
+
+[Packet 73](../analyses/2026-12-19-emc-ranked-diagnostics/README.md) checks a vimentin-only definition against original cases. One move to Tier 1 and 18 access closures leave 53 priorities unfinished. Three top-100 access decisions remain open.
 
 [Packet 72](../analyses/2026-12-19-emc-clinical-access/README.md) separates missing stain denominators from demonstrated mistakes. Eleven access closures leave 18 Tier 1 and 53 Tier 2 unfinished. Resume at rank 26 and preserve clinical file triggers.
 
