@@ -6,6 +6,7 @@ import json
 import shutil
 import tempfile
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 import openpyxl
 from available_queue import actionable
@@ -29,6 +30,7 @@ from track import (
     read,
     text_access,
 )
+from verify_texts import check_component
 from workbook import COLUMNS, DECISIONS, write_workbook
 
 
@@ -442,6 +444,44 @@ def exercise(root):
     )
 
 
+def exercise_components():
+    root = ET.fromstring(
+        "<article><body><sec><p>01</p><p>First title</p><p>Results</p>"
+        "<p>02</p><p>Second title</p><p>Methods</p><p>03</p></sec></body></article>"
+    )
+    first = {
+        "file": "PMC1",
+        "code": "01",
+        "record": "ABS:PMC1:01",
+        "start": "0",
+        "end_exclusive": "3",
+        "next_code": "02",
+    }
+    check_component(root, first, "First title")
+    check_component(
+        root,
+        dict(
+            first,
+            code="02",
+            record="ABS:PMC1:02",
+            start="3",
+            end_exclusive="6",
+            next_code="03",
+        ),
+        "Second title",
+    )
+    require_failure(lambda: check_component(root, first, "Second title"))
+    require_failure(
+        lambda: check_component(root, dict(first, record="ABS:PMC1:02"), "First title")
+    )
+    require_failure(
+        lambda: check_component(root, dict(first, end_exclusive="6"), "First title")
+    )
+    root.find("body/sec").insert(2, ET.Element("fig"))
+    require_failure(lambda: check_component(root, first, "First title"))
+    print("Verified abstract titles, identifiers, boundaries and intervening displays.")
+
+
 def exercise_flags():
     check = {"id": "a", "stream": "primary", "status": "conflict_as_printed"}
     assert active_flag(check) and active_flag(dict(check, stream="secondary"))
@@ -742,6 +782,7 @@ if __name__ == "__main__":
     check_original_alias()
     check_book()
     exercise_flags()
+    exercise_components()
     exercise_materiality()
     exercise_available()
     with tempfile.TemporaryDirectory() as tmp:

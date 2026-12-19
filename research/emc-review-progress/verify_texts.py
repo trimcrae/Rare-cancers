@@ -21,6 +21,88 @@ def check_xml(data, record, pmcid):
     # Two conference collections hold their text in individual sub-articles.
     if not any("".join(body.itertext()).strip() for body in root.iter("body")):
         raise ValueError("Missing article body for " + record)
+    return root
+
+
+def check_component(root, ref, title):
+    """Require consecutive paragraphs inside one section, bounded by two codes."""
+    first, stop = int(ref["start"]), int(ref["end_exclusive"])
+    code = ref["code"]
+    ps = root.findall(".//body//p")
+    if not (0 <= first < first + 2 < stop < len(ps)):
+        raise ValueError("Invalid abstract bounds for " + code)
+
+    def text(q):
+        return " ".join(" ".join(q.itertext()).split())
+
+    if (
+        text(ps[first]) != code
+        or text(ps[first + 1]) != title
+        or text(ps[stop]) != ref["next_code"]
+        or ref["record"] != f"ABS:{ref['file']}:{code}"
+    ):
+        raise ValueError("Check abstract identity for " + code)
+    for parent in root.iter():
+        if ps[first] in parent:
+            i = list(parent).index(ps[first])
+            if parent[i : i + stop - first + 1] == ps[first : stop + 1]:
+                return
+            break
+    raise ValueError("Nonconsecutive abstract content for " + code)
+
+
+def components(receipts, scratch, sources):
+    """Only separately registered conference contributions may share an archive."""
+    groups = {}
+    for r in receipts:
+        _, key, _ = r["record"].split(":", 2)
+        groups.setdefault(key, []).append(r)
+    if not groups:
+        return
+    refs = {}
+    for f in (HERE.parent / "analyses").glob("20??-??-??-emc-*/meetings.csv"):
+        for ref in read(f):
+            if "record" in ref and ref["record"].startswith("ABS:PMC"):
+                if ref["record"] in refs:
+                    raise ValueError("Duplicate meeting locator for " + ref["record"])
+                refs[ref["record"]] = ref
+    titles = {r["record"]: r["title"] for r in read(HERE / "candidates.csv")}
+    parent_file = (
+        HERE.parent / "analyses/2026-12-16-emc-systematic/bodies/locations.csv"
+    )
+    parents = {
+        (r["key"], r["record"]) for r in read(parent_file) if r["access"] == "body"
+    }
+    for key, rows in groups.items():
+        source = sources[key]
+        file = scratch / "emc-systematic/bodies/raw" / key
+        if not file.is_file():
+            continue
+        data = file.read_bytes()
+        sha = hashlib.sha256(data).hexdigest()
+        if sha != source["sha256"]:
+            raise ValueError("Changed proceedings " + key)
+        root = check_xml(data, key, key)
+        occupied = set()
+        for row in rows:
+            name = row["record"]
+            ref = refs[name]
+            if (
+                (key, ref["container"]) not in parents
+                or ref["file"] != key
+                or ref["sha256"] != sha
+                or row["sha256"] != sha
+                or source["url"] != row["url"]
+                or ref["source"] != row["url"]
+                or int(row["bytes"]) != len(data)
+            ):
+                raise ValueError("Check publication receipt for " + name)
+            check_component(root, ref, titles[name])
+            span = range(int(ref["start"]), int(ref["end_exclusive"]))
+            if not occupied.isdisjoint(span):
+                raise ValueError("Overlapping abstract text in " + key)
+            occupied.update(span)
+            yield name, file, sha, row["locator"]
 
 
 def saved_texts(scratch, records=None, objects=None):
@@ -47,6 +129,9 @@ def saved_texts(scratch, records=None, objects=None):
     )
     if records is not None:
         receipts = [r for r in receipts if r["record"] in records]
+    meeting = [r for r in receipts if r["record"].startswith("ABS:PMC")]
+    yield from components(meeting, scratch, sources)
+    receipts = [r for r in receipts if not r["record"].startswith("ABS:PMC")]
     if not receipts:
         return
     pending = {row["sha256"]: row for row in receipts}
