@@ -16,6 +16,8 @@ The December 10, 2026 snapshot is extended by the December 12–19 analyses. See
 
 **[Live EMC review tracker](emc-review-progress/README.md)** — [Amendment 6](analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-6--19-december-2026-1242-utc) puts actionable Tier 1 evidence first, then Tier 2. Historical peripheral work is archived. Verified lack of a free copy removes a report from unfinished work. Track these access decisions separately from full audits and audits through available evidence. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
 
+**[December 19 · Which intracranial cases support the reported marker pattern?](analyses/2026-12-19-emc-head-neck/README.md)** — Park’s original report removes the only example of combined cytokeratin and S-100 positivity in Wang’s table. Seven access decisions and one reopened audit.
+
 **[December 19 · Which survival comparison holds?](analyses/2026-12-19-emc-nodal-spread/README.md)** — Wagner’s supplement changes the interpretation of chemotherapy in locoregional EMC. Its Table 2 resolves a separate one-year versus five-year error in Brown. Packet 59 also checks timing of nodal metastases and recovers both cemiplimab plots.
 
 **[December 19 · Which dose did the fatal EMC case receive?](analyses/2026-12-19-emc-clinical-attribution/README.md)** — Packet 58 links the archived trial to its cited case. The trial reports 10 mg/kg and the case reports starting at 3 mg/kg. Actual exposure and drug causation remain unresolved. [Source comparison](analyses/2026-12-19-emc-clinical-attribution/corrections.csv). Next check the clinicopathologic and metastasis series.

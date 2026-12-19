@@ -17,15 +17,15 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 378/691 (54.70%) | 531/691 (76.85%) | 90 | 63 | 468 | 70 | 58 |
+| Tier 1 | 377/691 (54.56%) | 538/691 (77.86%) | 91 | 70 | 468 | 71 | 58 |
 | Tier 2 | 23/103 (22.33%) | 39/103 (37.86%) | 12 | 4 | 35 | 2 | 1 |
-| Tiers 1 + 2 | 401/794 (50.50%) | 570/794 (71.79%) | 102 | 67 | 503 | 72 | 59 |
+| Tiers 1 + 2 | 400/794 (50.38%) | 577/794 (72.67%) | 103 | 74 | 503 | 73 | 59 |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 160 | 0 | 160 | 348 | 2 | 28 | 160 |
+| Tier 1 | 153 | 0 | 153 | 347 | 2 | 28 | 169 |
 | Tier 2 | 64 | 0 | 64 | 22 | 0 | 1 | 16 |
-| Tiers 1 + 2 | 224 | 0 | 224 | 370 | 2 | 29 | 176 |
+| Tiers 1 + 2 | 217 | 0 | 217 | 369 | 2 | 29 | 185 |
 
 | OpenAlex top 100 | Ranked | Full text on hand | Text unconfirmed | Of those, access exhausted | Fully audited |
 |---|---:|---:|---:|---:|---:|
@@ -35,7 +35,7 @@ audience: [maintainers, external reviewers]
 
 | Consequence for EMC | Groups | In a full audit | Partial only | Distinct records | Fully audited records |
 |---|---:|---:|---:|---:|---:|
-| Major | 96 | 77 | 19 | 72 | 59 |
+| Major | 97 | 77 | 20 | 73 | 59 |
 
 **Available evidence exhausted** counts full audits, partial audits through available evidence and separately verified access closures once each. Unfinished work excludes all three. Only full audits count as fully audited.
 
@@ -43,10 +43,12 @@ Blocked describes scientific uncertainty and can overlap either stopping decisio
 
 **AI-only review.** Each Major finding changes a specific interpretation of the evidence. Not major covers all other decisions. Retain uncertainty about underlying data and distinguish laboratory results from clinical outcomes.
 
-Assignments remain provisional for 397 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
+Assignments remain provisional for 389 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
 
 Review through 2026-12-19. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
+
+[Packet 60](../analyses/2026-12-19-emc-head-neck/README.md) traced a diagnostic comparison to the original staining results. Wang moves from full to available-only pending material primary panels. Seven independent access closures leave 217 unfinished priorities.
 
 [Packet 59](../analyses/2026-12-19-emc-nodal-spread/README.md) recovered the Wagner survival study and all its displays. Its imputed chemotherapy interval crosses one for the full locoregional group. Brown cites one-year survival as five-year survival. Two new Major findings. The cemiplimab trial moved from available-only to full coverage after both figures were recovered. Two journal access closures leave 224 unfinished priorities.
 
