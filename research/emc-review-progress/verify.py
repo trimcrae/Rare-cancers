@@ -18,6 +18,7 @@ from track import (
     Catalogue,
     active_flag,
     apply_decision,
+    apply_materiality,
     attach_flags,
     collect,
     original_aliases,
@@ -26,7 +27,7 @@ from track import (
     read,
     text_access,
 )
-from workbook import COLUMNS, write_workbook
+from workbook import COLUMNS, DECISIONS, write_workbook
 
 
 def require_failure(action):
@@ -225,6 +226,43 @@ def check_book():
                     assert (cell.value or "") == r[key], (r["record"], key)
     assert book.sheetnames[:2] == ["Tiers", "Progress"]
     check_tiers(book["Tiers"], rows)
+    graded = {r["record"]: r for r in rows if r["review_basis"]}
+    sheet = book["Audit decisions"]
+    assert sheet.max_row == len(graded) + 3
+    assert sheet.auto_filter.ref and sheet.freeze_panes
+    assert [cell.value for cell in sheet[3]] == [label for _, label, _ in DECISIONS]
+    for cells in sheet.iter_rows(min_row=4):
+        record = graded.pop(cells[0].value)
+        for cell, (key, _, _) in zip(cells, DECISIONS, strict=True):
+            if key in ("source", "evidence"):
+                assert cell.hyperlink.target == record[key]
+            else:
+                assert (cell.value or "") == record[key]
+    assert not graded
+    sheet = book["Tiers"]
+    for i, name in enumerate(
+        ("Tier 1", "Tier 2", "Tier 3", "Tiers 1 + 2", "All candidates"), 20
+    ):
+        tiers = {"Tier 1", "Tier 2"} if i == 23 else {name}
+        group = rows if i == 24 else [r for r in rows if r["tier"] in tiers]
+        assert sheet.cell(i, 1).value == name
+        for j, outcome in enumerate(
+            ("Earlier full audit", "Complete", "Complete with limitations", "Blocked"),
+            2,
+        ):
+            assert sheet.cell(i, j).value == sum(
+                r["audit_outcome"] == outcome for r in group
+            )
+        assert (
+            sum(sheet.cell(i, j).value for j in (2, 3, 4))
+            == sheet.cell(i - 16, 3).value
+        )
+        for j, action in enumerate(
+            ("Check available evidence", "Await new evidence"), 6
+        ):
+            assert sheet.cell(i, j).value == sum(
+                r["review_action"] == action for r in group
+            )
     progress = book["Progress"]
     for column, group in enumerate((original, added, rows), 2):
         audited = sum(r["status"] == "Fully audited" for r in group)
@@ -461,6 +499,54 @@ def exercise_tiers(root):
     require_failure(lambda: write_workbook(path, examples, "2026-12-18"))
 
 
+def exercise_materiality():
+    row = {"status": "Fully audited", "next_step": "Verify", "checks": "3"}
+    decision = {"status": "Fully audited", "date": "2026-12-19"}
+    review = {
+        "record": "x",
+        "date": decision["date"],
+        "audit_outcome": "Complete with limitations",
+        "checks_at_review": "3",
+        "review_basis": "Reassessment",
+        "review_action": "Closed",
+        "review_locator": "Fig 1",
+        "gap": "Attribution",
+        "materiality": "Does not affect outcome",
+        "challenge": "Reviewed independently",
+    }
+
+    def apply(r, d, *entries):
+        records = {"x": dict(r)}
+        apply_materiality(records, {"x": d}, entries)
+        return records["x"]
+
+    graded = apply(row, decision, review)
+    require_failure(lambda: apply(row, decision))
+    require_failure(lambda: apply(row, decision, review, review))
+    require_failure(lambda: apply(row, decision, dict(review, challenge="Pending")))
+    require_failure(lambda: apply(row, decision, dict(review, checks_at_review="2")))
+    require_failure(lambda: apply(row, decision, dict(review, audit_outcome="Blocked")))
+    require_failure(lambda: apply(row, decision, dict(review, gap="None")))
+    complete = dict(review, audit_outcome="Complete", gap="None")
+    assert apply(row, decision, complete)["audit_outcome"] == "Complete"
+    require_failure(
+        lambda: apply(row, dict(decision, unresolved_coverage=True), complete)
+    )
+    blocked = dict(review, audit_outcome="Blocked", review_action="Await new evidence")
+    prior = apply(
+        dict(row, status="Partial"), dict(decision, status="Partial"), blocked
+    )
+    change = compare({"x": prior}, {"x": graded})
+    assert change["net_coverage_change"] == change["reclassified_full"] == 1
+    assert change["net_full"] == change["new_audits"] == 0
+    change = compare({"x": prior}, {"x": dict(graded, review_basis="New audit")})
+    assert change["net_full"] == change["new_audits"] == 1
+    assert (
+        apply(row, dict(decision, date="2026-12-18"))["audit_outcome"]
+        == "Earlier full audit"
+    )
+
+
 def check_challenge(root):
     """Synthetic screens include a shared miss, a material-only split and a title-only case."""
     folder = root / "screen"
@@ -584,6 +670,7 @@ if __name__ == "__main__":
     check_original_alias()
     check_book()
     exercise_flags()
+    exercise_materiality()
     with tempfile.TemporaryDirectory() as tmp:
         exercise(Path(tmp))
         exercise_tiers(Path(tmp))

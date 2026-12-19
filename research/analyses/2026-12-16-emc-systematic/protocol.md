@@ -4,7 +4,7 @@ title: How to verify a result in an EMC paper
 kind: memo
 status: live
 date: 2026-12-16
-last_verified: 2026-12-18
+last_verified: 2026-12-19
 purpose: Define eligibility, tests, decisions and synthesis before reviewing the new record set.
 scope: Dated working protocol for a systematic review of reporting accuracy in human EMC literature.
 audience: [external reviewers, maintainers]
@@ -71,3 +71,21 @@ This amendment follows 327 full AI audits. It changes the depth of future review
 Use the highest applicable priority. Follow all direct leads including negative studies, contradictory findings and non-English reports. Account for genuinely unclear cases separately. A search hit, a missing citation count, or a provisional tier cannot justify an exclusion. Scope review, scientific eligibility, completed full audits, targeted verification and independent human verification are distinct. Keep the original full-audit standard and the requirement to evaluate every relevant public EMC observation for a clinical or manuscript claim. Trace forwarded errors to the root and preserve reversals.
 
 The [tracker](../../emc-review-progress/README.md) records the routing rules, decisions and citation snapshot. Freeze the work list and resolve outstanding eligibility, overlaps, dates, evidence gaps and human review before describing coverage in a manuscript. Report the three work streams separately. Do not estimate literature-wide error rates from targeted checks or selected full audits.
+
+## Scope amendment 4 · 19 December 2026, 00:40 UTC
+
+**When and why.** The investigator authorized a change to the stopping rule after the [interval check](../2026-12-19-emc-interval-check/README.md). At 9d68d71fe5 the team knew the results of 487 full AI audits and had identified 58 partial priority audits with main texts. The change follows observation of these gaps and applies to those 58 and subsequent reviews. Retain the earlier decisions, search, tiers, language and publication scope, December 15 cutoff, later evidence stream and synthesis refresh. Disclose the change and the selected reassessment group in any synthesis.
+
+**Materiality.** For each gap identify the exact claim, what the paper uses it for and the strongest plausible alternative reading. Could resolving it alter eligibility, disease or sample identity, independence, a substantive finding, its population, magnitude, uncertainty, reproducibility or use in patient care? If so, or if unsure, treat it as material. Prioritize original results and sources behind recommendations, including treatment, metastasis, recurrence, survival, prognosis, surgery and harm. Apply the same test to diagnostic, laboratory, computational and secondary findings. Age, language, cost of retrieval and a paper's tier do not determine materiality. For example, an old case can determine the denominator in a review while a historical priority claim in a new case report may be peripheral.
+
+**Stopping rule.** Reuse matching sources, attempts and readings. Check all available applicable sections, tables, figures, supplements, results and evidentiary citations. For essential missing sources pursue credible public routes, including new version leads. Record attempts once, share them across parents and pause exhausted routes until a concrete new lead. For minor historical details allow one proportionate retrieval attempt, including a prior documented attempt. Record peripheral background gaps and stop chasing them. For unpublished data describe precisely what cannot be verified publicly. Lack of individual data alone need not block a check of published aggregates. Do not request private records. Do not present unverified facts as established. No relaxation of evidence coverage for claims advanced into a manuscript.
+
+| Outcome | Test and accounting |
+|---|---|
+| Complete | Eligible, paired, original read in full, all applicable coverage documented and all material claims adjudicated, with no outstanding verification gaps. A demonstrated discrepancy can be a completed check. |
+| Complete with limitations | Same review of available evidence. Only explicitly bounded, nonmaterial uncertainties remain. Give their locators, attempted verification where applicable, what is withheld and why the plausible alternatives cannot change the substantive judgment. Count separately within completed AI audits. |
+| Blocked | Identify the missing evidence and the material judgment it prevents. Finish feasible work, specify what will allow resumption and keep the report open. A missing main text retains its separate access status. |
+
+A report with accessible work still to do can remain Partial without a terminal decision. Do not turn a missing assessment into a limitation. Both completed outcomes require a report-level decision, paired screening, evidence checks and the six coverage areas in the [tracker](../../emc-review-progress/README.md). Independently challenge proposed limited completions and doubtful judgments. Reopen on contrary evidence, a material new version, or a newly consequential use of a previously peripheral claim. Retain the change history and unresolved claim codes. AI completion does not confer human verification.
+
+Report earlier full audits separately from the two new completion subtypes until reassessed. Show changes due solely to reclassification separately from new audit work. Provide a sensitivity analysis excluding limited completions and disclose which earlier records lack comparable grading. Do not infer error rates or treatment effects from this accounting.

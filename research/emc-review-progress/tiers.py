@@ -237,6 +237,14 @@ def text_counts(rows):
     )
 
 
+OUTCOMES = ("Earlier full audit", "Complete", "Complete with limitations", "Blocked")
+
+
+def outcome_counts(rows):
+    counts = Counter(r.get("audit_outcome", "") for r in rows)
+    return [counts[k] for k in OUTCOMES]
+
+
 def summary(rows):
     groups = {t: [r for r in rows if r["tier"] == t] for t in TIERS}
     groups["Tiers 1 + 2"] = groups["Tier 1"] + groups["Tier 2"]
@@ -267,9 +275,23 @@ def summary(rows):
     extra = sum(
         r["status"] == "Fully audited" and r["tier"] == "Unassigned" for r in rows
     )
+    lines += [
+        "",
+        "| Review tier | Earlier full audits | Complete | Complete with limitations | Blocked |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for key, group in groups.items():
+        lines.append(
+            f"| {key} | " + " | ".join(f"{v:,}" for v in outcome_counts(group)) + " |"
+        )
+    actions = Counter(r.get("review_action") for r in priority)
     return "\n".join(
         [
             *lines,
+            "",
+            "Earlier full audits retain their original grades. The first three outcome columns sum to full AI audits. Blocked is a subset of Partial. Other open records may still need assessment.",
+            "",
+            f"Among reviewed priority records, {actions['Check available evidence']:,} have work possible now and {actions['Await new evidence']:,} need a new evidence lead.",
             "",
             f"**{text_counts(priority)[1]:,} of {remaining:,} unfinished priority records have documented full text.** Figures, supplements or cited sources may still be missing. Unconfirmed records may have public copies.",
             "",

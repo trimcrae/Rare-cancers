@@ -4,7 +4,7 @@ from datetime import datetime
 from textwrap import wrap
 
 import xlsxwriter
-from tiers import flag_counts, text_counts
+from tiers import flag_counts, outcome_counts, text_counts
 
 INK = "#17384F"
 TEAL = "#07695F"
@@ -15,6 +15,8 @@ COLUMNS = (
     ("title", "Title", 58),
     ("tier", "Tier", 17),
     ("status", "Audit status", 18),
+    ("audit_outcome", "Audit outcome", 24),
+    ("review_action", "Review action", 24),
     ("text_on_hand", "Full text on hand", 18),
     ("text_link", "Text link", 13),
     ("text_basis", "Text evidence", 18),
@@ -41,6 +43,25 @@ COLUMNS = (
     ("clinical_table", "Clinical table lead", 17),
     ("archived", "Initial PMC archive", 16),
     ("origin", "Origin", 16),
+)
+
+
+DECISIONS = (
+    ("record", "Record", 24),
+    ("tier", "Tier", 12),
+    ("audit_outcome", "Audit outcome", 24),
+    ("review_action", "Review action", 22),
+    ("gap", "What remains uncertain", 43),
+    ("materiality", "Effect on interpretation", 56),
+    ("next_step", "Next action or reopening condition", 48),
+    ("review_locator", "Source comparison", 38),
+    ("title", "Report", 46),
+    ("source", "Source", 13),
+    ("evidence", "Dossier", 14),
+    ("review_basis", "Decision basis", 20),
+    ("challenge", "Independent AI check", 31),
+    ("flagged", "Flagged record", 15),
+    ("human", "Human review", 16),
 )
 
 
@@ -82,6 +103,9 @@ def _formats(book):
         ("Fully audited", "#D3F0E7", "#005448"),
         ("Verified", "#D3F0E7", "#005448"),
         ("Partial", "#DCEBF9", "#19476D"),
+        ("Complete", "#D3F0E7", "#005448"),
+        ("Complete with limitations", "#DCEBF9", "#19476D"),
+        ("Blocked", "#FBE8D7", "#853B17"),
         ("Inaccessible", "#FBE8D7", "#853B17"),
         ("Excluded", "#EBEAF0", "#554C68"),
     ):
@@ -256,6 +280,61 @@ def _tiers(book, fmt, rows, as_of):
         "Filter Flagged record to Yes in the record lists. Flags cover active discrepancies in primary and secondary reporting. A blank can mean the record is still unchecked. Provisional assignments can change as we review the sources.",
         fmt["note"],
     )
+
+    sheet.set_row(18, 44)
+    sheet.write_row(
+        18,
+        0,
+        [
+            "Review tier",
+            "Earlier full audits",
+            "Complete",
+            "Complete with limitations",
+            "Blocked",
+            "Can advance now",
+            "Await new evidence",
+        ],
+        fmt["head"],
+    )
+    sheet.merge_range("H19:J19", "How to read these decisions", fmt["head"])
+    decisions = [
+        (
+            "Tier 1",
+            groups["Tier 1"],
+            "Earlier full audits retain their original assessment.",
+        ),
+        (
+            "Tier 2",
+            groups["Tier 2"],
+            "Both completion categories count toward full AI coverage.",
+        ),
+        (
+            "Tier 3",
+            groups["Tier 3"],
+            "Blocked reports are partial and earn no completion credit.",
+        ),
+        (
+            "Tiers 1 + 2",
+            groups["Tier 1"] + groups["Tier 2"],
+            "Some blocked papers still have other checks available.",
+        ),
+        (
+            "All candidates",
+            rows,
+            "See Audit decisions for the gap, impact and next step.",
+        ),
+    ]
+    for i, (name, group, note) in enumerate(decisions, 19):
+        total = name == "Tiers 1 + 2"
+        sheet.set_row(i, 36)
+        style = fmt["total"] if total else fmt["text", i % 2]
+        sheet.write_string(i, 0, name, style)
+        counts = outcome_counts(group) + [
+            sum(r.get("review_action") == action for r in group)
+            for action in ("Check available evidence", "Await new evidence")
+        ]
+        sheet.write_row(i, 1, counts, fmt["total_count" if total else "count"])
+        sheet.merge_range(i, 7, i, 9, note, style)
 
 
 def _progress(book, fmt, rows, original, added, as_of):
@@ -591,19 +670,19 @@ def _overview(book, fmt, rows, original, added, as_of):
     )
 
 
-def _records(book, fmt, name, rows, note):
+def _records(book, fmt, name, rows, note, columns=COLUMNS):
     sheet = _sheet(
         book,
         fmt,
         name,
         f"{name}    /    {len(rows):,} records",
         note,
-        [c[2] for c in COLUMNS],
-        [c[1] for c in COLUMNS],
+        [c[2] for c in columns],
+        [c[1] for c in columns],
     )
     for i, row in enumerate(rows, 3):
         lines = 2
-        for col, (key, _, width) in enumerate(COLUMNS):
+        for col, (key, _, width) in enumerate(columns):
             if key in ("checks", "conflicts", "citations", "citation_rank"):
                 if row[key]:
                     sheet.write_number(i, col, int(row[key]), fmt["short", i % 2])
@@ -636,6 +715,10 @@ def _records(book, fmt, name, rows, note):
                 "next_step",
                 "note",
                 "flag_roots",
+                "gap",
+                "materiality",
+                "review_locator",
+                "challenge",
             ):
                 style = fmt["text", i % 2]
                 lines = max(
@@ -645,13 +728,13 @@ def _records(book, fmt, name, rows, note):
                         for line in value.splitlines()
                     ),
                 )
-            elif key in ("tier", "status", "human"):
+            elif key in ("tier", "status", "human", "audit_outcome"):
                 style = fmt.get(value, style)
             if value:
                 sheet.write_string(i, col, value, style)
         sheet.set_row(i, min(405, 17 * lines + 10))
     if rows:
-        sheet.autofilter(2, 0, len(rows) + 2, len(COLUMNS) - 1)
+        sheet.autofilter(2, 0, len(rows) + 2, len(columns) - 1)
 
 
 def write_workbook(path, rows, as_of):
@@ -672,6 +755,23 @@ def write_workbook(path, rows, as_of):
         fmt = _formats(book)
         _tiers(book, fmt, rows, as_of)
         _progress(book, fmt, rows, original, added, as_of)
+        graded = sorted(
+            (r for r in rows if r.get("review_basis")),
+            key=lambda r: (
+                r["review_action"] != "Check available evidence",
+                r["tier"],
+                r["review_action"],
+                r["record"],
+            ),
+        )
+        _records(
+            book,
+            fmt,
+            "Audit decisions",
+            graded,
+            "Amendment 4 decisions only. A material gap keeps the paper open. Follow Review action before assigning work. Earlier audits remain on the other sheets.",
+            DECISIONS,
+        )
         _overview(book, fmt, rows, original, added, as_of)
         priorities = sorted(
             (r for r in rows if r["tier"] in ("Tier 1", "Tier 2")),
@@ -687,7 +787,7 @@ def write_workbook(path, rows, as_of):
             fmt,
             "Full audit list",
             priorities,
-            "Tiers 1 and 2 together. Filter Full text on hand to Yes and hide Fully audited to find open reports with text. See Evidence for audit dossiers.",
+            "Tiers 1 and 2 together. Use Review action to identify feasible work and Audit decisions for limitations. A main text alone cannot close an audit.",
         )
         ranked = sorted(
             (r for r in rows if r["citation_rank"] and int(r["citation_rank"]) <= 100),

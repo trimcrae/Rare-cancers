@@ -71,13 +71,22 @@ def compare(old, new):
     )
     gained = sum(v for (a, b), v in transitions.items() if a != FULL and b == FULL)
     reopened = sum(v for (a, b), v in transitions.items() if a == FULL and b != FULL)
+    regraded = sum(
+        r.get("review_basis") == "Reassessment"
+        and r["status"] == FULL
+        and old.get(k, {}).get("status") != FULL
+        for k, r in new.items()
+    )
     return {
         "added": len(new.keys() - old.keys()),
         "merged": len(lost),
         "completed": gained,
         "from_partial": transitions["Partial", FULL],
         "left_full": reopened,
-        "net_full": gained - reopened,
+        "net_coverage_change": gained - reopened,
+        "reclassified_full": regraded,
+        "new_audits": gained - regraded,
+        "net_full": gained - regraded - reopened,
         "new_exclusions": sum(
             v for (a, b), v in transitions.items() if a != b and b == "Excluded"
         ),
@@ -103,7 +112,9 @@ def tier_changes(old, new):
             Counter(
                 v["tier"]
                 for k, v in new.items()
-                if old.get(k, {}).get("status") != FULL and v["status"] == FULL
+                if old.get(k, {}).get("status") != FULL
+                and v["status"] == FULL
+                and v.get("review_basis") != "Reassessment"
             )
         ),
         "new_targeted_only": sum(
@@ -317,6 +328,13 @@ def challenge(packet, old, new, inputs=None):
     changed = {k for k, v in new.items() if v["status"] != old.get(k, {}).get("status")}
     excluded = {k for k in changed if new[k]["status"] == "Excluded"}
     completed = sample({k for k in changed if new[k]["status"] == FULL})
+    # A missing citation can only be judged immaterial after independent review.
+    completed.update(
+        k
+        for k, row in new.items()
+        if row.get("audit_outcome") == "Complete with limitations"
+        and (k in changed or row != old.get(k))
+    )
     flags["completion_sampled"] = len(completed)
     for k in excluded | completed:
         review.append({"task": "report", "record": k, "source": new[k]["source"]})

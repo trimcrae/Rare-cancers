@@ -327,6 +327,70 @@ def text_access(folder, cat, archived):
         )
 
 
+def apply_materiality(records, decisions, reviews):
+    """Validate the dated reviewer's decision. Do not infer it from access or flags."""
+    fields = (
+        "audit_outcome",
+        "review_basis",
+        "review_action",
+        "review_locator",
+        "gap",
+        "materiality",
+        "challenge",
+    )
+    seen = set()
+    for key, row in records.items():
+        row.update(dict.fromkeys(fields, ""))
+        if row["status"] == "Fully audited":
+            row["audit_outcome"] = "Earlier full audit"
+    for review in reviews:
+        key = review["record"]
+        if key in seen or key not in decisions or key not in records:
+            raise ValueError(f"Duplicate or unlinked materiality review for {key}")
+        seen.add(key)
+        row = records[key]
+        if (
+            review["date"] != decisions[key]["date"]
+            or review["date"] < "2026-12-19"
+            or review["checks_at_review"] != row["checks"]
+            or review["review_basis"] not in {"Reassessment", "New audit"}
+            or not row["next_step"].strip()
+        ):
+            raise ValueError(f"Stale or incomplete materiality review for {key}")
+        outcome = review["audit_outcome"]
+        action = review["review_action"]
+        if outcome in {"Complete", "Complete with limitations"}:
+            if (
+                row["status"] != "Fully audited"
+                or action != "Closed"
+                or (outcome == "Complete" and decisions[key].get("unresolved_coverage"))
+                or (outcome == "Complete") != (review["gap"] == "None")
+                or (
+                    outcome == "Complete with limitations"
+                    and not review["challenge"].startswith("Reviewed ")
+                )
+            ):
+                raise ValueError(f"Recheck completion and limitations for {key}")
+        elif outcome in {"Blocked", "Partial"}:
+            if (
+                row["status"] != "Partial"
+                or review["gap"] == "None"
+                or action not in {"Check available evidence", "Await new evidence"}
+                or (outcome == "Partial" and action == "Await new evidence")
+            ):
+                raise ValueError(f"Recheck open decision for {key}")
+        else:
+            raise ValueError(f"Unknown materiality outcome for {key}")
+        row.update({field: review[field] for field in fields})
+    for key, d in decisions.items():
+        if (
+            d["status"] == "Fully audited"
+            and d["date"] >= "2026-12-19"
+            and key not in seen
+        ):
+            raise ValueError(f"Missing amendment 4 assessment for {key}")
+
+
 def collect(folder, *, catalogue=None):
     analyses = folder.parent / "analyses"
     cat = Catalogue() if catalogue is None else catalogue
@@ -443,7 +507,7 @@ def collect(folder, *, catalogue=None):
         else:
             step = "Verify eligibility in the full report and supplements."
         r["next_step"] = step
-    decided = set()
+    decided = {}
     for decision in read(
         folder / "audits.csv",
         "record",
@@ -458,15 +522,34 @@ def collect(folder, *, catalogue=None):
         k = cat.resolve(decision["record"])
         if k in decided:
             raise ValueError(f"Conflicting decisions for {k}")
-        decided.add(k)
+        decided[k] = decision
         dates.append(date.fromisoformat(decision["date"]))
-        apply_decision(cat.records[k], decision, folder.parent)
+        decision["unresolved_coverage"] = apply_decision(
+            cat.records[k], decision, folder.parent
+        )
     dates.append(assign(folder, cat, direct, signals))
     if not (set(WITHDRAWN) | set(WITHDRAWN.values())) <= seen:
         raise ValueError("Missing withdrawn conflict or its recheck")
     for k, row in cat.records.items():
         attach_flags(row, flag_roots[k])
     text_access(folder, cat, archived)
+    apply_materiality(
+        cat.records,
+        decided,
+        read(
+            folder / "materiality.csv",
+            "record",
+            "date",
+            "checks_at_review",
+            "audit_outcome",
+            "review_basis",
+            "review_action",
+            "review_locator",
+            "gap",
+            "materiality",
+            "challenge",
+        ),
+    )
     rows = sorted(
         cat.records.values(),
         key=lambda r: (
@@ -541,6 +624,9 @@ def apply_decision(row, d, research):
         {k: d[k] for k in ("status", "eligibility", "human", "note", "next_step")}
     )
     row["evidence"] = WEB + quote(file.relative_to(research.resolve()).as_posix())
+    return status == "Fully audited" and any(
+        s["outcome"] == "Unresolved" for s in sections
+    )
 
 
 def overview(rows, as_of):

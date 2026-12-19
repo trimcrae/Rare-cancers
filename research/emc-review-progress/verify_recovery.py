@@ -141,7 +141,14 @@ def check_packets(pool):
     assert [r["target"] for r in needs if r["role"] == "support"] == ["PMID:1"] * 2
     files = {"A": {"path": "first"}, "PMID:1": {"path": "shared"}}
     rows = list(recover.stage(pool, needs, files, False, set(), Path("unused")))
-    recover.handoffs(pool, q, files, rows, {})
+    q["A"].update(
+        audit_outcome="Blocked",
+        review_action="Await new evidence",
+        review_locator="p2",
+        gap="Table",
+        materiality="Cannot determine population",
+    )
+    recover.handoffs(pool, q, files, rows, {"A": "Superseded gap"})
     papers = retrieve.read(pool.path / "papers.csv")
     assert [(p["record"], p["local"]) for p in papers] == [
         ("A", "Yes"),
@@ -153,6 +160,9 @@ def check_packets(pool):
         assert packet["support"][0]["record"] == p["record"]
         assert packet["support"][0]["path"] == "shared"
         assert packet["status"] == "Partial"
+        if p["record"] == "A":
+            assert p["review_action"] == packet["review_action"] == "Await new evidence"
+            assert not packet["earlier_gap"] and packet["gap"] == "Table"
 
 
 def check_targets():

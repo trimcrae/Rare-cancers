@@ -4,7 +4,7 @@ title: EMC research evidence index
 kind: memo
 status: live
 date: 2026-12-13
-last_verified: 2026-12-18
+last_verified: 2026-12-19
 purpose: Connect research decisions to public data, analyses and limitations.
 scope: Dated entries across the EMC program. Older entries retain their original verification scope.
 audience: [external reviewers, maintainers]
@@ -12,9 +12,11 @@ audience: [external reviewers, maintainers]
 
 # EMC research evidence index
 
-The December 10, 2026 snapshot is extended by the December 12–18 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
+The December 10, 2026 snapshot is extended by the December 12–19 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
 
 **[Live EMC review tracker](emc-review-progress/README.md)** — Under [amendment 3](analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-3--18-december-2026-0112-utc), fully audit clinical evidence and priority research. Verify peripheral reports at the relevant passages and escalate consequential findings. Track provisional tiers, coverage and unresolved assignments on every run. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
+
+**[December 19 · Which missing sources can change a conclusion?](analyses/2026-12-19-emc-materiality/README.md)** — [Amendment 4](analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-4--19-december-2026-0040-utc) distinguishes completed work with limitations from material blockers. Three of the 58 reassessed reports closed with limitations. Apply the two recovered treatment comparisons and use the tracker’s Review action before assigning a paper. The [earlier interval check](analyses/2026-12-19-emc-interval-check/README.md) documents the surgical comparator and pediatric chronology.
 
 **[December 18 · What does the survival curve support at five and ten years?](analyses/2026-12-18-emc-linked/README.md)** — The metastatic subgroup graph supports 43.8% at five years. Its terminal level near 24% differs from the tabulated 16.7%. The [24 displayed comparisons](analyses/2026-12-18-emc-linked/curves.csv) cannot select the correct ten-year estimate. The review of radiosensitivity separates clinical local control, pooled histologies and unverified EMC identity. A Korean report records a biopsy after surgery despite subsequent loss to follow-up.
 

@@ -17,40 +17,52 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Assigned records | Fully audited by AI | Full audit coverage | Flagged records | Of those, fully audited | Full text on hand | Open with text | Provisional assignments |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 624 | 348 | 55.77% | 201 | 165 | 395 | 47 | 386 |
-| Tier 2 | 97 | 22 | 22.68% | 11 | 6 | 33 | 11 | 58 |
+| Tier 1 | 624 | 350 | 56.09% | 201 | 166 | 395 | 45 | 386 |
+| Tier 2 | 97 | 23 | 23.71% | 11 | 7 | 33 | 10 | 58 |
 | Tier 3 | 5,749 | 117 | 2.04% | 33 | 30 | 2,567 | 2,450 | 5,646 |
-| Tiers 1 + 2 | 721 | 370 | 51.32% | 212 | 171 | 428 | 58 | 444 |
-| All candidates | 6,830 | 487 | 7.13% | 245 | 201 | 3,084 | 2,554 | 6,383 |
+| Tiers 1 + 2 | 721 | 373 | 51.73% | 212 | 173 | 428 | 55 | 444 |
+| All candidates | 6,830 | 490 | 7.17% | 245 | 203 | 3,084 | 2,551 | 6,383 |
 
-**58 of 351 unfinished priority records have documented full text.** Figures, supplements or cited sources may still be missing. Unconfirmed records may have public copies.
+| Review tier | Earlier full audits | Complete | Complete with limitations | Blocked |
+|---|---:|---:|---:|---:|
+| Tier 1 | 348 | 0 | 2 | 45 |
+| Tier 2 | 22 | 0 | 1 | 10 |
+| Tier 3 | 117 | 0 | 0 | 0 |
+| Tiers 1 + 2 | 370 | 0 | 3 | 55 |
+| All candidates | 487 | 0 | 3 | 55 |
+
+Earlier full audits retain their original grades. The first three outcome columns sum to full AI audits. Blocked is a subset of Partial. Other open records may still need assessment.
+
+Among reviewed priority records, 23 have work possible now and 32 need a new evidence lead.
+
+**55 of 348 unfinished priority records have documented full text.** Figures, supplements or cited sources may still be missing. Unconfirmed records may have public copies.
 
 Full text on hand includes 2,942 records with file or archive receipts and 142 documented only by full audit dossiers. The count covers complete report versions, including standalone abstracts and registries.
 
-**245 records with provisional flags** across the inventory, including 201 fully audited and 44 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
+**245 records with provisional flags** across the inventory, including 203 fully audited and 42 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
 
 Tier 3 targeted or full coverage is 179/5,749 (3.11%). Outside these tiers, 293 records await routing (0 fully audited) and 67 are excluded.
 
 These are work assignments. Tiers 1 and 2 require full review. A provisional assignment can change after source review. Tier 3 only needs targeted verification unless escalated.
 
-**All tracked candidates** · 487 of 6,830 fully audited by AI (7.13%). 554 records have a full audit or documented exclusion. 6,276 have neither.
+**All tracked candidates** · 490 of 6,830 fully audited by AI (7.17%). 557 records have a full audit or documented exclusion. 6,273 have neither.
 
 **Review through 2026-12-19** · 6,830 tracked records across all sources, including contextual comparisons.
 
-Paired AI screening covers 2,928 of 2,928 canonical original records. 0 still need paired screening. Across all sources, 936 records have at least one claim check (9,635 checks).
+Paired AI screening covers 2,928 of 2,928 canonical original records. 0 still need paired screening. Across all sources, 936 records have at least one claim check (9,637 checks).
 
 | Pending | Partial | Fully audited | Inaccessible | Excluded |
 |---:|---:|---:|---:|---:|
-| 5,831 | 424 | 487 | 21 | 67 |
+| 5,831 | 421 | 490 | 21 | 67 |
 
-Of 424 partial records, 169 have one check and 77 have at least ten. By eligibility, 137 are eligible and 287 await a decision. The two breakdowns overlap.
+Of 421 partial records, 169 have one check and 75 have at least ten. By eligibility, 134 are eligible and 287 await a decision. The two breakdowns overlap.
 
 Checks labelled as conflicting statements include repeat comparisons and contextual studies. They do not count independent errors.
 
 | Current report status | Records with checks | Claim checks | Checks flagging a conflict |
 |---|---:|---:|---:|
-| Partial | 422 | 2,552 | 352 |
-| Fully audited | 487 | 6,961 | 1,139 |
+| Partial | 419 | 2,522 | 348 |
+| Fully audited | 490 | 6,993 | 1,143 |
 | Inaccessible | 2 | 2 | 0 |
 | Excluded | 25 | 120 | 23 |
 
@@ -84,6 +96,23 @@ Filter **Flagged record** to **Yes** in the workbook. A blank means no qualifyin
 Keep mixed context, downstream repetitions, uncertain claims and public correction notices separate. The raw Conflict checks column retains the historical comparisons. When a flag is withdrawn, link the original check to its replacement in `WITHDRAWN` in [track.py](track.py) and verify the original and replacement together. The [corrected reading of reference 77](../analyses/2026-12-17-emc-comparisons/images/README.md) supersedes `cranialaudit-15`. A withdrawal leaves other active flags on the same record intact.
 
 **What counts as done?** Full audit coverage divides records marked Fully audited by every assigned record in the group, including provisional assignments and inaccessible papers. The combined rate uses the pooled numerator and denominator for Tiers 1 and 2. Tier 3 has a separate measure counting either a full audit or documented targeted verification once. A single check cannot earn automatic credit. Unassigned records await routing. Exclusions contribute only to the older Progress tab's separate inventory resolution measure. Earlier full audits keep their status even in Tier 3.
+
+## When to stop looking for a source
+
+[Amendment 4](../analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-4--19-december-2026-0040-utc) governs new decisions. The [first reassessment](../analyses/2026-12-19-emc-materiality/README.md) covers the original 58 priorities with text. Keep historical full audits in the total as **Earlier full audit**. No inference about their outstanding limitations follows from that label.
+
+Open **Audit decisions** in Excel or filter [materiality.csv](materiality.csv) by `review_action`. Begin with **Check available evidence** in Tier 1 and retain Tier 2 capacity. These papers have work possible even if another claim is blocked. **Await new evidence** means do not send the same packet back to a reader. Reopen on a specific new lead, new version or change of clinical relevance. New ungraded reports have blank actions. Check their available originals as usual.
+
+For each gap name what a different answer could change. Keep consequential and doubtful gaps open. An old report can change a survival denominator. Conversely a historical first usually cannot change a directly observed image. Give a minor historical detail one reasonable retrieval attempt, reusing old attempts. Log peripheral background limits and stop. Do not pursue private data. Withhold unsupported inferences, preserve conflicts and retain the reason for retiring a dependency. Keep only outstanding, consequential dependencies in the shared queue. Record retired edges in the dated packet so another use can be reconsidered.
+
+| Audit outcome | Status in audits.csv | Evidence rule |
+|---|---|---|
+| Complete | Fully audited | All material claims adjudicated with complete coverage and no remaining gaps. |
+| Complete with limitations | Fully audited | Full coverage of available material, with only immaterial limitations. Independently challenge each decision. Record what remains unverified and why it cannot change the substantive judgment. |
+| Blocked | Partial | Missing evidence prevents a material assessment. Finish other feasible checks. Specify the source, missing judgment and condition for resuming. |
+| Partial | Partial | Work remains on accessible material without an established material blocker. |
+
+Keep pending, inaccessible and excluded separate. A blank outcome gives no new completion credit. Human review is independent. The first three columns after the tier name in the outcome table partition full AI audits. For sensitivity analyses show the result without limited completions and keep older ungraded audits identifiable.
 
 ## How reports enter a tier
 
@@ -133,8 +162,9 @@ The [OpenAlex query receipts](citation_sources.json) include exact public reques
 1. Read the [latest handoff](../EMC_EVIDENCE_INDEX.md), protocol and this tracker on current main. Coordinate with other work. Select consequential open items and continue through untouched reports and remaining sections even when nothing seems wrong. Keep test results that agree, changed conclusions, unresolved outcomes and source limits.
 2. Register discoveries once by stable identifier. Place new dated packets under `research/analyses/YYYY-MM-DD-emc-*/`. Use the [existing evidence schema](../analyses/2026-12-16-emc-safety/evidence.csv), unique check IDs and the same record across packets. The builder reads `additions/records.csv`, `screen/roster.csv` with its `votes.csv` and `decisions.csv`, and `evidence.csv` from these packets. Use [candidates.csv](candidates.csv) for additional identifiers or aliases. Reconcile identifier conflicts before proceeding. Register any new discovery lists or screening formats explicitly and test them. Four missing titles use [linked metadata](../analyses/2026-12-16-emc-systematic/metadata/linked.csv). Conference and thesis links also use [the earlier census](../literature/emc-census-2026-09-12/manual-records.json). The original [inventory](../analyses/2026-12-16-emc-systematic/inventory.csv) remains frozen.
 3. For explicit decisions maintain one current row per report in [audits.csv](audits.csv). Git preserves earlier versions. Use ISO dates, the canonical record, eligibility (Pending, Eligible or Ineligible), audit status, human review (Pending or Verified), the current check count, a public dossier path relative to `research/`, a reason and the next step. Include the record in the dossier. Only record Verified after actual independent human review with a public “Human verification” entry. Keep all private information out of the tracker. Revisit decisions when new checks, versions or contrary evidence appear.
-4. Before declaring a full audit, record the version, claims and source comparisons in the dated packet. Use a CSV dossier with fields `record,area,locator,assessment,outcome`. Cover text, tables, figures, supplements, linked sources and results using those exact area names. Use Checked, Unresolved or Not applicable for the outcome. Unresolved means the source was checked and cannot settle a claim. Explain every inapplicable area. Keep missing applicable sections open. The program checks the presence of records. Scientific completeness and any human review must be checked against the sources.
-5. From the repository root, run the following commands with Python 3.11 or later and XlsxWriter 3.2.9. The independent tests also use openpyxl. The second command fails if the derived files are stale.
+4. Before declaring a full audit, record the version, claims and source comparisons in the dated packet. Use a CSV dossier with fields `record,area,locator,assessment,outcome`. Cover text, tables, figures, supplements, linked sources and results using those exact area names. Use Checked, Unresolved or Not applicable for the outcome. Unresolved means the source was checked and cannot settle a claim. Explain every inapplicable area. Keep unchecked accessible sections and missing material evidence open. Record a missing peripheral passage as Unresolved with the reason for stopping. The program checks the presence of records. Scientific completeness and any human review must be checked against the sources.
+5. Maintain one current row per assessed report in [materiality.csv](materiality.csv), using the same canonical ID, audit date and check count as audits.csv. All new full decisions require this row. Set `review_basis` to Reassessment for changes of classification alone or New audit for new substantive audit work. Supply the outcome above, action (Closed for completions), exact review locator, gap (None only for Complete), materiality reasoning and challenge reference. Start an independent check reference with `Reviewed ` and identify the documented reading. Preserve the rationale and next step in the dated evidence and audits.csv. Update or retire stale decisions when the evidence changes. [batch.py](batch.py) reports reclassified completions separately. Its net_full subtracts reopenings and excludes reclassifications. net_coverage_change includes them.
+6. From the repository root, run the following commands with Python 3.11 or later and XlsxWriter 3.2.9. The independent tests also use openpyxl. The second command fails if the derived files are stale.
 
 ```sh
 python -B research/emc-review-progress/track.py --write
@@ -164,9 +194,9 @@ python -B research/emc-review-progress/recover.py --cache "$POOL" --online
 
 This single command runs [retrieve.py](retrieve.py), [public_copies.py](public_copies.py), [alternatives.py](alternatives.py), [archive_routes.py](archive_routes.py) and the [hosted file checks](hosted.py) in sequence. It locks the shared writer and builds one handoff per open priority with documented text. Omit `--online` to replay without requests. Keep the pool beside the existing scratch archives. Never run the underlying writers concurrently.
 
-**One active paper per reader.** Start with `papers.csv`. The lead selects a Tier 1 partial with local text and a feasible remaining check, while retaining Tier 2 capacity. Give an available strong reader only the single JSON file listed under `packet`. Keep one independent challenger available. The packet supplies the digest-checked original, prior dossier, current next step, earlier gaps and matching supporting sources. A local file count measures access only. Check versions, images, tables, supplements and applicable citations against the source. Look up earlier receipts for anything omitted. Start from the current ledger if it supersedes an earlier gap.
+**One active paper per reader.** Start with `papers.csv` and its review_action column. Skip unchanged reports awaiting evidence. The lead selects a Tier 1 partial with local text and a feasible remaining check, while retaining Tier 2 capacity. Give an available strong reader only the single JSON file listed under `packet`. Keep one independent challenger available. The packet supplies the digest-checked original, prior dossier, current next step, earlier gaps and matching supporting sources. A local file count measures access only. Check versions, images, tables, supplements and applicable citations against the source. Look up earlier receipts for anything omitted. Start from the current ledger if it supersedes an earlier gap.
 
-Keep that reader on the paper through all feasible sections, results, independent challenge and rework. Hand over another paper only after lead acceptance or an explicit blocker. For a blocker, record the exact outstanding claim, required source and page or table, routes already tried, completed coverage, and what would let review resume. Keep the partial decision in the tracker. An inspected source can leave a genuine uncertainty. A missing applicable section or source stays open. Save the packet digest and disposition in the run log. An unchanged packet and unchanged question do not justify another pass.
+Keep that reader on the paper through all feasible sections, results, independent challenge and rework. Hand over another paper only after lead acceptance or an explicit blocker. For a blocker, record the exact outstanding claim, required source and page or table, routes already tried, completed coverage, and what would let review resume. Keep a material blocker open in the tracker. Apply amendment 4 to immaterial gaps and distinguish an unanswered question from an unchecked section. Save the packet digest and disposition in the run log. An unchanged packet and unchanged question do not justify another pass.
 
 **Shared sources.** Maintain [dependencies.csv](dependencies.csv) for outstanding cited papers and supplements. Keep a parent record, precise need, exact source identifier or checked public file URL, and repository evidence locator for each link. Use a separate row per parent. Check proposed identifiers against the cited publication. A single source can serve several papers. Retire resolved needs and preserve prior receipts. No general bibliography expansion. Review `recovery.csv` separately by role. A supporting source never supplies the parent's main text. Verify each new candidate manually, update [text receipts](text_receipts.csv) only for its own matching tracked version, and rebuild the tracker and packets. Inspect `archive_checks.csv` and `archive_links.csv` for selected historical issue, repository and public publisher captures. Check the saved original before following a URL. Prior attempts and unverified links are distinct from file access.
 
@@ -257,7 +287,7 @@ The [retrieval receipts](support_sources.json) document eleven additional suppor
 
 ### 19 December 2026 · One paper per reader
 
-[Packet 39](../analyses/2026-12-19-emc-interval-check/README.md) checked the first two rows of the [1988 report](https://pubmed.ncbi.nlm.nih.gov/2835146/) against [Kauffman and Stout](https://pubmed.ncbi.nlm.nih.gov/14031358/). Reuse the age and follow-up comparisons for the three remaining reports listed against this source in [dependencies.csv](dependencies.csv). Start with Hara p 402. Distinguish age at excision from age at diagnosis and preserve the upper bound on time to death. Resume the radiation analysis when the model appendices are available.
+[Packet 39](../analyses/2026-12-19-emc-interval-check/README.md) checked the first two rows of the [1988 report](https://pubmed.ncbi.nlm.nih.gov/2835146/) against [Kauffman and Stout](https://pubmed.ncbi.nlm.nih.gov/14031358/). Reuse the age and follow-up comparisons only for the reports still listed against this source in [dependencies.csv](dependencies.csv). Start with Hara p 402. Distinguish age at excision from age at diagnosis and preserve the upper bound on time to death. Resume the model appraisal when the radiation appendices are available. Other comparisons can proceed separately.
 
 ## Sources and boundaries
 

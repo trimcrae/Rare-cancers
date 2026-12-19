@@ -241,8 +241,23 @@ def handoffs(pool, queue, files, rows, gaps):
             )
         }
         packet.update(
-            original=file, earlier_gap=gaps.get(key, ""), support=by_parent[key]
+            original=file,
+            earlier_gap=gaps.get(key, "") if not r.get("review_action") else "",
+            support=by_parent[key],
         )
+        if r.get("review_action"):
+            packet.update(
+                {
+                    k: r[k]
+                    for k in (
+                        "audit_outcome",
+                        "review_action",
+                        "review_locator",
+                        "gap",
+                        "materiality",
+                    )
+                }
+            )
         body = json.dumps(packet, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
         path = folder / (digest(body.encode()) + ".json")
         if not path.exists():
@@ -270,6 +285,8 @@ def handoffs(pool, queue, files, rows, gaps):
             "local",
             "dependencies",
             "local_support",
+            "audit_outcome",
+            "review_action",
             "next_step",
             "packet",
         ],
@@ -278,7 +295,9 @@ def handoffs(pool, queue, files, rows, gaps):
         len(papers),
         "open with text.",
         sum(r["local"] == "Yes" for r in papers),
-        "verified local files. Each packet needs a reader. No automatic clearance.",
+        "verified local files.",
+        sum(r.get("review_action") == "Await new evidence" for r in papers),
+        "await new evidence. Skip unchanged assignments. No automatic clearance.",
     )
 
 
