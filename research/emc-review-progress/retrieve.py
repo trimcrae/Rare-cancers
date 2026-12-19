@@ -85,7 +85,7 @@ def verification_page(data):
     return bool(
         re.search(
             rb"making sure you.{0,12}re not a bot|just a moment|attention required|"
-            rb"verify (?:that )?you|robot check|human verification|security check|captcha",
+            rb"^request rejected$|verify (?:that )?you|robot check|human verification|security check|captcha",
             b" ".join(title[1].lower().split()),
         )
     )

@@ -167,6 +167,10 @@ def check_verification_stop():
     address = "https://" + host + "/test"
     page = b"<html><title>Making sure you&#39;re not a bot!</title></html>"
     assert v.verification_page(page)
+    assert v.verification_page(b"<html><head><title>Request Rejected</title></head>")
+    assert not v.verification_page(
+        b"<html><title>Request rejected by a journal</title>"
+    )
     assert v.verification_page(b"<html><TITLE> Just a moment... </TITLE></html>")
     assert not v.verification_page(b"<html><title>EMC</title>robot check</html>")
     assert not v.verification_page(b"%PDF-1.7 <html><title>robot check</title>%%EOF")
