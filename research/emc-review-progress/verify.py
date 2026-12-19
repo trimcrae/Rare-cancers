@@ -155,6 +155,17 @@ def check_original_alias():
     assert meeting in named & paired and meeting not in frozen
     assert cat.resolve(catalog) == cat.resolve(meeting[4:]) == meeting
     assert cat.records[meeting]["origin"] == "Original"
+    english, ishiwa = "W2887178338", "DOI:10.14924/dermatol.105.1769"
+    assert aliases[english] == cat.resolve(english) == cat.resolve(ishiwa[4:]) == ishiwa
+    assert english not in cat.records and ishiwa in named & paired & initial
+    retained = cat.records[ishiwa]
+    assert retained["title"] == "A Case of Extraskeletal Myxoid Chondrosarcoma"
+    assert retained["year"] == "1995"
+    # The candidate uses the frozen English title. Preserve the native citation too.
+    additions = analyses / "2026-12-17-emc-treatment/additions/records.csv"
+    assert [
+        (r["title"], r["year"]) for r in read(additions) if r["record"] == ishiwa
+    ] == [("骨外性粘液型軟骨肉腫の1例", "1995")]
     require_failure(lambda: original_groups(analyses, Catalogue(), {alias: meeting}))
     require_failure(lambda: original_groups(analyses, Catalogue(), {meeting: key}))
     assert alias not in cat.records and key in named & paired & initial
@@ -176,6 +187,10 @@ def check_original_alias():
 def check_book():
     rows, _ = collect(HERE)
     assert rows == read(HERE / LEDGER)
+    # The original screen and the four checks on the later DOI must coexist.
+    (ishiwa,) = (r for r in rows if r["record"] == "DOI:10.14924/dermatol.105.1769")
+    assert ishiwa["origin"] == "Original" and int(ishiwa["checks"]) >= 4
+    assert ishiwa["paired"] == ishiwa["initial_clinical"] == ishiwa["named"] == "Yes"
     manual = {x["record"]: x for x in read(HERE / "text_receipts.csv")}
     assert set(manual) <= {x["record"] for x in rows}
     for x in rows:

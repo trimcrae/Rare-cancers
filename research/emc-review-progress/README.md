@@ -17,15 +17,15 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 378/692 (54.62%) | 622/692 (89.88%) | 93 | 151 | 471 | 75 | 58 |
+| Tier 1 | 378/691 (54.70%) | 631/691 (91.32%) | 93 | 160 | 471 | 75 | 58 |
 | Tier 2 | 23/102 (22.55%) | 39/102 (38.24%) | 12 | 4 | 35 | 2 | 1 |
-| Tiers 1 + 2 | 401/794 (50.50%) | 661/794 (83.25%) | 105 | 155 | 506 | 77 | 59 |
+| Tiers 1 + 2 | 401/793 (50.57%) | 670/793 (84.49%) | 105 | 164 | 506 | 77 | 59 |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 70 | 0 | 70 | 347 | 3 | 28 | 242 |
+| Tier 1 | 60 | 0 | 60 | 347 | 3 | 28 | 243 |
 | Tier 2 | 63 | 0 | 63 | 22 | 0 | 1 | 16 |
-| Tiers 1 + 2 | 133 | 0 | 133 | 369 | 3 | 29 | 258 |
+| Tiers 1 + 2 | 123 | 0 | 123 | 369 | 3 | 29 | 259 |
 
 | OpenAlex top 100 | Ranked | Full text on hand | Text unconfirmed | Of those, access exhausted | Fully audited |
 |---|---:|---:|---:|---:|---:|
@@ -43,10 +43,12 @@ Blocked describes scientific uncertainty and can overlap either stopping decisio
 
 **AI-only review.** Each Major finding changes a specific interpretation of the evidence. Not major covers all other decisions. Retain uncertainty about underlying data and distinguish laboratory results from clinical outcomes.
 
-Assignments remain provisional for 348 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
+Assignments remain provisional for 345 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
 
 Review through 2026-12-19. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
+
+[Packet 66](../analyses/2026-12-19-emc-japan-outcomes/README.md) separated treatment attribution across reports. Nine access closures and one bilingual alias leave 123 unfinished priorities. No additional full audit or Major finding.
 
 [Packet 65](../analyses/2026-12-19-emc-linked-versions/README.md) completed one meeting contribution and closed twelve access reviews. The forearm reports likely describe one patient. The heel measurements support slight shrinkage only. There are 133 unfinished priorities.
 
@@ -369,4 +371,4 @@ The [retrieval receipts](support_sources.json) document eleven additional suppor
 
 This [tracking decision](plan.txt) follows the six December 16 research packets. The first tracker also includes the diagnosis packet's [context](../analyses/2026-12-16-emc-diagnosis/additions/context.csv) and [citing reports](../analyses/2026-12-16-emc-diagnosis/additions/liu.csv). Six records in candidates.csv reconcile four earlier linked keys and two [forward citations](../analyses/2026-12-16-emc-safety/margin/passages.csv). Run `python -B identifiers.py /path/to/receipts` in this directory on the three external files named by key in [sources.json](sources.json) to replay those metadata lookups. Candidate lists can include an abstract, later report, linked notice or contextual control. Other citation lists remain discovery leads until reconciled. Further searches and report-level decisions are needed before estimating coverage of the full literature.
 
-**Original inventory reconciliation.** The 2,930 frozen rows represent 2,929 reports after the [reviewed falx merge](original_aliases.csv). The original EORS catalogue entry now resolves to its already tracked meeting DOI. This removes a duplicate across inventories and keeps the original screen under the DOI. The two falx citations resolve to PMID:1513440. Keep the original votes and count each positive screening group once per report. The title group now contains 480 reports and the clinical group retains 629. The batch comparison reports the merge separately from new records. Only merge an unchecked Pending duplicate into a retained key after confirming identity and reconciling the tier leads.
+**Original inventory reconciliation.** The 2,930 frozen rows retain all original screens. [Reviewed aliases](original_aliases.csv) reconcile the falx and advance-publication duplicates and connect two original records with later DOI registrations. The English and Japanese Ishiwa titles share NAID 10007725921. The publication, four earlier checks and access decision count once. The original EORS catalogue entry now resolves to its already tracked meeting DOI. This removes a duplicate across inventories and keeps the original screen under the DOI. The two falx citations resolve to PMID:1513440. Keep the original votes and count each positive screening group once per report. The title group now contains 480 reports and the clinical group retains 629. The batch comparison reports the merge separately from new records. Only merge an unchecked Pending duplicate into a retained key after confirming identity and reconciling the tier leads.
