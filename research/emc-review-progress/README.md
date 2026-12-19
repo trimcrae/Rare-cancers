@@ -17,15 +17,15 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 376/691 (54.41%) | 500/691 (72.36%) | 90 | 34 | 466 | 67 | 56 |
+| Tier 1 | 376/691 (54.41%) | 502/691 (72.65%) | 90 | 36 | 466 | 67 | 56 |
 | Tier 2 | 23/103 (22.33%) | 39/103 (37.86%) | 12 | 4 | 35 | 2 | 1 |
-| Tiers 1 + 2 | 399/794 (50.25%) | 539/794 (67.88%) | 102 | 38 | 501 | 69 | 57 |
+| Tiers 1 + 2 | 399/794 (50.25%) | 541/794 (68.14%) | 102 | 40 | 501 | 69 | 57 |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 191 | 0 | 191 | 348 | 2 | 26 | 127 |
+| Tier 1 | 189 | 0 | 189 | 348 | 2 | 26 | 131 |
 | Tier 2 | 64 | 0 | 64 | 22 | 0 | 1 | 16 |
-| Tiers 1 + 2 | 255 | 0 | 255 | 370 | 2 | 27 | 143 |
+| Tiers 1 + 2 | 253 | 0 | 253 | 370 | 2 | 27 | 147 |
 
 | OpenAlex top 100 | Ranked | Full text on hand | Text unconfirmed | Of those, access exhausted | Fully audited |
 |---|---:|---:|---:|---:|---:|
@@ -48,7 +48,9 @@ Assignments remain provisional for 414 priority records. Outside the priority co
 Review through 2026-12-19. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
 
-[Packet 53](../analyses/2026-12-19-emc-meeting-recovery/README.md) recovers the complete encephalitis abstract and verifies the surgical meeting text. [Six decisions](../analyses/2026-12-19-emc-meeting-recovery/decisions.csv) leave 255 unfinished. Check original page archives and denominator evidence at ranks 389, 161 and 143 next.
+[Packet 54](../analyses/2026-12-19-emc-clinical-denominators/README.md) reconciles two US survival estimates with recurrence counts and tests a cited local treatment claim. [Two access closures and two open cases](../analyses/2026-12-19-emc-clinical-denominators/decisions.csv) leave 253 unfinished. Next compare the French pelvic thesis and the earlier case at ranks 409 and 296.
+
+[Packet 53](../analyses/2026-12-19-emc-meeting-recovery/README.md) recovers the complete encephalitis abstract and verifies the surgical meeting text. [Six decisions](../analyses/2026-12-19-emc-meeting-recovery/decisions.csv) leave 255 unfinished.
 
 [Packet 52](../analyses/2026-12-19-emc-priority-cohorts/README.md) tests the population behind relapse estimates and the compatibility of reported survival figures. [Seventeen access decisions](../analyses/2026-12-19-emc-priority-cohorts/decisions.csv) leave 261 unfinished.
 
