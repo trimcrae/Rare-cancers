@@ -18,14 +18,14 @@ audience: [maintainers, external reviewers]
 | Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Tier 1 | 379/692 (54.77%) | 674/692 (97.40%) | 99 | 196 | 478 | 82 | 59 |
-| Tier 2 | 23/100 (23.00%) | 72/100 (72.00%) | 12 | 37 | 35 | 3 | 1 |
-| Tiers 1 + 2 | 402/792 (50.76%) | 746/792 (94.19%) | 111 | 233 | 513 | 85 | 60 |
+| Tier 2 | 25/100 (25.00%) | 79/100 (79.00%) | 13 | 41 | 38 | 3 | 1 |
+| Tiers 1 + 2 | 404/792 (51.01%) | 753/792 (95.08%) | 112 | 237 | 516 | 85 | 60 |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Tier 1 | 18 | 0 | 18 | 347 | 3 | 29 | 270 |
-| Tier 2 | 28 | 0 | 28 | 22 | 0 | 1 | 46 |
-| Tiers 1 + 2 | 46 | 0 | 46 | 369 | 3 | 30 | 316 |
+| Tier 2 | 21 | 0 | 21 | 22 | 0 | 3 | 49 |
+| Tiers 1 + 2 | 39 | 0 | 39 | 369 | 3 | 32 | 319 |
 
 | OpenAlex top 100 | Ranked | Full text on hand | Text unconfirmed | Of those, access exhausted | Fully audited |
 |---|---:|---:|---:|---:|---:|
@@ -43,10 +43,12 @@ Blocked describes scientific uncertainty and can overlap either stopping decisio
 
 **AI-only review.** Each Major finding changes a specific interpretation of the evidence. Not major covers all other decisions. Retain uncertainty about underlying data and distinguish laboratory results from clinical outcomes.
 
-Assignments remain provisional for 292 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
+Assignments remain provisional for 283 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
 
 Review through 2026-12-19. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
+
+[Packet 75](../analyses/2026-12-19-emc-meeting-sources/README.md) verifies three conference texts. Two full audits with limitations, one available-only decision and four access closures leave 39 unfinished priorities.
 
 [Packet 74](../analyses/2026-12-19-emc-marker-comparisons/README.md) regrades one existing treatment claim after a move to Tier 1. Seven access closures leave 46 priorities unfinished.
 
