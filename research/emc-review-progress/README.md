@@ -4,7 +4,7 @@ title: How far has the EMC literature review progressed?
 kind: memo
 status: live
 date: 2026-12-16
-last_verified: 2026-12-18
+last_verified: 2026-12-19
 purpose: Track every candidate from discovery through full audit with independent human review recorded separately.
 scope: The original EMC systematic search and subsequent registered reports, including contextual comparisons.
 audience: [maintainers, external reviewers]
@@ -17,17 +17,17 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Assigned records | Fully audited by AI | Full audit coverage | Flagged records | Of those, fully audited | Full text on hand | Open with text | Provisional assignments |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 624 | 348 | 55.77% | 200 | 165 | 395 | 47 | 386 |
+| Tier 1 | 624 | 348 | 55.77% | 201 | 165 | 395 | 47 | 386 |
 | Tier 2 | 97 | 22 | 22.68% | 11 | 6 | 33 | 11 | 58 |
 | Tier 3 | 5,749 | 117 | 2.04% | 33 | 30 | 2,567 | 2,450 | 5,646 |
-| Tiers 1 + 2 | 721 | 370 | 51.32% | 211 | 171 | 428 | 58 | 444 |
-| All candidates | 6,830 | 487 | 7.13% | 244 | 201 | 3,084 | 2,554 | 6,383 |
+| Tiers 1 + 2 | 721 | 370 | 51.32% | 212 | 171 | 428 | 58 | 444 |
+| All candidates | 6,830 | 487 | 7.13% | 245 | 201 | 3,084 | 2,554 | 6,383 |
 
 **58 of 351 unfinished priority records have documented full text.** Figures, supplements or cited sources may still be missing. Unconfirmed records may have public copies.
 
 Full text on hand includes 2,942 records with file or archive receipts and 142 documented only by full audit dossiers. The count covers complete report versions, including standalone abstracts and registries.
 
-**244 records with provisional flags** across the inventory, including 201 fully audited and 43 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
+**245 records with provisional flags** across the inventory, including 201 fully audited and 44 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
 
 Tier 3 targeted or full coverage is 179/5,749 (3.11%). Outside these tiers, 293 records await routing (0 fully audited) and 67 are excluded.
 
@@ -35,9 +35,9 @@ These are work assignments. Tiers 1 and 2 require full review. A provisional ass
 
 **All tracked candidates** · 487 of 6,830 fully audited by AI (7.13%). 554 records have a full audit or documented exclusion. 6,276 have neither.
 
-**Review through 2026-12-18** · 6,830 tracked records across all sources, including contextual comparisons.
+**Review through 2026-12-19** · 6,830 tracked records across all sources, including contextual comparisons.
 
-Paired AI screening covers 2,928 of 2,928 canonical original records. 0 still need paired screening. Across all sources, 936 records have at least one claim check (9,626 checks).
+Paired AI screening covers 2,928 of 2,928 canonical original records. 0 still need paired screening. Across all sources, 936 records have at least one claim check (9,635 checks).
 
 | Pending | Partial | Fully audited | Inaccessible | Excluded |
 |---:|---:|---:|---:|---:|
@@ -49,7 +49,7 @@ Checks labelled as conflicting statements include repeat comparisons and context
 
 | Current report status | Records with checks | Claim checks | Checks flagging a conflict |
 |---|---:|---:|---:|
-| Partial | 422 | 2,543 | 349 |
+| Partial | 422 | 2,552 | 352 |
 | Fully audited | 487 | 6,961 | 1,139 |
 | Inaccessible | 2 | 2 | 0 |
 | Excluded | 25 | 120 | 23 |
@@ -249,13 +249,15 @@ Three [held files](openalex_held.csv) remain unconfirmed. The preview needs a re
 
 The [new clinical comparisons](../analyses/2026-12-18-emc-recovered/README.md) cover the 42-case Japanese study and SEER analysis. Their remaining needs include original time records and cited estimates. All eight Huang supplements were checked. Dulken S1 remains outstanding. Resume the pediatric pair and remaining clinical review sections using the [specific source gaps](../analyses/2026-12-18-emc-recovered/gaps.csv).
 
-### 18 December 2026 · Recovery test and next handoff
+### 18 December 2026 · Recovery test
 
 At the [packet 38 checkpoint](../analyses/2026-12-18-emc-linked/README.md), all 58 unfinished priorities with text had recoverable local files. The first dependency map linked 146 citation needs to 103 distinct identifiers plus 17 supplemental URLs for 50 of those 58 papers. Eight still need more specific retrieval leads. All 17 attachment URLs already had attempts. The additional archive checks produced no new capture to review. Unsuccessful searches do not demonstrate absence.
 
 The [retrieval receipts](support_sources.json) document eleven additional supporting PDFs. Six matched existing context records and received text receipts. Four file leads still need report-level reconciliation (PMIDs [23098958](https://pubmed.ncbi.nlm.nih.gov/23098958/), [15084621](https://pubmed.ncbi.nlm.nih.gov/15084621/), [8756367](https://pubmed.ncbi.nlm.nih.gov/8756367/) and [10.1038/ng.2927](https://doi.org/10.1038/ng.2927)). The remaining file has the same title as [Harvey et al., 1994](https://pubmed.ncbi.nlm.nih.gov/8172314/). The [earlier metadata query](../analyses/2026-12-18-emc-linked/linked_sources.csv) and frozen inventory link to [Prnjak et al., 2022](https://doi.org/10.26800/lv-144-supl7-12). A second AI check confirmed different authors, venue and year. Preserve the frozen inventory and withhold the mismatch. There is no new audit, exclusion or paper-level conflict decision in this process test.
 
-Start with the [1988 report](https://pubmed.ncbi.nlm.nih.gov/2835146/) and compare Table 1 rows 1–2 with the recovered [Kauffman and Stout report](https://pubmed.ncbi.nlm.nih.gov/14031358/), pp 432–439. Verify ages at presentation and later procedures, reference dates and diagnoses. Reuse that comparison for the other three parents in the dependency map. Retain any uncertainty about shared cases.
+### 19 December 2026 · One paper per reader
+
+[Packet 39](../analyses/2026-12-19-emc-interval-check/README.md) checked the first two rows of the [1988 report](https://pubmed.ncbi.nlm.nih.gov/2835146/) against [Kauffman and Stout](https://pubmed.ncbi.nlm.nih.gov/14031358/). Reuse the age and follow-up comparisons for the three remaining reports listed against this source in [dependencies.csv](dependencies.csv). Start with Hara p 402. Distinguish age at excision from age at diagnosis and preserve the upper bound on time to death. Resume the radiation analysis when the model appendices are available.
 
 ## Sources and boundaries
 
