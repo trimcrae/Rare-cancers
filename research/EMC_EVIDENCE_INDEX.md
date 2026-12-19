@@ -16,6 +16,8 @@ The December 10, 2026 snapshot is extended by the December 12–19 analyses. See
 
 **[Live EMC review tracker](emc-review-progress/README.md)** — [Amendment 6](analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-6--19-december-2026-1242-utc) puts actionable Tier 1 evidence first, then Tier 2. Historical peripheral work is archived. Verified lack of a free copy removes a report from unfinished work. Track these access decisions separately from full audits and audits through available evidence. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
 
+**[December 19 · Uniform treatment resistance overstates the evidence](analyses/2026-12-19-emc-marker-comparisons/README.md)** — Reports before 2012 describe responses. Count one regraded claim. Clinical benefit for the reported adolescent remains uncertain.
+
 **[December 19 · Other positive stains do not rule out EMC](analyses/2026-12-19-emc-ranked-diagnostics/README.md)** — A published vimentin-only rule conflicts with documented tumors. The original case table and two figure comparisons identify one Major diagnostic finding.
 
 **[December 19 · Diagnostic denominators and clinical versions](analyses/2026-12-19-emc-clinical-access/README.md)** — Distinguishes 18 molecular results from 16 abnormal karyotypes and preserves missing marker denominators. Eleven access decisions leave nine public copy leads open in this batch.
