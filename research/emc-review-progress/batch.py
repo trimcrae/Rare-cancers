@@ -202,7 +202,7 @@ def sample(keys):
 
 # Positive prompts for a stronger reader, never grounds to discard a record.
 SIGNAL = re.compile(
-    r"chondrosarcom|chondrosarkom|\b(?:EMC|EMCS|NR4A3|EWSR1|SMARCB1|INI1)\b"
+    r"chondr?osarcom|chondrosarkom|\b(?:EMC|EMCS|NR4A3|EWSR1|SMARCB1|INI1)\b"
     r"|myxoid|soft[\W_]*tissue (?:sarcoma|tumou?r|neoplasm)|\bSTS\b|basket trial|\bNCT\d{8}\b"
     r"|\b(?:solid tumou?rs?|(?:advanced|metastatic|refractory) (?:solid )?malignanc(?:y|ies)|first[- ]in[- ]human|dose[- ]escalation|phase (?:[123]|i{1,3})[ab]? (?:trial|study))\b"
     r"|软骨肉瘤|軟骨肉腫|хондросарком",

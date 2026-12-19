@@ -9,7 +9,7 @@ from pathlib import Path
 
 import openpyxl
 from available_queue import actionable
-from batch import challenge, compare, sample, tier_changes
+from batch import SIGNAL, challenge, compare, sample, tier_changes
 from track import (
     BOOK,
     HERE,
@@ -619,6 +619,8 @@ def exercise_materiality():
 
 def check_challenge(root):
     """Synthetic screens include a shared miss, a material-only split and a title-only case."""
+    # Keep misspelled disease leads in the positive challenge queue.
+    assert SIGNAL.search("chondosarcoma") and SIGNAL.search("chondrosarcoma")
     folder = root / "screen"
     folder.mkdir()
     raw = root / "rows.jsonl"
