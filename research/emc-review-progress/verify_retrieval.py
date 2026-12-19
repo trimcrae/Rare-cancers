@@ -2,7 +2,7 @@
 
 import tempfile
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import alternatives as alt
 import retrieve as v
@@ -161,7 +161,42 @@ def check_independent_routes():
     ]
 
 
+def check_verification_stop():
+    host = "check.example.org"
+    destination = "redirect.example.org"
+    address = "https://" + host + "/test"
+    page = b"<html><title>Making sure you&#39;re not a bot!</title></html>"
+    assert v.verification_page(page)
+    assert v.verification_page(b"<html><TITLE> Just a moment... </TITLE></html>")
+    assert not v.verification_page(b"<html><title>EMC</title>robot check</html>")
+    assert not v.verification_page(b"%PDF-1.7 <html><title>robot check</title>%%EOF")
+    with (
+        tempfile.TemporaryDirectory() as tmp,
+        patch.object(v.Cache, "paused_hosts", set()),
+        patch.object(v.shutil, "disk_usage", return_value=MagicMock(free=10**9)),
+        patch.object(v.time, "sleep"),
+        patch.object(v.web, "urlopen") as fetch,
+    ):
+        response = fetch.return_value.__enter__.return_value
+        response.url = "https://" + destination + "/check"
+        response.status = 200
+        response.read.return_value = page
+        pool = v.Cache(Path(tmp))
+        row = pool.get(address, online=True, api=True)
+        assert row["status"] == "verification challenge"
+        assert row["sha256"] == v.digest(page) and pool.verify(row) is None
+        reopened = v.Cache(Path(tmp))
+        assert reopened.get(address) == row
+        for name in (host, destination):
+            assert (
+                reopened.get("https://" + name + "/next", online=True)["status"]
+                == "deferred"
+            )
+        fetch.assert_called_once()
+
+
 def check():
+    check_verification_stop()
     check_independent_routes()
     check_routes()
     with tempfile.TemporaryDirectory() as tmp:

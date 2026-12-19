@@ -17,21 +17,21 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 376/695 (54.10%) | 466/695 (67.05%) | 88 | 2 | 464 | 67 | 56 |
+| Tier 1 | 376/695 (54.10%) | 472/695 (67.91%) | 88 | 8 | 464 | 67 | 56 |
 | Tier 2 | 23/99 (23.23%) | 35/99 (35.35%) | 12 | 0 | 35 | 2 | 1 |
-| Tiers 1 + 2 | 399/794 (50.25%) | 501/794 (63.10%) | 100 | 2 | 499 | 69 | 57 |
+| Tiers 1 + 2 | 399/794 (50.25%) | 507/794 (63.85%) | 100 | 8 | 499 | 69 | 57 |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 229 | 0 | 229 | 348 | 2 | 26 | 95 |
+| Tier 1 | 223 | 0 | 223 | 348 | 2 | 26 | 100 |
 | Tier 2 | 64 | 0 | 64 | 22 | 0 | 1 | 12 |
-| Tiers 1 + 2 | 293 | 0 | 293 | 370 | 2 | 27 | 107 |
+| Tiers 1 + 2 | 287 | 0 | 287 | 370 | 2 | 27 | 112 |
 
 | OpenAlex top 100 | Ranked | Full text on hand | Text unconfirmed | Of those, access exhausted | Fully audited |
 |---|---:|---:|---:|---:|---:|
-| Tier 1 | 64 | 28 | 36 | 2 | 23 |
+| Tier 1 | 64 | 28 | 36 | 8 | 23 |
 | Tier 2 | 36 | 7 | 29 | 0 | 6 |
-| Tiers 1 + 2 | 100 | 35 | 65 | 2 | 29 |
+| Tiers 1 + 2 | 100 | 35 | 65 | 8 | 29 |
 
 | Consequence for EMC | Groups | In a full audit | Partial only | Distinct records | Fully audited records |
 |---|---:|---:|---:|---:|---:|
@@ -43,7 +43,7 @@ Blocked describes scientific uncertainty and can overlap either stopping decisio
 
 **AI-only review.** Each Major finding changes a specific interpretation of the evidence. Not major covers all other decisions. Retain uncertainty about underlying data and distinguish laboratory results from clinical outcomes.
 
-Assignments remain provisional for 442 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
+Assignments remain provisional for 437 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
 
 Review through 2026-12-19. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
@@ -225,6 +225,8 @@ python -B research/emc-review-progress/available_queue.py --scratch /workspace/s
 **One active paper per reader.** Assign verified originals from active.csv as they become available, with independent challenge reserved. Use earlier readings. Check the original and all applicable displays, attachments, corrections, trial links and supporting sources. Document gaps and reopening conditions. Never fill idle slots from the peripheral inventory.
 
 When no originals are ready, prioritize targeted acquisition over the earlier planning percentages. Keep independent challenge and verify both sound and disputed findings. Skip idle work once genuinely new routes and available checks run out.
+
+The [December 19 access checks](../analyses/2026-12-19-emc-priority-series/README.md) found verification screens served as HTTP 200. The cache stops recognized challenge hosts for that run and saves the response digest without treating a verification page as a paper or an API result. Treat older challenge pages as inconclusive. Check explicit OPEN and BRONZE file leads individually before closing a search. A denied PDF can leave access unresolved.
 
 ### Collect the priority papers before assigning audits
 

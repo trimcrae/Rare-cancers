@@ -75,6 +75,22 @@ def kind(data):
     return "other"
 
 
+def verification_page(data):
+    """Recognize HTML interstitials before storing a response as article or API data."""
+    if kind(data) != "HTML":
+        return False
+    title = re.search(rb"<title\b[^>]*>([^<]*)", data[:16384], re.IGNORECASE)
+    if title is None:
+        return False
+    return bool(
+        re.search(
+            rb"making sure you.{0,12}re not a bot|just a moment|attention required|"
+            rb"verify (?:that )?you|robot check|human verification|security check|captcha",
+            b" ".join(title[1].lower().split()),
+        )
+    )
+
+
 class Links(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -208,6 +224,18 @@ class Cache:
                     data = f.read(LIMIT + 1)
                     if len(data) > LIMIT:
                         r.update(status="size limit")
+                    elif f.status == 200 and verification_page(data):
+                        # An HTTP success here is neither article access nor a negative search.
+                        self.paused_hosts.add(target.hostname)
+                        redirected = url.urlsplit(f.url).hostname
+                        if redirected:
+                            self.paused_hosts.add(redirected)
+                        r.update(
+                            status="verification challenge",
+                            http_status="200",
+                            sha256=digest(data),
+                            size=len(data),
+                        )
                     elif f.status == 200:
                         b = data
             except urllib.error.HTTPError as err:
