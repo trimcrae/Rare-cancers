@@ -55,8 +55,9 @@ def previous_urls():
             for value in data:
                 yield from walk(value)
 
-    for p in (HERE.parent / "analyses").glob("20??-??-??-emc-*/**/sources.json"):
-        yield from walk(json.loads(p.read_text()))
+    for name in ("sources.json", "requests.json"):
+        for p in (HERE.parent / "analyses").glob("20??-??-??-emc-*/**/" + name):
+            yield from walk(json.loads(p.read_text()))
 
 
 def requests_for(record, year, doi, pmid):

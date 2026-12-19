@@ -23,27 +23,38 @@ def check_xml(data, record, pmcid):
         raise ValueError("Missing article body for " + record)
 
 
-def verify(scratch):
+def saved_texts(scratch, records=None, objects=None):
+    """Yield existing receipts and paths without treating a missing file as access."""
+
     bodies = HERE.parent / "analyses/2026-12-16-emc-systematic/bodies"
     sources = {r["key"]: r for r in read(bodies / "sources.csv")}
-    archived = 0
     for row in read(bodies / "locations.csv"):
-        if row["access"] != "body":
+        if row["access"] != "body" or (
+            records is not None and row["record"] not in records
+        ):
             continue
         key = row["key"]
-        data = (scratch / "emc-systematic/bodies/raw" / key).read_bytes()
+        path = scratch / "emc-systematic/bodies/raw" / key
+        if not path.is_file():
+            continue
+        data = path.read_bytes()
         if hashlib.sha256(data).hexdigest() != sources[key]["sha256"]:
             raise ValueError("Changed initial archive file " + key)
         check_xml(data, row["record"], row["pmcid"])
-        archived += 1
+        yield row["record"], path, sources[key]["sha256"], "PMC archive"
     receipts = read(
         HERE / "text_receipts.csv", "record", "sha256", "bytes", "url", "locator"
     )
+    if records is not None:
+        receipts = [r for r in receipts if r["record"] in records]
     pending = {row["sha256"]: row for row in receipts}
     sizes = {int(row["bytes"]) for row in receipts}
     if len(pending) != len(receipts):
         raise ValueError("Check repeated text files across reports before counting")
-    folders = [scratch / "emc-source-pool/objects", *sorted(scratch.glob("emc-[0-9]*"))]
+    folders = [
+        objects or scratch / "emc-source-pool/objects",
+        *sorted(scratch.glob("emc-[0-9]*")),
+    ]
     for folder in folders:
         for file in folder.rglob("*"):
             if (
@@ -67,16 +78,23 @@ def verify(scratch):
                         row["record"],
                         row["url"].split("/")[-2].split(".")[0],
                     )
+                yield row["record"], file, row["sha256"], row["locator"]
             if not pending:
-                print(
-                    f"Verified {archived} initial archive bodies and {len(receipts)} later text receipts."
-                )
                 return
-    if pending:
-        raise ValueError(
-            "Missing or changed local copies: "
-            + ", ".join(r["record"] for r in pending.values())
-        )
+
+
+def verify(scratch):
+    bodies = HERE.parent / "analyses/2026-12-16-emc-systematic/bodies"
+    archive = [r for r in read(bodies / "locations.csv") if r["access"] == "body"]
+    receipts = read(HERE / "text_receipts.csv")
+    expected = {r["record"] for r in archive + receipts}
+    found = list(saved_texts(scratch))
+    missing = expected - {r[0] for r in found}
+    if missing or len(found) != len(archive) + len(receipts):
+        raise ValueError("Missing local copies: " + ", ".join(sorted(missing)))
+    print(
+        f"Verified {len(archive)} initial archive bodies and {len(receipts)} later text receipts."
+    )
 
 
 if __name__ == "__main__":

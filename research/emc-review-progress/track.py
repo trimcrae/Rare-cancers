@@ -327,9 +327,9 @@ def text_access(folder, cat, archived):
         )
 
 
-def collect(folder):
+def collect(folder, *, catalogue=None):
     analyses = folder.parent / "analyses"
-    cat = Catalogue()
+    cat = Catalogue() if catalogue is None else catalogue
     named, archived, paired, initial, table = original_groups(
         analyses, cat, original_aliases(folder)
     )

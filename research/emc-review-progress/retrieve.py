@@ -7,6 +7,7 @@ success, a publisher label and PDF syntax are all insufficient proof of identity
 import argparse
 import csv
 import datetime
+import email.utils
 import hashlib
 import json
 import os
@@ -22,6 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
 from threading import Lock
+from typing import ClassVar
 
 from track import HERE, LEDGER, read
 
@@ -88,6 +90,31 @@ class Links(HTMLParser):
 
 
 class Cache:
+    # All stages of recover.py run in one process. Stop the host across caches.
+    paused_hosts: ClassVar[set[str]] = set()
+    retry_until: ClassVar[dict[str, float]] = {}
+
+    @classmethod
+    def paused(cls, host):
+        return host in cls.paused_hosts or cls.retry_until.get(host, 0) > time.time()
+
+    @classmethod
+    def remember_limit(cls, row):
+        if row.get("status") != "429" or not row.get("retry_after"):
+            return
+        host = url.urlsplit(row["url"]).hostname
+        try:
+            value = row["retry_after"]
+            if value.isdecimal():
+                end = datetime.datetime.fromisoformat(row["checked"]).timestamp() + int(
+                    value
+                )
+            else:
+                end = email.utils.parsedate_to_datetime(value).timestamp()
+            cls.retry_until[host] = max(cls.retry_until.get(host, 0), end)
+        except (TypeError, ValueError, OverflowError):
+            return
+
     def __init__(self, path):
         self.path = path.resolve()
         if self.path.is_relative_to(HERE.parents[1]):
@@ -101,10 +128,12 @@ class Cache:
         if self.index.exists():
             for line in self.index.read_text().splitlines():
                 r = json.loads(line)
+                self.remember_limit(r)
                 self.refs[r["url"]] = r
 
     def add(self, address, result, b=None, source=None):
         row = dict(result, url=address)
+        self.remember_limit(row)
         if b is not None:
             sha = digest(b)
             if row.get("sha256", sha) != sha:
@@ -127,6 +156,10 @@ class Cache:
                             dest.write_bytes(b)
                 row["object"] = sha
         with self.lock:
+            last = self.refs.get(address, {})
+            previous = last.get("object") or last.get("prior_object")
+            if previous and not row.get("object"):
+                row["prior_object"] = previous
             with self.index.open("a") as f:
                 f.write(json.dumps(row) + "\n")
             self.refs[address] = row
@@ -141,8 +174,8 @@ class Cache:
             raise ValueError("Changed cache object " + sha)
         return data
 
-    def get(self, address, online=False, api=False, attachment=False):
-        if address in self.refs:
+    def get(self, address, online=False, api=False, attachment=False, *, refresh=False):
+        if address in self.refs and not (refresh and online):
             r = self.refs[address]
             self.verify(r)
             return r
@@ -157,6 +190,8 @@ class Cache:
         ):
             raise ValueError("Require a public HTTPS address")
         with self.hosts[target.hostname]:
+            if self.paused(target.hostname):
+                return {"status": "deferred"}
             if shutil.disk_usage(self.files).free < 155 * 1024 * 1024:
                 return {"status": "storage limit"}
             time.sleep(0.4)
@@ -176,6 +211,9 @@ class Cache:
                         b = data
             except urllib.error.HTTPError as err:
                 r.update(status=str(err.code))
+                if err.code == 429:
+                    self.paused_hosts.add(target.hostname)
+                    r["retry_after"] = (err.headers or {}).get("Retry-After", "")
             except (OSError, ValueError) as err:
                 r.update(status=type(err).__name__)
             return self.add(address, r, b)
