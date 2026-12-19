@@ -266,6 +266,14 @@ def priority_counts(group):
     ]
 
 
+def top_texts(group):
+    ranked = [r for r in group if 1 <= int(r["citation_rank"] or 0) <= 100]
+    on_hand = sum(r["text_on_hand"] == "Yes" for r in ranked)
+    full = sum(r["status"] == "Fully audited" for r in ranked)
+    access = sum(r["available_basis"] == "Access exhausted" for r in ranked)
+    return [len(ranked), on_hand, len(ranked) - on_hand, access, full]
+
+
 def summary(rows):
     groups = {t: [r for r in rows if r["tier"] == t] for t in ("Tier 1", "Tier 2")}
     priority = groups["Tiers 1 + 2"] = groups["Tier 1"] + groups["Tier 2"]
@@ -295,6 +303,15 @@ def summary(rows):
     for key, group in groups.items():
         values = priority_counts(group)[:3] + outcome_counts(group)
         lines.append(f"| {key} | " + " | ".join(f"{v:,}" for v in values) + " |")
+    lines += [
+        "",
+        "| OpenAlex top 100 | Ranked | Full text on hand | Text unconfirmed | Of those, access exhausted | Fully audited |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for key, group in groups.items():
+        lines.append(
+            f"| {key} | " + " | ".join(str(v) for v in top_texts(group)) + " |"
+        )
     roots = {
         root
         for r in priority

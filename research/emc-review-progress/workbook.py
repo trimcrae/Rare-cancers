@@ -4,7 +4,7 @@ from datetime import datetime
 from textwrap import wrap
 
 import xlsxwriter
-from tiers import flag_counts, outcome_counts, priority_counts, text_counts
+from tiers import flag_counts, outcome_counts, priority_counts, text_counts, top_texts
 
 INK = "#17384F"
 TEAL = "#07695F"
@@ -347,6 +347,34 @@ def _tiers(book, fmt, rows, as_of):
         ]
         sheet.write_row(i, 1, counts, fmt["total_count" if total else "count"])
         sheet.merge_range(i, 7, i, 9, note, style)
+
+    sheet.set_row(23, 48)
+    sheet.write_row(
+        23,
+        0,
+        [
+            "OpenAlex top 100",
+            "Ranked",
+            "Full text on hand",
+            "Text unconfirmed",
+            "Of those, access exhausted",
+            "Fully audited",
+        ],
+        fmt["head"],
+    )
+    sheet.merge_range("G24:M24", "Full text retrieval", fmt["head"])
+    for i, (name, group, _) in enumerate(decisions, 24):
+        style = fmt["total"] if i == 26 else fmt["text", i % 2]
+        sheet.set_row(i, 34)
+        sheet.write_string(i, 0, name, style)
+        sheet.write_row(
+            i, 1, top_texts(group), fmt["total_count" if i == 26 else "count"]
+        )
+    sheet.merge_range(
+        "G25:M27",
+        "Use Citation top 100 to find individual reports. Filter Full text on hand to Unconfirmed and Available evidence exhausted to No. Check prior attempts and reopening conditions. Start with Tier 1.",
+        fmt["note"],
+    )
 
 
 def _progress(book, fmt, rows, original, added, as_of):

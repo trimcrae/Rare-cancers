@@ -27,6 +27,12 @@ audience: [maintainers, external reviewers]
 | Tier 2 | 64 | 0 | 64 | 22 | 0 | 1 | 12 |
 | Tiers 1 + 2 | 295 | 0 | 295 | 370 | 2 | 27 | 101 |
 
+| OpenAlex top 100 | Ranked | Full text on hand | Text unconfirmed | Of those, access exhausted | Fully audited |
+|---|---:|---:|---:|---:|---:|
+| Tier 1 | 64 | 28 | 36 | 0 | 23 |
+| Tier 2 | 36 | 7 | 29 | 0 | 6 |
+| Tiers 1 + 2 | 100 | 35 | 65 | 0 | 29 |
+
 **Available evidence exhausted** counts full audits, partial audits through available evidence and separately verified access closures once each. Unfinished work excludes all three. Only full audits count as fully audited.
 
 Blocked describes scientific uncertainty and can overlap either stopping decision. Text unconfirmed means the tracker lacks a verified complete copy. A missing file alone cannot close a record.
@@ -65,6 +71,8 @@ Filter **Flagged record** to **Yes** in the workbook. A blank means no qualifyin
 Keep mixed context, downstream repetitions, uncertain claims and public correction notices separate. The raw Conflict checks column retains the historical comparisons. When a flag is withdrawn, link the original check to its replacement in `WITHDRAWN` in [track.py](track.py) and verify the original and replacement together. The [corrected reading of reference 77](../analyses/2026-12-17-emc-comparisons/images/README.md) supersedes `cranialaudit-15`. A withdrawal leaves other active flags on the same record intact.
 
 **What counts as done?** Each assigned priority report stays in its denominator, including provisional and inaccessible reports. Pool the counts across Tiers 1 and 2 for the combined rates. Only a full audit earns full credit. All exhausted records leave unfinished work. In the workbook, use **Tiers** for current work and filter **Full audit list** on **Available evidence exhausted** set to **No**. The older Progress tab describes the historical inventory, including exclusions.
+
+See the [19 December retrieval check](../analyses/2026-12-19-emc-text-access/README.md) for the initial top 100 gaps and saved routes.
 
 ## When no free copy can be verified
 
@@ -162,7 +170,7 @@ The [OpenAlex query receipts](citation_sources.json) include exact public reques
 
 ## Refresh on each recurring run
 
-1. Read the [latest handoff](../EMC_EVIDENCE_INDEX.md), protocol and this tracker on current main. Coordinate with other work. Choose feasible Tier 1 work first, including unresolved claims with unused evidence and concrete access leads. Only then use Tier 2. Skip idle research when neither has feasible work.
+1. Read the [latest handoff](../EMC_EVIDENCE_INDEX.md), protocol and this tracker on current main. Coordinate. Seek missing priority texts up front. Start with Tier 1, giving the current citation top 100 first priority within the tier. Continue useful audits while recovering other originals. Use Tier 2 next. Keep the existing inventory and ranking until synthesis.
 2. Register priority discoveries once by stable identifier. Place new dated packets under `research/analyses/YYYY-MM-DD-emc-*/`. Use the [existing evidence schema](../analyses/2026-12-16-emc-safety/evidence.csv), unique check IDs and the same record across packets. The builder reads `additions/records.csv`, `screen/roster.csv` with its `votes.csv` and `decisions.csv`, and `evidence.csv` from these packets. Use [candidates.csv](candidates.csv) for additional identifiers or aliases. Reconcile identifier conflicts before proceeding. Register any new discovery lists or screening formats explicitly and test them. Four missing titles use [linked metadata](../analyses/2026-12-16-emc-systematic/metadata/linked.csv). Conference and thesis links also use [the earlier census](../literature/emc-census-2026-09-12/manual-records.json). The original [inventory](../analyses/2026-12-16-emc-systematic/inventory.csv) remains frozen.
 3. For explicit decisions maintain one current row per report in [audits.csv](audits.csv). Git preserves earlier versions. Use ISO dates, the canonical record, eligibility (Pending, Eligible or Ineligible), audit status, human review (Pending or Verified), the current check count, a public dossier path relative to `research/`, a reason and the next step. Include the record in the dossier. Only record Verified after actual independent human review with a public “Human verification” entry. Keep all private information out of the tracker. Revisit decisions when new checks, versions or contrary evidence appear.
 4. Before declaring a full audit, record the version, claims and source comparisons in the dated packet. Use a CSV dossier with fields `record,area,locator,assessment,outcome`. Cover text, tables, figures, supplements, linked sources and results using those exact area names. Use Checked, Unresolved or Not applicable for the outcome. Unresolved means the source was checked and cannot settle a claim. Explain every inapplicable area. Unchecked sections and missing material evidence prevent full credit. Record a missing peripheral passage as Unresolved with the reason for stopping. The program checks the presence of records. Scientific completeness and any human review must be checked against the sources.
@@ -183,22 +191,24 @@ The final command compares the working ledger with HEAD before a commit. For a c
 
 ## Efficient review with independent checks
 
-### Assign accessible originals first
+### Retrieve missing priority texts first
 
-Use the [offline work list](available_queue.py) on current main after refreshing the tracker. Choose a fresh scratch directory. The command checks saved public originals against their recorded digests. It writes only local pointers and metadata. A missing file must be reconciled before assigning that record. The output omits full, targeted, excluded and waiting records. It is a list of leads for readers, with no automatic scientific decisions.
+After refreshing the tracker, build two [offline lists](available_queue.py) in a fresh scratch directory. The verified local file list uses recorded digests. The retrieval list uses the current citation ranks and includes only unfinished priority reports without confirmed text. Neither list changes any scientific decision.
 
 ```sh
 SCRATCH=$(mktemp -d /workspace/scratch/emc-review-XXXXXXXX)
-python -B research/emc-review-progress/available_queue.py --scratch /workspace/scratch --out "$SCRATCH/active.csv"
+python -B research/emc-review-progress/available_queue.py --scratch /workspace/scratch --out "$SCRATCH/active.csv" --gaps "$SCRATCH/gaps.csv"
 ```
 
-**One active paper per reader.** Assign up to five strong readers with independent challenge reserved. At every assignment or refill use actionable Tier 1 evidence first. Then use Tier 2. The offline list contains verified actionable priority files only. Also check for unused public evidence or existing documented access assessments in the priority ledger. Reuse earlier readings. Check originals, displays, attachments, corrections, trial links and necessary sources. Record coverage, gaps and reopening conditions. Never fill idle slots from the peripheral inventory.
+**Start with gaps.csv even if active.csv is empty.** Use current Tier 1 ranks 1–100 first, then other Tier 1 reports. Do the same for Tier 2 when no feasible Tier 1 work remains. Actively identify new free routes by issue, institution, author, archive or version. Compare normalized links with saved attempts and dated sources.json files. A row marked Await new evidence is for reference until a credible new lead appears. Do not repeat unchanged searches, bypass restrictions or infer unavailability from a failure. Save new receipts once. Verify the version and full body before counting a text. Report changes in the top 100 separately from audit gains.
 
-Aim for roughly 75% accessible analysis, 15% independent verification and 10% clinically directed discovery. Spend no routine effort retrying exhausted routes. These are planning weights. Report actual usage only if measured. Protect all required challenges and count sound results too.
+**One active paper per reader.** Assign verified originals from active.csv as they become available, with independent challenge reserved. Use earlier readings. Check the original and all applicable displays, attachments, corrections, trial links and supporting sources. Document gaps and reopening conditions. Never fill idle slots from the peripheral inventory.
+
+When no originals are ready, prioritize targeted acquisition over the earlier planning percentages. Keep independent challenge and verify both sound and disputed findings. Skip idle work once genuinely new routes and available checks run out.
 
 ### Collect the priority papers before assigning audits
 
-The earlier collection workflow below is reserved for synthesis and concrete new source leads under amendments 5 and 6. For routine assignments use [accessible originals](#assign-accessible-originals-first).
+Reserve whole-pool online sweeps for synthesis. For ongoing [targeted acquisition](#retrieve-missing-priority-texts-first) use only new routes or previously deferred lookups after a service recovers. Move on to independent sources on a host limit.
 
 Keep the pool outside git. Prefer existing receipts. Use one writer for a new source. Apply the routes below to documented gaps with a new lead. Reserve an online pass across the queue for the synthesis refresh. The [combined recovery command](recover.py) without the online option rebuilds priority handoffs offline. Skip reports awaiting evidence until explicitly reopened.
 

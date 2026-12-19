@@ -9,7 +9,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 import openpyxl
-from available_queue import actionable
+from available_queue import acquisition_gaps, actionable
 from batch import SIGNAL, challenge, compare, sample, tier_changes
 from track import (
     BOOK,
@@ -64,6 +64,19 @@ def check_tiers(sheet, rows):
         group = [r for r in rows if r["tier"] in tiers]
         texts = [r for r in group if r["text_on_hand"] == "Yes"]
         assert sheet.cell(i, 8).value == len(texts)
+        ranked = [
+            r
+            for r in group
+            if r["citation_rank"] and int(r["citation_rank"]) in range(1, 101)
+        ]
+        assert [sheet.cell(i + 21, j).value for j in range(1, 7)] == [
+            label,
+            len(ranked),
+            sum(r["text_on_hand"] == "Yes" for r in ranked),
+            sum(r["text_on_hand"] == "Unconfirmed" for r in ranked),
+            sum(r["available_basis"] == "Access exhausted" for r in ranked),
+            sum(r["status"] == "Fully audited" for r in ranked),
+        ]
         assert sheet.cell(i, 9).value == sum(
             r["available_exhausted"] != "Yes" for r in texts
         )
@@ -535,6 +548,8 @@ def exercise_tiers(root):
             checks="2",
             conflicts="2",
         )
+    examples[0]["citation_rank"] = "1"
+    examples[1]["citation_rank"] = "100"
     path = root / BOOK
     write_workbook(path, examples, "2026-12-18")
     book = openpyxl.load_workbook(path)
@@ -553,6 +568,7 @@ def exercise_tiers(root):
     covered = openpyxl.load_workbook(path)["Tiers"]
     check_tiers(covered, examples)
     assert covered["B11"].value == 0 and covered["F11"].value == 1
+    assert [covered.cell(27, j).value for j in range(2, 7)] == [2, 1, 1, 1, 1]
     assert covered["D6"].value == 0.5 and covered["K6"].value == 1
     examples[-1]["tier"] = "Tier 1"
     require_failure(lambda: write_workbook(path, examples, "2026-12-18"))
@@ -598,6 +614,24 @@ def exercise_access():
         return records["k"]
 
     assert priority_counts([apply()]) == [1, 0, 1, 0, 0]
+    base = dict(row, clinical="No", clinical_table="No", citation_rank="")
+    cases = [
+        dict(base, record="second", tier="Tier 2", citation_rank="1"),
+        dict(base, record="unranked", citation_rank="101", clinical="Yes"),
+        dict(base, record="first", citation_rank="100"),
+        dict(base, record="old", tier="Tier 3"),
+        dict(base, record="done", available_exhausted="Yes"),
+        dict(
+            base, record="held", review_action="Await new evidence", citation_rank="2"
+        ),
+        dict(base, record="ready", text_on_hand="Yes"),
+    ]
+    assert [r["record"] for r in acquisition_gaps(cases)] == [
+        "held",
+        "first",
+        "unranked",
+        "second",
+    ]
     result = apply(item)
     assert (
         result["status"] == "Inaccessible"
