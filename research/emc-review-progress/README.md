@@ -17,15 +17,15 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 376/691 (54.41%) | 524/691 (75.83%) | 90 | 58 | 466 | 67 | 56 |
+| Tier 1 | 376/691 (54.41%) | 528/691 (76.41%) | 91 | 61 | 467 | 69 | 56 |
 | Tier 2 | 23/103 (22.33%) | 39/103 (37.86%) | 12 | 4 | 35 | 2 | 1 |
-| Tiers 1 + 2 | 399/794 (50.25%) | 563/794 (70.91%) | 102 | 62 | 501 | 69 | 57 |
+| Tiers 1 + 2 | 399/794 (50.25%) | 567/794 (71.41%) | 103 | 65 | 502 | 71 | 57 |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 167 | 0 | 167 | 348 | 2 | 26 | 152 |
+| Tier 1 | 163 | 0 | 163 | 348 | 2 | 26 | 156 |
 | Tier 2 | 64 | 0 | 64 | 22 | 0 | 1 | 16 |
-| Tiers 1 + 2 | 231 | 0 | 231 | 370 | 2 | 27 | 168 |
+| Tiers 1 + 2 | 227 | 0 | 227 | 370 | 2 | 27 | 172 |
 
 | OpenAlex top 100 | Ranked | Full text on hand | Text unconfirmed | Of those, access exhausted | Fully audited |
 |---|---:|---:|---:|---:|---:|
@@ -35,7 +35,7 @@ audience: [maintainers, external reviewers]
 
 | Consequence for EMC | Groups | In a full audit | Partial only | Distinct records | Fully audited records |
 |---|---:|---:|---:|---:|---:|
-| Major | 93 | 75 | 18 | 69 | 57 |
+| Major | 94 | 75 | 19 | 71 | 57 |
 
 **Available evidence exhausted** counts full audits, partial audits through available evidence and separately verified access closures once each. Unfinished work excludes all three. Only full audits count as fully audited.
 
@@ -48,7 +48,9 @@ Assignments remain provisional for 402 priority records. Outside the priority co
 Review through 2026-12-19. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
 
-[Packet 57](../analyses/2026-12-19-emc-variants-sites/README.md) checks recurrence across two reviews, variant outcomes and six newly verified vascular figures. [Six access decisions](../analyses/2026-12-19-emc-variants-sites/decisions.csv) leave 231 unfinished. Next check the perioperative series and cemiplimab trial at PMIDs 30384013 and 31796520.
+[Packet 58](../analyses/2026-12-19-emc-clinical-attribution/README.md) recovered the cemiplimab trial. It identifies the earlier fatal EMC case but reports a different dose. One Major finding spans two reports. Three access decisions and one new review through available evidence leave 227 unfinished. Next check the clinical series at 10.1007/s11670-008-0230-x and 10.1302/3114-210192.
+
+[Packet 57](../analyses/2026-12-19-emc-variants-sites/README.md) checks recurrence across two reviews, variant outcomes and six newly verified vascular figures. [Six access decisions](../analyses/2026-12-19-emc-variants-sites/decisions.csv) leave 231 unfinished.
 
 [Packet 56](../analyses/2026-12-19-emc-response-attribution/README.md) separates metastases present before surgery from later spread and checks two systemic treatment reports. [Six access decisions](../analyses/2026-12-19-emc-response-attribution/decisions.csv) leave 237 unfinished.
 
