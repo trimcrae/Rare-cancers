@@ -17,15 +17,15 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 377/692 (54.48%) | 609/692 (88.01%) | 93 | 139 | 470 | 75 | 58 |
+| Tier 1 | 378/692 (54.62%) | 622/692 (89.88%) | 93 | 151 | 471 | 75 | 58 |
 | Tier 2 | 23/102 (22.55%) | 39/102 (38.24%) | 12 | 4 | 35 | 2 | 1 |
-| Tiers 1 + 2 | 400/794 (50.38%) | 648/794 (81.61%) | 105 | 143 | 505 | 77 | 59 |
+| Tiers 1 + 2 | 401/794 (50.50%) | 661/794 (83.25%) | 105 | 155 | 506 | 77 | 59 |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 83 | 0 | 83 | 347 | 2 | 28 | 235 |
+| Tier 1 | 70 | 0 | 70 | 347 | 3 | 28 | 242 |
 | Tier 2 | 63 | 0 | 63 | 22 | 0 | 1 | 16 |
-| Tiers 1 + 2 | 146 | 0 | 146 | 369 | 2 | 29 | 251 |
+| Tiers 1 + 2 | 133 | 0 | 133 | 369 | 3 | 29 | 258 |
 
 | OpenAlex top 100 | Ranked | Full text on hand | Text unconfirmed | Of those, access exhausted | Fully audited |
 |---|---:|---:|---:|---:|---:|
@@ -43,10 +43,12 @@ Blocked describes scientific uncertainty and can overlap either stopping decisio
 
 **AI-only review.** Each Major finding changes a specific interpretation of the evidence. Not major covers all other decisions. Retain uncertainty about underlying data and distinguish laboratory results from clinical outcomes.
 
-Assignments remain provisional for 352 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
+Assignments remain provisional for 348 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
 
 Review through 2026-12-19. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
+
+[Packet 65](../analyses/2026-12-19-emc-linked-versions/README.md) completed one meeting contribution and closed twelve access reviews. The forearm reports likely describe one patient. The heel measurements support slight shrinkage only. There are 133 unfinished priorities.
 
 [Packet 64](../analyses/2026-12-19-emc-japanese-series/README.md) reclassified one known discrepancy. Five of eleven patients were alive without disease in the 2011 table, versus seven implied by the summary. Ten access decisions leave 146 unfinished.
 

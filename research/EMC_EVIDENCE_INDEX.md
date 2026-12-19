@@ -16,6 +16,8 @@ The December 10, 2026 snapshot is extended by the December 12–19 analyses. See
 
 **[Live EMC review tracker](emc-review-progress/README.md)** — [Amendment 6](analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-6--19-december-2026-1242-utc) puts actionable Tier 1 evidence first, then Tier 2. Historical peripheral work is archived. Verified lack of a free copy removes a report from unfinished work. Track these access decisions separately from full audits and audits through available evidence. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
 
+**[December 19 · Linked Japanese case reports](analyses/2026-12-19-emc-linked-versions/README.md)** — The later forearm report dates death from the first operation. A heel lesion decreased slightly after cisplatin. One recovered proceedings entry documents excision with no follow-up duration.
+
 **[December 19 · Disease status in the Japanese series](analyses/2026-12-19-emc-japanese-series/README.md)** — The patient table changes whether most patients were alive without evident disease. The two recurrence estimates are jointly feasible. The survival estimate requires methods that remain unavailable.
 
 **[December 19 · Chemotherapy response and late wound risk](analyses/2026-12-19-emc-clinical-series/README.md)** — A 2001 series documents responses before a 2003 categorical claim of nonresponse. The cited radiation trial measured wound complications through 120 days. Its primary endpoint cannot establish the risk of a new wound years later. Two Major findings in 26 reports, with one Tier 1 promotion for clinical outcomes.
