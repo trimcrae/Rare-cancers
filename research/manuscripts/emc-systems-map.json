@@ -1129,6 +1129,54 @@
       ],
       "read_by": [
         {
+          "file": "research/analyses/2026-12-19-emc-resection/README.md",
+          "use": "Compare the DR5 binding claim with Fig 2A of the INBRX-109 report.",
+          "classification": "survives_relabelled",
+          "correction_marker": "Neither disease identity nor clinical benefit follows from binding."
+        },
+        {
+          "file": "research/analyses/2026-12-19-emc-resection/evidence.csv",
+          "use": "Keep the binding and potency readouts specific to the assayed model.",
+          "classification": "survives_relabelled",
+          "correction_marker": "Describe the named line with unresolved molecular identity."
+        },
+        {
+          "file": "research/analyses/2026-12-19-emc-resection/decisions.csv",
+          "use": "Separate laboratory eligibility from histology in the linked clinical study.",
+          "classification": "survives_relabelled",
+          "correction_marker": "Its provenance does not validate the disease in the line or participant."
+        },
+        {
+          "file": "research/analyses/2026-12-19-emc-resection/coverage.csv",
+          "use": "Record Cellosaurus and Gartrell among sources inspected.",
+          "classification": "unaffected",
+          "why_unaffected": "The source coverage list records the identity check under any diagnosis."
+        },
+        {
+          "file": "research/analyses/2026-12-19-emc-resection/sources.csv",
+          "use": "Identify a version of the Cellosaurus record.",
+          "classification": "unaffected",
+          "why_unaffected": "A file receipt is independent of the model label."
+        },
+        {
+          "file": "research/emc-review-progress/audits.csv",
+          "use": "Preserve the reported experiment and unresolved clinical diagnosis.",
+          "classification": "unaffected",
+          "why_unaffected": "The record tracks a named model and the need for verification. Neither inclusion nor a flag about printed values requires authentication as EMC."
+        },
+        {
+          "file": "research/emc-review-progress/tier_scope.csv",
+          "use": "Route the publication by its clinical component.",
+          "classification": "unaffected",
+          "why_unaffected": "The record tracks a named model and the need for verification. Neither inclusion nor a flag about printed values requires authentication as EMC."
+        },
+        {
+          "file": "research/emc-review-progress/tier_reviews.csv",
+          "use": "Record why the trial report was escalated.",
+          "classification": "unaffected",
+          "why_unaffected": "The record tracks a named model and the need for verification. Neither inclusion nor a flag about printed values requires authentication as EMC."
+        },
+        {
           "file": "research/analyses/2026-12-18-emc-precision/handoff.txt",
           "use": "Require model authentication before interpreting radiation findings.",
           "classification": "unaffected",
@@ -1286,9 +1334,9 @@
         },
         {
           "file": "research/emc-review-progress/progress.csv",
-          "use": "Index the published model study title for follow-up.",
+          "use": "Index the reported model, trial and follow-up decisions.",
           "classification": "unaffected",
-          "why_unaffected": "The tracking entry preserves identification of a candidate independently of the model classification."
+          "why_unaffected": "The record tracks a named model and the need for verification. Neither inclusion nor a flag about printed values requires authentication as EMC."
         },
         {
           "file": "research/analyses/2026-12-17-emc-guidance/toxicities/README.md",

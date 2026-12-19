@@ -17,56 +17,56 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Assigned records | Fully audited by AI | Full audit coverage | Available evidence exhausted | % exhausted | Additional partials | Flagged records | Of those, fully audited | Full text on hand | Open with text | Provisional assignments |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 666 | 369 | 55.41% | 437 | 65.62% | 68 | 205 | 167 | 437 | 68 | 386 |
+| Tier 1 | 677 | 372 | 54.95% | 448 | 66.17% | 76 | 206 | 167 | 448 | 76 | 386 |
 | Tier 2 | 99 | 23 | 23.23% | 35 | 35.35% | 12 | 12 | 7 | 35 | 12 | 58 |
-| Tier 3 | 5,745 | 117 | 2.04% | 117 | 2.04% | 0 | 33 | 30 | 2,564 | 2,447 | 5,630 |
-| Tiers 1 + 2 | 765 | 392 | 51.24% | 472 | 61.70% | 80 | 217 | 174 | 472 | 80 | 444 |
-| All candidates | 6,837 | 509 | 7.44% | 589 | 8.61% | 80 | 250 | 204 | 3,092 | 2,539 | 6,333 |
+| Tier 3 | 5,748 | 117 | 2.04% | 117 | 2.04% | 0 | 33 | 30 | 2,560 | 2,443 | 5,627 |
+| Tiers 1 + 2 | 776 | 395 | 50.90% | 483 | 62.24% | 88 | 218 | 174 | 483 | 88 | 444 |
+| All candidates | 6,848 | 512 | 7.48% | 600 | 8.76% | 88 | 251 | 204 | 3,096 | 2,538 | 6,325 |
 
 | Review tier | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|
-| Tier 1 | 348 | 0 | 21 | 68 |
+| Tier 1 | 348 | 1 | 23 | 76 |
 | Tier 2 | 22 | 0 | 1 | 12 |
 | Tier 3 | 117 | 0 | 0 | 0 |
-| Tiers 1 + 2 | 370 | 0 | 22 | 80 |
-| All candidates | 487 | 0 | 22 | 80 |
+| Tiers 1 + 2 | 370 | 1 | 24 | 88 |
+| All candidates | 487 | 1 | 24 | 88 |
 
 **Available evidence exhausted includes every full audit.** The additional records have explicit coverage and reopening decisions. They remain Partial with material gaps. Open with text includes these records.
 
 Earlier full audits retain their original grades. The first three outcome columns sum to full AI audits. Blocked is a subset of Partial. Other open records may still need assessment.
 
-Among reviewed priority records, 0 have work possible now and 80 need a new evidence lead.
+Among reviewed priority records, 0 have work possible now and 88 need a new evidence lead.
 
-**80 of 373 unfinished priority records have documented full text.** Figures, supplements or cited sources may still be missing. Unconfirmed records may have public copies.
+**88 of 381 unfinished priority records have documented full text.** Figures, supplements or cited sources may still be missing. Unconfirmed records may have public copies.
 
-Full text on hand includes 2,950 records with file or archive receipts and 142 documented only by full audit dossiers. The count covers complete report versions, including standalone abstracts and registries.
+Full text on hand includes 2,954 records with file or archive receipts and 142 documented only by full audit dossiers. The count covers complete report versions, including standalone abstracts and registries.
 
-**250 records with provisional flags** across the inventory, including 204 fully audited and 46 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
+**251 records with provisional flags** across the inventory, including 204 fully audited and 47 with incomplete audits. Each eligible record with a qualifying discrepancy counts once. Independent human review is separate.
 
-Tier 3 targeted or full coverage is 191/5,745 (3.32%). Outside these tiers, 259 records await routing (0 fully audited) and 68 are excluded.
+Tier 3 targeted or full coverage is 197/5,748 (3.43%). Outside these tiers, 254 records await routing (0 fully audited) and 70 are excluded.
 
 These are work assignments. Tiers 1 and 2 require full review. A provisional assignment can change after source review. Tier 3 only needs targeted verification unless escalated.
 
-**All tracked candidates** · 509 of 6,837 fully audited by AI (7.44%). 577 records have a full audit or documented exclusion. 6,260 have neither.
+**All tracked candidates** · 512 of 6,848 fully audited by AI (7.48%). 582 records have a full audit or documented exclusion. 6,266 have neither.
 
-**Review through 2026-12-19** · 6,837 tracked records across all sources, including contextual comparisons.
+**Review through 2026-12-19** · 6,848 tracked records across all sources, including contextual comparisons.
 
-Paired AI screening covers 2,928 of 2,928 canonical original records. 0 still need paired screening. Across all sources, 985 records have at least one claim check (10,733 checks).
+Paired AI screening covers 2,928 of 2,928 canonical original records. 0 still need paired screening. Across all sources, 1,001 records have at least one claim check (10,969 checks).
 
 | Pending | Partial | Fully audited | Inaccessible | Excluded |
 |---:|---:|---:|---:|---:|
-| 5,789 | 450 | 509 | 21 | 68 |
+| 5,784 | 461 | 512 | 21 | 70 |
 
-Of 450 partial records, 168 have one check and 100 have at least ten. By eligibility, 157 are eligible and 293 await a decision. The two breakdowns overlap.
+Of 461 partial records, 170 have one check and 108 have at least ten. By eligibility, 164 are eligible and 297 await a decision. The two breakdowns overlap.
 
 Checks labelled as conflicting statements include repeat comparisons and contextual studies. They do not count independent errors.
 
 | Current report status | Records with checks | Claim checks | Checks flagging a conflict |
 |---|---:|---:|---:|
-| Partial | 448 | 3,208 | 470 |
-| Fully audited | 509 | 7,394 | 1,214 |
+| Partial | 459 | 3,403 | 498 |
+| Fully audited | 512 | 7,424 | 1,214 |
 | Inaccessible | 2 | 2 | 0 |
-| Excluded | 26 | 129 | 24 |
+| Excluded | 28 | 140 | 24 |
 
 Independent human verification is documented for 0 reports. The number of eligible EMC papers remains open.
 <!-- coverage:end -->
@@ -106,6 +106,8 @@ Keep mixed context, downstream repetitions, uncertain claims and public correcti
 Only add a decision after reviewing the complete available report and checking every feasible display, result, supplement and necessary source comparison. Record the canonical ID, date and current check count, verified text link and file SHA-256, coverage, exact gap and specific reopening condition. Link the dated dossier with prior attempts and consequences. Match the gap to materiality.csv and the trigger to audits.csv. Require a paired screen, verified main text, Blocked and Await new evidence. These are prerequisites. The reviewer decides whether the evidence is exhausted. Check the workbook's **Audit decisions** tab for coverage, missing evidence and next steps.
 
 On a concrete lead, remove the decision while the new evidence is assessed. Set **Check available evidence**, identify the new task, revisit related checks and record the reason in the dated packet. A changed version, correction, new public attachment, newly relevant use or overlooked available comparison can justify this. Report reclassification, restored credit and genuine new audits separately. Run the independent challenge on a sample of new additional decisions as well as every doubtful judgment.
+
+[Packet 46](../analyses/2026-12-19-emc-resection/README.md) adds three full report audits including two journal versions of one guideline, eight available-only decisions, six targeted checks and two exclusions. One new flag concerns a reported laboratory model. No individual treatment benefit follows.
 
 [Packet 45](../analyses/2026-12-19-emc-family/README.md) adds ten audits to available evidence with material gaps, four targeted checks, one exclusion and no new full credit. One linked correction changes the gene label in three non-EMC cases. Keep mixed performance findings separate from the primary and secondary problem count.
 

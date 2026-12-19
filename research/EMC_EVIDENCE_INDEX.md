@@ -16,6 +16,8 @@ The December 10, 2026 snapshot is extended by the December 12–19 analyses. See
 
 **[Live EMC review tracker](emc-review-progress/README.md)** — Under [amendment 3](analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-3--18-december-2026-0112-utc), fully audit clinical evidence and priority research. Verify peripheral reports at the relevant passages and escalate consequential findings. Track provisional tiers, coverage and unresolved assignments on every run. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
 
+**[December 19 · Surgery, response groups and diagnostic evidence](analyses/2026-12-19-emc-resection/README.md)** — Skeletal spread is documented. Distinguish three response groups from a binary comparison in the pazopanib appendix. Check the recurrence label reversal hypothesis, the limits of phase I attribution and a laboratory affinity discrepancy.
+
 **[December 19 · Metastasis, diagnostic tests and clinical attribution](analyses/2026-12-19-emc-family/README.md)** — Separate node staining from imaging-only lung spread in two EMC cases. A mixed MRI spreadsheet supports both table AUCs over the prose. A linked gene correction leaves the EMC referral unchanged.
 
 **[December 19 · Paired surgical margins and clinical attribution](analyses/2026-12-19-emc-selection/README.md)** — In 51 mixed sarcoma operations the proposed fluorescence rule detected 14 instead of one of 15 positive margins, but correctly classified 15 instead of 34 of 36 negative margins. The sole reported EMC was a false positive by the proposed rule. Five full AI reviews with limitations, six additional partials with all accessible evidence checked and four linked comparisons.
