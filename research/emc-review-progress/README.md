@@ -17,15 +17,15 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 378/691 (54.70%) | 645/691 (93.34%) | 94 | 173 | 472 | 76 | 58 |
+| Tier 1 | 378/691 (54.70%) | 654/691 (94.65%) | 94 | 182 | 472 | 76 | 58 |
 | Tier 2 | 23/102 (22.55%) | 39/102 (38.24%) | 12 | 4 | 35 | 2 | 1 |
-| Tiers 1 + 2 | 401/793 (50.57%) | 684/793 (86.25%) | 106 | 177 | 507 | 78 | 59 |
+| Tiers 1 + 2 | 401/793 (50.57%) | 693/793 (87.39%) | 106 | 186 | 507 | 78 | 59 |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 46 | 0 | 46 | 347 | 3 | 28 | 249 |
+| Tier 1 | 37 | 0 | 37 | 347 | 3 | 28 | 254 |
 | Tier 2 | 63 | 0 | 63 | 22 | 0 | 1 | 16 |
-| Tiers 1 + 2 | 109 | 0 | 109 | 369 | 3 | 29 | 265 |
+| Tiers 1 + 2 | 100 | 0 | 100 | 369 | 3 | 29 | 270 |
 
 | OpenAlex top 100 | Ranked | Full text on hand | Text unconfirmed | Of those, access exhausted | Fully audited |
 |---|---:|---:|---:|---:|---:|
@@ -43,10 +43,12 @@ Blocked describes scientific uncertainty and can overlap either stopping decisio
 
 **AI-only review.** Each Major finding changes a specific interpretation of the evidence. Not major covers all other decisions. Retain uncertainty about underlying data and distinguish laboratory results from clinical outcomes.
 
-Assignments remain provisional for 342 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
+Assignments remain provisional for 339 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
 
 Review through 2026-12-19. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
+
+[Packet 69](../analyses/2026-12-19-emc-thoracic/README.md) links three probable overlaps and separates a 2013 event from its 2014 repository record. Nine access closures leave 100 priorities unfinished. A seven-case study has a publisher PDF listing and remains open.
 
 [Packet 68](../analyses/2026-12-19-emc-intracranial/README.md) identifies one Major conflict in indexed treatment advice. The original pages remain unverified. Ten access decisions leave 109 unfinished priorities. No new full audits.
 
