@@ -15,11 +15,11 @@ audience: [maintainers, external reviewers]
 [Download the Excel tracker](EMC-review-progress.xlsx) · [Filter the records on GitHub](progress.csv) · [Review protocol and amendments](../analyses/2026-12-16-emc-systematic/protocol.md) · [Evidence index](../EMC_EVIDENCE_INDEX.md)
 
 <!-- coverage:start -->
-| Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Flagged records | Of those, fully audited |
+| Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings (fully audited) | Records with Potentially major concerns (fully audited) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 376/695 (54.10%) | 464/695 (66.76%) | 88 | 0 | 464 | 208 | 167 |
-| Tier 2 | 23/99 (23.23%) | 35/99 (35.35%) | 12 | 0 | 35 | 12 | 7 |
-| Tiers 1 + 2 | 399/794 (50.25%) | 499/794 (62.85%) | 100 | 0 | 499 | 220 | 174 |
+| Tier 1 | 376/695 (54.10%) | 464/695 (66.76%) | 88 | 0 | 464 | 44 (37) | 45 (38) |
+| Tier 2 | 23/99 (23.23%) | 35/99 (35.35%) | 12 | 0 | 35 | 0 (0) | 3 (2) |
+| Tiers 1 + 2 | 399/794 (50.25%) | 499/794 (62.85%) | 100 | 0 | 499 | 44 (37) | 48 (40) |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -33,11 +33,16 @@ audience: [maintainers, external reviewers]
 | Tier 2 | 36 | 7 | 29 | 0 | 6 |
 | Tiers 1 + 2 | 100 | 35 | 65 | 0 | 29 |
 
+| Consequence for EMC | Groups | In a full audit | Partial only | Distinct records | Fully audited records |
+|---|---:|---:|---:|---:|---:|
+| Major | 50 | 39 | 11 | 44 | 37 |
+| Potentially major | 59 | 52 | 7 | 48 | 40 |
+
 **Available evidence exhausted** counts full audits, partial audits through available evidence and separately verified access closures once each. Unfinished work excludes all three. Only full audits count as fully audited.
 
 Blocked describes scientific uncertainty and can overlap either stopping decision. Text unconfirmed means the tracker lacks a verified complete copy. A missing file alone cannot close a record.
 
-**Provisional problem groups** in Tiers 1 and 2 total 526. Full audits include 427, leaving 99 in partial reviews only. AI flags await human verification.
+**77 distinct priority records** have at least one material finding or concern. A record can appear at both levels. Conditional concerns remain provisional. These AI assessments await independent human verification.
 
 Assignments remain provisional for 446 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
 
@@ -64,9 +69,15 @@ The tracker joins the original [PMC bodies](../analyses/2026-12-16-emc-systemati
 
 For each newly verified main text, add one current row with the canonical record, public URL, SHA-256, byte size and exact locator. Keep version history in the source cache. The initial PMC flag stays frozen. Verify identity and version against the original's identifiers, pagination, sections and end matter. Review files manually when coverage is ambiguous. A strong reader resolves uncertain matches. On the machine with the saved files, run `python -B research/emc-review-progress/verify_texts.py --scratch /workspace/scratch` to replay file hashes, XML identities and body checks. The workbook rebuild uses public receipts and requires no local copies. Hold mismatches for review and update the ledger if a match is withdrawn.
 
-**What counts as a flagged record?** Count each canonical report once if it is currently Eligible and has at least one active `conflict_as_printed` check in the primary or secondary stream. Include findings during partial review. The adjacent column shows how many flagged records also have a full audit. An AI flag indicates a discrepancy awaiting human review. It gives no estimate of the fraction of the literature containing errors.
+## Which findings matter?
 
-Filter **Flagged record** to **Yes** in the workbook. A blank means no qualifying flag is recorded. The CSV fields are `flagged` and `flag_roots`. The latter lists distinct problem IDs separated by a vertical bar. Search the dated evidence files for these IDs to inspect the comparisons. One report can have several problems, and several reports can share one problem. Count active IDs across records only once when reporting problem groups.
+[Amendment 7](../analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-7--19-december-2026-1422-utc) applies to the entire priority inventory. The [completed reassessment](../analyses/2026-12-19-emc-impact/README.md) sets the starting counts. Before new work, run `python -B research/emc-review-progress/verify_impact.py` on current main. The offline queue checks the fixed reassessment and current evidence decisions. Hold new work if either check fails.
+
+Open **Findings** in the workbook for supporting comparisons, original links and remaining uncertainty. **Major** means the comparison demonstrates a material change to an EMC conclusion. **Potentially major** means there is a specific risk to that conclusion that requires named evidence or assumptions to resolve. **Impact review** preserves the other decisions, including **Minor** discrepancies and conditional checks with **No material concern**. Stop pursuing immaterial details. These categories assess the consequence of a claim. The [audit decision](materiality.csv) separately describes completeness and missing evidence for the whole report.
+
+Count distinct finding IDs at each level across eligible primary or secondary priority reports. In [progress.csv](progress.csv), `major_roots` and `potential_roots` give the supported IDs per report, separated by a vertical bar. Count each affected record once per level and once in the union. The parentheses in the first table show how many affected records are fully audited. The **Tiers** sheet also shows the overlap. Source checks, findings and records have different denominators. Only a material check tied to that report can put it in a findings total. Ordinary limitations, research context alone, public corrections and repeats have separate meanings.
+
+The older `flagged` and `flag_roots` columns remain raw historical measures of printed conflicts. They include minor discrepancies and omit conditional-only concerns. Do not use them as material findings or as an error rate.
 
 Keep mixed context, downstream repetitions, uncertain claims and public correction notices separate. The raw Conflict checks column retains the historical comparisons. When a flag is withdrawn, link the original check to its replacement in `WITHDRAWN` in [track.py](track.py) and verify the original and replacement together. The [corrected reading of reference 77](../analyses/2026-12-17-emc-comparisons/images/README.md) supersedes `cranialaudit-15`. A withdrawal leaves other active flags on the same record intact.
 
@@ -168,6 +179,14 @@ The [OpenAlex query receipts](citation_sources.json) include exact public reques
 
 **Reading the workbook.** On the Overview tab the first six comparisons preserve the initial benchmarks. The clinical group combines matching primary or hybrid votes from the original PubMed and title-only screens with clinical leads from the two table checks. The title filter includes the English disease name with optional space or hyphen after “extra”, including plurals and adjoining non-English text. These overlapping groups are planning aids. Archived text refers to the initial PMC XML collection only. Paired screens count assignments on available metadata, including six missing titles. Table inspection and repeated votes do not add new paired metadata screens. No percentage shown estimates the fraction of all eligible reports fully audited.
 
+## When the underlying evidence changes
+
+Run `python -B research/emc-review-progress/impact.py --pending` after updating dated evidence or report decisions and before regenerating the tracker. It lists changed roots, new fingerprints and check IDs, or requests retirement. Review each group in context. Recheck the source when the evidence or intended use changes. Preserve prior decisions through Git. Record one row per current root in [impact.csv](impact.csv) with a reviewing reader, grade, reason and date. Use the fingerprint only after adjudication. Never roll fingerprints forward automatically.
+
+- Record a specific change in interpretation for Major. For Potentially major, give the credible change and what would settle it. Both need independent challenge, including candidates subsequently set aside. Preserve the independent reader, grade, reason and final rationale. Challenge a blinded sample of the remaining judgments. Record the sample and any rework in the dated packet.
+- Enter the decisive check IDs separated by `|` in `support`. Major requires a printed conflict. A conditional-only group can be Potentially major or No material concern. Keep support blank for lower grades. Keep the original root in `finding` unless an explicit comparison supports combining it with another root at the same grade. In that case point directly to the retained root and document the decision. Review all members of a consolidated group after a change.
+- The historical reassessment stays fixed. Current results use current decisions and exclude withdrawn checks. A changed source, material use or eligibility requires a fresh judgment. Reconcile a retired root and any dependents in the same checkpoint. Describe reclassification separately from a new finding or audit.
+
 ## Refresh on each recurring run
 
 1. Read the [latest handoff](../EMC_EVIDENCE_INDEX.md), protocol and this tracker on current main. Coordinate. Seek missing priority texts up front. Start with Tier 1, giving the current citation top 100 first priority within the tier. Continue useful audits while recovering other originals. Use Tier 2 next. Keep the existing inventory and ranking until synthesis.
@@ -182,6 +201,7 @@ python -B research/emc-review-progress/track.py --write
 python -B research/emc-review-progress/track.py
 python -B research/emc-review-progress/verify.py
 python -B research/emc-review-progress/verify_tiers.py
+python -B research/emc-review-progress/verify_impact.py
 python -B research/emc-review-progress/batch.py
 ```
 

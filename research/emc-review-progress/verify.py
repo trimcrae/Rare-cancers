@@ -107,10 +107,31 @@ def check_tiers(sheet, rows):
             assert abs(sheet.cell(i, 11).value - all_available / len(group)) < 1e-12
         else:
             assert sheet.cell(i, 11).value == "—"
-        flagged = [r for r in group if r["flagged"] == "Yes"]
-        assert sheet.cell(i, 5).value == len(flagged)
+        impact_totals = []
+        for field in ("major_roots", "potential_roots"):
+            affected = [r for r in group if r.get(field)]
+            complete = [r for r in affected if r["status"] == "Fully audited"]
+            for subset in (affected, complete):
+                impact_totals.append(
+                    len({v for r in subset for v in r[field].split("|")})
+                )
+            impact_totals.extend([len(affected), len(complete)])
+        impact_totals.extend(
+            [
+                sum(
+                    bool(r.get("major_roots") and r.get("potential_roots"))
+                    for r in group
+                ),
+                sum(
+                    bool(r.get("major_roots") or r.get("potential_roots"))
+                    for r in group
+                ),
+            ]
+        )
+        assert [sheet.cell(i + 26, col).value for col in range(2, 12)] == impact_totals
+        assert sheet.cell(i, 5).value == sum(bool(r.get("major_roots")) for r in group)
         assert sheet.cell(i, 6).value == sum(
-            r["status"] == "Fully audited" for r in flagged
+            bool(r.get("potential_roots")) for r in group
         )
         assert sheet.cell(i, 7).value == sum(
             r["tier_review"] == "Provisional" for r in group
@@ -249,7 +270,7 @@ def check_book():
                     assert target == r[key], (r["record"], key, target)
                 else:
                     assert (cell.value or "") == r[key], (r["record"], key)
-    assert book.sheetnames[:2] == ["Tiers", "Progress"]
+    assert book.sheetnames[:4] == ["Tiers", "Findings", "Impact review", "Progress"]
     check_tiers(book["Tiers"], rows)
     graded = {r["record"]: r for r in rows if r["review_basis"]}
     sheet = book["Audit decisions"]
@@ -548,6 +569,9 @@ def exercise_tiers(root):
             checks="2",
             conflicts="2",
         )
+    examples[0]["major_roots"] = "x"
+    examples[1]["major_roots"] = "y"
+    examples[1]["potential_roots"] = "c"
     examples[0]["citation_rank"] = "1"
     examples[1]["citation_rank"] = "100"
     path = root / BOOK

@@ -275,6 +275,8 @@ def top_texts(group):
 
 
 def summary(rows):
+    from impact import counts
+
     groups = {t: [r for r in rows if r["tier"] == t] for t in ("Tier 1", "Tier 2")}
     priority = groups["Tiers 1 + 2"] = groups["Tier 1"] + groups["Tier 2"]
 
@@ -282,7 +284,7 @@ def summary(rows):
         return f"{count:,}/{n:,} ({count / n:.2%})" if n else "0/0 (—)"
 
     lines = [
-        "| Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Flagged records | Of those, fully audited |",
+        "| Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings (fully audited) | Records with Potentially major concerns (fully audited) |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for key, group in groups.items():
@@ -290,10 +292,11 @@ def summary(rows):
         full = sum(r["status"] == "Fully audited" for r in group)
         exhausted = sum(r["available_exhausted"] == "Yes" for r in group)
         _, _, _, available, access = priority_counts(group)
-        flagged, flagged_full = flag_counts(group)
+        major = counts(group, "major_roots")
+        potential = counts(group, "potential_roots")
 
         lines.append(
-            f"| {key} | {fraction(full, n)} | {fraction(exhausted, n)} | {available:,} | {access:,} | {text_counts(group)[0]:,} | {flagged:,} | {flagged_full:,} |"
+            f"| {key} | {fraction(full, n)} | {fraction(exhausted, n)} | {available:,} | {access:,} | {text_counts(group)[0]:,} | {major[2]:,} ({major[3]:,}) | {potential[2]:,} ({potential[3]:,}) |"
         )
     lines += [
         "",
@@ -312,18 +315,20 @@ def summary(rows):
         lines.append(
             f"| {key} | " + " | ".join(str(v) for v in top_texts(group)) + " |"
         )
-    roots = {
-        root
-        for r in priority
-        if r["flagged"] == "Yes"
-        for root in r["flag_roots"].split("|")
-    }
-    audited = {
-        root
-        for r in priority
-        if r["flagged"] == "Yes" and r["status"] == "Fully audited"
-        for root in r["flag_roots"].split("|")
-    }
+    lines += [
+        "",
+        "| Consequence for EMC | Groups | In a full audit | Partial only | Distinct records | Fully audited records |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for label, field in (
+        ("Major", "major_roots"),
+        ("Potentially major", "potential_roots"),
+    ):
+        n, audited, affected, complete = counts(priority, field)
+        lines.append(
+            f"| {label} | {n} | {audited} | {n - audited} | {affected} | {complete} |"
+        )
+    distinct = sum(bool(r["major_roots"] or r["potential_roots"]) for r in priority)
     totals = Counter(r["tier"] for r in rows)
     lines += [
         "",
@@ -331,7 +336,7 @@ def summary(rows):
         "",
         "Blocked describes scientific uncertainty and can overlap either stopping decision. Text unconfirmed means the tracker lacks a verified complete copy. A missing file alone cannot close a record.",
         "",
-        f"**Provisional problem groups** in Tiers 1 and 2 total {len(roots):,}. Full audits include {len(audited):,}, leaving {len(roots - audited):,} in partial reviews only. AI flags await human verification.",
+        f"**{distinct} distinct priority records** have at least one material finding or concern. A record can appear at both levels. Conditional concerns remain provisional. These AI assessments await independent human verification.",
         "",
         f"Assignments remain provisional for {sum(r['tier_review'] == 'Provisional' for r in priority):,} priority records. Outside the priority count, {totals['Unassigned']:,} records remain unassigned and {totals['Excluded']:,} are excluded. The inventory preserves earlier work. No peripheral queue is active.",
     ]

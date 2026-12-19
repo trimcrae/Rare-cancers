@@ -11,6 +11,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 
+import impact
 from tiers import DIRECT, assign, summary
 from workbook import write_workbook
 
@@ -502,7 +503,7 @@ def apply_access(records, decisions, reviews):
             )
 
 
-def collect(folder, *, catalogue=None):
+def collect(folder, *, catalogue=None, inventory_only=False):
     analyses = folder.parent / "analyses"
     cat = Catalogue() if catalogue is None else catalogue
     named, archived, paired, initial, table = original_groups(
@@ -546,6 +547,7 @@ def collect(folder, *, catalogue=None):
     direct = set()
     signals = {}
     conflicts = Counter()
+    raw_impact = []
     flag_roots = defaultdict(set)
     counts = Counter()
     seen = set()
@@ -576,6 +578,11 @@ def collect(folder, *, catalogue=None):
                 raise ValueError(f"Duplicate check ID {r['id']}")
             seen.add(r["id"])
             k = cat.resolve(r["record"], r["report"])
+            if r["id"] not in WITHDRAWN and r["status"] in (
+                "conditional",
+                "conflict_as_printed",
+            ):
+                raw_impact.append((k, r))
             counts[k] += 1
             if r.get("stream") == "primary" and DIRECT.search(r.get("domain", "")):
                 direct.add(k)
@@ -643,6 +650,11 @@ def collect(folder, *, catalogue=None):
         raise ValueError("Missing withdrawn conflict or its recheck")
     for k, row in cat.records.items():
         attach_flags(row, flag_roots[k])
+    cat.impact_groups = impact.inventory(raw_impact, cat.records)
+    if not inventory_only:
+        ledger = impact.decisions(folder / "impact.csv")
+        cat.impacts = impact.attach(cat.records, cat.impact_groups, ledger)
+        dates.extend(date.fromisoformat(r["date"]) for r in ledger.values())
     text_access(folder, cat, archived)
     apply_materiality(
         cat.records,
@@ -792,7 +804,8 @@ def updated_note(path, rows, as_of):
 
 
 def refresh(folder, write=False):
-    rows, as_of = collect(folder)
+    cat = Catalogue()
+    rows, as_of = collect(folder, catalogue=cat)
     with tempfile.TemporaryDirectory() as temp:
         out = Path(temp)
         with (out / LEDGER).open("w", newline="") as f:
@@ -800,7 +813,7 @@ def refresh(folder, write=False):
             writer.writeheader()
             writer.writerows(rows)
         (out / "README.md").write_text(updated_note(folder / "README.md", rows, as_of))
-        write_workbook(out / BOOK, rows, as_of)
+        write_workbook(out / BOOK, rows, as_of, cat.impacts)
         changed = [
             s
             for s in (LEDGER, BOOK, "README.md")

@@ -4,7 +4,8 @@ from datetime import datetime
 from textwrap import wrap
 
 import xlsxwriter
-from tiers import flag_counts, outcome_counts, priority_counts, text_counts, top_texts
+from impact import counts as impact_counts
+from tiers import outcome_counts, priority_counts, text_counts, top_texts
 
 INK = "#17384F"
 TEAL = "#07695F"
@@ -22,7 +23,9 @@ COLUMNS = (
     ("text_on_hand", "Full text on hand", 18),
     ("text_link", "Text link", 13),
     ("text_basis", "Text evidence", 18),
-    ("flagged", "Flagged record", 15),
+    ("major_roots", "Major groups", 27),
+    ("potential_roots", "Potentially major groups", 27),
+    ("flagged", "Printed conflict (raw)", 17),
     ("eligibility", "Eligibility", 16),
     ("tier_review", "Tier review", 17),
     ("tier_basis", "Tier basis", 44),
@@ -34,7 +37,7 @@ COLUMNS = (
     ("paired", "Paired screen", 15),
     ("checks", "Checks", 12),
     ("conflicts", "Conflict checks", 14),
-    ("flag_roots", "Flagged problem IDs", 38),
+    ("flag_roots", "Printed conflict IDs (raw)", 38),
     ("any_check", "Any check", 14),
     ("evidence", "Evidence", 14),
     ("next_step", "Next step", 42),
@@ -64,7 +67,9 @@ DECISIONS = (
     ("evidence", "Dossier", 14),
     ("review_basis", "Decision basis", 20),
     ("challenge", "Independent AI check", 31),
-    ("flagged", "Flagged record", 15),
+    ("major_roots", "Major groups", 27),
+    ("potential_roots", "Potentially major groups", 27),
+    ("flagged", "Printed conflict (raw)", 17),
     ("human", "Human review", 16),
 )
 
@@ -140,23 +145,22 @@ def _sheet(book, fmt, sheet, title, note, widths, headers):
 
 
 def _tiers(book, fmt, rows, as_of):
-    flagged, flagged_full = flag_counts(
-        [r for r in rows if r["tier"] in ("Tier 1", "Tier 2")]
-    )
+    major = impact_counts(rows, "major_roots")
+    potential = impact_counts(rows, "potential_roots")
     sheet = _sheet(
         book,
         fmt,
         "Tiers",
         f"EMC literature review    /    Audit coverage by tier    /    {as_of}",
-        f"Across Tiers 1 and 2, {flagged:,} eligible records have at least one provisional AI flag. Of those, {flagged_full:,} have full audits and {flagged - flagged_full:,} have incomplete audits. Each record counts once. Human verification is separate.",
+        f"{major[0]} Major groups and {potential[0]} Potentially major groups. Columns E and F count affected records separately. Records can occur in both. See Findings for evidence and uncertainty. AI review only.",
         [21, 12, 15, 17, 15, 18, 19, 17, 15, 23, 16, 17, 35],
         [
             "Review tier",
             "Records",
             "Fully audited",
             "% fully audited",
-            "Flagged records",
-            "Of those, fully audited",
+            "Major records",
+            "Potentially major records",
             "Provisional assignments",
             "Full text on hand",
             "Open with text",
@@ -186,7 +190,15 @@ def _tiers(book, fmt, rows, as_of):
         sheet.write_row(i, 1, [size, count], number)
         sheet.write(i, 3, count / size if size else "—", fmt[rate])
         sheet.write_row(
-            i, 4, [*flag_counts(metrics), extra, *text_counts(metrics)], number
+            i,
+            4,
+            [
+                impact_counts(metrics, "major_roots")[2],
+                impact_counts(metrics, "potential_roots")[2],
+                extra,
+                *text_counts(metrics),
+            ],
+            number,
         )
         exhausted = sum(r["available_exhausted"] == "Yes" for r in metrics)
         sheet.write_number(i, 9, exhausted, number)
@@ -299,7 +311,7 @@ def _tiers(book, fmt, rows, as_of):
     sheet.set_row(16, 40)
     sheet.merge_range(
         "A17:J17",
-        "Filter Flagged record to Yes in the record lists. Flags cover active discrepancies in primary and secondary reporting. A blank can mean the record is still unchecked. Provisional assignments can change as we review the sources.",
+        "Each group counts once. The table below separates affected reports from shared findings. Open Findings for the source comparisons and Impact review for the full decision history at this checkpoint.",
         fmt["note"],
     )
 
@@ -373,6 +385,46 @@ def _tiers(book, fmt, rows, as_of):
     sheet.merge_range(
         "G25:M27",
         "Use Citation top 100 to find individual reports. Filter Full text on hand to Unconfirmed and Available evidence exhausted to No. Check prior attempts and reopening conditions. Start with Tier 1.",
+        fmt["note"],
+    )
+
+    sheet.set_row(28, 55)
+    sheet.write_row(
+        28,
+        0,
+        [
+            "Impact by tier",
+            "Major groups",
+            "In full audits",
+            "Major records",
+            "Of those, fully audited",
+            "Potentially major groups",
+            "In full audits",
+            "Affected records",
+            "Of those, fully audited",
+            "Records at both levels",
+            "Distinct records",
+        ],
+        fmt["head"],
+    )
+    sheet.merge_range("L29:M29", "Interpretation", fmt["head"])
+    for i, (name, group, _) in enumerate(decisions, 29):
+        sheet.set_row(i, 36)
+        sheet.write_string(i, 0, name, fmt["total"] if i == 31 else fmt["text", i % 2])
+        overlap = sum(
+            bool(r.get("major_roots") and r.get("potential_roots")) for r in group
+        )
+        first = impact_counts(group, "major_roots")
+        second = impact_counts(group, "potential_roots")
+        sheet.write_row(
+            i,
+            1,
+            [*first, *second, overlap, first[2] + second[2] - overlap],
+            fmt["total_count" if i == 31 else "count"],
+        )
+    sheet.merge_range(
+        "L30:M32",
+        "A group may affect several records. The combined row counts each group once. Potentially major concerns need additional evidence or assumptions.",
         fmt["note"],
     )
 
@@ -746,7 +798,11 @@ def _records(book, fmt, name, rows, note, columns=COLUMNS):
             if key == "any_check":
                 value = "Yes" if int(row["checks"]) else "No"
             else:
-                value = row[key]
+                value = (
+                    row.get(key, "")
+                    if key in ("major_roots", "potential_roots")
+                    else row[key]
+                )
             style = fmt["short", i % 2]
             if key in (
                 "record",
@@ -755,6 +811,8 @@ def _records(book, fmt, name, rows, note, columns=COLUMNS):
                 "next_step",
                 "note",
                 "flag_roots",
+                "major_roots",
+                "potential_roots",
                 "gap",
                 "materiality",
                 "available_coverage",
@@ -779,7 +837,69 @@ def _records(book, fmt, name, rows, note, columns=COLUMNS):
         sheet.autofilter(2, 0, len(rows) + 2, len(columns) - 1)
 
 
-def write_workbook(path, rows, as_of):
+def _findings(book, fmt, impacts):
+    # Keep the interpretation, the original claim and its evidence on the same row.
+    for name, items, note in [
+        (
+            "Findings",
+            [r for r in impacts if r["headline"] == "Yes"],
+            "Each row links a supporting check. Filter by grade and finding ID. Repeated IDs count once. Potentially major concerns depend on the stated assumptions or missing evidence.",
+        ),
+        (
+            "Impact review",
+            impacts,
+            "All assessed roots, including ordinary limitations. Material rows show each decisive check. Other roots show a representative check. Filter Headline to Yes for the priority findings.",
+        ),
+    ]:
+        columns = [
+            ("grade", "Consequence", 22),
+            ("finding", "Finding ID", 28),
+            ("reason", "Why it matters or why set aside", 53),
+            ("reported", "Reported claim", 46),
+            ("test", "Evidence and alternative readings", 66),
+            ("guidance", "Interpretation and limits", 50),
+            ("source", "Source", 13),
+            ("locator", "Where to check", 35),
+            ("basis", "Evidence status", 21),
+            ("record", "Record", 25),
+            ("tier", "Tier", 11),
+            ("stream", "Stream", 19),
+            ("check", "Check ID", 24),
+            ("root", "Original root", 25),
+            ("headline", "Headline", 14),
+            ("second_reason", "Independent AI assessment", 46),
+        ]
+        sheet = _sheet(
+            book,
+            fmt,
+            name,
+            f"EMC    /    {name}    /    AI assessments awaiting human verification",
+            note,
+            [c[2] for c in columns],
+            [c[1] for c in columns],
+        )
+        sheet.freeze_panes(3, 2)
+        for i, r in enumerate(items, 3):
+            lines = 2
+            for j, (key, _, w) in enumerate(columns):
+                value = r[key]
+                if key == "source":
+                    if not value.startswith(("https://", "http://")) or sheet.write_url(
+                        i, j, value, fmt["url"], "Open"
+                    ):
+                        raise ValueError("Invalid source link for " + r["check"])
+                elif value:
+                    style = fmt["text", i % 2]
+                    if key == "grade" and value in ("Major", "Potentially major"):
+                        style = fmt["Blocked" if value == "Major" else "Partial"]
+                    sheet.write_string(i, j, value, style)
+                    lines = max(lines, len(wrap(value, int(w * 0.8))))
+            sheet.set_row(i, min(407, lines * 17 + 9))
+        if items:
+            sheet.autofilter(2, 0, len(items) + 2, len(columns) - 1)
+
+
+def write_workbook(path, rows, as_of, impacts=()):
     """Render an immutable view. Use the supplied date for deterministic file metadata."""
     original = [r for r in rows if r["origin"] == "Original"]
     added = [r for r in rows if r["origin"] == "Additional"]
@@ -796,6 +916,7 @@ def write_workbook(path, rows, as_of):
         )
         fmt = _formats(book)
         _tiers(book, fmt, rows, as_of)
+        _findings(book, fmt, impacts)
         _progress(book, fmt, rows, original, added, as_of)
         graded = sorted(
             (r for r in rows if r.get("review_basis")),

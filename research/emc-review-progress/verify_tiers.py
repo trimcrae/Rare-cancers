@@ -118,7 +118,7 @@ def check_flags(root, cat):
         for root in expected[k]
     }
     print(
-        "Priority flags",
+        "Historical definition, raw priority conflicts",
         len(priority),
         "roots",
         len(roots),
@@ -128,7 +128,7 @@ def check_flags(root, cat):
         len(roots - audited),
     )
     print(
-        "Flagged records",
+        "Raw inventory conflict records",
         len(expected),
         "distinct roots",
         len(all_roots),

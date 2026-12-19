@@ -5,6 +5,7 @@ import csv
 from collections import Counter
 from pathlib import Path
 
+from impact import confirm_baseline
 from track import HERE, Catalogue, collect, read, text_versions
 from verify_texts import saved_texts
 
@@ -72,6 +73,7 @@ def queue(scratch, output, gaps=None):
         if path
     ):
         raise ValueError("Keep local paths outside the repository")
+    confirm_baseline(HERE)
     cat = Catalogue()
     rows, _ = collect(HERE, catalogue=cat)
     if rows != read(HERE / "progress.csv"):
