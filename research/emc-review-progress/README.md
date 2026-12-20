@@ -17,15 +17,15 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 379/692 (54.77%) | 674/692 (97.40%) | 99 | 196 | 478 | 82 | 59 |
-| Tier 2 | 25/100 (25.00%) | 79/100 (79.00%) | 13 | 41 | 38 | 3 | 1 |
-| Tiers 1 + 2 | 404/792 (51.01%) | 753/792 (95.08%) | 112 | 237 | 516 | 85 | 60 |
+| Tier 1 | 380/692 (54.91%) | 675/692 (97.54%) | 99 | 196 | 479 | 82 | 59 |
+| Tier 2 | 25/100 (25.00%) | 92/100 (92.00%) | 13 | 54 | 38 | 3 | 1 |
+| Tiers 1 + 2 | 405/792 (51.14%) | 767/792 (96.84%) | 112 | 250 | 517 | 85 | 60 |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 18 | 0 | 18 | 347 | 3 | 29 | 270 |
-| Tier 2 | 21 | 0 | 21 | 22 | 0 | 3 | 49 |
-| Tiers 1 + 2 | 39 | 0 | 39 | 369 | 3 | 32 | 319 |
+| Tier 1 | 17 | 0 | 17 | 347 | 3 | 30 | 270 |
+| Tier 2 | 8 | 0 | 8 | 22 | 0 | 3 | 54 |
+| Tiers 1 + 2 | 25 | 0 | 25 | 369 | 3 | 33 | 324 |
 
 | OpenAlex top 100 | Ranked | Full text on hand | Text unconfirmed | Of those, access exhausted | Fully audited |
 |---|---:|---:|---:|---:|---:|
@@ -43,10 +43,12 @@ Blocked describes scientific uncertainty and can overlap either stopping decisio
 
 **AI-only review.** Each Major finding changes a specific interpretation of the evidence. Not major covers all other decisions. Retain uncertainty about underlying data and distinguish laboratory results from clinical outcomes.
 
-Assignments remain provisional for 283 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
+Assignments remain provisional for 271 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
 
 Review through 2026-12-19. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
+
+[Packet 76](../analyses/2026-12-19-emc-indexed-versions/README.md) checks the recovered Tier 1 survival plot and linked versions. One limited full audit and 13 access closures leave 25 unfinished.
 
 [Packet 75](../analyses/2026-12-19-emc-meeting-sources/README.md) verifies three conference texts. Two full audits with limitations, one available-only decision and four access closures leave 39 unfinished priorities.
 
