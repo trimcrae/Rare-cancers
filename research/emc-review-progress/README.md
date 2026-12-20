@@ -17,9 +17,9 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 380/692 (54.91%) | 675/692 (97.54%) | 99 | 196 | 479 | 82 | 59 |
+| Tier 1 | 380/692 (54.91%) | 675/692 (97.54%) | 99 | 196 | 479 | 81 | 58 |
 | Tier 2 | 25/100 (25.00%) | 95/100 (95.00%) | 13 | 57 | 38 | 4 | 1 |
-| Tiers 1 + 2 | 405/792 (51.14%) | 770/792 (97.22%) | 112 | 253 | 517 | 86 | 60 |
+| Tiers 1 + 2 | 405/792 (51.14%) | 770/792 (97.22%) | 112 | 253 | 517 | 85 | 59 |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -35,7 +35,7 @@ audience: [maintainers, external reviewers]
 
 | Consequence for EMC | Groups | In a full audit | Partial only | Distinct records | Fully audited records |
 |---|---:|---:|---:|---:|---:|
-| Major | 112 | 78 | 34 | 86 | 60 |
+| Major | 111 | 77 | 34 | 85 | 59 |
 
 **Available evidence exhausted** counts full audits, partial audits through available evidence and separately verified access closures once each. Unfinished work excludes all three. Only full audits count as fully audited.
 
@@ -48,7 +48,9 @@ Assignments remain provisional for 271 priority records. Outside the priority co
 Review through 2026-12-20. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
 
-**[Synthesis refresh in progress](../analyses/2026-12-20-emc-synthesis-refresh/README.md)** · The active queue is empty. Keep the 22 evidence gaps visible while updating the searches. Resume from the two outstanding OpenAlex groups and the priority registry, meeting and notice checks. Reopen a waiting paper only on a concrete lead.
+**[Interim synthesis](../analyses/2026-12-20-emc-synthesis/README.md)** · [Brief](../analyses/2026-12-20-emc-synthesis/EMC-brief.pdf) and [evidence workbook](../analyses/2026-12-20-emc-synthesis/EMC-synthesis.xlsx). One decision reversed after two independent AI readings, leaving 111 Major findings in 85 reports. Both remaining OpenAlex groups were reconciled. Next compare the clinical benchmarks against priority trial updates, notices, related cohorts and the refreshed citation ranking.
+
+**Operational status on December 20.** All 792 assigned records have reached a stopping point. Zero are actionable on current evidence. The 22 unresolved access gaps in the coverage table remain visible for transparency. They require a concrete new lead to resume and do not delay synthesis.
 
 [Packet 77](../analyses/2026-12-20-emc-mr-differential/README.md) identifies two Major diagnostic teaching issues in one partial report. Three access closures leave 22 unfinished. The corrected prior audit count belongs to packet 76.
 

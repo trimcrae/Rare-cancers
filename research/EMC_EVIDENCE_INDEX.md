@@ -16,6 +16,8 @@ The December 10, 2026 snapshot is extended by the December 12–20 analyses. See
 
 **[Live EMC review tracker](emc-review-progress/README.md)** — [Amendment 6](analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-6--19-december-2026-1242-utc) puts actionable Tier 1 evidence first, then Tier 2. Historical peripheral work is archived. Verified lack of a free copy removes a report from unfinished work. Track these access decisions separately from full audits and audits through available evidence. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
 
+**[December 20 · Which EMC treatment benchmarks can readers use?](analyses/2026-12-20-emc-synthesis/README.md)** — [Brief](analyses/2026-12-20-emc-synthesis/EMC-brief.pdf) and [evidence workbook](analyses/2026-12-20-emc-synthesis/EMC-synthesis.xlsx). Correct the historical six-month endpoint in the protocol rationale. A matched five-year comparison changes direction. One grading reversal leaves 111 Major findings across 85 reports.
+
 **[December 20 · Synthesis refresh in progress](analyses/2026-12-20-emc-synthesis-refresh/README.md)** — The first database pass found five additional PMC matches already in the inventory. Two multilingual search groups remain open. The publication cutoff remains December 15.
 
 **[December 20 · MRI differential](analyses/2026-12-20-emc-mr-differential/README.md)** — Absent visible fat cannot rule out myxoid liposarcoma. Enhancement alone cannot rule out lipoma. No individual misdiagnosis established.
