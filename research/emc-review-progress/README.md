@@ -48,6 +48,8 @@ Assignments remain provisional for 271 priority records. Outside the priority co
 Review through 2026-12-20. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
 
+**[Synthesis refresh in progress](../analyses/2026-12-20-emc-synthesis-refresh/README.md)** · The active queue is empty. Keep the 22 evidence gaps visible while updating the searches. Resume from the two outstanding OpenAlex groups and the priority registry, meeting and notice checks. Reopen a waiting paper only on a concrete lead.
+
 [Packet 77](../analyses/2026-12-20-emc-mr-differential/README.md) identifies two Major diagnostic teaching issues in one partial report. Three access closures leave 22 unfinished. The corrected prior audit count belongs to packet 76.
 
 [Packet 76](../analyses/2026-12-19-emc-indexed-versions/README.md) checks the recovered Tier 1 survival plot and linked versions. One limited full audit and 13 access closures leave 25 unfinished.
