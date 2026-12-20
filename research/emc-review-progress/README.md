@@ -4,7 +4,7 @@ title: How far has the EMC literature review progressed?
 kind: memo
 status: live
 date: 2026-12-16
-last_verified: 2026-12-19
+last_verified: 2026-12-20
 purpose: Monitor priority audits, access decisions and gaps while preserving earlier review evidence.
 scope: The original EMC systematic search and subsequent registered reports, including contextual comparisons.
 audience: [maintainers, external reviewers]
@@ -18,14 +18,14 @@ audience: [maintainers, external reviewers]
 | Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Tier 1 | 380/692 (54.91%) | 675/692 (97.54%) | 99 | 196 | 479 | 82 | 59 |
-| Tier 2 | 25/100 (25.00%) | 92/100 (92.00%) | 13 | 54 | 38 | 3 | 1 |
-| Tiers 1 + 2 | 405/792 (51.14%) | 767/792 (96.84%) | 112 | 250 | 517 | 85 | 60 |
+| Tier 2 | 25/100 (25.00%) | 95/100 (95.00%) | 13 | 57 | 38 | 4 | 1 |
+| Tiers 1 + 2 | 405/792 (51.14%) | 770/792 (97.22%) | 112 | 253 | 517 | 86 | 60 |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Tier 1 | 17 | 0 | 17 | 347 | 3 | 30 | 270 |
-| Tier 2 | 8 | 0 | 8 | 22 | 0 | 3 | 54 |
-| Tiers 1 + 2 | 25 | 0 | 25 | 369 | 3 | 33 | 324 |
+| Tier 2 | 5 | 0 | 5 | 22 | 0 | 3 | 56 |
+| Tiers 1 + 2 | 22 | 0 | 22 | 369 | 3 | 33 | 326 |
 
 | OpenAlex top 100 | Ranked | Full text on hand | Text unconfirmed | Of those, access exhausted | Fully audited |
 |---|---:|---:|---:|---:|---:|
@@ -35,7 +35,7 @@ audience: [maintainers, external reviewers]
 
 | Consequence for EMC | Groups | In a full audit | Partial only | Distinct records | Fully audited records |
 |---|---:|---:|---:|---:|---:|
-| Major | 110 | 78 | 32 | 85 | 60 |
+| Major | 112 | 78 | 34 | 86 | 60 |
 
 **Available evidence exhausted** counts full audits, partial audits through available evidence and separately verified access closures once each. Unfinished work excludes all three. Only full audits count as fully audited.
 
@@ -45,8 +45,10 @@ Blocked describes scientific uncertainty and can overlap either stopping decisio
 
 Assignments remain provisional for 271 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
 
-Review through 2026-12-19. Coverage and finding counts use independent AI checks. No human review is required or implied.
+Review through 2026-12-20. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
+
+[Packet 77](../analyses/2026-12-20-emc-mr-differential/README.md) identifies two Major diagnostic teaching issues in one partial report. Three access closures leave 22 unfinished. The corrected prior audit count belongs to packet 76.
 
 [Packet 76](../analyses/2026-12-19-emc-indexed-versions/README.md) checks the recovered Tier 1 survival plot and linked versions. One limited full audit and 13 access closures leave 25 unfinished.
 
