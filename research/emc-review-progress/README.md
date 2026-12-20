@@ -48,6 +48,8 @@ Assignments remain provisional for 271 priority records. Outside the priority co
 Review through 2026-12-20. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
 
+**[Six-month treatment comparisons](../analyses/2026-12-20-emc-landmarks/README.md)** · [Workbook](../analyses/2026-12-20-emc-landmarks/EMC-six-month-benchmarks.xlsx). The GEIS-52 count and the survival estimate can coexist. The analysis population and treatment of early censoring determine what the count establishes. This synthesis leaves the audit grades unchanged.
+
 **[Interim synthesis](../analyses/2026-12-20-emc-synthesis/README.md)** · [Brief](../analyses/2026-12-20-emc-synthesis/EMC-brief.pdf) and [evidence workbook](../analyses/2026-12-20-emc-synthesis/EMC-synthesis.xlsx). One decision reversed after two independent AI readings, leaving 111 Major findings in 85 reports. Both remaining OpenAlex groups were reconciled. Next compare the clinical benchmarks against priority trial updates, notices, related cohorts and the refreshed citation ranking.
 
 **Operational status on December 20.** All 792 assigned records have reached a stopping point. Zero are actionable on current evidence. The 22 unresolved access gaps in the coverage table remain visible for transparency. They require a concrete new lead to resume and do not delay synthesis.
