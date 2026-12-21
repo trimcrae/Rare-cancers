@@ -17,15 +17,15 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 380/692 (54.91%) | 675/692 (97.54%) | 99 | 196 | 479 | 81 | 58 |
+| Tier 1 | 380/692 (54.91%) | 676/692 (97.69%) | 100 | 196 | 480 | 81 | 58 |
 | Tier 2 | 25/100 (25.00%) | 95/100 (95.00%) | 13 | 57 | 38 | 4 | 1 |
-| Tiers 1 + 2 | 405/792 (51.14%) | 770/792 (97.22%) | 112 | 253 | 517 | 85 | 59 |
+| Tiers 1 + 2 | 405/792 (51.14%) | 771/792 (97.35%) | 113 | 253 | 518 | 85 | 59 |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 17 | 0 | 17 | 347 | 3 | 30 | 270 |
+| Tier 1 | 16 | 0 | 16 | 347 | 3 | 30 | 270 |
 | Tier 2 | 5 | 0 | 5 | 22 | 0 | 3 | 56 |
-| Tiers 1 + 2 | 22 | 0 | 22 | 369 | 3 | 33 | 326 |
+| Tiers 1 + 2 | 21 | 0 | 21 | 369 | 3 | 33 | 326 |
 
 | OpenAlex top 100 | Ranked | Full text on hand | Text unconfirmed | Of those, access exhausted | Fully audited |
 |---|---:|---:|---:|---:|---:|
@@ -45,7 +45,7 @@ Blocked describes scientific uncertainty and can overlap either stopping decisio
 
 Assignments remain provisional for 271 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
 
-Review through 2026-12-20. Coverage and finding counts use independent AI checks. No human review is required or implied.
+Review through 2026-12-21. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
 
 **[December 21 · Decisions for sarcoma teams and treatment developers](../analyses/2026-12-21-emc-decisions/README.md)** — [Brief](../analyses/2026-12-21-emc-decisions/EMC-brief.pdf) · [111 decisions](../analyses/2026-12-21-emc-decisions/EMC-decisions.xlsx). Check trial eligibility, tissue adequacy and the written two-stage rule. The published exposure comparison cannot establish a treatment sequence. Audit grades are unchanged.
@@ -56,7 +56,9 @@ Review through 2026-12-20. Coverage and finding counts use independent AI checks
 
 **[Interim synthesis](../analyses/2026-12-20-emc-synthesis/README.md)** · [Brief](../analyses/2026-12-20-emc-synthesis/EMC-brief.pdf) and [evidence workbook](../analyses/2026-12-20-emc-synthesis/EMC-synthesis.xlsx). One decision reversed after two independent AI readings, leaving 111 Major findings in 85 reports. Both remaining OpenAlex groups were reconciled. Next compare the clinical benchmarks against priority trial updates, notices, related cohorts and the refreshed citation ranking.
 
-**Operational status on December 20.** All 792 assigned records have reached a stopping point. Zero are actionable on current evidence. The 22 unresolved access gaps in the coverage table remain visible for transparency. They require a concrete new lead to resume and do not delay synthesis.
+**Operational status on December 21.** The 792 assigned records include 21 unresolved access gaps. None has an unreviewed verified text. Keep the 253 access closures visible for individual checks of new leads. A restricted repository file may support a copy request but does not count as accessible.
+
+[Packet 78](../analyses/2026-12-21-emc-article-recovery/README.md) recovers a publisher PDF and two public drafts. One Tier 1 report reached available-only closure, leaving 21 waiting. [Individual retrieval checks](../analyses/2026-12-21-emc-article-recovery/routes.csv) distinguish restricted deposits from usable copies.
 
 [Packet 77](../analyses/2026-12-20-emc-mr-differential/README.md) identifies two Major diagnostic teaching issues in one partial report. Three access closures leave 22 unfinished. The corrected prior audit count belongs to packet 76.
 
