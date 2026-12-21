@@ -14,6 +14,8 @@ audience: [maintainers, external reviewers]
 
 [Six-page brief](EMC-brief.pdf) · [Filterable workbook](EMC-decisions.xlsx) · [111 decisions](decisions.csv) · [Editorial priorities](priorities.csv) · [Source catalogue](../2026-12-20-emc-reliance/catalogue.csv)
 
+**December 21 follow-up after the brief.** The [Figure S6B reconstruction](../2026-12-21-emc-s6b/README.md) supersedes the accession-only possibility discussed below and in the original decision files. All three gene differences, P values and 234 plotted heights match 19 myxoid liposarcomas and 59 other soft-tissue sarcomas. Prioritize a targeted correction inquiry about the sample labels and H1FX interpretation. This strengthens the existing finding without changing its grade or count.
+
 **Shelve the standalone catalogue paper.** The strongest clinical corrections change which trials, specimens and safety information to use. The most useful development result changes the operating characteristics of a published trial design. We found no verified reversal of a preferred treatment, change in enrollment or change in a development program attributable to these corrections. That is a limit of the passages reviewed. It cannot establish absence of influence.
 
 Two products survive now. A focused clinical reference can correct trial identification and specimen rules. A methods note for trialists can show exactly how a single outcome affects calibration and why treatment sequence remains unresolved. Hold the latter as an internal analysis. The existing abstract can support an activity signal even if the proposed calibration repair is correct. Further manuscript work requires new evidence that changes the inference or demonstrates consequential reuse.
