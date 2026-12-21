@@ -4,7 +4,7 @@ title: EMC research evidence index
 kind: memo
 status: live
 date: 2026-12-13
-last_verified: 2026-12-20
+last_verified: 2026-12-21
 purpose: Connect research decisions to public data, analyses and limitations.
 scope: Dated entries across the EMC program. Older entries retain their original verification scope.
 audience: [external reviewers, maintainers]
@@ -12,9 +12,11 @@ audience: [external reviewers, maintainers]
 
 # EMC research evidence index
 
-The December 10, 2026 snapshot is extended by the December 12–20 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
+The December 10, 2026 snapshot is extended by the December 12–21 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
 
 **[Live EMC review tracker](emc-review-progress/README.md)** — [Amendment 6](analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-6--19-december-2026-1242-utc) puts actionable Tier 1 evidence first, then Tier 2. Historical peripheral work is archived. Verified lack of a free copy removes a report from unfinished work. Track these access decisions separately from full audits and audits through available evidence. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
+
+**[December 21 · Decisions for sarcoma teams and treatment developers](analyses/2026-12-21-emc-decisions/README.md)** — [Brief](analyses/2026-12-21-emc-decisions/EMC-brief.pdf) · [111 decisions](analyses/2026-12-21-emc-decisions/EMC-decisions.xlsx). Check trial eligibility, tissue adequacy and the written two-stage rule. The published exposure comparison cannot establish a treatment sequence. Audit grades are unchanged.
 
 **[December 20 · Trial thresholds and survival estimates](analyses/2026-12-20-emc-reliance/README.md)** — At least 17 of the 23 plotted pazopanib participants would clear six months under a common endpoint. Even the least favorable ordering meets the later numerical gates. Separately, 23 reports use the disputed 15-year value. Audit grades are unchanged.
 

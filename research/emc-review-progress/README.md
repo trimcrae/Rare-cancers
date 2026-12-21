@@ -48,6 +48,8 @@ Assignments remain provisional for 271 priority records. Outside the priority co
 Review through 2026-12-20. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
 
+**[December 21 · Decisions for sarcoma teams and treatment developers](../analyses/2026-12-21-emc-decisions/README.md)** — [Brief](../analyses/2026-12-21-emc-decisions/EMC-brief.pdf) · [111 decisions](../analyses/2026-12-21-emc-decisions/EMC-decisions.xlsx). Check trial eligibility, tissue adequacy and the written two-stage rule. The published exposure comparison cannot establish a treatment sequence. Audit grades are unchanged.
+
 **[December 20 · Trial thresholds and survival estimates](../analyses/2026-12-20-emc-reliance/README.md)** — At least 17 of the 23 plotted pazopanib participants would clear six months under a common endpoint. Even the least favorable ordering meets the later numerical gates. Separately, 23 reports use the disputed 15-year value. Audit grades are unchanged.
 
 **[Six-month treatment comparisons](../analyses/2026-12-20-emc-landmarks/README.md)** · [Workbook](../analyses/2026-12-20-emc-landmarks/EMC-six-month-benchmarks.xlsx). The GEIS-52 count and the survival estimate can coexist. The analysis population and treatment of early censoring determine what the count establishes. This synthesis leaves the audit grades unchanged.
