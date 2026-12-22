@@ -40,13 +40,27 @@ def snapshot(ref):
 def compare(old, new):
     lost = old.keys() - new.keys()
     aliases = original_aliases(HERE) if lost else {}
+    deposits = original_aliases(HERE, "deposit_aliases.csv") if lost else {}
+    aliases.update(deposits)
     for key in sorted(lost):
         target = aliases.get(key)
         if (
             target not in old
             or target not in new
-            or old[key].get("status") != "Pending"
-            or old[key].get("checks") != "0"
+            or (
+                key not in deposits
+                and (old[key].get("status") != "Pending" or old[key].get("checks") != "0")
+            )
+            or (
+                key in deposits
+                and (
+                    old[key].get("origin") != "Additional"
+                    or old[key].get("status") not in {"Partial", "Pending", "Inaccessible"}
+                    or new[target].get("origin") != "Original"
+                    or int(new[target]["checks"])
+                    < int(old[target]["checks"]) + int(old[key]["checks"])
+                )
+            )
             or any(
                 old[key].get(field) == "Yes" and new[target].get(field) != "Yes"
                 for field in (
@@ -328,6 +342,12 @@ def challenge(packet, old, new, inputs=None):
         k: int(r["checks"]) - int(old.get(k, {}).get("checks", 0))
         for k, r in new.items()
     }
+    # A deposit's previous checks transfer with its identifier. Challenge only new work.
+    lost = old.keys() - new.keys()
+    if lost:
+        deposits = original_aliases(HERE, "deposit_aliases.csv")
+        for alias in lost & deposits.keys():
+            delta[deposits[alias]] -= int(old[alias]["checks"])
     if len(ids) != len(evidence) or Counter(r["record"] for r in evidence) != {
         k: v for k, v in delta.items() if v
     }:

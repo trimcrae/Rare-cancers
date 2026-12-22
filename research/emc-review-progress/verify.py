@@ -25,6 +25,7 @@ from track import (
     apply_materiality,
     attach_flags,
     collect,
+    merge_deposits,
     original_aliases,
     original_groups,
     paired_batch,
@@ -184,7 +185,28 @@ def check_original_alias():
     )
 
 
+def check_deposit():
+    alias = "DOI:10.13140/rg.2.2.12815.25769"
+    key = "10.55920/2771-019x/1036"
+    assert original_aliases(HERE, "deposit_aliases.csv")[alias] == key
+    cat = Catalogue()
+    cat.register({"record": key, "year": "2021"}, original=True)
+    cat.register({"record": alias, "year": "2021"})
+    require_failure(lambda: merge_deposits(cat, {key: alias}))
+    require_failure(lambda: merge_deposits(cat, {alias: "unknown"}))
+    cat.records[alias]["year"] = "2020"
+    require_failure(lambda: merge_deposits(cat, {alias: key}))
+    cat.records[alias]["year"] = "2021"
+    merge_deposits(cat, {alias: key})
+    assert cat.resolve(alias[4:]) == key and set(cat.records) == {key}
+    row = {"status": "Partial", "checks": "8", "origin": "Original"}
+    old = {alias: dict(row, checks="3", origin="Additional"), key: row}
+    require_failure(lambda: compare(old, {key: dict(row, checks="10")}))
+    assert compare(old, {key: dict(row, checks="11")})["merged"] == 1
+
+
 def check_book():
+    check_deposit()
     rows, _ = collect(HERE)
     assert rows == read(HERE / LEDGER)
     # The original screen and the four checks on the later DOI must coexist.

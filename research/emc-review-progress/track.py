@@ -172,11 +172,11 @@ def paired_batch(folder, cat):
         yield key
 
 
-def original_aliases(folder):
-    """Only explicit, direct decisions between frozen inventory keys."""
+def original_aliases(folder, filename="original_aliases.csv"):
+    """Load explicit, direct alias decisions for one registration stage."""
     aliases = {}
     for row in read(
-        folder / "original_aliases.csv",
+        folder / filename,
         "alias",
         "canonical",
         "date",
@@ -190,6 +190,24 @@ def original_aliases(folder):
     if aliases.keys() & set(aliases.values()):
         raise ValueError("Original aliases must point directly to retained records")
     return aliases
+
+
+def merge_deposits(cat, decisions):
+    """Join reviewed later deposits to their originals before resolving evidence."""
+    for alias, target in decisions.items():
+        source = cat.records.get(alias, {})
+        retained = cat.records.get(target, {})
+        if (
+            source.get("origin") != "Additional"
+            or retained.get("origin") != "Original"
+            or not source.get("year")
+            or source["year"] != retained.get("year")
+        ):
+            raise ValueError(f"Check deposit and original for {alias}")
+        for identifier_key, record in cat.aliases.items():
+            if record == alias:
+                cat.aliases[identifier_key] = target
+        del cat.records[alias]
 
 
 def original_groups(analyses, cat, aliases):
@@ -534,6 +552,7 @@ def collect(folder, *, catalogue=None, inventory_only=False):
     for r in read(folder / "candidates.csv", "record", "source", "added"):
         dates.append(date.fromisoformat(r["added"]))
         cat.register(r)
+    merge_deposits(cat, original_aliases(folder, "deposit_aliases.csv"))
     for p in packets:
         amendments = p / "additions" / "titles.csv"
         if amendments.is_file():

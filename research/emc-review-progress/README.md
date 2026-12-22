@@ -4,7 +4,7 @@ title: How far has the EMC literature review progressed?
 kind: memo
 status: live
 date: 2026-12-16
-last_verified: 2026-12-20
+last_verified: 2026-12-22
 purpose: Monitor priority audits, access decisions and gaps while preserving earlier review evidence.
 scope: The original EMC systematic search and subsequent registered reports, including contextual comparisons.
 audience: [maintainers, external reviewers]
@@ -17,15 +17,15 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 383/692 (55.35%) | 677/692 (97.83%) | 101 | 193 | 484 | 85 | 61 |
+| Tier 1 | 384/691 (55.57%) | 673/691 (97.40%) | 100 | 189 | 484 | 85 | 61 |
 | Tier 2 | 25/100 (25.00%) | 95/100 (95.00%) | 13 | 57 | 38 | 4 | 1 |
-| Tiers 1 + 2 | 408/792 (51.52%) | 772/792 (97.47%) | 114 | 250 | 522 | 89 | 62 |
+| Tiers 1 + 2 | 409/791 (51.71%) | 768/791 (97.09%) | 113 | 246 | 522 | 89 | 62 |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 15 | 0 | 15 | 347 | 3 | 33 | 267 |
+| Tier 1 | 18 | 0 | 18 | 347 | 3 | 34 | 268 |
 | Tier 2 | 5 | 0 | 5 | 22 | 0 | 3 | 56 |
-| Tiers 1 + 2 | 20 | 0 | 20 | 369 | 3 | 36 | 323 |
+| Tiers 1 + 2 | 23 | 0 | 23 | 369 | 3 | 37 | 324 |
 
 | OpenAlex top 100 | Ranked | Full text on hand | Text unconfirmed | Of those, access exhausted | Fully audited |
 |---|---:|---:|---:|---:|---:|
@@ -47,6 +47,8 @@ Assignments remain provisional for 270 priority records. Outside the priority co
 
 Review through 2026-12-22. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
+
+**[Packet 81 · All 270 missing priority texts searched](../analyses/2026-12-22-emc-fulltext/README.md)** — One deposited journal PDF completed the original case audit. Three [VIP download leads](../analyses/2026-12-22-emc-fulltext/native.csv) reopen access checks. Use [deposit_aliases.csv](deposit_aliases.csv) only for a reviewed additional deposit of a retained original from the same publication year. The tracker redirects its identifiers before attaching earlier checks. The batch comparison requires the target to retain those checks and counts only new work.
 
 **[December 21 · Decisions for sarcoma teams and treatment developers](../analyses/2026-12-21-emc-decisions/README.md)** — [Brief](../analyses/2026-12-21-emc-decisions/EMC-brief.pdf) · [111 decisions](../analyses/2026-12-21-emc-decisions/EMC-decisions.xlsx). Check trial eligibility, tissue adequacy and the written two-stage rule. The published exposure comparison cannot establish a treatment sequence. Audit grades are unchanged.
 
