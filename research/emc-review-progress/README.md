@@ -17,9 +17,9 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 380/692 (54.91%) | 676/692 (97.69%) | 100 | 196 | 480 | 81 | 58 |
+| Tier 1 | 380/692 (54.91%) | 676/692 (97.69%) | 101 | 195 | 481 | 83 | 59 |
 | Tier 2 | 25/100 (25.00%) | 95/100 (95.00%) | 13 | 57 | 38 | 4 | 1 |
-| Tiers 1 + 2 | 405/792 (51.14%) | 771/792 (97.35%) | 113 | 253 | 518 | 85 | 59 |
+| Tiers 1 + 2 | 405/792 (51.14%) | 771/792 (97.35%) | 114 | 252 | 519 | 87 | 60 |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -35,7 +35,7 @@ audience: [maintainers, external reviewers]
 
 | Consequence for EMC | Groups | In a full audit | Partial only | Distinct records | Fully audited records |
 |---|---:|---:|---:|---:|---:|
-| Major | 111 | 77 | 34 | 85 | 59 |
+| Major | 116 | 79 | 37 | 87 | 60 |
 
 **Available evidence exhausted** counts full audits, partial audits through available evidence and separately verified access closures once each. Unfinished work excludes all three. Only full audits count as fully audited.
 
@@ -45,7 +45,7 @@ Blocked describes scientific uncertainty and can overlap either stopping decisio
 
 Assignments remain provisional for 271 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
 
-Review through 2026-12-21. Coverage and finding counts use independent AI checks. No human review is required or implied.
+Review through 2026-12-22. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
 
 **[December 21 · Decisions for sarcoma teams and treatment developers](../analyses/2026-12-21-emc-decisions/README.md)** — [Brief](../analyses/2026-12-21-emc-decisions/EMC-brief.pdf) · [111 decisions](../analyses/2026-12-21-emc-decisions/EMC-decisions.xlsx). Check trial eligibility, tissue adequacy and the written two-stage rule. The published exposure comparison cannot establish a treatment sequence. Audit grades are unchanged.

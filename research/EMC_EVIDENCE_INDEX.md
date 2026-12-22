@@ -4,7 +4,7 @@ title: EMC research evidence index
 kind: memo
 status: live
 date: 2026-12-13
-last_verified: 2026-12-21
+last_verified: 2026-12-22
 purpose: Connect research decisions to public data, analyses and limitations.
 scope: Dated entries across the EMC program. Older entries retain their original verification scope.
 audience: [external reviewers, maintainers]
@@ -12,9 +12,11 @@ audience: [external reviewers, maintainers]
 
 # EMC research evidence index
 
-The December 10, 2026 snapshot is extended by the December 12–21 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
+The December 10, 2026 snapshot is extended by the December 12–22 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
 
 **[Live EMC review tracker](emc-review-progress/README.md)** — [Amendment 6](analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-6--19-december-2026-1242-utc) puts actionable Tier 1 evidence first, then Tier 2. Historical peripheral work is archived. Verified lack of a free copy removes a report from unfinished work. Track these access decisions separately from full audits and audits through available evidence. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
+
+**[December 22 · Which treatment preceded the intracranial EMC recurrence?](analyses/2026-12-22-emc-intracranial/README.md)** — The [recovered original](https://journals.viamedica.pl/neurologia_neurochirurgia_polska/article/download/60778/45976) places radiation before surgery and ifosfamide after recurrence. The [16-row reconstruction](analyses/2026-12-22-emc-intracranial/zhu.csv) explains how combined treatment became a postoperative comparison. The available observations cannot establish a median of 36 months.
 
 **[December 21 · What did the recovered case report resolve?](analyses/2026-12-21-emc-article-recovery/README.md)** — Both CT panels show pretreatment views. The authors report shrinkage, leave margins unknown and give no formal response rule. [Retrieval log for 15 priority records](analyses/2026-12-21-emc-article-recovery/routes.csv) identifies three restricted Milan deposits with request options.
 
