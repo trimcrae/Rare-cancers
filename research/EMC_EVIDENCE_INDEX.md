@@ -4,7 +4,7 @@ title: EMC research evidence index
 kind: memo
 status: live
 date: 2026-12-13
-last_verified: 2026-12-22
+last_verified: 2026-12-24
 purpose: Connect research decisions to public data, analyses and limitations.
 scope: Dated entries across the EMC program. Older entries retain their original verification scope.
 audience: [external reviewers, maintainers]
@@ -12,9 +12,11 @@ audience: [external reviewers, maintainers]
 
 # EMC research evidence index
 
-The December 10, 2026 snapshot is extended by the December 12–22 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
+The December 10, 2026 snapshot is extended by the December 12–24 analyses. See [additional source checks for the earlier entries](EMC_EVIDENCE_INDEX.sources.json).
 
 **[Live EMC review tracker](emc-review-progress/README.md)** — [Amendment 6](analyses/2026-12-16-emc-systematic/protocol.md#scope-amendment-6--19-december-2026-1242-utc) puts actionable Tier 1 evidence first, then Tier 2. Historical peripheral work is archived. Verified lack of a free copy removes a report from unfinished work. Track these access decisions separately from full audits and audits through available evidence. [Excel workbook](emc-review-progress/EMC-review-progress.xlsx) · [Report list](emc-review-progress/progress.csv)
+
+**[December 24 · Does the radiotherapy evidence rank EMC?](analyses/2026-12-24-emc-radiation/README.md)** — Neither cited paper establishes unusually large benefit for EMC. Keep the evidence for local control distinct from comparisons across sarcomas. [Source comparisons](analyses/2026-12-24-emc-radiation/evidence.csv)
 
 **[December 22 · What did a search for every missing priority EMC paper recover?](analyses/2026-12-22-emc-fulltext/README.md)** — [270 paper searches](analyses/2026-12-22-emc-fulltext/routes.csv), one author-deposited journal copy with both original figures, and [seven Chinese sources](analyses/2026-12-22-emc-fulltext/native.csv). Count the skull-base report once. Three free-download listings reopen access checks.
 

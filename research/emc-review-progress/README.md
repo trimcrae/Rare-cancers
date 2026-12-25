@@ -4,7 +4,7 @@ title: How far has the EMC literature review progressed?
 kind: memo
 status: live
 date: 2026-12-16
-last_verified: 2026-12-22
+last_verified: 2026-12-24
 purpose: Monitor priority audits, access decisions and gaps while preserving earlier review evidence.
 scope: The original EMC systematic search and subsequent registered reports, including contextual comparisons.
 audience: [maintainers, external reviewers]
@@ -17,9 +17,9 @@ audience: [maintainers, external reviewers]
 <!-- coverage:start -->
 | Review tier | Fully audited by AI | Available evidence exhausted | Available only | Access exhausted | Full text on hand | Records with Major findings | Of those, fully audited |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Tier 1 | 384/691 (55.57%) | 673/691 (97.40%) | 100 | 189 | 484 | 85 | 61 |
+| Tier 1 | 384/691 (55.57%) | 673/691 (97.40%) | 101 | 188 | 485 | 86 | 61 |
 | Tier 2 | 25/100 (25.00%) | 95/100 (95.00%) | 13 | 57 | 38 | 4 | 1 |
-| Tiers 1 + 2 | 409/791 (51.71%) | 768/791 (97.09%) | 113 | 246 | 522 | 89 | 62 |
+| Tiers 1 + 2 | 409/791 (51.71%) | 768/791 (97.09%) | 114 | 245 | 523 | 90 | 62 |
 
 | Review tier | Unfinished work | With text | Text unconfirmed | Earlier full audits | Complete | Complete with limitations | Blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -35,7 +35,7 @@ audience: [maintainers, external reviewers]
 
 | Consequence for EMC | Groups | In a full audit | Partial only | Distinct records | Fully audited records |
 |---|---:|---:|---:|---:|---:|
-| Major | 118 | 81 | 37 | 89 | 62 |
+| Major | 119 | 81 | 38 | 90 | 62 |
 
 **Available evidence exhausted** counts full audits, partial audits through available evidence and separately verified access closures once each. Unfinished work excludes all three. Only full audits count as fully audited.
 
@@ -45,8 +45,10 @@ Blocked describes scientific uncertainty and can overlap either stopping decisio
 
 Assignments remain provisional for 270 priority records. Outside the priority count, 254 records remain unassigned and 72 are excluded. The inventory preserves earlier work. No peripheral queue is active.
 
-Review through 2026-12-22. Coverage and finding counts use independent AI checks. No human review is required or implied.
+Review through 2026-12-24. Coverage and finding counts use independent AI checks. No human review is required or implied.
 <!-- coverage:end -->
+
+**[Packet 82 · Does EMC benefit unusually strongly from radiotherapy?](../analyses/2026-12-24-emc-radiation/README.md)** — The guideline’s two citations cannot rank EMC. The mixed cohort shows better local control with radiation. Its nine histology groups include no separate EMC estimate. One new Major judgment concerns the guideline only. The full report replaces an access closure with an audit through available evidence.
 
 **[Packet 81 · All 270 missing priority texts searched](../analyses/2026-12-22-emc-fulltext/README.md)** — One deposited journal PDF completed the original case audit. Three [VIP download leads](../analyses/2026-12-22-emc-fulltext/native.csv) reopen access checks. Use [deposit_aliases.csv](deposit_aliases.csv) only for a reviewed additional deposit of a retained original from the same publication year. The tracker redirects its identifiers before attaching earlier checks. The batch comparison requires the target to retain those checks and counts only new work.
 
