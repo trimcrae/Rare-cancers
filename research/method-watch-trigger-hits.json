@@ -500,6 +500,21 @@
    ],
    "signals_recorded": 28,
    "abstracts_fetched": 14
+  },
+  {
+   "date": "2026-12-25",
+   "mode": "scan",
+   "triggers": 32,
+   "queries": 135,
+   "new_hits": 30,
+   "appended": 14,
+   "errors": [
+    "TRG-COFOLD-TERNARY-ASSEMBLY chemrxiv: GET failed after 1 tries: https://chemrxiv.org/engage/chemrxiv/public-api/v1/items?term=ternary&limit=15&sort=PUBLISHED_DATE_DESC :: HTTP Error 403: Forbidden",
+    "TRG-COFOLD-TERNARY-ASSEMBLY chemrxiv: GET failed after 1 tries: https://chemrxiv.org/engage/chemrxiv/public-api/v1/items?term=protac&limit=15&sort=PUBLISHED_DATE_DESC :: HTTP Error 403: Forbidden",
+    "chemrxiv: DROPPED FOR THIS RUN after 3 consecutive failures (last: GET failed after 1 tries: https://chemrxiv.org/engage/chemrxiv/public-api/v1/items?term=ternary&limit=15&sort=PUBLISHED_DATE_DESC :: HTTP Error 403: Forbidden). Every ChemRxiv query below was SKIPPED -- this run's preprint coverage is Europe PMC + arXiv only, and an empty ChemRxiv result is not a reading of absence."
+   ],
+   "signals_recorded": 30,
+   "abstracts_fetched": 14
   }
  ],
  "hits": {
@@ -690,6 +705,16 @@
     "url": "https://europepmc.org/article/PMC/PMC13881379",
     "first_seen": "2026-12-18",
     "duplicate_of_title": true
+   },
+   "PMC13894634": {
+    "id": "PMC13894634",
+    "title": "Reliable prediction of PROTAC-mediated targeted protein degradation via uncertainty quantification",
+    "date": "2026-11-23",
+    "venue": "J Cheminform",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13894634",
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 32
    }
   },
   "TRG-TERNARY-GEN-NO-SITES": {
@@ -857,6 +882,16 @@
     "url": "https://europepmc.org/article/PMC/PMC13793953",
     "first_seen": "2026-12-12",
     "age_days_at_first_seen": 11
+   },
+   "PMC13893062": {
+    "id": "PMC13893062",
+    "title": "The Intersection of Allostery and Induced Proximity through the E3 Ligase Cereblon",
+    "date": "2026-10-26",
+    "venue": "ACS Cent Sci",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13893062",
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 60
    }
   },
   "TRG-FEP-CRYPTIC-POCKET": {
@@ -1981,6 +2016,26 @@
     "url": "https://europepmc.org/article/MED/43183171",
     "first_seen": "2026-12-18",
     "age_days_at_first_seen": 4
+   },
+   "MED/43211161": {
+    "id": "MED/43211161",
+    "title": "Discovery of LCPU-329: A Phthalazinone-Based GSPT1 Molecular Glue Degrader with Superior Oral Bioavailability and Durable Tumor Regression Enabled by MD Guided Scaffold Hopping",
+    "date": "2026-12-18",
+    "venue": "J Med Chem",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43211161",
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 7
+   },
+   "PMC13882717": {
+    "id": "PMC13882717",
+    "title": "The ternary complex structure as a foundation for structure-guided molecular glue design",
+    "date": "2026-12-01",
+    "venue": "Essays Biochem",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13882717",
+    "first_seen": "2026-12-25",
+    "duplicate_of_title": true
    }
   },
   "TRG-VIRTUAL-CELL-NO-LINE": {
@@ -3065,6 +3120,64 @@
     "first_seen": "2026-12-18",
     "age_days_at_first_seen": 4,
     "abstract": "A gene knockdown can leave a recognizable transcriptional signature across cell lines even when different downstream genes respond. Predicting which of these changes will persist in a new cellular context is a central challenge for virtual cells. We developed Macro, a virtual cell model that combines measured responses to the same perturbation in other cell lines with gene-level predictions informed by the recipient cell line's basal expression profile. A separate step calibrates response magnitude. We evaluated Macro using seven screens comprising approximately 10.68 million cells across six human cell lines. On 1,357 Jurkat targets, the gap in perturbation discrimination between models trained on HCT116 alone and on five cell lines narrowed by 93% when both had access to the same prior measurements. Across 310 knockdowns in Jurkat and K562, 47,681 target-readout gene pairs reached the effect threshold in at least one line. Of these, 86.4% reached it in only one line, whereas 0.26% reached it in both lines with opposite signs. Across four equally weighted held-out cell lines, Macro ranked first among nine methods in direction fidelity, significant-gene reach and normalized mean absolute error. On 121 HepG2 targets, multi-source Macro achieved higher direction fidelity than direct transfer from K562 (0.6163 versus 0.3884) but lower perturbation discrimination. In a separate comparison with the measured response fixed for each target, amplitude calibration improved the composite score. Adding the learned prediction under matched calibration yielded no clear additional gain. Distinguishing perturbation identity from downstream effects may help prioritize which responses to verify in disease-relevant cells when evaluating therapeutic targets."
+   },
+   "PMC13892730": {
+    "id": "PMC13892730",
+    "title": "Co\u2010evolving Virtual Cell Models And Perturbation Planners For Alzheimer's Disease Drug Discovery",
+    "date": "2026-12-01",
+    "venue": "Alzheimers Dement",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13892730",
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 24
+   },
+   "arXiv/2612.38866v1": {
+    "id": "arXiv/2612.38866v1",
+    "title": "When Should Gene Semantics Correct Graph-Based Perturbation Predictions?",
+    "date": "2026-12-23",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.38866v1",
+    "is_preprint": true,
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 2,
+    "abstract": "Single-cell perturbation assays measure gene-expression responses to genetic interventions, but their condition space precludes exhaustive measurement. Prediction can therefore prioritize unmeasured conditions. Gene dependencies are naturally represented as graphs: coexpression and functional relations let graph models transfer observed effects, yet sparse training or graph support weakens extrapolation. Pretrained representations provide complementary knowledge, but may perturb reliable graph responses in the current context. Thus, for each unmeasured condition, the model must decide whether semantic information should correct the graph prediction and by how much without observing its response. We propose Graph-grounded Semantic Routing (GSR), a framework for single-cell perturbation prediction. GSR builds a topology-aware graph response, maps frozen text-derived semantics through a zero-initialized translator to a candidate perturbation-track residual, and uses a label-free Evidence Gate for bounded condition-wise admission. To our knowledge, GSR is the first perturbation-prediction framework to make graph-semantic reliability explicit, label-free, and auditable at the condition level. Across six benchmark datasets evaluated with Systema, GSR has the highest three-seed mean 20-DE correlation, with relative gains of up to 67.5% over the strongest non-GSR baseline. Analyses show that reliability varies by condition and that unconditional semantic admission can degrade prediction."
+   },
+   "arXiv/2611.02335v3": {
+    "id": "arXiv/2611.02335v3",
+    "title": "Attribution-based diagnostics for single-cell foundation models",
+    "date": "2026-11-02",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2611.02335v3",
+    "is_preprint": true,
+    "first_seen": "2026-12-25",
+    "duplicate_of_title": true,
+    "abstract": "Single-cell RNA foundation models (scFMs) are increasingly used for in-silico biological discovery, yet predictive performance alone does not reveal whether their decisions rely on biologically meaningful signals or model-specific shortcuts. We systematically investigate post-hoc attribution of downstream predictions across two tasks: cell-type annotation using pretrained Cell2Sentence and scGPT models, and perturbation prediction using scGPT+STATE in a controlled setting. For cell annotation, we use attribution to assess whether predictions rely on established marker genes and how their relevance varies with model architecture, expression rank, and the surrounding cellular context. For perturbation prediction, we compare attribution patterns with known regulatory ground-truth in a synthetic setting to assess what they reveal about the model's learned computations. Across these tasks, attribution reveals biological feature use, contextual interactions, contributions from different input pathways, learning progression, associations with prediction quality, and potential pitfalls that are not fully captured by standard performance metrics. Experiments with complete and limited regulatory knowledge further demonstrate that conclusions drawn from attribution depend strongly on the choice of biological reference, baseline, and null model. Together, these findings highlight the value of attribution as a flexible post-hoc diagnostic for understanding model behavior, identifying potential issues, and informing the development of scFMs."
+   },
+   "arXiv/2612.32901v1": {
+    "id": "arXiv/2612.32901v1",
+    "title": "CLAMP predicts knockdown responses across cell types from gene attributes and prior measurements",
+    "date": "2026-12-20",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.32901v1",
+    "is_preprint": true,
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 5,
+    "abstract": "Predicting cellular responses to genetic perturbations across unseen genes and cell types remains a central challenge in building virtual cells. Here we introduce CLAMP, a multimodal framework integrating molecular priors with recipient basal transcriptomes to enable zero-shot prediction of knockdown responses and progressive calibration as experimental measurements accumulate. We show that resting co-expression is insufficient to resolve intervention direction, whereas learning across held-out gene families nearly doubled zero-shot recovery of sparse responses over linear models while covering poorly annotated targets. Across 3,627 matched target-cell pairs, three cross-cell measurements closed 69% of the precision gap between sequence-only and full inputs, allowing sequence-only predictions to surpass unreferenced eight-source priors. Direct predictions further isolated target-specific signals missed by foundation models and improved combined precision. Across 39,697 candidates from seven external studies, CLAMP enriched top-decile signed precision 2.7-fold, linking biological priors with accumulating measurements to guide perturbation modeling and experimental design."
+   },
+   "arXiv/2612.30162v1": {
+    "id": "arXiv/2612.30162v1",
+    "title": "BioVirtualCellBench: Can LLM agents predict how cells respond to genetic perturbation?",
+    "date": "2026-12-18",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.30162v1",
+    "is_preprint": true,
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 7,
+    "abstract": "Predicting how cells respond to genetic perturbations can guide experimental design and help prioritize interventions, a central goal of recent virtual-cell initiatives. Existing biological agent benchmarks either test wet-lab knowledge through text-based formats (multiple choice, gene lists, or free text) or grant full computational freedom on dry-lab workflows such as sequencing analysis, but none asks an agent with unrestricted code execution to predict quantitative wet-lab outcomes. We introduce BioVirtualCellBench, a benchmark of 100 single-gene and two-gene perturbation tasks drawn from 15 public single-cell datasets across 9 studies, spanning CRISPR interference, CRISPR activation, open reading frame overexpression, and Cas13 RNA knockdown. In each task, an agent works offline inside a Docker container with only unperturbed control cells and a target gene specification, writes its own code, and submits a predicted single-cell expression matrix to an isolated scoring container. Across 11 frontier models evaluated over three runs per task, the top performers (GPT-6 Astra, GPT-6.1 Sol, and HY4) were statistically indistinguishable, reaching a Pearson delta near 0.2, roughly 50% of the distance from the no-change baseline to the mean baseline. Agents generally shifted target genes in the right direction but produced an order of magnitude fewer downstream differentially expressed genes than measured, with their top predicted changes enriched for cell-cycle genes. Attempts to reach restricted resources were widespread, yet container isolation blocked all of them. Cost profiles also diverged sharply: among similarly accurate top models, GPT-6 Astra was the most expensive per token while HY4 and Qwen4-Max ran longest, and several mid-ranking models incurred higher costs while scoring lower."
    }
   },
   "TRG-OLIGO-DELIVERY-TECH": {
@@ -3905,6 +4018,50 @@
     "url": "https://europepmc.org/article/PMC/PMC13876206",
     "first_seen": "2026-12-18",
     "duplicate_of_title": true
+   },
+   "PMC13897508": {
+    "id": "PMC13897508",
+    "title": "The integrated Lei-CNS PBPK-PD model effectively predicts clozapine brain disposition and D&lt;sub&gt;2&lt;/sub&gt; receptor occupancy in humans",
+    "date": "2026-09-09",
+    "venue": "Br J Clin Pharmacol",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13897508",
+    "first_seen": "2026-12-25",
+    "duplicate_of_title": true
+   },
+   "MED/43237655": {
+    "id": "MED/43237655",
+    "title": "Biodistribution of dye-loaded PgP nanoparticles after intranasal and intrathecal administration in a rat moderate traumatic brain injury model",
+    "date": "2026-12-24",
+    "venue": "Neuroreport",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43237655",
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 1
+   },
+   "PPR/PPR1400719": {
+    "id": "PPR/PPR1400719",
+    "title": "[99mTc]Tc- and [188Re]Re-Tetrofosmin Theranostics: Biodistribution and Dose Estimates in an Orthotopic Glioblastoma Multiforme Tumor Mouse Model",
+    "date": "2026-12-22",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1400719",
+    "is_preprint": true,
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 3,
+    "abstract": "Abstract      Background:  [   99m   Tc]Tc-Tetrofosmin ([   99m   Tc]Tc-TF) is a lipophilic cationic radiopharmaceutical routinely used for cardiac and breast cancer imaging. Its physicochemical properties suggest potential for brain tumor imaging, and prior clinical data indicated uptake in glioblastoma multiforme (GBM). Its analogue [   188   Re]Re-tetrofosmin ([   188   Re]Re-TF) may serve as therapeutic twin for a theranostic approach. The aims of this study were to synthesize [   188   Re]Re-TF in a clinical setting, evaluate the biodistribution and dosimetry of [   99m   Tc]Tc- and [   188   Re]Re-TF in a preclinical orthotopic GBM mouse model, and evaluate the potential of [   188   Re]Re-TF for therapy.  Methods:  For [   188   Re]Re-radiolabeling of tetrofosmin, a recently published two-step synthesis was used as starting point. For biokinetic studies, two different GBM cell lines were implanted intracerebrally in 13 female severe combined immunodeficient (SCID) mice. When a suitable tumor size had been reached as shown by MRI, SPECT/CT imaging was performed, and volume of interest (VOI)-based uptake in tumor, brain, liver, kidneys as well as tumor-to-organ ratios (TOR) were calculated. Biodistribution of [   188   Re]Re-TF was assessed in a subset of four animals by organ probe sampling and ex-vivo measurement of tissue-specific activity. Based on this data, organ doses were extrapolated using the cumulated activity and mean beta dose.  Results:  [   188   Re]Re-TF was synthesized with a radiochemical purity\u2009>\u200990%. [   99m   Tc]Tc-TF showed no relevant uptake in healthy brain tissue allowing for delineation of GBM tumors with tumor-to-background ratios (TBR)\u2009>\u20091. Whole-body SPECT/CT however revealed a much higher uptake in liver and kidneys. [   188   Re]Re-TF showed similar initial distribution patterns ex vivo. Although [   188   Re]Re-TF exhibited prolonged blood circulation and improved TOR at 24 h, tumor uptake remained low. Consequently, dosimetry data indicated that therapeutic tumor doses would exceed liver and kidney radiation toxicity thresholds in both mice and scaled human models.  Conclusions:  [   188   Re]Re-TF synthesis was successfully established. While the diagnostic potential for glioblastoma SPECT imaging could be confirmed preclinically, [   188   Re]Re-TF revealed unfavourable whole-body biodistribution patterns resulting in low tumor doses in combination with high doses to kidney and liver as organs at risk limiting its therapeutic applicability."
+   },
+   "PPR/PPR1400351": {
+    "id": "PPR/PPR1400351",
+    "title": "Translational two-pore PBPK model to characterize the whole-body disposition of different-size oligonucleotides",
+    "date": "2026-12-22",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1400351",
+    "is_preprint": true,
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 3,
+    "abstract": "Abstract    Antisense oligonucleotides (ASOs) and N-acetylgalactosamine-conjugated small interfering RNAs (GalNAc-siRNAs) combine rapid plasma clearance with prolonged tissue retention, and their small size (approximately 7\u201315 kDa) places them in a transcapillary transport regime distinct from that of antibodies. We developed a translational two-pore physiologically based pharmacokinetic model for both modalities in mice, rats, non-human primates and humans. The model comprises plasma, lymph node and eleven tissues, a cerebrospinal-fluid substructure for intrathecal ASOs, endosomal trafficking, renal and hepatic binding, and asialoglycoprotein-receptor-mediated hepatic uptake. Paracellular exchange through large and small pores was parameterized a priori from physiology and molecular size; cellular uptake, exocytosis, degradation and binding parameters were fixed to values from a published one-pore analysis of the same datasets, so no parameter was re-estimated. Across 44 study-level comparisons, the predicted area under the concentration\u2013time curve was within two-fold of the observed value in 88.6% (median absolute prediction error 25.6%); 63.3% of 575 individual observations were within two-fold (absolute average fold error 2.04). Small-pore diffusion carried 97.3% and 92.7% of paracellular transport for a 7 kDa ASO and a 15 kDa GalNAc-siRNA, unlike the large-pore convection that dominates for antibodies. Global sensitivity analysis of site-of-action exposure (brain interstitial fluid for the ASO, hepatic endosomes for the siRNA) identified endocytosis and exocytosis rate constants as the main determinants of exposure magnitude (first-order Sobol index up to 0.90), with distinct parameters governing its timing. The platform provides a size-aware, mechanistic basis for interpreting oligonucleotide biodistribution across species; prospective validation against independent data remains necessary."
    }
   },
   "TRG-VECTOR-DELIVERY-SOLID-TUMOUR": {},
@@ -5822,6 +5979,46 @@
     "first_seen": "2026-12-12",
     "age_days_at_first_seen": 3,
     "abstract": "Histidine scanning represents a valuable approach for identifying engineering hotspots within T cell receptors (TCRs) aimed at enhancing TCR activation while minimizing off-target toxicity. Nevertheless, the precise biochemical mechanisms by which histidine mediates specific interactions with peptide-major histocompatibility complexes (pMHC) remain unclear. In this study, we demonstrate that histidine functions as a mechanical regulator that modulates TCR-pMHC mechano-sensitivity through a range of chemically versatile interactions. Specifically, the histidine side chain engages in salt bridges, hydrogen bonds, and \u03c0-\u03c0 interactions with pMHC molecules. Importantly, TCRs bearing histidine mutations continue to require peptide engagement to maintain specificity. Molecular dynamic simulations could predict hotspots for histidine-based mechano-sensitization of TCRs. These findings offer a mechanistic insight into how histidine engineering can enhance the efficacy and specificity of TCR-T cell therapies."
+   },
+   "MED/43241117": {
+    "id": "MED/43241117",
+    "title": "Integrating experimental feedback into deep learning for fusion-derived neoantigen prioritization",
+    "date": "2026-12-24",
+    "venue": "J Immunother Cancer",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43241117",
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 1
+   },
+   "MED/43223636": {
+    "id": "MED/43223636",
+    "title": "Stepwise Binding and Interfacial Dehydration in TCR-pMHC Recognition Revealed by All-Atom Weighted Ensemble Simulations",
+    "date": "2026-12-22",
+    "venue": "J Phys Chem Lett",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43223636",
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 3
+   },
+   "PMC13889024": {
+    "id": "PMC13889024",
+    "title": "Label quality and benchmark design undermine TCR-pMHC model assessment for novel epitopes",
+    "date": "2026-11-01",
+    "venue": "Brief Bioinform",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13889024",
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 54
+   },
+   "PMC13888831": {
+    "id": "PMC13888831",
+    "title": "nf-hlamajority: an automated Nextflow pipeline for consensus HLA genotyping in neoantigen prediction workflows",
+    "date": "2026-11-01",
+    "venue": "Bioinformatics",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13888831",
+    "first_seen": "2026-12-25",
+    "duplicate_of_title": true
    }
   },
   "TRG-NR4A3-DIRECT-MATTER": {
@@ -6405,6 +6602,18 @@
     "url": "https://europepmc.org/article/PMC/PMC13873768",
     "first_seen": "2026-12-18",
     "age_days_at_first_seen": 16
+   },
+   "PPR/PPR1401306": {
+    "id": "PPR/PPR1401306",
+    "title": "Surgical Trajectories After Soft-Tissue Sarcoma Resection According to Radiotherapy Use: A Retrospective Cohort Study Using Sankey Diagrams",
+    "date": "2026-12-23",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1401306",
+    "is_preprint": true,
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 2,
+    "abstract": "Abstract    Introduction  : Radiotherapy reduces the risk of local recurrence after soft-tissue sarcoma (STS) resection but may increase postoperative complications. Data comparing surgical trajectories according to radiotherapy use remain limited. Materials and methods  This retrospective, single-center cohort study included all patients undergoing surgical resection of an extremity or trunk STS at a national reference center between November 2012 and April 2024. Cumulative incidences of reoperation were estimated using the Prentice method, with death as a competing event. Sankey diagrams were used to visualize patient trajectories across successive reoperations. Cox proportional hazards models identified factors associated with reoperation for surgical site infection (SSI). Results  Among 774 patients, 409 (53%) received radiotherapy. Irradiated patients underwent reoperation more frequently than non-irradiated patients (44% vs 39%, P = .047) and had a higher mean cumulative number of interventions (0.9 vs 0.7, P = .051). SSI was the leading cause of first reoperation in irradiated patients (49%), and remained the predominant cause through subsequent reoperations, whereas soft-tissue management predominated in non-irradiated patients (33%). On multivariable analysis, radiotherapy was independently associated with reoperation for SSI (adjusted hazard ratio, 1.63; 95% CI, 1.13\u20132.35; P = .009). Conclusions  Radiotherapy is associated with a distinct postoperative surgical trajectory after STS resection, characterized by a higher likelihood of reoperation, particularly for infectious causes. Sankey diagrams provide a useful tool for visualizing the cumulative surgical burden in this population, supporting informed multidisciplinary decision-making that balances oncologic benefit against postoperative morbidity."
    }
   },
   "TRG-FEM1B-LINKER-BEARING-STRUCTURE": {
@@ -8114,6 +8323,150 @@
     "first_seen": "2026-12-18",
     "duplicate_of_title": true,
     "abstract": "The Autonomous Research Compiler (ARC) compiles 1,388,735 full-text scientific papers into 5,550,692 typed device graphs and runs a physics-verified closed research loop over them. Functional devices such as field-effect sensors, water electrolyzers, batteries, solar cells, and adsorption beds are coupled multi-component assemblies whose literature interleaves multiple devices, controls, and test rigs in prose. Our prior Text-Twin-Translation framework compiled one field-effect sensor template; no existing model or AI agent compiles structured device representations across device classes at corpus scale. Before reading any paper, ARC fixes a schema of 13 device families, 93 device architectures, 231 component roles, and 22 shared physical relations, and its compiler emits only schema-admissible graphs. Over those graphs, an orchestrator allocates compute across six specialist modules, a single universal device twin trained across all 93 architectures ranks component substitutions, and 49 fail-closed physics engines hold sole authority to certify or reject scientific claims. Unlike LLM-only agent workflows, no claim stands without executable physics verification. Across 25 computational co-design problems refereed by physics engines, ARC scores 94.71 against 74.38 and 70.30 for two commercial frontier models equipped with web search and code execution. In all 50 responses, neither frontier model abstained once, even on a negative control whose incomplete physical evidence forbids any claim."
+   },
+   "MED/43224033": {
+    "id": "MED/43224033",
+    "title": "AI and the autonomous future of cancer research labs",
+    "date": "2026-12-01",
+    "venue": "Nat Cancer",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43224033",
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 24
+   },
+   "PMC13891784": {
+    "id": "PMC13891784",
+    "title": "Execution\u2010grounded Ai Scientist For Autonomous Alzheimer's Drug Target Discovery",
+    "date": "2026-12-01",
+    "venue": "Alzheimers Dement",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13891784",
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 24
+   },
+   "PMC13891898": {
+    "id": "PMC13891898",
+    "title": "Neuro\u2010symbolic Ideation Engines For Alzheimer's Therapeutics: Preventing Biological Hallucinations In Autonomous Discovery",
+    "date": "2026-12-01",
+    "venue": "Alzheimers Dement",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13891898",
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 24
+   },
+   "MED/43216870": {
+    "id": "MED/43216870",
+    "title": "FormulaAgent: a model-agnostic self-optimizing agent for autonomous scientific formula discovery",
+    "date": "2026-12-09",
+    "venue": "Sci Bull (Beijing)",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43216870",
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 16
+   },
+   "MED/43212357": {
+    "id": "MED/43212357",
+    "title": "Building trustworthy AI for materials discovery from autonomous laboratories to Z-scores",
+    "date": "2026-12-18",
+    "venue": "Nat Comput Sci",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43212357",
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 7
+   },
+   "MED/43208638": {
+    "id": "MED/43208638",
+    "title": "Closed-loop autonomous molecular discovery &lt;i&gt;via&lt;/i&gt; LLM-orchestrated active learning with property-guided generative model",
+    "date": "2026-12-17",
+    "venue": "RSC Adv",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43208638",
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 8
+   },
+   "arXiv/2612.38572v1": {
+    "id": "arXiv/2612.38572v1",
+    "title": "QEDCheck: Dual Z3 and Lean 4 Cross-Artifact Verification for Autonomous AI Science",
+    "date": "2026-12-23",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.38572v1",
+    "is_preprint": true,
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 2,
+    "abstract": "Autonomous research agents in the US, Japan, and China now write complete papers, codebases, run logs, and biological hypotheses faster than peer reviewers can inspect them. Fake references are mostly gone, yet checking a manuscript alone still misses contradictions against companion code, logs, manifests, and external databases. Neither citation resolvers nor standalone theorem provers look across those boundaries. In this paper we introduce QEDCheck, a verification pipeline that separates untrusted search from deterministic checking. Stage 1 runs static checks, Python AST scans, live registry lookups, and offline sandbox runs across a corpus. Stage 2 turns focal claims into typed contracts verified by Two-Phase Z3 SAT-to-UNSAT scripts and Lean 4.37.1 proofs (10 invariant theorems in QEDCheckCore.lean plus 23 per-dossier certificates with zero sorry and zero custom axioms, including universal code-invariance theorems), all sealed under one Ed25519 root key. We audited 1,233 public AI Scientist bundles from nine systems (39 lab labels) and 270 biological catalog entries (15,638 live queries). Almost all bibliographic citations resolved (99.99% arXiv, 100% PDB). At the same time, 77.6% of bundles shipped no verify hook, only 5.1% (14/276) of eligible bundles ran cleanly offline, and 27.0% of cited UniProtKB entries were inactive. Checking all 26 static math alerts (19 AgentAlphaXiv, 7 Analemma FARS) found 0 true positives; fixing six parser bugs in qedcheck v0.1.2 cut false alerts from 26 to 0 across 118 regression tests. In 124 deeply audited papers, AlphaEvolve held up end-to-end, Analemma FARS had 0 sealed fabrications despite a 3.20/6 human review mean, and 31 Ed25519 dossiers were sealed (23 paper dossiers, 65.2% from 2025-2026 US/China releases, plus 8 bio dossiers). Both qedcheck and all 31 dossiers replay offline without LLM judges."
+   },
+   "arXiv/2612.39806v1": {
+    "id": "arXiv/2612.39806v1",
+    "title": "CellScientist: Grounding Autonomous Scientific Discovery in Biological Knowledge and Data",
+    "date": "2026-12-23",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.39806v1",
+    "is_preprint": true,
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 2,
+    "abstract": "In single-cell and spatial omics, changes in cell composition can obscure shifts in gene expression within cell types. Distinguishing these effects requires comparisons that the available data and sampling design can support. We introduce CellScientist, an autonomous research agent that combines two mechanisms. Scientific Semantic Alignment checks whether the data, unit of inference, statistical estimand, and analysis plan match the research question. Comprehensive Biological Prior Injection draws on ontologies, established workflows, retrieved literature, and tool constraints to guide hypothesis generation and study design. Given a topic brief and a dataset, CellScientist formulates hypotheses, runs analyses with resampling and sensitivity checks, and links manuscript claims to recorded results. A single automated reviewer blinded to system identity rated 300 manuscripts across 20 topics on seven dimensions. For manuscripts generated with the same GPT backbone, CellScientist had a higher mean composite score than OpenScientist on 19 of 20 topics. The mean difference across topics was 0.81 points on a 1-10 scale. The largest differences favored CellScientist in data-conclusion traceability (7.75 vs. 5.73) and reproducibility (6.05 vs. 4.42)."
+   },
+   "arXiv/2612.36359v1": {
+    "id": "arXiv/2612.36359v1",
+    "title": "Measure First: The Noise Floor of an Autonomous Research Loop Dominates Its Accept Rule",
+    "date": "2026-12-22",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.36359v1",
+    "is_preprint": true,
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 3,
+    "abstract": "Autonomous research agents change their code, retrain, evaluate, and keep the change if the score went up. Recent work proposes better statistical tests for this keep-or-discard decision. We argue that the first problem is that nobody measures how noisy the score is, and we measure it in four ways. First, we re-run one production LLM distillation-and-quantization pipeline, unchanged, thirty times in each of sixteen settings (480 runs): run-to-run spread varies 3.7-fold across settings, and the improvement the pipeline's own authors were chasing cannot be distinguished from this noise. Second, we read the source code of 26 systems: sixteen of eighteen deployed agent loops keep a change after a single run, and none enforces a noise estimate in code. Third, we replay eleven decision rules on the measured runs. A five-run Welch t-test reaches 0.180 power at half a standard deviation where the best valid e-process we tried reaches 0.099, and under a true null with unequal variances it averages 0.047 false-accept (nominal 0.05); taking an external noise estimate from three runs breaks the corrected e-process in eleven of sixteen settings. Fourth, we evaluate the same frozen weights 3,627 times on seven NVIDIA GPU models. Scores move in whole questions, two GPUs that are each perfectly repeatable still disagree by twenty, and running inputs one at a time removed the drift in the four cases we tested. Finally, when we replay a hundred decisions, even Welch accepts falsely at least once in about half of loops. We recommend three things. Before trusting any comparison, re-run the unchanged pipeline at least ten times on the hardware the loop will use, to learn how much the score moves on its own. Decide with a test that estimates the noise from the runs themselves, such as a Welch t-test, rather than one handed a noise level from outside. Report a loop's gain only from runs taken after it stops."
+   },
+   "arXiv/2612.30312v1": {
+    "id": "arXiv/2612.30312v1",
+    "title": "Guiding ML Research Agents through Effect Prediction and Observation",
+    "date": "2026-12-18",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.30312v1",
+    "is_preprint": true,
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 7,
+    "abstract": "Autonomous machine-learning research agents optimize models through iterative code modifications, relying on scalar validation scores to guide exploration. A validation score reveals whether performance changed, but not whether the edit achieved its intended effect, leaving agents unable to separate flawed ideas from uncalibrated implementations. We introduce EffectPreconception, a framework that separates the predicted effect of an edit from its performance outcome. Before execution, the agent states an explicit, testable prediction about the observable behavior the edit should induce. When domain decompositions or accumulated observations support it, an outcome relation maps this predicted effect to an expected change in validation score. After execution, EffectPreconception checks the measured effect against the prediction and records the result in a persistent evidence ledger that informs every subsequent proposal, including evidence from discarded candidates. We evaluate EffectPreconception on Autoresearch, MLE-bench Lite, and PostTrainBench. On Autoresearch, it reduces mean best validation bits per byte from 0.9501 to 0.9404 across three runs with Sonnet 5. Applied to MLEvolve, it increases the mean gold-medal rate on MLE-bench Lite from 56.1\\% to 65.2\\% with Opus 5. These results demonstrate that evaluating targeted structural effects alongside validation performance provides substantially better guidance for autonomous research agents than score-only feedback or direct score prediction."
+   },
+   "arXiv/2612.25928v3": {
+    "id": "arXiv/2612.25928v3",
+    "title": "Codar-Bio-Bench: Evaluating Autonomous Agents on Open-Ended Bioinformatics Studies with Evidence-Grounded Multimodal Scoring",
+    "date": "2026-12-16",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.25928v3",
+    "is_preprint": true,
+    "first_seen": "2026-12-25",
+    "duplicate_of_title": true,
+    "abstract": "Open-ended bioinformatics studies admit multiple defensible conclusions. Evaluating an autonomous research agent must go beyond the final answer to ask whether each claim is backed by a reproducible analysis and by figures traceable to the data. We introduce Codar-Bio-Bench, 20 public-data studies across six omics areas and three task families, with inputs from under a megabyte to more than ten gigabytes. Agents run analyses in a sandbox and submit a report, claim index, figures, and source tables. Our four-signal protocol combines research outcome, source-table figure verification, execution process, and resource efficiency, using task-specific rubrics, error caps, evidence tiers, and log-matched quotations. We compare eight agent systems on one base model with eight base models inside Codar, over configurations sharing a reference. Both comparisons show the same pattern: score spreads are similar; reproducibility and figure legibility are the shared bottlenecks; outcome and execution quality are only weakly coupled; and score thresholds disagree with the evidence requirement in both directions. More tokens do not reliably improve research, and strong scores can hide missing validation. By separating answer quality from supporting evidence, Codar-Bio-Bench evaluates not only what agents conclude, but how far their analyses entitle them to go. This separation makes such failures visible and actionable rather than hiding them in a single aggregate score."
+   },
+   "arXiv/2612.34691v2": {
+    "id": "arXiv/2612.34691v2",
+    "title": "LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery and Mechanistic Translation",
+    "date": "2026-12-21",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.34691v2",
+    "is_preprint": true,
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 4,
+    "abstract": "Translating human genetic associations into causal disease genes, functional variants, and mechanistic explanations is central to genomic medicine and drug target discovery. Autonomous AI agents powered by LLMs have advanced across coding, mathematics, and research workflows, yet we lack a rigorous test of whether they can conduct full scientific discovery in human genetics. We introduce LiveGeneBench, an extensible benchmark comprising 71 tasks from experimental and clinical discoveries (2022-2026), together with a 40 GB research environment. Curated from the ongoing literature stream rather than static exams, LiveGeneBench evaluates agents inside a unified sandbox restricting multiomics reference knowledge and literature search to before 2022, supporting local code execution and blinded, anonymized GWAS summary statistics on polygenic diseases. It spans Open-Discovery (Hard), covering genome-wide nomination of novel clinical disease genes, and Perturbation-V2F (Medium), covering coding and noncoding functional variant prioritization with decoupled contrastive mechanism probes. Across both tracks, tasks pair deterministic target ranking with mechanistic verification grounded in agents' own data analyses and admissible literature. Among 16 agent systems spanning frontier and compact open-weight models, the strongest agent (GPT-6.3-Astra) passes only 53.8% of the 65 tasks requiring both accurate predictions and mechanistic explanations, despite supporting evidence in the provided sandbox for most tasks. Temporal splits, closed-book controls, and non-LLM baselines show clear tool gains, yet frontier agents still struggle to prove mechanisms from raw data, reason over noncoding assays, abstain under ambiguity, and avoid unproductive compute loops, while compact or earlier open models (3B-31B active parameters) trail a classical bioinformatics baseline on variant prioritization."
+   },
+   "arXiv/2612.33746v1": {
+    "id": "arXiv/2612.33746v1",
+    "title": "Recursive Autonomous Science through Self-Improving Agent Harnessing",
+    "date": "2026-12-20",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.33746v1",
+    "is_preprint": true,
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 5,
+    "abstract": "Autonomous scientific discovery depends not only on language models but also on the harnesses of prompts, skills, and code that guide experimental design and predictive modeling. These harnesses are mostly hand-engineered. Recent methods evolve harnesses automatically, but only on software and reasoning tasks with cheap, reliable feedback, not on costly, noisy experimental campaigns. We introduce Recursive Autonomous Science (RAS), in which agents improve their own harnesses through closed-loop experimentation. Each campaign is graded on discovery (what the agent measures) and learning (how well its model predicts), and each step edits the planning or modeling part of the harness for the weaker stage. RAS screens edits by replay, simulation, or new runs, keeping an edit only when separate runs confirm its gain. Harness-owned modeling code lets RAS compare predictive models on identical measurements, and an answer guard keeps memorized designs out, so RAS learns procedures rather than answers. On Autonomous Science Bench, RAS raises the resolution rate of GPT-5.6 Luna from 19% to 67% and of Sonnet 5.5 from 19% to 86%, versus 33% and 64% for a flat control with equal steps that edits only the base harness. Luna matches Opus 5.5, and Sonnet 5.5 exceeds Opus 5.5 and GPT-6 Astra, at about one-thirtieth of the frontier agents' cost per run. On an unseen biology campaign, evolved procedures lift both executors from zero to two of six passing runs without further recursion. These results establish a path toward scientific agents that improve through the very process of discovery. Code and evolved harnesses are available at https://ras.open-ssi.org."
    }
   },
   "TRG-POSE-ORIENTATION-CONVERGENCE": {
@@ -10142,6 +10495,26 @@
     "url": "https://europepmc.org/article/MED/43179767",
     "first_seen": "2026-12-18",
     "age_days_at_first_seen": 8
+   },
+   "MED/43212014": {
+    "id": "MED/43212014",
+    "title": "Profiling the CFTR Variant Selectivity and Off-Target Interactions of VX-121",
+    "date": "2026-12-18",
+    "venue": "J Biol Chem",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43212014",
+    "first_seen": "2026-12-25",
+    "duplicate_of_title": true
+   },
+   "MED/43222787": {
+    "id": "MED/43222787",
+    "title": "Off-target molecular pharmacology and structural mechanism of MuSK kinase inhibition by multitargeted TKIs: Unmasking screening blind spots via integrated structural modeling and phenotypic profiling",
+    "date": "2026-11-27",
+    "venue": "Mol Pharmacol",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43222787",
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 28
    }
   },
   "TRG-CONDENSATE-PARTNER-RESOLUTION": {
@@ -10932,6 +11305,16 @@
     "first_seen": "2026-12-18",
     "age_days_at_first_seen": 6,
     "abstract": "DNA sequence encodes not only genetic information but also structural and mechanical information through sequence-dependent variations in duplex geometry and elasticity. These variations give rise to intrinsic curvature, heterogeneous flexibility and sequence-specific responses to mechanical stress that play important roles in genome organisation, protein-DNA interactions and DNA nanotechnology. Existing coarse-grained DNA models generally capture thermodynamics and large-scale mechanics well, but are rarely explicitly designed to reproduce the sequence dependence of DNA shape and elasticity. Here we introduce oxDNA3, a coarse-grained DNA model that incorporates sequence-dependent structure and mechanics into the oxDNA framework. Guided by atomistically informed predictions from cgNA+, experimental measurements and nearest-neighbour thermodynamics, we introduce physically motivated sequence-dependent interactions that generate variations in local geometry and elasticity without imposing target structures through external restraints. The resulting model reproduces sequence-dependent roll, tilt, twist and rise, captures sequence-specific intrinsic curvature and elastic heterogeneity, and yields persistence lengths consistent with experimental measurements while largely retaining the thermodynamic accuracy and computational efficiency of previous oxDNA models. oxDNA3 provides a unified description of DNA thermodynamics, structure and mechanics across multiple length scales, extending the applicability of coarse-grained simulations to problems where sequence-dependent DNA shape and elasticity are central.  PACS numbers   05.10.-a, 45.10.-b, 87.14.gk, 87.15.A-, 87.15.ap"
+   },
+   "MED/43215246": {
+    "id": "MED/43215246",
+    "title": "Development of MARTINI Coarse-Grained Model for HPMCAS and Its Validation through pH-Dependent Polymer-Drug Interactions",
+    "date": "2026-12-19",
+    "venue": "Biomacromolecules",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43215246",
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 6
    }
   },
   "TRG-FUSION-JUNCTION-CLINICAL": {
@@ -11876,6 +12259,26 @@
     "url": "https://europepmc.org/article/MED/43193317",
     "first_seen": "2026-12-18",
     "age_days_at_first_seen": 3
+   },
+   "MED/43239502": {
+    "id": "MED/43239502",
+    "title": "A Trivalent Fusion Subunit Vaccine FanC-FedF-FaeG Provides Efficient Protection Against Infection with Enterotoxigenic &lt;i&gt;Escherichia coli&lt;/i&gt; F4, F5 and F18 in Mice",
+    "date": "2026-11-24",
+    "venue": "Vaccines (Basel)",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43239502",
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 31
+   },
+   "PMC13894791": {
+    "id": "PMC13894791",
+    "title": "Optimizing combinatorial macrophage induced innate immunotherapy against Ewing sarcoma",
+    "date": "2026-10-02",
+    "venue": "J Exp Clin Cancer Res",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13894791",
+    "first_seen": "2026-12-25",
+    "age_days_at_first_seen": 84
    }
   }
  }
