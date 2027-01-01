@@ -72,11 +72,14 @@ as coverage.
 
 **Why it matters.** The cell-line repositories exclude unaffiliated individuals by published policy rather than by price, so no budget reaches this and every confirm-gated row is gated on a person. It is the highest fan-out non-method dependency in the portfolio, and it is about ACCESS rather than capability.
 
-> ⏳ **3 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
+> ⏳ **6 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
 >
 > - `TRG-EMC-FUNCTIONAL-MODEL` · *Model-dependent GD2 upregulation in Ewing sarcoma with the EZH2 inhibitor tazemetostat: Prerequisites for combination with GD2-specific CAR T cells* (PPR, 2026-07-24) — seen 2026-08-08
 > - `TRG-EMC-FUNCTIONAL-MODEL` · *ICAM-1 as a biomarker of efficacy for oncolytic coxsackievirus A21 in patient-derived Ewing sarcoma models* (Mol Ther Oncol, 2026-10-14) — seen 2026-11-20
 > - `TRG-EMC-FUNCTIONAL-MODEL` · *SOX2 promotes proliferation and decreases doxorubicin sensitivity in human Ewing sarcoma cell line A673 via SEMG1 signaling* (Biochem Biophys Res Commun, 2026-12-04) — seen 2026-12-12
+> - `TRG-EMC-FUNCTIONAL-MODEL` · *Ewing Sarcoma PDX Models* (Methods Mol Biol, 2027-01-01) — seen 2027-01-01
+> - `TRG-EMC-FUNCTIONAL-MODEL` · *Using Zebrafish Larvae as a Xenotransplantation Model to Study Ewing Sarcoma* (Methods Mol Biol, 2027-01-01) — seen 2027-01-01
+> - `TRG-EMC-FUNCTIONAL-MODEL` · *Genetically Engineered Mouse Model in Ewing Sarcoma* (Methods Mol Biol, 2027-01-01) — seen 2027-01-01
 
 **What the state assessment rests on:**
 - Repository policies exclude individuals; no collaborator has been secured.
@@ -138,7 +141,7 @@ as coverage.
 
 **Why it matters.** EMC is nearly absent from public functional genomics: one line, no CRISPR data. This is the repository-wide rate-limiter and it is a DATA dependency, not a method one — it fans out across every route whose in-silico half is bounded by a sample size of one.
 
-> ⏳ **12 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
+> ⏳ **13 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
 >
 > - `TRG-SARCOMA-ATRI-RESPONSE-PANEL` · *Elimusertib enhances cytotoxic effects of conventional chemotherapy and sensitizes to radiation in preclinical Ewing sarcoma models* (Sci Rep, 2026-03-27) — seen 2026-08-08
 > - `TRG-EMC-EXPRESSION-DATASET` · *Ki-67 labeling index and HIF-1α expression delineate prognostic heterogeneity within FNCLCC grade 2 soft-tissue sarcoma: a multicenter cohort study* (PPR, 2026-08-31) — seen 2026-09-04
@@ -148,7 +151,7 @@ as coverage.
 > - `TRG-EMC-EXPRESSION-DATASET` · *Clinicopathological Prognostic Factors After Pulmonary Metastasectomy for Bone and Soft-Tissue Sarcoma: A Single-Centre Retrospective-Prospective Cohort Study* (Cancers (Basel), 2026-09-20) — seen 2026-10-02
 > - `TRG-EMC-EXPRESSION-DATASET` · *Machine Learning-Based Recurrence and Survival Prediction in a Large Institutional Upper Extremity Soft Tissue Sarcoma Cohort* (J Surg Oncol, 2026-10-12) — seen 2026-10-23
 > - `TRG-EMC-EXPRESSION-DATASET` · *Clinical outcomes and toxicity after proton- versus photon-based spatially fractionated radiotherapy for soft-tissue sarcoma: a retrospective cohort* (Front Oncol, 2026-10-28) — seen 2026-11-13
-> - …and 4 more
+> - …and 5 more
 
 **What the state assessment rests on:**
 - The weekly scan fired on this trigger with new hits in its most recent run; none has yet been graded as a usable deposit.
@@ -210,7 +213,7 @@ WHAT WATCHES IT INSTEAD: `curves_supplied` in research/modalities/emc-ipd-surviv
 
 **Why it matters.** One co-folder failing is not the class failing: the same harness already recognises a correct ternary when both binding sites are supplied, so the plumbing is not what missed. What is missing is a model benchmarked on the assembly problem itself, and a benchmark discipline that reports inter-chain rather than per-chain accuracy.
 
-> ⏳ **21 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
+> ⏳ **24 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
 >
 > - `TRG-COFOLD-TERNARY-ASSEMBLY` · *Boltz-Perturb: Improving Diversity and Accuracy in Protein-Ligand Co-Folding through Training-Free Conditioning Perturbation* (PPR, 2026-08-05) — seen 2026-08-08
 > - `TRG-COFOLD-TERNARY-ASSEMBLY` · *MG2Act: A Mechanism-Inspired Sequential Attention Framework for Molecular Glue Degradation Prediction* (PPR, 2026-08-13) — seen 2026-08-21
@@ -220,7 +223,7 @@ WHAT WATCHES IT INSTEAD: `curves_supplied` in research/modalities/emc-ipd-surviv
 > - `TRG-COFOLD-TERNARY-ASSEMBLY` · *From prediction to performance: &lt;i&gt;In silico&lt;/i&gt;-supported formulation of amorphous solid dispersions for PROTAC NX-2127* (Int J Pharm X, 2026-09-10) — seen 2026-09-25
 > - `TRG-COFOLD-TERNARY-ASSEMBLY` · *Large-scale prospective evaluation of co-folding across hundreds of Mac1–ligand complexes and three virtual screens* (Elife, 2026-10-16) — seen 2026-10-16
 > - `TRG-TERNARY-GEN-NO-SITES` · *Chemically Induced Proximity for Targeted Protein O-GlcNAcylation* (Acc Chem Res, 2026-10-01) — seen 2026-10-23
-> - …and 13 more
+> - …and 16 more
 
 **What the state assessment rests on:**
 - Open tools now exist for induced-complex prediction and one reaches high inter-chain accuracy WHEN BOTH SITES ARE GIVEN.
@@ -294,7 +297,7 @@ WHAT WATCHES IT INSTEAD: `curves_supplied` in research/modalities/emc-ipd-surviv
 
 **Why it matters.** Two independent site-transfer routes both place the site at zero in regime, and two disjoint scoring functions disagree in orientation at a median far above their centroid separation. So the non-convergence belongs to the system, not to one scoring function — and a single better docking program is therefore not the trigger. Every pose-conditional claim in the program depends on this.
 
-> ⏳ **102 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
+> ⏳ **104 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
 >
 > - `TRG-POSE-ORIENTATION-CONVERGENCE` · *Exploring the neuroprotective mechanism of lumbrokinase against ischemic stroke based on network pharmacology, molecular docking and experimental validation* (J Ethnopharmacol, 2026-06-19) — seen 2026-08-08
 > - `TRG-POSE-ORIENTATION-CONVERGENCE` · *Neuroprotective effects of aqueous extract of Pterocarpus mildbraedii Harms. on some biochemical markers in Alzheimer's disease using an AlCl&lt;sub&gt;3&lt;/sub&gt;-induced rat model: Integrated ADMET, network pharmacology, molecular docking, and in vivo experimental validation* (J Ethnopharmacol, 2026-06-09) — seen 2026-08-08
@@ -304,7 +307,7 @@ WHAT WATCHES IT INSTEAD: `curves_supplied` in research/modalities/emc-ipd-surviv
 > - `TRG-POSE-ORIENTATION-CONVERGENCE` · *Integrative screening of plant volatiles through transient receptor potential channel docking, olfactometry, and field validation in Bemisia tabaci* (Pest Manag Sci, 2026-04-16) — seen 2026-08-08
 > - `TRG-POSE-ORIENTATION-CONVERGENCE` · *Mechanisms of Qing-Shen-Du formula in treating diabetic kidney disease: Integrating network pharmacology, molecular docking, molecular dynamics, transcriptomics, and experimental validation* (J Chromatogr B Analyt Technol Biomed Life Sci, 2026-07-27) — seen 2026-08-08
 > - `TRG-POSE-ORIENTATION-CONVERGENCE` · *[(Bromomethyl)phenyl]methyl-Conjugated Chalcone Derivatives as Potential Lung Cancer Inhibitors: Structure Modification, Molecular Docking, Molecular Dynamics and In Vitro Validation* (Int J Mol Sci, 2026-07-08) — seen 2026-08-08
-> - …and 94 more
+> - …and 96 more
 
 **What the state assessment rests on:**
 - Nothing is currently scanning for this — it was registered as a revival trigger with no corresponding literature query.
@@ -333,7 +336,7 @@ WHAT WATCHES IT INSTEAD: `curves_supplied` in research/modalities/emc-ipd-surviv
 
 **Why it matters.** This is the only watched capability that could flip the program's FOUNDING CONSTRAINT — that no wet lab is available, so every step must be in-silico or publish-to-convince. It would make the wet-lab-gated experiments runnable by this program rather than by a hypothetical collaborator.
 
-> ⏳ **7 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
+> ⏳ **8 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
 >
 > - `TRG-CLOUD-WET-LAB` · *When Brownian Motion Meets Clinical Laboratory Automation: A DLS-Inspired Autocorrelation Function for Characterizing Workflow Performance in Sample Processing* (Diagnostics (Basel), 2026-07-07) — seen 2026-09-04
 > - `TRG-CLOUD-WET-LAB` · *Rapid Centrifugation for Coagulation Testing: A Multianalyzer Validation Study Harmonizing Preanalytical Protocols for Total Laboratory Automation* (Int J Lab Hematol, 2026-06-26) — seen 2026-09-18
@@ -342,6 +345,7 @@ WHAT WATCHES IT INSTEAD: `curves_supplied` in research/modalities/emc-ipd-surviv
 > - `TRG-CLOUD-WET-LAB` · *Impact of total laboratory automation and analyzer integration on D-dimer turnaround time: a real-world experience from a university hospital* (Res Pract Thromb Haemost, 2026-10-13) — seen 2026-11-27
 > - `TRG-CLOUD-WET-LAB` · *Rapid Validation of AI-designed Drugs via 384-channel Parallel Kinetic Analysis in an Autonomous Laboratory* (PPR, 2026-11-29) — seen 2026-12-04
 > - `TRG-CLOUD-WET-LAB` · *Detecting microplate batch effects during closed-loop experiments in AI self-driving laboratories* (arXiv, 2026-12-17) — seen 2026-12-18
+> - `TRG-CLOUD-WET-LAB` · *Changes in laboratory turnaround times following the implementation of total laboratory automation: a multi-specimen analysis of bacteriology cultures from a centralized network* (Front Cell Infect Microbiol, 2026-12-16) — seen 2027-01-01
 
 **What the state assessment rests on:**
 - Cloud-lab services exist commercially.
@@ -412,7 +416,7 @@ WHAT WATCHES IT INSTEAD: `curves_supplied` in research/modalities/emc-ipd-surviv
 
 **Why it matters.** It would let the fusion-dependence question — the make-or-break premise beneath the degrader and the oligonucleotide routes alike — be asked without an EMC cell line. That is the one question this program currently delegates entirely.
 
-> ⏳ **60 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
+> ⏳ **66 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
 >
 > - `TRG-VIRTUAL-CELL-NO-LINE` · *SLIM: A small linear model with STRING embeddings for single-cell genetic perturbation prediction* (PPR, 2026-08-07) — seen 2026-08-08
 > - `TRG-VIRTUAL-CELL-NO-LINE` · *Multimodal physical evidence uncovers interpretable gene regulatory networks for perturbation prediction* (PPR, 2026-06-07) — seen 2026-08-08
@@ -422,7 +426,7 @@ WHAT WATCHES IT INSTEAD: `curves_supplied` in research/modalities/emc-ipd-surviv
 > - `TRG-VIRTUAL-CELL-NO-LINE` · *LLM-Guided Retrieval for Prediction of Molecular Perturbation Responses* (arXiv, 2026-08-03) — seen 2026-08-08
 > - `TRG-VIRTUAL-CELL-NO-LINE` · *Response Magnitude as a Dominant Signal for Held-Out CRISPRi Perturbation Effect Prediction* (arXiv, 2026-07-31) — seen 2026-08-08
 > - `TRG-VIRTUAL-CELL-NO-LINE` · *Control-Anchored Residual Flow Matching Conditioned on Gene Geometry for Virtual Cell Perturbation Modeling* (arXiv, 2026-08-07) — seen 2026-08-14
-> - …and 52 more
+> - …and 58 more
 
 **What the state assessment rests on:**
 - Perturbation-prediction models exist and are improving; held-out phenotype prediction in an untrained rare cell type is not demonstrated.
@@ -540,7 +544,7 @@ WHAT WATCHES IT INSTEAD: `curves_supplied` in research/modalities/emc-ipd-surviv
 
 **Why it matters.** A glue has no linker, so it has no covalent axis and no designed exit vector — it removes several of this program's hardest sub-problems at once. It is also the modality most likely to arrive from someone else's screen rather than from this program's design, which is why it is watched rather than built.
 
-> ⏳ **24 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
+> ⏳ **25 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
 >
 > - `TRG-GLUE-PROSPECTIVE-DESIGN` · *Discovery of molecular glue degrader for treatment of IMiDs-resistant multiple myeloma based on GLUT-mediated tumor targeting strategy* (Bioorg Chem, 2026-07-28) — seen 2026-08-08
 > - `TRG-GLUE-PROSPECTIVE-DESIGN` · *Discovery of CDK4-selective molecular glue degraders by high-throughput proteomics* (PPR, 2026-06-22) — seen 2026-08-08
@@ -550,7 +554,7 @@ WHAT WATCHES IT INSTEAD: `curves_supplied` in research/modalities/emc-ipd-surviv
 > - `TRG-GLUE-PROSPECTIVE-DESIGN` · *Direct-to-Biology Strategy Accelerates CRBN-Targeting Molecular Glue Degrader Discovery* (PPR, 2026-09-08) — seen 2026-09-11
 > - `TRG-GLUE-PROSPECTIVE-DESIGN` · *Discovery of a molecular glue inhibitor that stabilises a non-productive Kalirin-Rac1 complex* (PPR, 2026-09-11) — seen 2026-09-18
 > - `TRG-GLUE-PROSPECTIVE-DESIGN` · *A scalable, high-throughput glue perturbation screening platform for molecular glue discovery* (iScience, 2026-09-19) — seen 2026-10-09
-> - …and 16 more
+> - …and 17 more
 
 **What the state assessment rests on:**
 - Generative interface-design methods are advancing; none is demonstrated prospectively on an out-of-training neosubstrate interface.
@@ -745,7 +749,7 @@ WHAT WATCHES IT INSTEAD: `curves_supplied` in research/modalities/emc-ipd-surviv
 
 **Why it matters.** The three antigen routes are parked on TECH-JUNCTION-PMHC, which is a TOOL: a predictor or a discovery platform. This row is the other half of the same bet and it is not the same question. A tool would let this program COMPUTE something it currently cannot; a human readout moves the PRIOR on whether immunising against a fusion junction does anything in a person, and moves it supplying no method at all. Keeping them in one row would mean a clinical result could be read as progress on a predictor, or a predictor as evidence that the class works — the two substitutions this register exists to prevent.
 
-> ⏳ **81 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
+> ⏳ **82 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
 >
 > - `TRG-FUSION-JUNCTION-CLINICAL` · *Development of an oral Lactobacillus casei-based recombinant vaccine expressing GCRV-II multi-epitope fusion protein and its protective efficacy against grass carp hemorrhagic disease* (Fish Shellfish Immunol, 2026-08-04) — seen 2026-09-04
 > - `TRG-FUSION-JUNCTION-CLINICAL` · *Publisher Correction: Adjuvant personalized multivalent neoantigen DNA vaccination for MGMT unmethylated glioblastoma: a phase 1 trial* (Nat Cancer, 2026-09-01) — seen 2026-09-04
@@ -755,7 +759,7 @@ WHAT WATCHES IT INSTEAD: `curves_supplied` in research/modalities/emc-ipd-surviv
 > - `TRG-FUSION-JUNCTION-CLINICAL` · *A novel bivalent neoantigen vaccine based on mRNA-loaded lipid nanoparticles eradicates hepatocellular carcinoma in mice* (J Control Release, 2026-07-13) — seen 2026-09-04
 > - `TRG-FUSION-JUNCTION-CLINICAL` · *Targeting vaccine fusion proteins to APCs increases immunogenicity of adenoviral and mRNA-LNP vaccines* (Mol Ther, 2026-06-26) — seen 2026-09-04
 > - `TRG-FUSION-JUNCTION-CLINICAL` · *Neoantigen-based multi-epitope vaccine designing against glioblastoma using reverse vaccinology and immunoinformatic approaches* (Int Immunopharmacol, 2026-06-12) — seen 2026-09-04
-> - …and 73 more
+> - …and 74 more
 
 **What the state assessment rests on:**
 - WHICH HALF LANDED: that a shared, off-the-shelf multi-peptide vaccine spanning a fusion breakpoint can be built, given, and raise durable junction-specific T-cell responses in a human. PMID 42570981 — type 1 EWSR1-FLI1, de novo polyfunctional CD4+ responses against all four fusion-derived peptides, first detectable by month 7 and persisting beyond two years.
@@ -897,7 +901,7 @@ WHAT WATCHES IT INSTEAD: `curves_supplied` in research/modalities/emc-ipd-surviv
 
 **Why it matters.** This program is one person with no bench, and its binding constraint after money is attention. An agent that can hold a long thread would change what a solo program can attempt rather than merely how fast it goes. It is also the dependency this repository is best placed to notice arriving, because it is already operated this way.
 
-> ⏳ **146 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
+> ⏳ **148 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
 >
 > - `TRG-AUTONOMOUS-RESEARCH-AGENT` · *Autonomous biomedical research with an artificial intelligence agent* (Science, 2026-07-09) — seen 2026-08-08
 > - `TRG-AUTONOMOUS-RESEARCH-AGENT` · *A Modular and Affordable Self-Driving Laboratory for Vision-Guided Optimization of Metal Electrodeposition* (ACS Appl Mater Interfaces, 2026-06-30) — seen 2026-08-08
@@ -907,7 +911,7 @@ WHAT WATCHES IT INSTEAD: `curves_supplied` in research/modalities/emc-ipd-surviv
 > - `TRG-AUTONOMOUS-RESEARCH-AGENT` · *Research on Reinforcement Learning-Based Autonomous Navigation and Obstacle Avoidance Methods for AGVs in Unknown Hospital Environments* (Sensors (Basel), 2026-05-29) — seen 2026-08-08
 > - `TRG-AUTONOMOUS-RESEARCH-AGENT` · *From Experimental Planning to Autonomous Discovery: The Changing Role of Design of Experiments in Nanotechnology* (Chimia (Aarau), 2026-05-27) — seen 2026-08-08
 > - `TRG-AUTONOMOUS-RESEARCH-AGENT` · *Toward Intelligent Sensing Systems: Non-Equilibrium Materials as Platforms for AI-Enabled Autonomous Discovery* (Sensors (Basel), 2026-05-12) — seen 2026-08-08
-> - …and 138 more
+> - …and 140 more
 
 **What the state assessment rests on:**
 - Agents already execute this repository's compute lanes, monitoring and document generation.
@@ -967,7 +971,7 @@ WHAT WATCHES IT INSTEAD: `curves_supplied` in research/modalities/emc-ipd-surviv
 
 **Why it matters.** One closed route turns entirely on a single measured biological fact about this receptor, so only a contradicting primary measurement of that same fact reopens it. No method advance does — which is exactly why it is registered as a measurement dependency and not a capability one.
 
-> ⏳ **14 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
+> ⏳ **15 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
 >
 > - `TRG-NR4A3-DIRECT-MATTER` · *NR4A3 knockdown ameliorates metabolic dysfunction-associated steatotic liver disease through ATF3 transcriptional repression* (PPR, 2026-06-30) — seen 2026-08-08
 > - `TRG-NR4A3-DIRECT-MATTER` · *Nr4a3 Deficiency Disrupts MEK1-ERK1/2-Drp1 Signaling, Driving Adiposity and Glucose Intolerance in Male Mice* (Am J Physiol Endocrinol Metab, 2026-08-09) — seen 2026-08-14
@@ -977,7 +981,7 @@ WHAT WATCHES IT INSTEAD: `curves_supplied` in research/modalities/emc-ipd-surviv
 > - `TRG-NR4A3-DIRECT-MATTER` · *Role of nuclear receptor NR4A2 in prolactin secretion by female rat lactotrophs* (J Endocrinol, 2026-09-07) — seen 2026-09-11
 > - `TRG-NR4A3-DIRECT-MATTER` · *Fixed-panel tissue RNA prioritization in extraskeletal myxoid chondrosarcoma: CSPG4 evidence across cohorts with comparator and sequencing-year limits* (PPR, 2026-09-09) — seen 2026-09-11
 > - `TRG-NR4A3-DIRECT-MATTER` · *Computational Design and Parent Transcript Liabilities of NR4A3 Fusion Junction Gapmers in Extraskeletal Myxoid Chondrosarcoma* (PPR, 2026-09-15) — seen 2026-09-18
-> - …and 6 more
+> - …and 7 more
 
 **What the state assessment rests on:**
 - The published negative stands unchallenged.
@@ -1006,7 +1010,7 @@ WHAT WATCHES IT INSTEAD: `curves_supplied` in research/modalities/emc-ipd-surviv
 
 **Why it matters.** The junction oligonucleotide's predicted specificity currently rests on a deliberately conservative heuristic, and its potency ranking on a local-fold proxy. A calibrated model would let both be re-graded on evidence rather than on caution — which could move the route in either direction, and that is the point.
 
-> ⏳ **52 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
+> ⏳ **57 UNGRADED SCAN SIGNAL(S) — read and grade these.** The weekly scan matched them on this dependency's own queries. ⚠ **They are unvalidated leads, machine-matched on a title and not read** — the scan deliberately cannot change `current_state`, so nothing below reflects them yet.
 >
 > - `TRG-ASO-EFFICACY-ACCESSIBILITY` · *Sequence determinants of efficient exon 44 skipping in Duchenne muscular dystrophy define design principles for steric-blocking antisense oligonucleotides* (PPR, 2026-07-01) — seen 2026-08-08
 > - `TRG-ASO-EFFICACY-ACCESSIBILITY` · *FENNEC: Fine-Tuned Ensemble Neural Networks Accelerate Chemically Modified siRNA Design and Screening* (PPR, 2026-06-14) — seen 2026-08-08
@@ -1016,7 +1020,7 @@ WHAT WATCHES IT INSTEAD: `curves_supplied` in research/modalities/emc-ipd-surviv
 > - `TRG-ASO-EFFICACY-ACCESSIBILITY` · *Systemic delivery of cationic liposome-mediated siRNA EGFR enhances therapeutic efficacy in a human colorectal cancer model* (PPR, 2026-03-31) — seen 2026-08-08
 > - `TRG-ASO-EFFICACY-ACCESSIBILITY` · *A generative-AI framework for target-Specific MicroRNAs towards RNAi-based drug design* (PPR, 2026-05-11) — seen 2026-08-08
 > - `TRG-ASO-OFFTARGET-PREDICTOR` · *ASOCompass: Context- and Chemistry-Aware Activity Prediction for Transferable Antisense Oligonucleotide Screening* (PPR, 2026-08-07) — seen 2026-08-14
-> - …and 44 more
+> - …and 49 more
 
 **What the state assessment rests on:**
 - No calibrated cleavage-activity predictor is established for this design class.

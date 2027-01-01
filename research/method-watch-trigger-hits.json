@@ -515,6 +515,21 @@
    ],
    "signals_recorded": 30,
    "abstracts_fetched": 14
+  },
+  {
+   "date": "2027-01-01",
+   "mode": "scan",
+   "triggers": 32,
+   "queries": 135,
+   "new_hits": 26,
+   "appended": 18,
+   "errors": [
+    "TRG-COFOLD-TERNARY-ASSEMBLY chemrxiv: GET failed after 1 tries: https://chemrxiv.org/engage/chemrxiv/public-api/v1/items?term=ternary&limit=15&sort=PUBLISHED_DATE_DESC :: HTTP Error 403: Forbidden",
+    "TRG-COFOLD-TERNARY-ASSEMBLY chemrxiv: GET failed after 1 tries: https://chemrxiv.org/engage/chemrxiv/public-api/v1/items?term=protac&limit=15&sort=PUBLISHED_DATE_DESC :: HTTP Error 403: Forbidden",
+    "chemrxiv: DROPPED FOR THIS RUN after 3 consecutive failures (last: GET failed after 1 tries: https://chemrxiv.org/engage/chemrxiv/public-api/v1/items?term=ternary&limit=15&sort=PUBLISHED_DATE_DESC :: HTTP Error 403: Forbidden). Every ChemRxiv query below was SKIPPED -- this run's preprint coverage is Europe PMC + arXiv only, and an empty ChemRxiv result is not a reading of absence."
+   ],
+   "signals_recorded": 26,
+   "abstracts_fetched": 16
   }
  ],
  "hits": {
@@ -715,6 +730,30 @@
     "url": "https://europepmc.org/article/PMC/PMC13894634",
     "first_seen": "2026-12-25",
     "age_days_at_first_seen": 32
+   },
+   "PPR/PPR1406701": {
+    "id": "PPR/PPR1406701",
+    "title": "TRIAD: consensus-guided geometric deep learning for PROTAC ternary complex prediction",
+    "date": "2026-12-22",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1406701",
+    "is_preprint": true,
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 10,
+    "abstract": "Motivation   PROTAC-induced ternary complex formation is a critical step in targeted protein degradation, providing a structural basis for degradation efficiency and selectivity. Accurate prediction of ternary complex structures is essential for understanding PROTAC-mediated molecular interactions and guiding rational degrader design. However, existing prediction methods remain limited in generating native-like protein-protein arrangements and reliably identifying high-quality structures from sampled conformations.  Results   In this study, we present TRIAD, a geometric deep learning framework designed to predict PROTAC-induced ternary complex structures. By integrating ternary equivariant graph encoding and interface-aware structural refinement, TRIAD jointly models protein-ligand and protein-protein interactions to reconstruct ternary complex architectures. TRIAD outperforms existing predictors in generating high-quality candidate structures, while its training-free geometric consensus strategy improves the mean top-1 DockQ from 0.267 to 0.458 compared with confidence-based ranking. Moreover, TRIAD provides structural insights into PROTAC-mediated ternary complex formation by revealing the interplay between buried surface area, steric compatibility and linker-dependent conformational viability. We further demonstrate its applicability to cancer-relevant SMARCA2 degraders and its potential to characterise differences in degradation activity across a series of BTK-targeting PROTACs. Together, TRIAD offers a computational framework for accurate ternary complex prediction and ensemble-based structural characterisation, facilitating structure-guided PROTAC design and optimisation.  Availability and implementation   TRIAD is available at  https://github.com/orgs/ABILiLab/TRIAD for academic purposes."
+   },
+   "PPR/PPR1406456": {
+    "id": "PPR/PPR1406456",
+    "title": "Decoupling Coverage, Selection, and Ligand Placement in Open-Source Biomolecular Co-Folding of Molecular Glue Ternary Complexes",
+    "date": "2026-12-30",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1406456",
+    "is_preprint": true,
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 2,
+    "abstract": "A top-ranked co-folding prediction can fail because the model never samples the correct protein interface, ranks it poorly or misplaces the ligand. We separated these outcomes in a retrospective benchmark of five open-source checkpoints on 105 ternary complexes. Among 33 molecular glues released after all five structural training cutoffs, pools of 30 predictions recovered 22 interfaces. After accounting for incomplete references, 14 pools contained a pose with both a correct interface and a target-facing ligand RMSD below 2.0 \u00c5. For six non-classical, non-covalent glues without sequence, topology or swap-donor overlap with the reranker training panel, only one pool contained a correct interface. Chai-1 had the highest family-averaged success rate among default selectors (33.78%, 11/33 hits). A frozen counterfactual reranker selected 7/33 hits (13.99%). Boltz-2 accounted for 21 of 25 high-confidence interface errors in which the native ligand conferred little or no confidence advantage over decoys. In ten DDB1\u2013CDK12 complexes, including Cyclin K increased Boltz-2 interface recovery from zero to six despite lower confidence. Restrained minimization reduced steric clashes but corrected only 1 of 76 misplaced ligands at initially correct interfaces and moved 7 of 189 initially accurate ligands to \u2265 2.0 \u00c5. These results distinguish failures that ranking can address from those that require different inputs or better sampling."
    }
   },
   "TRG-TERNARY-GEN-NO-SITES": {
@@ -892,6 +931,18 @@
     "url": "https://europepmc.org/article/PMC/PMC13893062",
     "first_seen": "2026-12-25",
     "age_days_at_first_seen": 60
+   },
+   "PPR/PPR1405866": {
+    "id": "PPR/PPR1405866",
+    "title": "Reversible and covalent Bromo-dTAG heterodimerizers for chemical genetic exploration of induced proximity concepts",
+    "date": "2026-12-28",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1405866",
+    "is_preprint": true,
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 4,
+    "abstract": "Chemical induced proximity (CIP) is now an integral part of the chemical biology repertoire. When testing new CIP hypotheses, it is rarely clear at the outset which heterodimerizer design will productively recruit the proteins of interest, and this uncertainty stalls early proof-of-concept work. To address this, we generated a structurally diverse set of heterodimerizers targeting BromoTag, BromoCatch and dTAG recruitment tags, and profiled them head-to-head across a battery of biophysical and cellular assays. These compounds induce ternary complexes between tagged fusion proteins in mammalian cells and in the protozoan parasite Leishmania donovani, extending CIP to a system where genetic tools are limited. Many are also functionally active, driving targeted dephosphorylation of the transcription factor TFEB, with the extent of dephosphorylation and its phospho-site specificity depending on which phosphatase is recruited. Notably, using the BromoTag and BromoCatch tags interchangeably, we show that covalent recruitment of a single partner markedly enhances ternary complex formation in vitro and in cells. Guided by the combined dataset, we then nominated three compounds, named as BDPIC, BDPIC-Ar and BCPIC, to represent an essential toolkit and starting point for the community to test future CIP concepts."
    }
   },
   "TRG-FEP-CRYPTIC-POCKET": {
@@ -2036,6 +2087,28 @@
     "url": "https://europepmc.org/article/PMC/PMC13882717",
     "first_seen": "2026-12-25",
     "duplicate_of_title": true
+   },
+   "PMC13926140": {
+    "id": "PMC13926140",
+    "title": "Correction to \"Biophysical Modeling Elucidates Mechanistic Principles for Rational Molecular Glue Design\"",
+    "date": "2026-12-01",
+    "venue": "J Chem Inf Model",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13926140",
+    "first_seen": "2027-01-01",
+    "duplicate_of_title": true
+   },
+   "PPR/PPR1406611": {
+    "id": "PPR/PPR1406611",
+    "title": "Weak ligase-substrate complexes as templates for molecular glue discovery",
+    "date": "2026-12-23",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1406611",
+    "is_preprint": true,
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 9,
+    "abstract": "Molecular glue degraders induce proximity between target proteins and E3 ubiquitin ligases, yet their discovery remains largely empirical. Identifying compatible protein pairs and potential glue-binding sites without prior ligand information remains challenging. Here, we describe a structure-first strategy for molecular glue discovery based on identifying ligandable pockets within pre-existing protein-protein interfaces. We applied this approach to the interaction between the CRL4  DCAF15 ubiquitin ligase and its substrate RBM39. Using cryo-electron microscopy, we determined structures of apo CRL4  DCAF15 and its unliganded complex with RBM39 at 2.96 and 3.08 \u00c5 resolution, respectively. Mild chemical crosslinking enabled structural characterisation of this weak and conformationally heterogeneous complex. Molecular dynamics simulations and pocket analysis identified a ligandable pocket at the DCAF15-RBM39 interface, which was targeted by virtual screening. Experimental evaluation of 149 selected compounds using a TR-FRET recruitment assay recovered E7820, a known RBM39-recruiting molecular glue. We also identified BZ-1, a chemically distinct compound with a weak, concentration-dependent TR-FRET response consistent with RBM39 recruitment. These findings demonstrate that an experimentally determined compound-free ligase-substrate complex can provide a template for molecular glue screening."
    }
   },
   "TRG-VIRTUAL-CELL-NO-LINE": {
@@ -3178,6 +3251,78 @@
     "first_seen": "2026-12-25",
     "age_days_at_first_seen": 7,
     "abstract": "Predicting how cells respond to genetic perturbations can guide experimental design and help prioritize interventions, a central goal of recent virtual-cell initiatives. Existing biological agent benchmarks either test wet-lab knowledge through text-based formats (multiple choice, gene lists, or free text) or grant full computational freedom on dry-lab workflows such as sequencing analysis, but none asks an agent with unrestricted code execution to predict quantitative wet-lab outcomes. We introduce BioVirtualCellBench, a benchmark of 100 single-gene and two-gene perturbation tasks drawn from 15 public single-cell datasets across 9 studies, spanning CRISPR interference, CRISPR activation, open reading frame overexpression, and Cas13 RNA knockdown. In each task, an agent works offline inside a Docker container with only unperturbed control cells and a target gene specification, writes its own code, and submits a predicted single-cell expression matrix to an isolated scoring container. Across 11 frontier models evaluated over three runs per task, the top performers (GPT-6 Astra, GPT-6.1 Sol, and HY4) were statistically indistinguishable, reaching a Pearson delta near 0.2, roughly 50% of the distance from the no-change baseline to the mean baseline. Agents generally shifted target genes in the right direction but produced an order of magnitude fewer downstream differentially expressed genes than measured, with their top predicted changes enriched for cell-cycle genes. Attempts to reach restricted resources were widespread, yet container isolation blocked all of them. Cost profiles also diverged sharply: among similarly accurate top models, GPT-6 Astra was the most expensive per token while HY4 and Qwen4-Max ran longest, and several mid-ranking models incurred higher costs while scoring lower."
+   },
+   "PPR/PPR1407036": {
+    "id": "PPR/PPR1407036",
+    "title": "Action-conditioned cell state transitions for generalisable perturbation prediction with ALTeR",
+    "date": "2026-12-31",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1407036",
+    "is_preprint": true,
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 1,
+    "abstract": "Predicting cellular responses beyond experimentally measured conditions remains a central challenge for virtual cell modelling. We developed Action-conditioned Latent Transitions enhanced by Retrieval (ALTeR), a one-step world model that predicts how perturbations alter a cell population's basal state. ALTeR combines a shared cell-state prediction learned through JEPA-style embedding alignment with retrieved experimental responses weighted separately for each gene. With both cell lines and perturbations held out, ALTeR captured coordinated changes in gene programmes following genetic perturbations and ranked drug-responsive genes with a mean average precision of 0.564. In a post hoc analysis of a held-out genetic study, ALTeR's top quartile was enriched 2.27-fold for targets whose effects varied most across cell lines. We screened virtual cells for suppressors of a five-gene proliferation programme observed in breast tumours during endocrine therapy. Combined drug and target-gene predictions ranked 4EGI-1 first among 81 compounds in both MCF-7 and T-47D cells."
+   },
+   "PPR/PPR1406313": {
+    "id": "PPR/PPR1406313",
+    "title": "Why Summary-Statistic-Based Models Lead in Perturbation Prediction: Data Heterogeneity and Cross-Context Similarity",
+    "date": "2026-12-29",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1406313",
+    "is_preprint": true,
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 3,
+    "abstract": "Predicting cellular responses to perturbations across diverse cellular contexts is a central goal of AI virtual cell modelling. Scaling training data and model capacity is expected to help these models capture underlying regulatory mechanisms. However, the models that currently lead perturbation-prediction benchmarks and the Virtual Cell Challenge follow a different strategy, taking summary statistics of measured responses in other cellular contexts, namely pseudobulk expression changes and differential-expression statistics, directly as inputs. To examine the basis of this advantage, we analysed the heterogeneity and the similarity of the data, and what these models learn from them. Perturbations measured on different sequencing platforms shared few differentially expressed genes within the same cell line (mean Jaccard index < 0.1), and cross-platform data reduced predictive performance when introduced at either evaluation or training. Decomposing responses in held-out cell lines showed that existing models recover the component shared across cell lines well (r up to 0.95) but predict the cell-line-specific residual poorly (partial correlation \u2264 0.18). When both cell lines and perturbations were unseen, a similarity-based transfer method with eight learnable parameters matched state-of-the-art models across 13 evaluation metrics. Together, these findings suggest that similarities in perturbation responses across cellular contexts can largely account for high benchmark performance on current leading models, whereas data heterogeneity and batch effect may constrain the learning of context-specific effects. Advancing virtual cell models beyond this limitation require more consistent perturbation measurements and the integration of multimodal biological information."
+   },
+   "PPR/PPR1405712": {
+    "id": "PPR/PPR1405712",
+    "title": "Calibrated Shrinkage Pooling and Transfer Boundaries for Zero-Shot CRISPRi Perturbation Prediction",
+    "date": "2026-12-28",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1405712",
+    "is_preprint": true,
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 4,
+    "abstract": "Profiling every human cell type with genome-scale CRISPR interference (CRISPRi) is costly and slow. Predicting knockdown responses zero-shot from existing screens could accelerate perturbation studies, yet what drives transfer accuracy remains unclear. We developed calibrated shrinkage pooling (CPOOL), keeping a shared cross-target mean while down-weighting cross-study noise, and Tether (Tether-v1/v2), extending CPOOL with a compact per-gene neural network. After leave-study-out cross-validation on 15 public CRISPRi screens, we evaluated profiled targets in two pre-registered blind tests: smooth muscle cells (HCASMC, 971 targets) and stimulated macrophages (THP-1, 563 targets). In HCASMC, pre-registered Tether-v1 reduced response-weighted MSE versus averaging (12.8%), ridge regression (14.5%) and PIE (17.1%), though zero-change and screen-average baselines gave similar reductions in additional comparisons. In THP-1, CPOOL and Tether reduced response-weighted MSE by 3.3%-4.3%, with Tether-v2 also outperforming the screen average and Tether-v1. Benchmark comparisons showed preserving the shared mean drove most gains, while neural corrections acted mainly as rescaling and unperturbed controls barely altered predictions in tested architectures. However, median split-half reliability was negative in all but one evaluated single-cell screen. In THP-1, equal weighting reversed ridge-regression rankings and lower MSE masked below-chance direction calls. Furthermore, amplitude shifts undermined uncertainty-interval coverage, while synthetic counts distorted single-cell distributions even at true means. Finally, simulated 20-target pilots improved scale calibration versus Tether-v1. Here, calibrated shrinkage pooling around a shared response drove most zero-shot accuracy without relying on unperturbed controls. Overcoming shallow-screen noise, cross-study scale shifts and metric traps requires noise-aware, multi-metric evaluation and small target-cell calibration pilots."
+   },
+   "arXiv/2612.50396v1": {
+    "id": "arXiv/2612.50396v1",
+    "title": "CytoMemOmics: A Memory-Augmented Virtual Cell Agent for Multi-Omics Cytokine Perturbation Response Prediction",
+    "date": "2026-12-31",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.50396v1",
+    "is_preprint": true,
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 1,
+    "abstract": "Virtual cell models aim to predict how cells respond to perturbations. Cytokine perturbations activate receptor-mediated signaling pathways that regulate gene expression and downstream protein changes, which are important to immune responses and intercellular communication. Despite recent advances in predicting transcriptional responses, modeling how cytokine signals propagate and induce changes across modalities remains challenging. Here, we introduce CytoMemOmics, a memory-augmented virtual cell agent for multi-omics cytokine perturbation response prediction. Mechanism Memory captures shared signaling mechanisms from biological priors and adapts signal propagation to the cellular context. Experiment Memory retrieves and aggregates historical experimental responses across donors and perturbation conditions to guide response prediction. Building on a multimodal Transformer, CytoMemOmics jointly predicts perturbation responses in the transcriptome, surface proteome, and secretome. The agent selectively revises predictions using experimental evidence and can revisit Mechanism Memory based on feedback. Across seven datasets spanning three modalities, CytoMemOmics achieves competitive or superior performance. On Parse10M, CytoMemOmics achieves a Pearson delta correlation of 0.862, outperforming all evaluated baselines. Ablation studies further demonstrate the complementary contributions of the two memory modules."
+   },
+   "arXiv/2612.47357v1": {
+    "id": "arXiv/2612.47357v1",
+    "title": "SHIFT: Variance-aware Flow Transport in Gene Space for Single-Cell Perturbation Response Prediction",
+    "date": "2026-12-23",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.47357v1",
+    "is_preprint": true,
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 9,
+    "abstract": "Predicting how a cell's transcriptome responds to a perturbation, such as a gene knockdown, a drug, or a cytokine, is a central task for virtual cell models. Most recent methods treat it as distribution matching: they move a population of control cells toward the perturbed population and train with a population-level loss such as maximum mean discrepancy (MMD). Such losses constrain the population as a whole but say little about the response of each gene, so a model can satisfy them while predicting nearly the same response for every perturbation. Single-cell data are also zero-inflated: about half of all expression values are exactly zero, and a continuous generative model cannot produce them. We present SHIFT (Set-level High-dimensional In-silico Flow Transport), a flow-matching model that transports observed control cells to perturbed cells directly in gene expression space. SHIFT conditions the flow on perturbation priors from biological networks and protein language models, fused either by summation or by a learned attention query. Fold-change losses keep the predicted responses from collapsing toward an average, and a separately trained hurdle decoder restores exact zeros and per-gene variance. We evaluate SHIFT on genetic, small-molecule, and cytokine screens. In few-shot cell-line transfer on the Replogle screen, SHIFT scores best on most of the selected metrics, including the VCC 2026 score. On the Tahoe and IREA screens, which test unseen cell lines and unseen cytokines, it recovers the true differentially expressed (DE) genes better than the baselines. Our analysis also brings out two failure modes that aggregate metrics hide: response collapse, in which distinct perturbations receive nearly identical predictions, and poor modeling of the exact zeros that account for much of the variance in single-cell data."
+   },
+   "arXiv/2612.43743v1": {
+    "id": "arXiv/2612.43743v1",
+    "title": "Ripple: Post-Training Language Models to Predict Genetic and Chemical Perturbation Responses as Gene Sets",
+    "date": "2026-12-11",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.43743v1",
+    "is_preprint": true,
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 21,
+    "abstract": "Virtual cell models aim to simulate how cells change under different contexts and external perturbations. Predicting the effect of a genetic or chemical perturbation is a central task, yet most existing methods fit expression values or classify genes one at a time, making it hard to capture the overall response, gene-set outputs, and readable biological explanations together. We study how perturbation prediction can be posed as a natural-language task for large language models. Given a cell-line context and a CRISPRi target or a drug, the model directly generates the sets of upregulated and downregulated differentially expressed genes (DEGs), and is evaluated on gene-set hits, direction consistency, ranking, and pathway enrichment. Unlike per-gene QA such as PerturbQA, this avoids querying each candidate gene separately and models the whole response as one set-generation task. On this basis we post-train Qwen3.5-9B for DEG-set generation in three stages: SFT on relational biological knowledge from curated databases, SFT on genetic and chemical mechanistic reasoning traces, and reinforcement learning with DAPO using a direction-sensitive set reward that favours perturbation-specific genes. Across 3,045 test perturbations in 13 cell lines, Ripple-9B improves substantially over its supervised starting point and predicts its top-ranked genes as precisely as GPT-6.2-Astra, which wrote its training traces. Under prompt-aligned, budget-matched comparisons against non-LLM baselines, Ripple-9B outperforms an scVI latent-shift model on genetic top-20 precision and surpasses ridge regression on perturbation-specific SpecF1 whenever both target and cell line are new as well as on unseen-cell-line drug screens, whereas supervised ridge retains higher overall overlap when target or cell-line lookup is available."
    }
   },
   "TRG-OLIGO-DELIVERY-TECH": {
@@ -4127,6 +4272,30 @@
     "url": "https://europepmc.org/article/PMC/PMC13869434",
     "first_seen": "2026-12-18",
     "age_days_at_first_seen": 3
+   },
+   "PPR/PPR1406538": {
+    "id": "PPR/PPR1406538",
+    "title": "A Comprehensive Biophysical-Machine Learning Framework for Understanding Antisense Oligonucleotide Activity for its Efficient Rational Design",
+    "date": "2026-12-30",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1406538",
+    "is_preprint": true,
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 2,
+    "abstract": "Antisense oligonucleotides (ASOs) are widely used in therapeutics and research, yet potent sequences remain difficult to understand and design. Here we present Mechanistic Activity Predictor for Gapmers (MAP-GAP), a gradient-boosted model based on 679 interpretable biophysical features for ranking gapmers. Trained on 143,253 re-curated ASO Atlas measurements, MAP-GAP outperforms published tools on canonical 2'-MOE and cEt gapmers : nearly doubling within-experiment variance explained over the prior state of the art (r^2=0.40 vs. 0.21; Spearman 0.61 vs. 0.45) while generalizing to unseen genes and maintaining its lead with only 15 features. Importantly, MAP-GAP provides for the first time insights into the leading mechanisms for ASO-based RNA degradation via the ranking of fundamental determinants spanning hybridization, splicing, target accessibility, transcript context, sequence and chemistry, RNA-binding protein occupancy, off-target burden, cellular context, and ASO:RNA duplex geometry from molecular dynamics simulations. Experimental validation confirmed MAP-GAP's design utility on the MALAT1 benchmark gene and against DIAPH3, a gene linked to autosomal dominant auditory neuropathy 1. MAP-GAP is freely available at map-gap.com."
+   },
+   "PPR/PPR1406178": {
+    "id": "PPR/PPR1406178",
+    "title": "Closed-end gene prediction generates antisense shadow candidates in the human gut microbiome protein catalog",
+    "date": "2026-12-21",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1406178",
+    "is_preprint": true,
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 11,
+    "abstract": "Many proteins encoded by gut bacteria lack functional annotation. Among these, orphan genes, which lack detectable homologs outside their species, have attracted interest as a potential source of adaptation and new protein functions. However, some predicted orphan genes may result from gene prediction errors. In this study, we clustered the 631,104 predicted orphan proteins using sparse autoencoder (SAE) features derived from the protein language model ESMC-6B. Proteins in two of the four clusters were often found in highly fragmented metagenome-assembled genomes (MAGs) and were enriched for proteins matching the opposite-strand translations of protein-coding genes. These observations led us to examine Prodigal\u2019s closed-end option (-c), which excludes partial genes at contig ends. When we allowed partial genes during the reannotation of the 133,204 genome assemblies, 191,397 (30.33%) predicted orphan genes were replaced by partial coding sequences on the opposite strand. We termed these original predictions antisense shadow candidates (ASCs). Interestingly, 45.23% of orphan genes that are expressed are predicted to be ASCs. We further randomly selected 100 metagenome-assembled genomes (MAGs) from different samples for each of 229 human gut bacterial species, generating 22,900 MAGs. Across these 22,900 MAGs, ASCs represented 0.46% of all predicted proteins. However, removing them reduced the number of hypothetical protein families by 6.48% in those genomes. These findings suggest that ASCs may account for a substantial portion of predicted orphan genes and inform the annotation of MAG-based gene catalogs."
    }
   },
   "TRG-ASO-EFFICACY-ACCESSIBILITY": {
@@ -5083,6 +5252,40 @@
     "url": "https://europepmc.org/article/MED/43205669",
     "first_seen": "2026-12-18",
     "age_days_at_first_seen": 1
+   },
+   "MED/43241887": {
+    "id": "MED/43241887",
+    "title": "Exploiting caveolin-1 overexpression enhances the antitumor efficacy of siRNA-loaded nanoparticles via caveolae-mediated endocytosis",
+    "date": "2026-12-25",
+    "venue": "J Control Release",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43241887",
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 7
+   },
+   "PPR/PPR1407168": {
+    "id": "PPR/PPR1407168",
+    "title": "When Do Benchmark Rankings Survive Scrutiny? Identifiability, Leakage, and Estimand Sensitivity in Multi-Source siRNA Potency Prediction",
+    "date": "2026-12-31",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1407168",
+    "is_preprint": true,
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 1,
+    "abstract": "In small interfering RNA (siRNA) drug discovery, predictors help prioritize duplexes for experimental testing. Large studies can dominate pooled error estimates and influence which predictors advance to independent evaluation. Our five-step protocol audits source and dose coverage, record representation, split isolation and model selection. For fixed predictions on the same records, a shortlist remains uniquely selected under every mixture of specified weighting rules if and only if each selected model has lower mean absolute error than every excluded model under each rule. After finding duplex representation errors in a locked analysis, we retrospectively re-evaluated five models on 31,139 CMsiRNAdb records. As weighting shifted from patent families to sequence clusters, the two-model shortlist changed at about 8.2% cluster weight and the winner at 21.2%. Under equal family weights, omitting a single-record family from scoring changed the winner without establishing a material advantage. Among five eligible predictors on 3,051 siRBench records, one led across all mixtures of record, study and cluster weights. Its smallest lead was about 0.06 percentage points. Omitting one study reversed the record-weighted choice. Our open-source tool bench-audit compares rankings. We recommend reporting the minimum selection margin and identifying groups whose omission changes the choice."
+   },
+   "PPR/PPR1406538": {
+    "id": "PPR/PPR1406538",
+    "title": "A Comprehensive Biophysical-Machine Learning Framework for Understanding Antisense Oligonucleotide Activity for its Efficient Rational Design",
+    "date": "2026-12-30",
+    "venue": "PPR",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PPR/PPR1406538",
+    "is_preprint": true,
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 2,
+    "abstract": "Antisense oligonucleotides (ASOs) are widely used in therapeutics and research, yet potent sequences remain difficult to understand and design. Here we present Mechanistic Activity Predictor for Gapmers (MAP-GAP), a gradient-boosted model based on 679 interpretable biophysical features for ranking gapmers. Trained on 143,253 re-curated ASO Atlas measurements, MAP-GAP outperforms published tools on canonical 2'-MOE and cEt gapmers : nearly doubling within-experiment variance explained over the prior state of the art (r^2=0.40 vs. 0.21; Spearman 0.61 vs. 0.45) while generalizing to unseen genes and maintaining its lead with only 15 features. Importantly, MAP-GAP provides for the first time insights into the leading mechanisms for ASO-based RNA degradation via the ranking of fundamental determinants spanning hybridization, splicing, target accessibility, transcript context, sequence and chemistry, RNA-binding protein occupancy, off-target burden, cellular context, and ASO:RNA duplex geometry from molecular dynamics simulations. Experimental validation confirmed MAP-GAP's design utility on the MALAT1 benchmark gene and against DIAPH3, a gene linked to autosomal dominant auditory neuropathy 1. MAP-GAP is freely available at map-gap.com."
    }
   },
   "TRG-EMC-FUNCTIONAL-MODEL": {
@@ -5127,6 +5330,36 @@
     "url": "https://europepmc.org/article/MED/43138707",
     "first_seen": "2026-12-12",
     "age_days_at_first_seen": 8
+   },
+   "MED/42879027": {
+    "id": "MED/42879027",
+    "title": "Ewing Sarcoma PDX Models",
+    "date": "2027-01-01",
+    "venue": "Methods Mol Biol",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/42879027",
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 0
+   },
+   "MED/42879028": {
+    "id": "MED/42879028",
+    "title": "Using Zebrafish Larvae as a Xenotransplantation Model to Study Ewing Sarcoma",
+    "date": "2027-01-01",
+    "venue": "Methods Mol Biol",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/42879028",
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 0
+   },
+   "MED/42879023": {
+    "id": "MED/42879023",
+    "title": "Genetically Engineered Mouse Model in Ewing Sarcoma",
+    "date": "2027-01-01",
+    "venue": "Methods Mol Biol",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/42879023",
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 0
    }
   },
   "TRG-CLOUD-WET-LAB": {
@@ -5285,6 +5518,16 @@
     "first_seen": "2026-12-18",
     "age_days_at_first_seen": 1,
     "abstract": "Many self-driving laboratories (SDLs) for the life sciences conduct experiments in multi well plates, presenting the risk of plate-to-plate variation (known as batch effects). These effects impact how well artificial intelligence-based algorithms automatically select new experiments. However, the field does not yet have diagnostics with known error rates for monitoring closed-loop experiments for batch effects, despite several common techniques for pre-processing plate data. We explore how batch effects, and standard ways of correcting for them, change outcomes in an AI-driven SDL, and the detection performance of 37 candidate diagnostics. We built a closed-loop simulator calibrated to published wet-lab data. We ran 27,000 campaigns crossing batch effect levels, pre-processing methods and learner-acquisition architectures including BacterAI and ART and scored diagnostic performance as well as total regret (missed discoveries versus a baseline). We found that data pre-processing methods impaired model accuracy and performance as much as the batch effect. For example, per-plate centering removed the batch effect but cost ART a fixed 19 percent of discoveries at every magnitude, including zero, by discarding real between-cycle signal. Rank-based diagnostics detected batch effects in every pipeline. Interval-based diagnostics tracked losses in target variables only for learners without an explicit plate term. Whether a diagnostic reads raw or processed data therefore decides what it detects, so the trigger points for each diagnostic should be specified for individual architectures (or a uniform processing approach determined). Closed-loop simulation may supply the context-specific null distributions needed to choose a correction strategy and deploy live monitors in autonomous biological laboratories."
+   },
+   "PMC13919878": {
+    "id": "PMC13919878",
+    "title": "Changes in laboratory turnaround times following the implementation of total laboratory automation: a multi-specimen analysis of bacteriology cultures from a centralized network",
+    "date": "2026-12-16",
+    "venue": "Front Cell Infect Microbiol",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13919878",
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 16
    }
   },
   "TRG-JUNCTION-PHLA": {
@@ -6245,6 +6488,16 @@
     "url": "https://europepmc.org/article/PMC/PMC13850897",
     "first_seen": "2026-12-12",
     "duplicate_of_title": true
+   },
+   "MED/43253123": {
+    "id": "MED/43253123",
+    "title": "Structural diversity and functional selectivity of orphan nuclear receptor 4A (NR4A) ligands",
+    "date": "2026-12-30",
+    "venue": "Expert Opin Ther Targets",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43253123",
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 2
    }
   },
   "TRG-EMC-EXPRESSION-DATASET": {
@@ -6614,6 +6867,16 @@
     "first_seen": "2026-12-25",
     "age_days_at_first_seen": 2,
     "abstract": "Abstract    Introduction  : Radiotherapy reduces the risk of local recurrence after soft-tissue sarcoma (STS) resection but may increase postoperative complications. Data comparing surgical trajectories according to radiotherapy use remain limited. Materials and methods  This retrospective, single-center cohort study included all patients undergoing surgical resection of an extremity or trunk STS at a national reference center between November 2012 and April 2024. Cumulative incidences of reoperation were estimated using the Prentice method, with death as a competing event. Sankey diagrams were used to visualize patient trajectories across successive reoperations. Cox proportional hazards models identified factors associated with reoperation for surgical site infection (SSI). Results  Among 774 patients, 409 (53%) received radiotherapy. Irradiated patients underwent reoperation more frequently than non-irradiated patients (44% vs 39%, P = .047) and had a higher mean cumulative number of interventions (0.9 vs 0.7, P = .051). SSI was the leading cause of first reoperation in irradiated patients (49%), and remained the predominant cause through subsequent reoperations, whereas soft-tissue management predominated in non-irradiated patients (33%). On multivariable analysis, radiotherapy was independently associated with reoperation for SSI (adjusted hazard ratio, 1.63; 95% CI, 1.13\u20132.35; P = .009). Conclusions  Radiotherapy is associated with a distinct postoperative surgical trajectory after STS resection, characterized by a higher likelihood of reoperation, particularly for infectious causes. Sankey diagrams provide a useful tool for visualizing the cumulative surgical burden in this population, supporting informed multidisciplinary decision-making that balances oncologic benefit against postoperative morbidity."
+   },
+   "PMC13916000": {
+    "id": "PMC13916000",
+    "title": "Real-World Effectiveness and Safety of Eribulin in Pretreated Metastatic Soft-Tissue Sarcoma: A Canadian Sarcoma Research and Clinical Collaboration (CanSaRCC) Multicenter Cohort Study",
+    "date": "2026-12-22",
+    "venue": "J Immunother Precis Oncol",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13916000",
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 10
    }
   },
   "TRG-FEM1B-LINKER-BEARING-STRUCTURE": {
@@ -8467,6 +8730,42 @@
     "first_seen": "2026-12-25",
     "age_days_at_first_seen": 5,
     "abstract": "Autonomous scientific discovery depends not only on language models but also on the harnesses of prompts, skills, and code that guide experimental design and predictive modeling. These harnesses are mostly hand-engineered. Recent methods evolve harnesses automatically, but only on software and reasoning tasks with cheap, reliable feedback, not on costly, noisy experimental campaigns. We introduce Recursive Autonomous Science (RAS), in which agents improve their own harnesses through closed-loop experimentation. Each campaign is graded on discovery (what the agent measures) and learning (how well its model predicts), and each step edits the planning or modeling part of the harness for the weaker stage. RAS screens edits by replay, simulation, or new runs, keeping an edit only when separate runs confirm its gain. Harness-owned modeling code lets RAS compare predictive models on identical measurements, and an answer guard keeps memorized designs out, so RAS learns procedures rather than answers. On Autonomous Science Bench, RAS raises the resolution rate of GPT-5.6 Luna from 19% to 67% and of Sonnet 5.5 from 19% to 86%, versus 33% and 64% for a flat control with equal steps that edits only the base harness. Luna matches Opus 5.5, and Sonnet 5.5 exceeds Opus 5.5 and GPT-6 Astra, at about one-thirtieth of the frontier agents' cost per run. On an unseen biology campaign, evolved procedures lift both executors from zero to two of six passing runs without further recursion. These results establish a path toward scientific agents that improve through the very process of discovery. Code and evolved harnesses are available at https://ras.open-ssi.org."
+   },
+   "arXiv/2612.50156v1": {
+    "id": "arXiv/2612.50156v1",
+    "title": "GROVE: Guiding Diverse Exploration for Autonomous Scientific Problem Solving",
+    "date": "2026-12-31",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.50156v1",
+    "is_preprint": true,
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 1,
+    "abstract": "Autonomous research agents solve complex scientific tasks through iterative exploration to identify effective task-specific optimization strategies. However, despite structuring the research process via orchestration mechanisms such as tree expansion or parallel execution, existing systems still under-explore in practice due to limited initial coverage and premature convergence toward similar solutions. Consequently, we propose GROVE, a three-stage autonomous framework that broadens initial direction coverage and sustains diverse exploration toward deep optimization. Specifically, GROVE first performs exclusive sampling across orthogonal dimensions to construct an exploration space, then progressively screens candidates in synchronized steps with feedback-driven replenishment, and finally refines selected finalists through collaborating agents. Experiments show that GROVE outperforms same-backbone autonomous research frameworks on 18 of 22 TDC-ADMET tasks and achieves a 46.4% higher median relative gain over the strongest research framework on 10 NatureBench Lite tasks, demonstrating strong optimization capabilities across diverse domains. Code is available at https://github.com/Misaka-N/GROVE."
+   },
+   "arXiv/2612.50127v1": {
+    "id": "arXiv/2612.50127v1",
+    "title": "ReThink: Hierarchical Recurrent Thinking for Autonomous Research",
+    "date": "2026-12-31",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.50127v1",
+    "is_preprint": true,
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 1,
+    "abstract": "AI-for-AI (AI4AI) systems increasingly automate model development and research decisions, yet remain largely confined to local optimization rather than fundamental methodological innovation. We attribute this limitation to two key challenges: unstructured idea generation, which hinders agents from systematically inheriting and recombining prior research insights, and inadequate reward attribution, which makes it difficult to identify and refine the decisions responsible for experimental outcomes. To address these challenges, we introduce ReThink, a hierarchical recurrent thinking framework for autonomous research that organizes research decisions into structured trajectories spanning five levels of abstraction: Direction, Question, Hypothesis, Mechanism, and Technique. Inspired by recurrent neural networks, ReThink instantiates each level as a Recurrent Thinking Unit (RTU) equipped with forward reasoning and backward attribution. To balance exploration and exploitation, ReThink introduces utility-guided data sampling to selectively retain and reuse informative research decisions. Experiments across multiple LLM backbones demonstrate that ReThink achieves the highest average normalized score on AI4AI-Bench, with faster research progress, higher peak performance, and competitive results on real-world scientific tasks."
+   },
+   "arXiv/2612.34691v3": {
+    "id": "arXiv/2612.34691v3",
+    "title": "LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery and Mechanistic Translation",
+    "date": "2026-12-21",
+    "venue": "arXiv",
+    "source": "arxiv",
+    "url": "http://arxiv.org/abs/2612.34691v3",
+    "is_preprint": true,
+    "first_seen": "2027-01-01",
+    "duplicate_of_title": true,
+    "abstract": "Translating human genetic associations into causal disease genes, functional variants, and mechanistic explanations is central to genomic medicine and drug target discovery. Autonomous AI agents powered by LLMs have advanced across coding, mathematics, and research workflows, yet we lack a rigorous test of whether they can conduct full scientific discovery in human genetics. We introduce LiveGeneBench, an extensible benchmark comprising 71 tasks from experimental and clinical discoveries (2022-2026), together with a 40 GB research environment. Curated from the ongoing literature stream rather than static exams, LiveGeneBench evaluates agents inside a unified sandbox restricting multiomics reference knowledge and literature search to before 2022, supporting local code execution and blinded, anonymized GWAS summary statistics on polygenic diseases. It spans Open-Discovery (Hard), covering genome-wide nomination of novel clinical disease genes, and Perturbation-V2F (Medium), covering coding and noncoding functional variant prioritization with decoupled contrastive mechanism probes. Across both tracks, tasks pair deterministic target ranking with mechanistic verification grounded in agents' own data analyses and admissible literature. Among 16 agent systems spanning frontier and compact open-weight models, the strongest agent (GPT-6.3-Astra) passes only 53.8% of the 65 tasks requiring both accurate predictions and mechanistic explanations, despite supporting evidence in the provided sandbox for most tasks. Temporal splits, closed-book controls, and non-LLM baselines show clear tool gains, yet frontier agents still struggle to prove mechanisms from raw data, reason over noncoding assays, abstain under ambiguity, and avoid unproductive compute loops, while compact or earlier open models (3B-31B active parameters) trail a classical bioinformatics baseline on variant prioritization."
    }
   },
   "TRG-POSE-ORIENTATION-CONVERGENCE": {
@@ -9615,6 +9914,36 @@
     "first_seen": "2026-12-18",
     "age_days_at_first_seen": 4,
     "abstract": "Abstract      Oral squamous cell carcinoma (OSCC) remains a major cause of cancer morbidity, and mechanism-based adjuncts with acceptable toxicity are needed. Icariin, a prenylated flavonol glycoside from   Epimedium   species, is antitumour in several cancers, but its molecular targets in OSCC have not been mapped systematically and several earlier OSCC reports have been retracted. Icariin target evidence was assembled from ChEMBL, BindingDB, PubChem BioAssay, the Comparative Toxicogenomics Database (CTD) and text-mining of 681 non-retracted Europe PMC abstracts, and OSCC-associated genes from Open Targets and CTD. Overlapping genes were analysed by STRING protein\u2013protein interaction networks and g:Profiler enrichment, examined for expression and overall survival in TCGA head and neck squamous cell carcinoma oral cavity tumours (242 tumours, 17 normal samples), and docked with AutoDock Vina 1.2.5 after redocking validation against co-crystal ligands. Of 209 icariin-associated and 820 OSCC-associated genes, 65 were shared. The network (confidence\u2009\u2265\u20090.7; 64 nodes, 636 edges) was led by TP53, AKT1, STAT3, TGFB1, PIK3CA and BCL2, and enrichment was dominated by pathways in cancer, PI3K\u2013Akt, HIF-1, p53, TNF, JAK\u2013STAT and apoptosis signalling. Forty of the 65 genes were differentially expressed in tumours, including MMP9, TGFB1, EGFR and AKT1 (higher) and BCL2 and IL6 (lower); none was prognostic after multiple-testing correction. Redocking reproduced the crystal pose in seven of ten systems, in which icariin scored\u2009\u2212\u20097.4 to \u2212\u20099.4 kcal/mol, approaching the co-crystal ligand for PIK3CA, TNF and the PDE5A control. These computational hypotheses nominate PI3K/AKT-centred signalling and apoptosis control for experimental testing."
+   },
+   "MED/43257096": {
+    "id": "MED/43257096",
+    "title": "Preliminary exploration of the potential mechanism of Chaihu Guizhi Ganjiang decoction in treating slow transit constipation network pharmacology, molecular docking, and experimental validation",
+    "date": "2026-12-01",
+    "venue": "J Tradit Chin Med",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43257096",
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 31
+   },
+   "MED/43257095": {
+    "id": "MED/43257095",
+    "title": "Compound Kushen injection inhibits vascular smooth muscle cell proliferation and migration through the epidermal growth factor receptor/phosphoinositide 3-kinase/protein kinase B/mechanistic target of rapamycin signaling pathway to prevent vein graft restenosis based on network pharmacology, molecular docking, and experimental validation",
+    "date": "2026-12-01",
+    "venue": "J Tradit Chin Med",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43257095",
+    "first_seen": "2027-01-01",
+    "duplicate_of_title": true
+   },
+   "PMC13902783": {
+    "id": "PMC13902783",
+    "title": "Post-SELEX Docking and Structural Modeling of DNA Aptamers Selected Against Intact Newcastle Disease Virus: Method Dependence and Experimental Validation",
+    "date": "2026-12-01",
+    "venue": "Biomolecules",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13902783",
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 31
    }
   },
   "TRG-COVALENT-EXPOSURE-CRITERION": {
@@ -12279,6 +12608,26 @@
     "url": "https://europepmc.org/article/PMC/PMC13894791",
     "first_seen": "2026-12-25",
     "age_days_at_first_seen": 84
+   },
+   "MED/43251372": {
+    "id": "MED/43251372",
+    "title": "mRNA-LNP-engineered CAR-dendritic cells enhance neoantigen vaccine immunogenicity for potent antitumor immunity",
+    "date": "2026-12-28",
+    "venue": "Trends Biotechnol",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/MED/43251372",
+    "first_seen": "2027-01-01",
+    "age_days_at_first_seen": 4
+   },
+   "PMC13910450": {
+    "id": "PMC13910450",
+    "title": "A Trivalent Fusion Subunit Vaccine FanC-FedF-FaeG Provides Efficient Protection Against Infection with Enterotoxigenic &lt;i&gt;Escherichia coli&lt;/i&gt; F4, F5 and F18 in Mice",
+    "date": "2026-11-24",
+    "venue": "Vaccines (Basel)",
+    "source": "europepmc",
+    "url": "https://europepmc.org/article/PMC/PMC13910450",
+    "first_seen": "2027-01-01",
+    "duplicate_of_title": true
    }
   }
  }
